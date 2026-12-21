@@ -4,7 +4,7 @@
 
 > **Try it without a board:** [English quick start](docs/QUICKSTART_EN.md) · [Δοκιμή στα ελληνικά](#δοκιμή-χωρίς-πλακέτα)
 
-An AI assistant turns a prompt into live commands to AVR nodes, or builds and installs firmware that runs on them independently. On our three-node bench, one instruction blinked green every 1 s, red every 0.5 s, and yellow every 2 s. The assistant runs on the PC; the ATmegas run the commands or their local firmware.
+**The project is about how AI communicates with hardware, not about blinking LEDs.** Each node describes the capabilities it exposes so that an AI assistant can turn a prompt into a live command or deploy firmware for autonomous operation. With the right driver or sketch, a node could display data on an LCD, report temperature or GPS data, or track motion with a gyroscope. The assistant runs on the PC; the ATmegas execute commands or their local firmware.
 
 `AI assistant on PC` → `USB gateway` → `one D8 data line + common GND` → `ATmega nodes`
 
@@ -24,6 +24,19 @@ py -m pip install -r requirements.txt
 ```
 
 Το **Control Studio** δείχνει κόμβους, δυνατότητες και τελευταίες αναγνώσεις. Υποστηρίζει DISCOVER, GET, SET για συμβατές εξόδους, IDENTIFY και καταγραφή CSV. Για πραγματικό πάγκο ανοίξτε το `studio\Start_Control_Studio.cmd`, διαλέξτε τη σωστή COM και συνδεθείτε. Οι εγγραφές είναι απενεργοποιημένες μέχρι να τις επιτρέψετε. Το Studio δεν εγκαθιστά firmware.
+
+## Πέρα από τα LED
+
+Το LED είναι η μικρότερη δυνατή επίδειξη. Η ιδέα είναι να ζητάς από το AI **«διάβασε τη θερμοκρασία», «δείξε την στην LCD» ή «πες μου πότε αλλάζει προσανατολισμό»**, και η εντολή να φτάνει στον κατάλληλο κόμβο μέσω του ίδιου NLP-BUS. Οι δυνατότητες που βλέπει το AI εξαρτώνται από το firmware κάθε κόμβου.
+
+| Χρήση | Τι υπάρχει σήμερα |
+| --- | --- |
+| Θερμοκρασία | Drivers DS18B20 και TMP102, στα αντίστοιχα profiles |
+| LCD | Παράδειγμα sketch για LCD με PCF8574 μέσω I²C |
+| GPS | Παράδειγμα λήψης δεδομένων NMEA μέσω SoftwareSerial |
+| Γυροσκόπιο / κίνηση | Πιθανή επέκταση. Χρειάζεται δικό του driver ή sketch και δοκιμή |
+
+Τα παραδείγματα LCD και GPS δείχνουν την ενσωμάτωση περιφερειακών. Για να εμφανιστεί μια δική τους λειτουργία ως εντολή του διαύλου, το firmware πρέπει να την εκθέσει αντίστοιχα. [Παραδείγματα](examples/README.md)
 
 ## Δύο τρόποι ελέγχου από το Dot
 
