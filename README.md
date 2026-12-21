@@ -2,13 +2,19 @@
 
 **Early-stage AI-to-chip communication for ATmega328P and ATmega328PB over a single data line.**
 
+> **Try it without a board:** [English quick start](docs/QUICKSTART_EN.md) · [Δοκιμή στα ελληνικά](#δοκιμή-χωρίς-πλακέτα)
+
+An AI assistant turns a prompt into live commands to AVR nodes, or builds and installs firmware that runs on them independently. On our three-node bench, one instruction blinked green every 1 s, red every 0.5 s, and yellow every 2 s. The assistant runs on the PC; the ATmegas run the commands or their local firmware.
+
+`AI assistant on PC` → `USB gateway` → `one D8 data line + common GND` → `ATmega nodes`
+
 Το **From Prompt to Silicon** είναι ένα πρώιμο πρωτότυπο που χρησιμοποιεί το πρωτόκολλο **NLP-BUS v0.6 (Neural Language Protocol Bus)** για επικοινωνία ανάμεσα σε βοηθούς AI και μικροελεγκτές. Ένας βοηθός στον υπολογιστή ανακαλύπτει τι προσφέρει κάθε κόμβος (π.χ. LED, PWM ή ADC) και μεταφράζει μια οδηγία σε εντολές προς το chip, μέσω ενός USB gateway. Ο ATmega εκτελεί τις εντολές ή το firmware του· **δεν τρέχει μοντέλο AI**.
 
 Στον πάγκο, αφού δηλώθηκαν τα τρία LED με `CONFIG`, ο χειριστής ζήτησε από το Dot: **«Πράσινο κάθε 1 s, κόκκινο κάθε 0,5 s, κίτρινο κάθε 2 s.»** Δεν έγραψε κώδικα. Η δοκιμή έγινε πρώτα live και στη συνέχεια με αυτόνομο firmware που συνέχισε στους κόμβους χωρίς να χρειάζεται το Dot ή ο υπολογιστής. Χρησιμοποιήθηκαν τρεις κόμβοι, ένα καλώδιο σήματος D8, κοινή γείωση και PHY 8 kbit/s.
 
 [Τεχνική προδιαγραφή πρωτοκόλλου (PDF)](docs/NLP_BUS_v06_Protocol_Reference_GR.pdf) · [Ελληνικό εγχειρίδιο (PDF)](docs/NLP_BUS_v06_Manual_GR.pdf) · [Πλήρης οδηγός Windows, ISP και OTA](docs/BUILD_GR.md) · [Μετρήσεις και όρια](docs/BENCH_GR.md)
 
-## Δοκιμή σε 2 λεπτά, χωρίς πλακέτα
+## Δοκιμή χωρίς πλακέτα
 
 Σε Windows με Python 3 και Tcl/Tk, ανοίξτε PowerShell στη ρίζα του φακέλου:
 
@@ -37,6 +43,17 @@ py .\nlp_client.py --port COM5 --seconds 5 raw GET 2 RED
 
 Το `COM5`, το `2` και το `RED` είναι παραδείγματα· χρησιμοποιήστε τα δικά σας στοιχεία discovery.
 
+## Τι έχει δοκιμαστεί
+
+| Στον πάγκο τριών κόμβων | Αποτέλεσμα |
+| --- | --- |
+| Ανάγνωση GPIO στα 8 kbit/s | 200/200 επιτυχείς απομακρυσμένες αναγνώσεις |
+| Πλήρες Fast OTA, 157 σελίδες | 3′14″ μέχρι ACK, 4′45″ μέχρι επιβεβαιωμένη επανένταξη |
+| Differential OTA, μία αλλαγμένη σελίδα | 59″ μέχρι ACK, 2′30″ μέχρι επιβεβαιωμένη επανένταξη |
+| 16 kbit/s | Δεν ολοκληρώθηκε καθαρό discovery σε τρεις σαρώσεις |
+
+Οι χρόνοι αφορούν τη συγκεκριμένη διάταξη και δεν είναι υποσχέσεις για άλλο δίκτυο. [Συνθήκες και περιορισμοί των μετρήσεων](docs/BENCH_GR.md).
+
 ## Περιεχόμενα
 
 | Φάκελος ή αρχείο | Τι περιλαμβάνει |
@@ -56,7 +73,6 @@ py .\nlp_client.py --port COM5 --seconds 5 raw GET 2 RED
 Το OTA εδώ ενημερώνει την **εφαρμογή**, όχι τον bootloader. Χρειάζεται διαφορετικός κόμβος ως USB gateway. Δεν υπάρχει A/B rollback. Τα 16 kbit/s δεν επιβεβαιώθηκαν με τους τρεις κόμβους· η έκδοση αναφοράς είναι στα 8 kbit/s.
 
 **Κατάσταση:** Πειραματική προεπισκόπηση. Δεν είναι πρόταση για παραγωγή ή για έλεγχο κρίσιμου εξοπλισμού.
-
 
 ## Άδεια
 
