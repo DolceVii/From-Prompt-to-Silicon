@@ -4,7 +4,7 @@
 
 > **Try it without a board:** [English quick start](docs/QUICKSTART_EN.md) · [Δοκιμή στα ελληνικά](#δοκιμή-χωρίς-πλακέτα)
 
-**The project is about how AI communicates with hardware, not about blinking LEDs.** Each node describes the capabilities it exposes so that an AI assistant can turn a prompt into a live command or deploy firmware for autonomous operation. With the right driver or sketch, a node could display data on an LCD, report temperature or GPS data, or track motion with a gyroscope. The assistant runs on the PC; the ATmegas execute commands or their local firmware.
+**The project is about how AI communicates with hardware, not about blinking LEDs.** Each node describes the capabilities it exposes so that an AI assistant can turn a prompt into a live command or deploy firmware for autonomous operation. With the right driver or sketch, a node could display data on an LCD, report temperature or GPS data, or track motion with a gyroscope. The assistant runs on the PC; the ATmegas execute commands or their local firmware. We chose the modest 8-bit ATmega as a starting point to test the communication idea on simple hardware. ESP32, Raspberry Pi, and Jetson are possible next platforms, not validated targets in v0.6.
 
 `AI assistant on PC` → `USB gateway` → `one D8 data line + common GND` → `ATmega nodes`
 
@@ -37,6 +37,20 @@ py -m pip install -r requirements.txt
 | Γυροσκόπιο / κίνηση | Πιθανή επέκταση. Χρειάζεται δικό του driver ή sketch και δοκιμή |
 
 Τα παραδείγματα LCD και GPS δείχνουν την ενσωμάτωση περιφερειακών. Για να εμφανιστεί μια δική τους λειτουργία ως εντολή του διαύλου, το firmware πρέπει να την εκθέσει αντίστοιχα. [Παραδείγματα](examples/README.md)
+
+## Γιατί ξεκινήσαμε με ATmega
+
+Διαλέξαμε επίτηδες τους **ATmega328P / ATmega328PB**: ένας απλός 8-bit μικροελεγκτής μάς επέτρεψε να δοκιμάσουμε πρώτα την επικοινωνία, χωρίς μοντέλο AI πάνω στο chip και χωρίς να εξαρτόμαστε από ασύρματο δίκτυο. Το AI έμενε στον υπολογιστή και οι κόμβοι εκτελούσαν τις εντολές ή το τοπικό firmware.
+
+Τι θα μπορούσαμε να δοκιμάσουμε με ισχυρότερο υλικό;
+
+| Πλατφόρμα | Πιθανή χρήση |
+| --- | --- |
+| ESP32 | Γέφυρα Wi‑Fi προς κόμβους του διαύλου |
+| Raspberry Pi | Τοπικός κόμβος ελέγχου, καταγραφή δεδομένων και ενσωμάτωση με εφαρμογές Linux |
+| Jetson | Επεξεργασία εικόνας ή τοπική εκτέλεση μοντέλου, με εντολές προς τους κόμβους βάσει όσων ανιχνεύει |
+
+Αυτές είναι κατευθύνσεις για επόμενες δοκιμές. Η **v0.6 έχει δοκιμαστεί στον τρικόμβο πάγκο με ATmega**, όχι σε ESP32, Raspberry Pi ή Jetson.
 
 ## Δύο τρόποι ελέγχου από το Dot
 
