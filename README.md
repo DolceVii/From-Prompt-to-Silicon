@@ -1,8 +1,8 @@
 # From Prompt to Silicon: Single-Wire AI Control for ATmega
 
-**Early-stage AI-to-chip communication for ATmega328P and ATmega328PB over a single data line.**
+**AI talks to hardware.** An early-stage, single-wire protocol for AI-to-chip communication on ATmega328P and ATmega328PB.
 
-> **Try it without a board:** [English quick start](docs/QUICKSTART_EN.md) · [Δοκιμή στα ελληνικά](#δοκιμή-χωρίς-πλακέτα)
+> **Start here:** [Try the demo, no board required](docs/QUICKSTART_EN.md) · [Δοκιμή στα ελληνικά](#δοκιμή-χωρίς-πλακέτα) · [Download v0.6 preview](https://github.com/DolceVii/From-Prompt-to-Silicon/releases/tag/v0.6.0)
 
 **The project is about how AI communicates with hardware, not about blinking LEDs.** Each node describes the capabilities it exposes so that an AI assistant can turn a prompt into a live command or deploy firmware for autonomous operation. With the right driver or sketch, a node could display data on an LCD, report temperature or GPS data, or track motion with a gyroscope. The assistant runs on the PC; the ATmegas execute commands or their local firmware. We chose the modest 8-bit ATmega as a starting point to test the communication idea on simple hardware. ESP32, Raspberry Pi, and Jetson are possible next platforms, not validated targets in v0.6.
 
@@ -24,6 +24,10 @@ py -m pip install -r requirements.txt
 ```
 
 Το **Control Studio** δείχνει κόμβους, δυνατότητες και τελευταίες αναγνώσεις. Υποστηρίζει DISCOVER, GET, SET για συμβατές εξόδους, IDENTIFY και καταγραφή CSV. Για πραγματικό πάγκο ανοίξτε το `studio\Start_Control_Studio.cmd`, διαλέξτε τη σωστή COM και συνδεθείτε. Οι εγγραφές είναι απενεργοποιημένες μέχρι να τις επιτρέψετε. Το Studio δεν εγκαθιστά firmware.
+
+![AI talks to hardware: τρεις φωτογραφίες του πραγματικού πάγκου και ενδεικτικές χρήσεις για LCD, θερμοκρασία, GPS και κίνηση](docs/media/ai-talks-to-hardware.jpg)
+
+*Οι φωτογραφίες δείχνουν τη δοκιμή με τα LED. Το καρτελάκι παρουσιάζει χρήσεις του ίδιου διαύλου πέρα από αυτή τη δοκιμή.*
 
 ## Πέρα από τα LED
 
@@ -60,10 +64,6 @@ py -m pip install -r requirements.txt
 Στον πάγκο δοκιμάστηκαν και οι δύο τρόποι: πράσινο κάθε 1 s, κόκκινο κάθε 0,5 s και κίτρινο κάθε 2 s. Αυτά είναι διαστήματα μεταξύ αλλαγών κατάστασης, όχι πλήρεις περίοδοι. Με ενεργό αυτόνομο blink, ένα χειροκίνητο SET ισχύει μέχρι την επόμενη αλλαγή του firmware.
 
 ## Πραγματικός πάγκος
-
-![AI talks to hardware: τρεις φωτογραφίες του πραγματικού πάγκου και ενδεικτικές χρήσεις για LCD, θερμοκρασία, GPS και κίνηση](docs/media/ai-talks-to-hardware.jpg)
-
-*Οι φωτογραφίες δείχνουν τη δοκιμή με τα LED. Το καρτελάκι παρουσιάζει χρήσεις του ίδιου διαύλου πέρα από αυτή τη δοκιμή.*
 
 **USB / 115200 baud** προς έναν κόμβο-gateway. **D8 / 8 kbit/s** μεταξύ των κόμβων, με εξωτερικό pull-up στα 3,3 V στο δοκιμασμένο κύκλωμα και κοινό GND. Όλοι οι κόμβοι και οι bootloaders χρησιμοποιούν το ίδιο PHY. Ξεκινήστε με κοντά καλώδια και ελέγξτε τα λογικά επίπεδα για τις δικές σας πλακέτες.
 
@@ -104,6 +104,10 @@ py .\nlp_client.py --port COM5 --seconds 5 raw GET 2 RED
 Το OTA εδώ ενημερώνει την **εφαρμογή**, όχι τον bootloader. Χρειάζεται διαφορετικός κόμβος ως USB gateway. Δεν υπάρχει A/B rollback. Τα 16 kbit/s δεν επιβεβαιώθηκαν με τους τρεις κόμβους· η έκδοση αναφοράς είναι στα 8 kbit/s.
 
 **Κατάσταση:** Πειραματική προεπισκόπηση. Δεν είναι πρόταση για παραγωγή ή για έλεγχο κρίσιμου εξοπλισμού.
+
+## Try it on your bench
+
+Reproduced the demo or added a peripheral? [Share your results](https://github.com/DolceVii/From-Prompt-to-Silicon/issues/new). The most useful report includes the MCU, node count, link speed, approximate cable length, and what did or didn't work. Please keep keys and EEPROM/flash dumps private.
 
 ## Άδεια
 
