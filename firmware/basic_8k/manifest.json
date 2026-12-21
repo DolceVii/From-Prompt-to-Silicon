@@ -1,0 +1,26 @@
+{
+  "profile": "basic_8k",
+  "mcu": "atmega328p",
+  "clock_hz": 16000000,
+  "phy_bps": 8000,
+  "blink_ms": 0,
+  "edge": false,
+  "libraries": [],
+  "drivers": [
+    "GPIO_OUT",
+    "GPIO_IN",
+    "GPIO_PULLUP",
+    "PWM",
+    "ADC"
+  ],
+  "flash": 20174,
+  "flash_limit": 28672,
+  "flash_free": 8498,
+  "static_sram": 960,
+  "sram_total": 2048,
+  "sram_remaining": 1088,
+  "static_sram_limit": 1536,
+  "image_bytes": 20174,
+  "hex_sha256": "66377dcdd8424554785b5bf93590a00e79396931cd4450be70042772a3b62da7",
+  "elf_sha256": "f546c10f95aa6c514f837ea8963eb513a67a7036ca06a503221f0699d4f6c84b"
+}

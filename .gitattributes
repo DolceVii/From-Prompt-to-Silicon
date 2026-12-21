@@ -1,0 +1,4 @@
+* text=auto
+*.hex -text
+*.pdf binary
+*.png binary
