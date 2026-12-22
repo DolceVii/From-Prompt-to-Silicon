@@ -24,8 +24,15 @@ def profile_bundle(profile):
     folder=ROOT/'firmware'/profile
     manifest=json.loads((folder/'manifest.json').read_text())
     hx=folder/'application.hex'
+    required={'profile','mcu','clock_hz','phy_bps','drivers','hex_sha256','elf_sha256','flash','static_sram','image_bytes'}
+    if (not isinstance(manifest,dict) or not required<=manifest.keys()
+            or any(type(manifest[k]) is not int for k in ('clock_hz','phy_bps','flash','static_sram','image_bytes'))
+            or not isinstance(manifest['elf_sha256'],str) or not re.fullmatch(r'[0-9a-f]{64}',manifest['elf_sha256'])):
+        raise ValueError('Invalid profile manifest schema; rebuild with nlp_build.py')
+    # Public releases contain the checked application HEX, not the debug ELF.
+    # An ELF present in a local build must still match its manifest digest.
     if (manifest['profile']!=profile or manifest['mcu']!=mcu_for(profile) or manifest['clock_hz']!=16000000 or manifest.get('phy_bps')!=1000*phy_div(profile) or manifest['drivers']!=enabled(profile)
-            or digest(hx)!=manifest['hex_sha256'] or digest(folder/'application.elf')!=manifest['elf_sha256']
+            or digest(hx)!=manifest['hex_sha256'] or ((folder/'application.elf').exists() and digest(folder/'application.elf')!=manifest['elf_sha256'])
             or not 0<manifest['flash']<=FLASH_LIMIT or not 0<=manifest['static_sram']<=RAM_LIMIT or len(to_image(hx))!=manifest['image_bytes']):
         raise ValueError('Invalid or altered profile bundle; rebuild with nlp_build.py')
     return manifest,hx

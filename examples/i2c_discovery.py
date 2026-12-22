@@ -18,8 +18,8 @@ MASK = (1 << 18) | (1 << 19)  # Arduino A4/SDA and A5/SCL
 def scan_nodes(serial, nodes):
     for node in nodes:
         io = IO(serial, node)
-        if io.version() != 0x0800:
-            yield node, None, "v0.8 API required"
+        if io.version() not in (0x0800, 0x0900):
+            yield node, None, "v0.8 or v0.9 API required"
             continue
         if io.maps()["free"] & MASK != MASK:
             yield node, None, "I2C pins already claimed"

@@ -116,16 +116,22 @@ static bool ioSequence(int32_t&v){
  ioLen=out;v=out;return true;
 }
 #endif
+#if NLP_AGENT
+static bool ibBlockOld();
+#endif
 static bool ioExecute(uint32_t word,uint16_t owner,int32_t&v){
  uint8_t op=word>>24,a=word>>16,b=word>>8,c=word;v=0;
+ #if NLP_AGENT
+ if(op!=IO_MAP&&ibBlockOld())return false;
+ #endif
  if(ioOwner&&due(millis(),ioUntil)){ioOwner=0;ioLen=0;}
  if(op==IO_MAP){
   if(a<=2){v=a==0?(IO_PINS&~(ioMask()|ioNamedMask())):a==1?ioMask():ioNamedMask();return true;}
 #if NLP_AGENT
   if(a==3&&b<20){v=ioMode[b];return true;}
-  if(a==4){v=0x0800;return true;}
+  if(a==4){v=0x0900;return true;}
   if(a==5){v=IO_PINS;return true;}
-  if(a==6){v=0x1FF;return true;}
+  if(a==6){v=0x3FF;return true;}
 #endif
   return false;
  }
@@ -158,3 +164,7 @@ static bool ioDispatch(const Frame&f,int32_t&v){
  bool ok=ioExecute(word,owner,v);IoReplay&r=ioReplay[ioReplayNext++%3];r={owner,f.b[6],ok,word,v,millis()+5000};return ok;
 }
 static const Capability ioCapability={{'I','O',0},{'R','A','W',0},8,0};
+
+#if NLP_AGENT
+#include "NLP_IOBatch.h"
+#endif

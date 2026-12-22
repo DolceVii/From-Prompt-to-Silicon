@@ -8,6 +8,7 @@ import secrets
 import struct
 import time
 import zlib
+from nlp_ota_pipeline import PipelineTransport
 
 LIMIT = 0x7000
 ENTER, BEGIN, AUTH_LO, AUTH_HI, DATA, PAGE_LO, PAGE_HI, FINISH, ACK, ERROR = range(30, 40)
@@ -110,7 +111,9 @@ def upload(args):
     if len(uid)!=8 or len(key)!=16 or not (1<=args.counter<=65534): raise ValueError("Invalid UID, key or counter")
     if not (1<=args.bridge<=65533 and 1<=args.target<=65533 and args.bridge!=args.target): raise ValueError("Distinct bridge and target required")
     differential=bool(getattr(args,"differential",False))
-    fast=bool(getattr(args,"fast",False)) or differential
+    pipeline_window=int(getattr(args,"pipeline_window",0))
+    if not 0<=pipeline_window<=4:raise ValueError("pipeline window must be 0..4")
+    fast=bool(getattr(args,"fast",False)) or differential or bool(pipeline_window)
     crc=zlib.crc32(img)&0xFFFFFFFF;pages=(len(img)+127)//128
     manifest=uid+struct.pack(">HHI",args.counter,len(img),crc)
     tag=nlp_mac(key,manifest)
@@ -124,11 +127,21 @@ def upload(args):
         connection=nullcontext(serial_port)
     seq=0
     with connection as port:
-        if serial_port is None:time.sleep(3)  # USB may reset Arduino
+        if serial_port is None:
+            time.sleep(3)  # USB may reset Arduino
+            if pipeline_window:port.reset_input_buffer() # clean startup banner, exclusive serial user
+        transport=PipelineTransport(port,pipeline_window) if pipeline_window else None
+        if transport:progress(f"Experimental admission-gated OTA window={pipeline_window}; keep gateway exclusive")
         def send(kind,arg=0,aux=0,value=b"\0"*4):
             nonlocal seq
             seq=(seq+1)&255
             raw=packet(kind,args.bridge,args.target,seq,arg,aux,value)
+            if transport:
+                def match(b):
+                    return valid(b) and int.from_bytes(b[:2],"big")==args.target and int.from_bytes(b[4:6],"big")==args.bridge and b[6]==seq and b[7]==kind and b[3] in (ACK,ERROR)
+                b=transport.send_control(raw,match,finish=kind==FINISH,progress=progress)
+                if b[3]==ERROR:raise Rejected(kind,b[8])
+                return b
             for attempt in range(4):
                 port.write(b"FW RAW "+raw.hex().upper().encode()+b"\n")
                 end=time.monotonic()+(2 if kind==FINISH else 5)
@@ -157,6 +170,15 @@ def upload(args):
                     if line.startswith("FW INVALID"):raise RuntimeError("Bridge firmware does not support Fast OTA")
                 if attempt<3:progress(f"Bridge TX retry seq={seq}, attempt={attempt+2}")
             raise TimeoutError("Bridge did not confirm transmission; keep power on")
+        def pipeline_bursts(page,data,missing):
+            nonlocal seq
+            raws=[]
+            for slot in range(22):
+                if missing & (1<<slot):
+                    seq=(seq+1)&255
+                    chunk=data[slot*6:slot*6+6].ljust(6,b"\xff")
+                    raws.append(packet(BURST,args.bridge,args.target,seq,page*128+slot*6,int.from_bytes(chunk[:2],"big"),chunk[2:]))
+            transport.send_bursts(raws)
         reply=send(ENTER)
         if reply[8]==1:
             enter_tag=nlp_mac(key,uid+reply[11:15]+struct.pack(">H",args.bridge)+b"ENTR")
@@ -172,39 +194,49 @@ def upload(args):
         send(BEGIN,len(img),args.counter,crc.to_bytes(4,"big"))
         send(AUTH_LO,value=tag[:4]);send(AUTH_HI,value=tag[4:])
         skipped=0
+        def query_page(page,crc_hint=None):
+            b=send(QUERY,page if crc_hint is None else 0x8000|page,0 if crc_hint is None else crc_hint)
+            if transport and int.from_bytes(b[9:11],"big")!=page:raise RuntimeError("Unexpected page counter in QUERY response: stop, keep power on")
+            return int.from_bytes(b[11:15],"big")
+        def commit_page(page,tag):
+            send(PAGE_LO,page,value=tag[:4]);b=send(PAGE_HI,page,value=tag[4:])
+            if transport and int.from_bytes(b[9:11],"big")!=page+1:raise RuntimeError("Page commit counter mismatch: stop, keep power on")
         def fill(page,data,bitmap):
             for attempt in range(4):
                 if bitmap & ~BURST_MASK:raise RuntimeError("Invalid page bitmap")
                 missing=BURST_MASK^bitmap
                 if not missing:return
                 if attempt:progress(f"Page {page+1}: retransmitting {missing.bit_count()} missing chunks")
-                for slot in range(22):
-                    if missing & (1<<slot):burst(page*128+slot*6,data[slot*6:slot*6+6])
-                bitmap=int.from_bytes(send(QUERY,page)[11:15],"big")
+                if transport:pipeline_bursts(page,data,missing)
+                else:
+                    for slot in range(22):
+                        if missing & (1<<slot):burst(page*128+slot*6,data[slot*6:slot*6+6])
+                bitmap=query_page(page)
             if bitmap!=BURST_MASK:raise TimeoutError(f"Page {page+1}: incomplete after retries")
         for page in range(pages):
             data=img[page*128:(page+1)*128].ljust(128,b"\xff")
             same=False
             if fast:
-                response=send(QUERY,0x8000|page,crc16(data)) if differential else send(QUERY,page)
-                bitmap=int.from_bytes(response[11:15],"big")
+                bitmap=query_page(page,crc16(data) if differential else None)
                 same=differential and bitmap==BURST_MASK
                 fill(page,data,bitmap)
             else:
                 for offset in range(0,128,4):send(DATA,page*128+offset,value=data[offset:offset+4])
             tag=nlp_mac(key,uid+struct.pack(">HH",args.counter,page)+data)
             try:
-                send(PAGE_LO,page,value=tag[:4]);send(PAGE_HI,page,value=tag[4:])
+                commit_page(page,tag)
             except Rejected as exc:
                 if not same or exc.code!=3:raise
                 # A CRC16 match is only a hint. Failed MAC requires full data transfer.
                 same=False
-                fill(page,data,int.from_bytes(send(QUERY,page)[11:15],"big"))
-                send(PAGE_LO,page,value=tag[:4]);send(PAGE_HI,page,value=tag[4:])
+                fill(page,data,query_page(page))
+                commit_page(page,tag)
             skipped+=int(same)
             progress(f"Verified page {page+1}/{pages}"+(" (unchanged)" if same else ""))
         if differential:progress(f"Differential OTA: {skipped}/{pages} unchanged pages")
-        send(FINISH,args.counter)
+        finish_reply=send(FINISH,args.counter)
+        if transport and int.from_bytes(finish_reply[9:11],"big")!=pages:raise RuntimeError("Final page counter mismatch; keep power on and verify target")
+        if transport:progress(f"Pipeline peak outstanding gateway frames: {transport.peak_pending}")
         progress("Target acknowledged final image verification; wait for its rejoin.")
 
 def main():
@@ -215,5 +247,6 @@ def main():
     for f in ("port","uid","key","hex"):u.add_argument("--"+f,required=True)
     for f in ("bridge","target","counter"):u.add_argument("--"+f,required=True,type=int)
     u.add_argument("--fast",action="store_true");u.add_argument("--differential",action="store_true");u.add_argument("--dry-run",action="store_true");u.set_defaults(run=upload)
+    u.add_argument("--pipeline-window",type=int,choices=range(5),default=0,help="EXPERIMENTAL: 0 legacy (default), 1 admission gated serial, 2..4 bounded pending frames; implies --fast")
     a=parser.parse_args();a.run(a)
 if __name__=="__main__":main()

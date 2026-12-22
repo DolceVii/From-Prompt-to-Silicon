@@ -149,8 +149,8 @@ def main():
         time.sleep(.8)
         link.reset_input_buffer()
         io_i2c, io_parallel = IO(link, args.i2c_node), IO(link, args.parallel_node)
-        if io_i2c.version() != 0x0800 or io_parallel.version() != 0x0800:
-            raise RuntimeError("v0.8 API required")
+        if io_i2c.version() not in (0x0800, 0x0900) or io_parallel.version() not in (0x0800, 0x0900):
+            raise RuntimeError("v0.8 or v0.9 API required")
         mask = (1 << 18) | (1 << 19)
         if io_i2c.maps()["free"] & mask != mask:
             raise RuntimeError("I2C pins unavailable")

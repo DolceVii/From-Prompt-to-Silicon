@@ -2,7 +2,7 @@
 """Two HD44780 clocks on distinct NLP-BUS v0.8 nodes, driven from the host.
 
 One 16x2 LCD via standard PCF8574 backpack; another via parallel GPIO.
-See docs/AGENT_IO_v08.md for required wiring. No LCD-specific firmware is used.
+See examples/README.md for required wiring. No LCD-specific firmware is used.
 """
 import argparse
 import datetime
@@ -154,9 +154,11 @@ def update(devices, old, new):
                 device.put(row, lo, new[row][lo:hi])
 
 
-def main():
+def main(batch=False, lcd_class=ClockLCD):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", required=True)
+    if batch:
+        parser.add_argument("--bridge", required=True, type=int, help="Verified USB gateway node ID")
     parser.add_argument("--i2c-node", type=int, required=True)
     parser.add_argument("--parallel-node", type=int, required=True)
     parser.add_argument("--address", type=lambda x: int(x, 0), default=0x27)
@@ -185,10 +187,16 @@ def main():
         link.open()
         time.sleep(.8)
         link.reset_input_buffer()
-        io_i2c = IO(link, args.i2c_node)
-        io_parallel = IO(link, args.parallel_node)
-        if io_i2c.version() != 0x0800 or io_parallel.version() != 0x0800:
-            raise RuntimeError("v0.8 API required")
+        if batch:
+            from nlp_batch import BatchIO
+            io_i2c = BatchIO(link, args.i2c_node, args.bridge)
+            io_parallel = BatchIO(link, args.parallel_node, args.bridge)
+            print("Batch support:", io_i2c.supports_batch(), io_parallel.supports_batch(), flush=True)
+        else:
+            io_i2c = IO(link, args.i2c_node)
+            io_parallel = IO(link, args.parallel_node)
+        if io_i2c.version() not in (0x0800, 0x0900) or io_parallel.version() not in (0x0800, 0x0900):
+            raise RuntimeError("v0.8 or v0.9 API required")
         mask = (1 << 18) | (1 << 19)
         if io_i2c.maps()["free"] & mask != mask:
             raise RuntimeError("I2C pins unavailable")
@@ -202,7 +210,7 @@ def main():
                 observed = i2c.address_read(address)
                 if observed != address:
                     raise RuntimeError("LCD backpack mapping not confirmed")
-            lcd = ClockLCD(io_parallel, rw=2)
+            lcd = lcd_class(io_parallel, rw=2)
             lcd.initialize(reuse=args.reuse_parallel)
             devices = (i2c, lcd)
             old = fields(datetime.datetime.now())

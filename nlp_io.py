@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NLP-BUS v0.8 generic I/O client. Device logic stays on the host."""
+"""NLP-BUS generic v0.8/v0.9 I/O client. Device logic stays on the host."""
 import argparse, contextlib, time
 from enum import IntEnum
 class Op(IntEnum):

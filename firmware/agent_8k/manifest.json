@@ -13,14 +13,14 @@
   "drivers": [
     "IO_RAW"
   ],
-  "flash": 24850,
+  "flash": 28078,
   "flash_limit": 28672,
-  "flash_free": 3822,
-  "static_sram": 1363,
+  "flash_free": 594,
+  "static_sram": 1381,
   "sram_total": 2048,
-  "sram_remaining": 685,
+  "sram_remaining": 667,
   "static_sram_limit": 1536,
-  "image_bytes": 24850,
-  "hex_sha256": "5dedeb62db8e40d44e33d2d49191644b5f41c97bdb69a14682fa3f6ee13ddf71",
-  "elf_sha256": "ee4087e4747e19b88c9bca8811f35a88fcd4256d74d82efa5a4a6d42608ed5f1"
+  "image_bytes": 28078,
+  "hex_sha256": "b11f44504fd27332a9ecdfdcb793f5b1e3343c07b30f76899c5a9fc648e0753f",
+  "elf_sha256": "f773bca2dffe4e22125a998a642adebdd693bf65994d0cd146a856b241b9040a"
 }

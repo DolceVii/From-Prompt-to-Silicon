@@ -428,5 +428,196 @@
       "additionalProperties": false
     },
     "physical_write": true
+  },
+  {
+    "name": "batch_resources",
+    "description": "Read all pin ownership/modes in a compact snapshot; fallback to legacy maps if unavailable. Pin modes describe firmware claims, not attached electrical hardware.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "node": {
+          "type": "integer",
+          "description": "Verified NLP node id",
+          "minimum": 1,
+          "maximum": 65533
+        },
+        "bridge": {
+          "type": "integer",
+          "description": "Verified USB-connected gateway node ID",
+          "minimum": 1,
+          "maximum": 65533
+        }
+      },
+      "required": [
+        "node",
+        "bridge"
+      ],
+      "additionalProperties": false
+    },
+    "physical_write": false
+  },
+  {
+    "name": "batch_i2c_scan",
+    "description": "Probe addresses on already configured electrically verified 100/400 kHz I2C bus. ACK locates address only; verify model/controller from datasheet and readback.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "node": {
+          "type": "integer",
+          "description": "Verified NLP node id",
+          "minimum": 1,
+          "maximum": 65533
+        },
+        "bridge": {
+          "type": "integer",
+          "description": "Verified USB-connected gateway node ID",
+          "minimum": 1,
+          "maximum": 65533
+        }
+      },
+      "required": [
+        "node",
+        "bridge"
+      ],
+      "additionalProperties": false
+    },
+    "physical_write": true
+  },
+  {
+    "name": "batch_onewire_search",
+    "description": "Find ROM IDs on an already configured known safe 1-Wire pin; verify CRC. Never probe arbitrary unknown pins.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "node": {
+          "type": "integer",
+          "description": "Verified NLP node id",
+          "minimum": 1,
+          "maximum": 65533
+        },
+        "bridge": {
+          "type": "integer",
+          "description": "Verified USB-connected gateway node ID",
+          "minimum": 1,
+          "maximum": 65533
+        }
+      },
+      "required": [
+        "node",
+        "bridge"
+      ],
+      "additionalProperties": false
+    },
+    "physical_write": true
+  },
+  {
+    "name": "batch_transfer",
+    "description": "Execute bounded I2C/SPI/1-Wire/UART transaction, verified by negotiated batch or legacy reply.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "node": {
+          "type": "integer",
+          "description": "Verified NLP node id",
+          "minimum": 1,
+          "maximum": 65533
+        },
+        "bridge": {
+          "type": "integer",
+          "description": "Verified USB-connected gateway node ID",
+          "minimum": 1,
+          "maximum": 65533
+        },
+        "bus": {
+          "type": "integer",
+          "description": "Bus code",
+          "enum": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "data": {
+          "type": "array",
+          "description": "Bytes for a bounded transaction",
+          "items": {
+            "type": "integer",
+            "description": "Byte",
+            "minimum": 0,
+            "maximum": 255
+          },
+          "maxItems": 32
+        },
+        "arg": {
+          "type": "integer",
+          "description": "Byte",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "read": {
+          "type": "integer",
+          "description": "Read length",
+          "minimum": 0,
+          "maximum": 32
+        }
+      },
+      "required": [
+        "node",
+        "bridge",
+        "bus",
+        "data",
+        "arg",
+        "read"
+      ],
+      "additionalProperties": false
+    },
+    "physical_write": true
+  },
+  {
+    "name": "batch_gpio_sequence",
+    "description": "Local validated compact GPIO sequence, 32 encoded bytes maximum. Four bytes per typed step: 3 write, 4 read, 5 port, 32 delay up to 2000 us, 33 high pulse on verified output (pin,0,1..255 us). No arbitrary code, total delay <=8000 us. Legacy fallback supports only old <=8 steps.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "node": {
+          "type": "integer",
+          "description": "Verified NLP node id",
+          "minimum": 1,
+          "maximum": 65533
+        },
+        "bridge": {
+          "type": "integer",
+          "description": "Verified USB-connected gateway node ID",
+          "minimum": 1,
+          "maximum": 65533
+        },
+        "steps": {
+          "type": "array",
+          "description": "Four-byte steps",
+          "items": {
+            "type": "array",
+            "description": "Step",
+            "items": {
+              "type": "integer",
+              "description": "Byte",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "minItems": 1,
+          "maxItems": 32
+        }
+      },
+      "required": [
+        "node",
+        "bridge",
+        "steps"
+      ],
+      "additionalProperties": false
+    },
+    "physical_write": true
   }
 ]

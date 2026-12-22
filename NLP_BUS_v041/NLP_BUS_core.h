@@ -317,11 +317,17 @@ static bool queueFrame(const Frame &f) {
   queue[queueCount++]=f;
   return true;
 }
+#if NLP_AGENT
+static bool ibRequest(uint8_t kind);
+#endif
 static void popFrame() {
   bool reset=false;
   if(queueCount) {
     const Frame &sent=queue[0];
     if((sent.b[3]>=FW_ENTER && sent.b[3]<=FW_FINISH) || sent.b[3]==FW_ENTER_LO || sent.b[3]==FW_ENTER_HI || sent.b[3]==FW_BURST || sent.b[3]==FW_QUERY) { Serial.print(F("FW TX OK ")); Serial.println(sent.b[6]); }
+#if NLP_AGENT
+    if(ibRequest(sent.b[3])) { Serial.print(F("IO TX OK ")); Serial.println(sent.b[6]); }
+#endif
     if(rebootAfterAck && sent.b[3]==FW_ACK && sent.b[6]==rebootSeq &&
        read16(sent.b+4)==rebootOrigin && sent.b[7]==FW_ENTER_HI) reset=true;
     --queueCount; memmove(queue,queue+1,queueCount*sizeof(Frame));
@@ -341,12 +347,16 @@ static bool number(const char*s,uint16_t&out);
 #include "NLP_IO.h"
 #endif
 #include "NLP_Semantic.h"
-static void printFirmwareFrame(const Frame &f) {
+static void printRawFrame(const Frame &f,bool batch) {
   const char h[]="0123456789ABCDEF";
-  Serial.print(F("FW RX "));
+  Serial.print(batch?F("IO RX "):F("FW RX "));
   for(uint8_t i=0;i<FRAME_SIZE;i++) { Serial.print(h[f.b[i]>>4]); Serial.print(h[f.b[i]&15]); }
   Serial.println();
 }
+static void printFirmwareFrame(const Frame &f){printRawFrame(f,false);}
+#if NLP_AGENT
+static void printBatchFrame(const Frame &f){printRawFrame(f,true);}
+#endif
 static void firmwareEnter(const Frame &f) {
   uint16_t from=read16(f.b); uint8_t kind=f.b[3],seq=f.b[6];
   if(EEPROM.read(BOOT_PRESENT_ADDR)!=BOOT_PRESENT) {
@@ -395,6 +405,10 @@ static void dispatch(const Frame &f) {
   if(!joined) return;
   uint16_t from=read16(f.b),origin=read16(f.b+4);
   if(config.id && from==config.id) { Serial.println(F("WARNING: DUPLICATE NODE ID")); return; }
+  #if NLP_AGENT
+  if(ibRequest(f.b[3])){if(origin==config.id)ibDispatch(f,false);return;}
+  if(f.b[3]==IB_RESULT||f.b[3]==IB_BYTES){if(origin==config.id)printBatchFrame(f);return;}
+  #endif
   switch(f.b[3]) {
     case DISCOVER: case DESCRIBE:
       if(f.b[3]==DISCOVER||origin==config.id){queueFrame(identityFrame(JOIN_CLAIM,1));announce(from,f.b[6]);}break;
@@ -465,7 +479,7 @@ static void readyStatus(){
 static void status() {
   #if NLP_RAW
   #if NLP_AGENT
-  Serial.print(F("NLP-BUS v0.8 "));
+  Serial.print(F("NLP-BUS v0.9 "));
   #else
   Serial.print(F("NLP-BUS v0.7 "));
   #endif
@@ -492,6 +506,9 @@ static void help(){
   Serial.println(F("DRIVERS: GPIO_OUT GPIO_IN GPIO_PULLUP PWM ADC DS18B20 TMP102"));
 #if NLP_RAW
   Serial.println(F("IO_RAW: GET id IO | SET id IO packed-op"));
+  #if NLP_AGENT
+  Serial.println(F("IO_BATCH: IO RAW frame"));
+  #endif
 #endif
 }
 static int8_t hexNibble(char c) {
@@ -524,14 +541,27 @@ static void parse(char *line) {
     return;}
   if(n==1&&NLP_STREQ(tokens[0],"DISCOVER")){status();queueFrame(makeFrame(DISCOVER,0,++nextSeq,0,0,0,0,0));return;}
   if(n==2&&NLP_STREQ(tokens[0],"DESCRIBE")){uint16_t id;if(number(tokens[1],id)&&permanentId(id)){if(id==config.id)status();else queueFrame(makeFrame(DESCRIBE,id,++nextSeq,0,0,0,0,0));}return;}
-  if(NLP_STREQ(tokens[0],"FW") && n==3 && NLP_STREQ(tokens[1],"RAW")) {
+  bool rawFW=NLP_STREQ(tokens[0],"FW");
+  #if NLP_AGENT
+  bool rawIO=NLP_STREQ(tokens[0],"IO");
+  #else
+  bool rawIO=false;
+  #endif
+  if((rawFW||rawIO) && n==3 && NLP_STREQ(tokens[1],"RAW")) {
     Frame f={};
-    if(strlen(tokens[2])!=2*FRAME_SIZE) { Serial.println(F("FW INVALID")); return; }
+    if(strlen(tokens[2])!=2*FRAME_SIZE) { Serial.println(rawIO?F("IO INVALID"):F("FW INVALID")); return; }
     for(uint8_t i=0;i<FRAME_SIZE;i++) {
       int8_t hi=hexNibble(tokens[2][2*i]),lo=hexNibble(tokens[2][2*i+1]);
-      if(hi<0 || lo<0) { Serial.println(F("FW INVALID")); return; }
+      if(hi<0 || lo<0) { Serial.println(rawIO?F("IO INVALID"):F("FW INVALID")); return; }
       f.b[i]=(hi<<4)|lo;
     }
+    #if NLP_AGENT
+    if(rawIO){
+      if(!validFrame(f)||read16(f.b)!=config.id||!permanentId(read16(f.b+4))||!ibRequest(f.b[3])){Serial.println(F("IO INVALID"));return;}
+      if(read16(f.b+4)==config.id){ibDispatch(f,true);Serial.print(F("IO TX OK "));Serial.println(f.b[6]);return;}
+      if(queueFrame(f))Serial.println(F("IO QUEUED"));return;
+    }
+    #endif
     if(!validFrame(f) || read16(f.b)!=config.id || !permanentId(read16(f.b+4)) ||
        read16(f.b+4)==config.id || !((f.b[3]>=FW_ENTER && f.b[3]<=FW_FINISH) || f.b[3]==FW_ENTER_LO || f.b[3]==FW_ENTER_HI || f.b[3]==FW_BURST || f.b[3]==FW_QUERY)) {
       Serial.println(F("FW INVALID TARGET OR FRAME")); return;
@@ -602,6 +632,9 @@ void setup() {
   pinMode(IDENTIFY_PIN,OUTPUT); digitalWrite(IDENTIFY_PIN,LOW);
   loadUID();
   loadConfig();
+  #if NLP_AGENT
+  ibSeed((uint32_t)generateUID()); // new anti-stale ticket generation each reset; no EEPROM write
+  #endif
   #if !NLP_AGENT
   activatePins();
   #endif
