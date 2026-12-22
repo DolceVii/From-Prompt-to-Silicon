@@ -1,4 +1,6 @@
-# NLP-BUS v0.6 | Build και εγκατάσταση σε Windows
+# NLP-BUS v0.8 Agent IO | Build και εγκατάσταση σε Windows
+
+Η v0.8 είναι η γενική εφαρμογή IO για ATmega. Ο bootloader και η αυθεντικοποίηση OTA της v0.6 παραμένουν συμβατά στα 8 kbit/s. Τα παρακάτω βήματα χρειάζονται μόνο για πρώτη εγκατάσταση ή ενημέρωση της εφαρμογής, όχι για τις καθημερινές live εντολές.
 
 ## 1. Εργαλεία και φάκελοι
 
@@ -37,14 +39,14 @@ py .\nlp_upload.py keygen --out "$keyDir"
 
 | MCU | Signature μέσω ISP | Profile |
 | --- | --- | --- |
-| ATmega328P | `1E 95 0F` | `basic_8k` |
-| ATmega328PB | `1E 95 16` | `pb_basic_8k` |
+| ATmega328P | `1E 95 0F` | `agent_8k` |
+| ATmega328PB | `1E 95 16` | `pb_agent_8k` |
 
 Παράδειγμα 328P. Για PB αλλάξτε **και** τις δύο μεταβλητές. Κρατήστε ίδια τιμή PHY στην εφαρμογή, στον bootloader και στα υπόλοιπα μέλη του διαύλου.
 
 ```powershell
 $mcu = 'atmega328p'
-$profile = 'basic_8k'
+$profile = 'agent_8k'
 $bootOut = Join-Path $local $mcu
 py .\nlp_build.py $profile --avr "$avr" --core "$core"
 .\bootloader\Build-Bootloader.ps1 -AvrBin "$avr" -Mcu $mcu -Phy 8 -KeyDirectory "$keyDir" -OutputDirectory "$bootOut"
@@ -52,18 +54,6 @@ py .\nlp_upload.py merge --app ".\firmware\$profile\application.hex" --boot "$bo
 ```
 
 Σταματήστε σε κάθε σφάλμα. Το build ελέγχει τα όρια μνήμης. Το merge ελέγχει τις περιοχές Flash. Στο πακέτο υπάρχουν μόνο **application-only** HEX. Μεταγλωττίστε το profile τοπικά πριν από το `prepare` για OTA, επειδή το εργαλείο ελέγχει και το ELF που παράγεται τοπικά.
-
-### Αυτόνομο blink στο D4
-
-Για να αναπαραγάγετε το πείραμα σε νέους κόμβους, κάντε build μία παραλλαγή για κάθε MCU και διάστημα. Με `--out` κρατάτε χωριστά τις εικόνες. Το D4 πρέπει να έχει δηλωθεί ως `GPIO_OUT`.
-
-```powershell
-py .\nlp_build.py pb_basic_8k --avr "$avr" --core "$core" --blink-ms 1000 --out "$local\green"
-py .\nlp_build.py basic_8k    --avr "$avr" --core "$core" --blink-ms 500  --out "$local\red"
-py .\nlp_build.py pb_basic_8k --avr "$avr" --core "$core" --blink-ms 2000 --out "$local\yellow"
-```
-
-Για ISP, κάντε merge το HEX της κάθε παραλλαγής με τον αντίστοιχο ιδιωτικό bootloader. Για το ελεγχόμενο OTA με το CLI, χτίστε την επιθυμητή παραλλαγή στο προεπιλεγμένο `firmware/<profile>/` (παραλείψτε `--out`), φτιάξτε νέο σχέδιο και ολοκληρώστε τη μία ενημέρωση πριν αλλάξετε το profile στον δίσκο. Μην κάνετε commit τις τοπικές παραλλαγές πάνω από τα δύο στάνταρ HEX.
 
 ## 4. ISP: σύνδεση, επιβεβαίωση και πρώτη εγκατάσταση
 
@@ -115,18 +105,14 @@ Push-Location $backup
 Pop-Location
 ```
 
-7. Αποσυνδέστε ISP, επαναφέρετε D8/GND και τροφοδοσία. Περιμένετε join. Ορίστε αναγνωριστικά σε σταθερή σειρά με `NODE 1` κ.λπ. από τη **δική τους** σειριακή σύνδεση, εφόσον είναι ελεύθερα. Ελέγξτε `STATUS`, `FIRMWARE INFO` και `DISCOVER`. Ορίστε capabilities από συνδεδεμένο gateway, χρησιμοποιώντας τα ID που βρήκε το discovery:
+7. Αποσυνδέστε ISP, επαναφέρετε D8/GND και τροφοδοσία. Περιμένετε join. Ορίστε αναγνωριστικά σε σταθερή σειρά με `NODE 1` κ.λπ. από τη **δική τους** σειριακή σύνδεση, εφόσον είναι ελεύθερα. Ελέγξτε `STATUS`, `FIRMWARE INFO` και `DISCOVER`. Η v0.8 Agent IO δεν χρησιμοποιεί προκαθορισμένα LED ή device-specific capabilities. Ελέγξτε τους ελεύθερους πόρους, χωρίς εγγραφή:
 
-```text
-CONFIG 1 ADD GREEN GPIO_OUT D4
-CONFIG 2 ADD RED GPIO_OUT D4
-CONFIG 3 ADD YELLOW GPIO_OUT D4
-DESCRIBE 2
-GET 2 RED
-SET 2 RED ON
+```powershell
+py .\nlp_agent.py --port COMx discover
+py .\nlp_io.py --port COMx --node 2 resources
 ```
 
-Το SET είναι εγγραφή. Κάντε το μόνο με συνδεδεμένο ασφαλές φορτίο (π.χ. LED με αντίσταση). Δοκιμάστε έναν κόμβο κάθε φορά και στο τέλος επιβεβαιώστε ότι φαίνονται και οι τρεις.
+Χρησιμοποιήστε την πραγματική COM και τα αναγνωριστικά που επέστρεψε το discovery. Οι D0/D1 και D8 είναι δεσμευμένες. Οι ρυθμίσεις GPIO/διαύλων είναι δυναμικές και χάνονται σε reset, όχι μόνιμα EEPROM profiles. Αν μεταβαίνετε από v0.6, καθαρίστε τις παλιές δηλωμένες δεσμεύσεις πριν την αναβάθμιση, όπως αναφέρεται στον οδηγό Agent IO.
 
 ## 5. OTA: ενημέρωση εφαρμογής πάνω στον δίαυλο
 
@@ -137,24 +123,26 @@ SET 2 RED ON
 ```powershell
 py .\nlp_agent.py --port COM5 discover
 $plan = Join-Path $local 'node2_plan.json'
-py .\nlp_agent.py --port COM5 prepare 2 basic_8k 1 --differential --out "$plan"
+py .\nlp_agent.py --port COM5 prepare 2 agent_8k 1 --differential --out "$plan"
 Get-Content -LiteralPath $plan
 # Μόνο μετά τον έλεγχο και με το hash του τρέχοντος σχεδίου:
 $approved = Read-Host 'Reviewed approval_sha256'
 py .\nlp_agent.py --port COM5 deploy --plan "$plan" --approve $approved --key "$keyDir\nlp.key"
 ```
 
-Για Full Fast χρησιμοποιήστε `--fast` αντί για `--differential`. Κριτήριο επιτυχίας: τελικό ACK, επανεμφάνιση ίδιου UID/capabilities και λειτουργική δοκιμή GET ή blink. Ένα αναβόσβημα D13 δεν είναι απόδειξη επιτυχίας. Αν χαθεί η σύνδεση, μη διακόψετε αμέσως την τροφοδοσία και μην αλλάξετε αυθαίρετα counter. Ελέγξτε την πραγματική κατάσταση και τις οδηγίες ανάκτησης. Σε περίπτωση αποτυχίας επανένταξης κρατήστε διαθέσιμο το ISP και τα ιδιωτικά αντίγραφα. Δεν υπάρχει A/B rollback.
+Για Full Fast χρησιμοποιήστε `--fast` αντί για `--differential`. Κριτήριο επιτυχίας: τελικό ACK, επανεμφάνιση ίδιου UID, σωστό MCU/PHY και απάντηση API 0x0800 μέσω του `nlp_io.py resources`. Ένα αναβόσβημα D13 δεν είναι απόδειξη επιτυχίας. Αν χαθεί η σύνδεση, μη διακόψετε αμέσως την τροφοδοσία και μην αλλάξετε αυθαίρετα counter. Ελέγξτε την πραγματική κατάσταση και τις οδηγίες ανάκτησης. Σε περίπτωση αποτυχίας επανένταξης κρατήστε διαθέσιμο το ISP και τα ιδιωτικά αντίγραφα. Δεν υπάρχει A/B rollback.
 
-## 6. Παραδείγματα και έλεγχοι
+## 6. Παραδείγματα και έλεγχοι v0.8
 
 ```powershell
-py .\nlp_sketch.py .\examples\Blink\Blink.ino --profile basic_8k --pin 5 --avr "$avr" --core "$core"
-py .\nlp_sketch.py .\examples\LCD_PCF8574\LCD_PCF8574.ino --profile basic_8k --pin 18 --pin 19 --library Wire --avr "$avr" --core "$core"
 $env:PYTHONPATH = (Get-Location).Path
 py -m unittest discover -s tests
-py .\studio\test_console.py
+py .\nlp_agent_io.py
+py .\examples\i2c_discovery.py --port COMx --nodes 1 2 3 --allow-write
+py .\examples\dual_lcd_clock.py --port COMx --i2c-node 2 --parallel-node 3 --address 0x27 --allow-write
+py .\examples\pc_stats_lcd.py --port COMx --i2c-node 2 --parallel-node 3 --address 0x27 --allow-write
 ```
 
-Το παράδειγμα Blink χρησιμοποιεί D5 και δεν είναι ο scheduler D4 του τρικόμβου πειράματος. Κρατήστε D0/D1 για USB, D8 για NLP-BUS και D13 για status. Το hardware SPI μοιράζεται το D13 ως SCK και απενεργοποιεί IDENTIFY στην εφαρμογή του sketch· ο bootloader μπορεί ακόμη να το χρησιμοποιεί, άρα κρατήστε κάθε CS ανενεργό στο reset/OTA με εξωτερικό pull-up. Το Motor_PWM οδηγεί είσοδο εξωτερικού driver, ποτέ απευθείας μοτέρ.
+Τα παραδείγματα απαιτούν τη διαμόρφωση του πραγματικού πάγκου, διαθέσιμη COM και συμβατές ηλεκτρικές στάθμες. Το PC stats είναι για Windows. Διαβάστε τη συνδεσμολογία στο [Agent IO reference](AGENT_IO_v08.md) και στα [παραδείγματα](../examples/README.md) πριν επιτρέψετε εγγραφές. Η I²C διεύθυνση δεν πιστοποιεί μόνη της το μοντέλο περιφερειακού. Η εφαρμογή v0.8 δεν αναβαθμίζει τον bootloader μέσω OTA.
 
+Ο πλήρης [τεχνικός οδηγός v0.8](NLP_BUS_v08_Protocol_Reference_GR.pdf) περιγράφει το API και το πρωτόκολλο.

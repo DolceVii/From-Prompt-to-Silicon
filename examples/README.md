@@ -1,15 +1,17 @@
-# Παραδείγματα εφαρμογών
+# NLP-BUS v0.8 Agent IO | Examples
 
-Τα παραδείγματα μεταγλωττίζονται ως sketches της εφαρμογής NLP-BUS. Το `setup()` και το `loop()` εκτελούνται μαζί με τον κώδικα του κόμβου. Δηλώστε τα pins ώστε να μη δεσμευτούν και από capability του NLP-BUS. Ο compiler δεν επαληθεύει τις ηλεκτρικές συνδέσεις.
+All examples run on the **host PC** with the generic Agent IO application installed once. They do not generate or flash a device-specific firmware. Run from repository root with verified power, wiring and actual COM/node IDs. Only one serial client at a time.
 
-| Παράδειγμα | Pins που δηλώνονται | Βιβλιοθήκη | Παρατήρηση |
-| --- | --- | --- | --- |
-| Blink | D5 | — | Τοπική, μη μπλοκαριστική εναλλαγή, ανεξάρτητη από το πείραμα D4. |
-| GPS | D6, D7 | SoftwareSerial | Λήψη δεδομένων NMEA, όχι πλήρης αποκωδικοποίηση θέσης. |
-| Hardware_SPI | D10, D11, D12, D13 | SPI | Κάθε CS χρειάζεται εξωτερικό pull-up για reset/OTA. |
-| LCD_PCF8574 | A4, A5 | Wire | Ελέγξτε διεύθυνση I²C και λογικά επίπεδα του module. |
-| Motor_PWM | D6 | — | Μόνο είσοδος εξωτερικού driver, όχι απευθείας μοτέρ. |
-| Software_SPI | D5, D6, D7, D9 | — | Software SPI mode 0. |
+| Example | What it does |
+| --- | --- |
+| [i2c_discovery.py](i2c_discovery.py) | Scans known A4/A5 I²C interfaces on selected nodes for address ACKs; releases resources afterward. Address ACK is not device-model identification. |
+| [dual_lcd_clock.py](dual_lcd_clock.py) | Checks a PCF8574-compatible LCD address-counter mapping, then displays time/date on the parallel and I²C LCD via the same bus. |
+| [pc_stats_lcd.py](pc_stats_lcd.py) | Windows CPU/physical RAM load on I²C; disk capacity used and uptime on parallel LCD. No unsupported temperature value. |
 
-Κάθε δείγμα μεταγλωττίστηκε με το 8k profile του ATmega328P. Δεν έγινε δοκιμή με κάθε περιφερειακό. Δείτε τις εντολές στο [Build και εγκατάσταση](../docs/BUILD_GR.md). Αποφεύγετε blocking καθυστερήσεις στο loop και κρατήστε τα D0/D1 και D8 για τη σειριακή σύνδεση και τον δίαυλο.
+```powershell
+py examples/i2c_discovery.py --port COMx --nodes 1 2 3 --allow-write
+py examples/dual_lcd_clock.py --port COMx --i2c-node 2 --parallel-node 3 --address 0x27 --allow-write
+py examples/pc_stats_lcd.py --port COMx --i2c-node 2 --parallel-node 3 --address 0x27 --allow-write
+```
 
+These example IDs are illustrative. Obtain your actual node and address using discovery, inspect the pin/resource map, and follow the [Agent IO reference](../docs/AGENT_IO_v08.md). The `--allow-write` switch explicitly enables physical operations. See each script's `--help` for time limit, interval and wiring options. Keep connected hardware voltage-compatible. The old v0.6 firmware sketches are in the [historical release](https://github.com/DolceVii/From-Prompt-to-Silicon/releases/tag/v0.6.0).

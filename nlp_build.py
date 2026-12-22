@@ -9,6 +9,7 @@ PROFILES.update({p+'_2k':v for p,v in list(PROFILES.items())})
 for speed in (4,8,16):
     for kind in ('basic','pb_basic'):
         PROFILES[f'{kind}_{speed}k']=PROFILES[kind]
+PROFILES.update({"universal_8k":(0,0),"pb_universal_8k":(0,0),"agent_8k":(0,0),"pb_agent_8k":(0,0)})
 BASE_PROFILES=dict(PROFILES)
 CUSTOM={}
 def is_edge(profile):return CUSTOM.get(profile,profile).removesuffix('_2k').endswith('edge')
@@ -30,7 +31,8 @@ COMMON=['GPIO_OUT','GPIO_IN','GPIO_PULLUP','PWM','ADC']
 def mcu_for(profile):return 'atmega328pb' if CUSTOM.get(profile,profile).startswith('pb_') else 'atmega328p'
 def enabled(profile):
     ds,i2c=PROFILES[profile]
-    return COMMON+(['DS18B20'] if ds else [])+(['TMP102'] if i2c else [])
+    if "agent" in profile:return ["IO_RAW"]
+    return COMMON+(['DS18B20'] if ds else [])+(['TMP102'] if i2c else [])+(['IO_RAW'] if 'universal' in profile else [])
 def digest(p):return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
 def build(profile,avr,core,out=None,sketch=None,libraries=(),reserved_pins=(),blink_ms=0):
     if blink_ms not in (0,500,1000,2000):raise ValueError('Blink interval must be 0, 500, 1000 or 2000 ms')
@@ -40,6 +42,10 @@ def build(profile,avr,core,out=None,sketch=None,libraries=(),reserved_pins=(),bl
     ds,i2c=PROFILES[profile]; mcu=mcu_for(profile); libs=[core/'libraries/EEPROM/src']
     libraries=set(libraries)
     if not libraries<= {'Wire','SPI','SoftwareSerial'}:raise ValueError('Unsupported Arduino library')
+    agent="agent" in profile
+    raw="universal" in profile or agent
+    if agent and blink_ms:raise ValueError("Agent profile prohibits demo blink")
+    if raw:libraries.update(("Wire","SPI","SoftwareSerial"))
     if i2c:libraries.add('Wire')
     libs += [core/'libraries'/lib/'src' for lib in sorted(libraries)]
     for lib in libs:
@@ -55,6 +61,7 @@ def build(profile,avr,core,out=None,sketch=None,libraries=(),reserved_pins=(),bl
     with tempfile.TemporaryDirectory(prefix='nlp-build-') as name:
         work=pathlib.Path(name)
         flags=['-g','-Os','-mcall-prologues','-mrelax','-ffunction-sections','-fdata-sections','-flto',f'-mmcu={mcu}','-DF_CPU=16000000L','-DARDUINO=10819','-DARDUINO_AVR_UNO','-DARDUINO_ARCH_AVR',f'-DNLP_ENABLE_DS18B20={ds}',f'-DNLP_ENABLE_TMP102={i2c}',f'-DNLP_PHY_DIV={phy_div(profile)}',f'-DNLP_DEMO_BLINK_MS={blink_ms}',f'-DNLP_EDGE={int(is_edge(profile))}']+[f'-I{p}' for p in [core/'cores/arduino',core/'variants/standard',*libs]]
+        flags+=[f"-DNLP_RAW={int(raw)}",f"-DNLP_AGENT={int(agent)}"]
         if mcu=='atmega328pb':
             # Arduino AVR standard Nano variant uses legacy TWI names, map only TWI0.
             flags += ['-DTWBR=TWBR0','-DTWSR=TWSR0','-DTWAR=TWAR0','-DTWDR=TWDR0','-DTWCR=TWCR0','-DTWI_vect=TWI0_vect','-DSPCR=SPCR0','-DSPSR=SPSR0','-DSPDR=SPDR0']

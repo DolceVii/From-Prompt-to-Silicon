@@ -21,6 +21,12 @@
 #include <avr/wdt.h>
 #endif
 
+#ifndef NLP_AGENT
+#define NLP_AGENT 0
+#endif
+#ifndef NLP_RAW
+#define NLP_RAW 0
+#endif
 #ifndef NLP_PHY_DIV
 #define NLP_PHY_DIV 1
 #endif
@@ -331,6 +337,9 @@ static void popFrame() {
   queueAt=millis()+8+(config.id%17);
 }
 static bool number(const char*s,uint16_t&out);
+#if NLP_RAW
+#include "NLP_IO.h"
+#endif
 #include "NLP_Semantic.h"
 static void printFirmwareFrame(const Frame &f) {
   const char h[]="0123456789ABCDEF";
@@ -391,15 +400,25 @@ static void dispatch(const Frame &f) {
       if(f.b[3]==DISCOVER||origin==config.id){queueFrame(identityFrame(JOIN_CLAIM,1));announce(from,f.b[6]);}break;
     case DESC0: case DESC1: case DESC2: case DESC3: case DESC_UNIT: case DESC_META: receiveDescription(f);break;
     case DESC_END:
-      if(origin==config.id&&f.b[11]<=MAX_CAP&&f.b[12]<=3){
+      if(origin==config.id&&f.b[11]<=MAX_CAP+NLP_RAW&&f.b[12]<=3){
         Serial.print(F("DESCRIBE DONE NODE "));Serial.print(from);
         Serial.print(F(" COUNT "));Serial.print(f.b[11]);
         Serial.print(F(" PROFILE "));Serial.println(f.b[12]);
         printHardware(from,f.b[13],f.b[14]);
       }break;
     case S_GET: case S_SET: if(!origin||origin==config.id) executeLocal(f,false);break;
-    case CFG0: case CFG1: case CFG_COMMIT: case CFG_DEL: if(origin==config.id) applyConfig(f,false);break;
-    case CFG_ACK: configAck(f);break;
+    case CFG0: case CFG1: case CFG_COMMIT: case CFG_DEL:
+#if NLP_AGENT
+      if(origin==config.id){Frame a=semanticFrame(CFG_ACK,from,f.b[6],0,0);a.b[7]=f.b[3];a.b[8]=0;seal(a);queueFrame(a);}
+#else
+      if(origin==config.id) applyConfig(f,false);
+#endif
+      break;
+    case CFG_ACK:
+#if !NLP_AGENT
+      configAck(f);
+#endif
+      break;
     case S_BOOL:case S_INT:case S_MILLI:case S_ERROR: if(origin==config.id) response(f);break;
     case FW_ENTER: case FW_ENTER_LO: case FW_ENTER_HI:
       if(origin==config.id) firmwareEnter(f);
@@ -440,12 +459,26 @@ static bool signedDecimal(const char*s,int32_t&out){
 }
 static void readyStatus(){
   Serial.print(joined?F("READY NODE "):F("JOINING NODE "));
-  Serial.print(wireId());Serial.print(F(" COUNT "));Serial.print(config.count);
+  Serial.print(wireId());Serial.print(F(" COUNT "));Serial.print(config.count+NLP_RAW);
   Serial.print(F(" PROFILE "));Serial.println((uint8_t)(NLP_ENABLE_DS18B20|(NLP_ENABLE_TMP102<<1)));
 }
 static void status() {
-  Serial.print(F("NLP-BUS v0.6 ")); printIdentity(wireId(),nodeUid);
+  #if NLP_RAW
+  #if NLP_AGENT
+  Serial.print(F("NLP-BUS v0.8 "));
+  #else
+  Serial.print(F("NLP-BUS v0.7 "));
+  #endif
+#else
+  Serial.print(F("NLP-BUS v0.6 "));
+#endif
+  printIdentity(wireId(),nodeUid);
+  #if !NLP_AGENT
   for(uint8_t i=0;i<config.count;i++)printCapability(config.id,config.cap[i],typeOf(config.cap[i].driver),accessOf(config.cap[i].driver));
+  #endif
+  #if NLP_RAW
+  printCapability(config.id,ioCapability,INTEGER,3);
+  #endif
   readyStatus();
   printHardware(wireId(),NLP_MCU,NLP_PHY_DIV);
 }
@@ -457,6 +490,9 @@ static void help(){
 #endif
   Serial.println(F("CONFIG id DEL name | GET [id] name | SET [id] name value | STATUS"));
   Serial.println(F("DRIVERS: GPIO_OUT GPIO_IN GPIO_PULLUP PWM ADC DS18B20 TMP102"));
+#if NLP_RAW
+  Serial.println(F("IO_RAW: GET id IO | SET id IO packed-op"));
+#endif
 }
 static int8_t hexNibble(char c) {
   if(c>='0' && c<='9') return c-'0';
@@ -471,9 +507,21 @@ static void parse(char *line) {
   if(NLP_STREQ(tokens[0],"STATUS")){status();return;}
   if(n==2&&NLP_STREQ(tokens[0],"REGEN")&&NLP_STREQ(tokens[1],"UID")){if(!pending)renewUID();return;}
   if(!joined){Serial.println(F("JOIN IN PROGRESS"));return;}
-  if(NLP_STREQ(tokens[0],"CONFIG")){parseConfig(tokens,n);return;}
+  if(NLP_STREQ(tokens[0],"CONFIG")){
+#if NLP_AGENT
+    Serial.println(F("USE IO_RAW"));
+#else
+    parseConfig(tokens,n);
+#endif
+    return;}
   if(n==2&&NLP_STREQ(tokens[0],"NODE")){uint16_t id;if(!pending&&number(tokens[1],id)&&permanentId(id))startJoin(id);else Serial.println(F("INVALID ID"));return;}
-  if(n==1&&NLP_STREQ(tokens[0],"CLEAR")){if(pending)return;releasePins();config.count=0;saveConfig();status();return;}
+  if(n==1&&NLP_STREQ(tokens[0],"CLEAR")){if(pending)return;
+#if NLP_AGENT
+    Serial.println(F("USE IO_RAW"));
+#else
+    releasePins();config.count=0;saveConfig();status();
+#endif
+    return;}
   if(n==1&&NLP_STREQ(tokens[0],"DISCOVER")){status();queueFrame(makeFrame(DISCOVER,0,++nextSeq,0,0,0,0,0));return;}
   if(n==2&&NLP_STREQ(tokens[0],"DESCRIBE")){uint16_t id;if(number(tokens[1],id)&&permanentId(id)){if(id==config.id)status();else queueFrame(makeFrame(DESCRIBE,id,++nextSeq,0,0,0,0,0));}return;}
   if(NLP_STREQ(tokens[0],"FW") && n==3 && NLP_STREQ(tokens[1],"RAW")) {
@@ -554,7 +602,9 @@ void setup() {
   pinMode(IDENTIFY_PIN,OUTPUT); digitalWrite(IDENTIFY_PIN,LOW);
   loadUID();
   loadConfig();
+  #if !NLP_AGENT
   activatePins();
+  #endif
   setupAutonomousBlink();
 #ifdef NLP_USER_SKETCH
   nlp_user_setup();
@@ -577,6 +627,9 @@ void loop() {
   uint32_t now=millis();
   serviceAutonomousBlink(now);
   #ifndef NLP_SKETCH_SPI
+  #if NLP_RAW
+  if(ioSpi)identifying=false;
+  #endif
   if(identifying && due(now,identifyUntil)) { identifying=false; digitalWrite(IDENTIFY_PIN,LOW); }
   if(identifying && due(now,identifyNext)) { identifyState=!identifyState; digitalWrite(IDENTIFY_PIN,identifyState?HIGH:LOW); identifyNext=now+200; }
   #endif
@@ -635,5 +688,7 @@ void loop() {
       if(r==TX_LOST_RECEIVED) dispatch(received);
     }
   }
+  #if !NLP_AGENT
   if(!pending&&!queueCount&&busHigh()&&config.count){static uint8_t d=0;if(d>=config.count)d=0;serviceDriver(config.cap[d],runtime[d],millis());d++;}
+  #endif
 }

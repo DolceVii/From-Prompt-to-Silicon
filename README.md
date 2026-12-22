@@ -1,129 +1,159 @@
 # From Prompt to Silicon: Single-Wire AI Control for ATmega
 
-**AI talks to hardware.** An early-stage, single-wire protocol for AI-to-chip communication on ATmega328P and ATmega328PB.
+**AI talks to hardware.** NLP-BUS v0.8 Agent IO is an early-stage, single-wire communication protocol connecting an AI assistant on a PC to simple ATmega328P and ATmega328PB microcontrollers.
 
-> **Start here:** [Try the demo, no board required](docs/QUICKSTART_EN.md) · [Δοκιμή στα ελληνικά](#δοκιμή-χωρίς-πλακέτα) · [Download v0.6 preview](https://github.com/DolceVii/From-Prompt-to-Silicon/releases/tag/v0.6.0)
+> **New in v0.8:** discover physical interfaces, inspect free pins, configure peripherals on the fly, and perform real hardware transactions without reflashing the node for each new task.
 
-**The project is about how AI communicates with hardware, not about blinking LEDs.** Each node describes its available capabilities so an AI assistant can discover and operate them. I chose the modest 8-bit ATmega to test this idea on simple hardware. LCDs, temperature sensors, GPS and gyroscopes illustrate possible applications with the appropriate drivers. ESP32, Raspberry Pi and Jetson are possible next platforms, not validated targets in v0.6.
+[Agent IO reference](docs/AGENT_IO_v08.md) · [Technical protocol PDF (GR)](docs/NLP_BUS_v08_Protocol_Reference_GR.pdf) · [User manual PDF (GR)](docs/NLP_BUS_v08_Manual_GR.pdf) · [v0.6 archive](https://github.com/DolceVii/From-Prompt-to-Silicon/releases/tag/v0.6.0)
 
-`AI assistant on PC` → `USB gateway` → `one D8 data line + common GND` → `ATmega nodes`
+![Two real 16×2 LCDs showing the same time and date, controlled through a single-wire network of three ATmega nodes](docs/media/v08-dual-lcd-live.jpg)
 
-## Live hardware control. No firmware reflash required.
+*My actual three-node workbench: the upper display uses parallel GPIO on Node 3; the lower display uses I²C via a PCF8574-compatible backpack on Node 2. Both show the same PC time and date. The new I²C device was found by scanning the nodes, not by manually supplying its node or address.*
 
-> **“Blink the green LED every 1 s, the red every 0.5 s, and the yellow every 2 s.”**
+## From a prompt to a working peripheral
 
-That was the prompt I gave Dot after configuring the three LED capabilities. I did not write any code for the demo. I tested two distinct ways of carrying out the same instruction:
+I chose a small 8-bit ATmega deliberately. The project is about the communication between AI and hardware, not about a particular LED, display or sensor.
 
-| | Live control | Autonomous firmware |
+The first version demonstrated live blinking of three LEDs and autonomous firmware updates. The next step was more interesting: **I connected a second 16×2 LCD using I²C and asked the assistant to find it.** It scanned the I²C interfaces of the three nodes, found a responding address **0x27 on Node 2**, and then used the standard PCF8574 backpack pin mapping and read back LCD address-counter values `0x01`, `0x40` and `0x48` to verify communication.
+
+I asked the assistant to display a continuously updated time and date on **both** displays. One used raw parallel GPIO, the other I²C. I did not write the application code for this test or reflash either microcontroller to add an LCD driver. The host generated the hardware operations through the same general-purpose firmware.
+
+### A second demonstration: live PC telemetry
+
+![Two LCDs showing actual Windows statistics from different ATmega nodes](docs/media/v08-pc-stats-live.jpg)
+
+I then asked the assistant to show statistics from my PC. The I²C display showed **CPU and physical RAM usage**; the parallel display showed **system disk capacity used and uptime**. A new task, two interfaces, one common bus. Again, I did not reflash either node. CPU temperature was not exposed by the available Windows sensor providers, so no fictitious value was displayed.
+
+**Automatic discovery is not magic device identification:** the address ACK reveals the node and address of a responding I²C device; the model and pin mapping still need a device description, known wiring or verification. The LCD-specific command logic runs on the PC. The ATmegas do not run an AI model.
+
+```text
+AI assistant / host-side device logic
+                |
+         USB / 115200 baud
+                |
+         ATmega USB gateway
+                |
+   ===== NLP-BUS D8, 8 kbit/s =====  + shared GND
+      |                         |
+  Node 2                    Node 3
+  I2C A4/A5                 raw GPIO
+  PCF8574 @ 0x27            4-bit LCD
+  16x2 LCD                  16x2 LCD
+```
+
+## What's new in v0.8 Agent IO
+
+| Feature | What it enables |
+| --- | --- |
+| Dynamic pin/resource map | See free, claimed and reserved pins, supported modes and feature flags; API version `0x0800`. Configure resources at runtime instead of fixed LED capabilities. |
+| GPIO / masked port operations | Input, pull-up, output, open-drain, reads and writes. |
+| ADC and PWM | Voltage-compatible analog inputs and hardware PWM on eligible pins. |
+| I²C | Configure the hardware bus, discover ACK addresses locally and transact with devices. **Bench-tested with a 16×2 LCD backpack.** |
+| SPI | Configurable hardware SPI with chip-select ownership and bounded transactions. |
+| 1-Wire | Configure a known safe pin; ROM-search discovery and CRC-checked DS18B20 example. |
+| UART | Configurable bounded software UART transactions; USB UART remains reserved. |
+| Local I/O sequencer | Up to eight validated steps with GPIO reads/writes, masked port operations and delays ≤2 ms per step. No arbitrary code execution. |
+| Agent-facing host API | `nlp_io.py` and `nlp_agent_io.py` expose typed operations and an explicit write guard. |
+
+The frame format, 8 kbit/s nominal physical layer, multi-node addressing, CRC and locally authenticated OTA transport are unchanged. The application is still separate from the bootloader. The new firmware profiles are generic-only: they do not hard-code LED capabilities or preload device-specific application drivers.
+
+The GPIO and LCD communication, I²C discovery, address-counter readback and dual-display test were exercised on real boards. Other interfaces are implemented and covered by offline checks where applicable, but SPI, 1-Wire sensors, firmware UART and matrix-keypad peripherals have not yet been individually validated on this bench.
+
+## Live vs autonomous firmware
+
+| | Live v0.8 control | Autonomous application |
 | --- | --- | --- |
-| Where the timing logic runs | On the PC | Inside each ATmega |
-| How the hardware responds | Existing firmware executes `SET` commands | Local application executes the schedule |
-| New firmware needed? | **No. No compile, upload or reflash.** | Yes. Build and install the new application |
-| PC needed afterward? | Yes, for the ongoing live sequence | **No**, as long as the node remains powered |
+| Logic | Host processes the task and issues I/O transactions | Compiled firmware runs locally |
+| Reflash for every new task? | **No**, after installing Agent IO once | Yes, for a changed application |
+| PC needed? | Yes, for continuous updates | No, while the chip is powered |
+| Example | Read a device or update two LCD clocks live | Autonomous LED timing |
 
-**How live control actually works:** `DISCOVER` finds nodes, `DESCRIBE` identifies their configured capabilities, and the assistant uses a host-side scheduler to send `SET` commands through the USB gateway over NLP-BUS. The existing firmware interprets the commands. The AI stays on the PC; it is not running on the microcontroller. The same mechanism supports other capabilities already exposed by a node, without writing new firmware for each instruction.
+The earlier v0.6 demonstration used a prompt to blink green every 1 s, red every 0.5 s, and yellow every 2 s. I tested both live commands and local firmware. The LEDs were only a simple illustration of the same communication architecture.
 
-Το **From Prompt to Silicon** είναι ένα πρώιμο πρωτότυπο που χρησιμοποιεί το πρωτόκολλο **NLP-BUS v0.6 (Neural Language Protocol Bus)** για επικοινωνία ανάμεσα σε βοηθούς AI και μικροελεγκτές. Ένας βοηθός στον υπολογιστή ανακαλύπτει τι προσφέρει κάθε κόμβος (π.χ. LED, PWM ή ADC) και μεταφράζει μια οδηγία σε εντολές προς το chip, μέσω ενός USB gateway. Ο ATmega εκτελεί τις εντολές ή το firmware του· **δεν τρέχει μοντέλο AI**.
+## Results from the real bench
 
-Στον πάγκο, αφού δήλωσα τα τρία LED με `CONFIG`, ζήτησα από το Dot: **«Πράσινο κάθε 1 s, κόκκινο κάθε 0,5 s, κίτρινο κάθε 2 s.»** Δεν χρειάστηκε να γράψω κώδικα. Στη live δοκιμή ο χρονισμός έτρεχε στον υπολογιστή και οι εντολές `SET` εκτελούνταν από το ήδη εγκατεστημένο firmware, **χωρίς μεταγλώττιση, upload ή επαναπρογραμματισμό των chip**. Στη δεύτερη δοκιμή εγκαταστάθηκε νέο αυτόνομο firmware και ο χρονισμός μεταφέρθηκε στους ίδιους τους ATmega. Χρησιμοποίησα τρεις κόμβους, ένα καλώδιο σήματος D8, κοινή γείωση και PHY 8 kbit/s.
+| Measurement | Result |
+| --- | --- |
+| MCU profiles | ATmega328P and ATmega328PB, all three nodes running v0.8 at 8 kbit/s |
+| Application Flash / static SRAM | 24,850 B / 1,363 B (328P); 25,148 B / 1,363 B (328PB) |
+| v0.8 I²C discovery | Node 2, 0x27 (ACK); address-counter reads verified |
+| v0.8 parallel LCD | GPIO mapping, DDRAM and custom CGRAM glyph readback verified |
+| v0.8 PC telemetry | CPU/RAM on I²C, disk capacity and uptime on parallel LCD, live visual verification |
+| Host offline tests | 25/25 passed (including the public examples) |
+| Single parallel LCD clock | Approx. 0.94–0.98 s median write time after optimization |
+| Dual LCD clock | Approx. 1.70 s median update time for both; skipped seconds possible on the shared bus |
+| Earlier v0.6 link trial | 200/200 successful remote GPIO reads at 8 kbit/s |
+| Earlier v0.6 Fast OTA | 157 pages: 3′14″ transfer / 4′45″ total |
+| Earlier v0.6 Differential OTA | One changed page: 59 s transfer / 2′30″ total |
+| Earlier 16 kbit/s trial | Not stable on the three-node setup |
 
-[Τεχνική προδιαγραφή πρωτοκόλλου (PDF)](docs/NLP_BUS_v06_Protocol_Reference_GR.pdf) · [Ελληνικό εγχειρίδιο (PDF)](docs/NLP_BUS_v06_Manual_GR.pdf) · [Πλήρης οδηγός Windows, ISP και OTA](docs/BUILD_GR.md) · [Μετρήσεις και όρια](docs/BENCH_GR.md)
+These are measured results for this prototype, not universal timing guarantees. In v0.8 the AVR I²C transaction timeout is 2.5 ms; the LCD at 100 kHz needed short transfers (12 expander bytes per transaction worked). The host clock uses the current PC timestamp rather than counting delayed updates. The timing figures are transaction times, not oscilloscope measurements of LCD pixels.
 
-## Δοκιμή χωρίς πλακέτα
+## Quick start (v0.8)
 
-Σε Windows με Python 3 και Tcl/Tk, ανοίξτε PowerShell στη ρίζα του φακέλου:
+1. Use an ATmega328P or ATmega328PB and the matching application image. The gateway and all nodes must have compatible firmware/bootloader PHY settings (8 kbit/s). See the [Greek v0.8 manual](docs/NLP_BUS_v08_Manual_GR.pdf).
+2. On compatible development boards connect D8 to the shared signal line with a suitable external pull-up, common GND, and one USB gateway. Verify logic levels and wiring for your specific boards. D0/D1 USB serial and D8 NLP-BUS are reserved. Do not blindly drive unknown pins.
+3. Install Python dependencies and discover nodes:
 
 ```powershell
 py -m pip install -r requirements.txt
-.\studio\Start_Demo.cmd
+py nlp_agent.py --port COMx discover
+py nlp_io.py --port COMx --node 2 resources
+py examples/i2c_discovery.py --port COMx --nodes 1 2 3 --allow-write
 ```
 
-Το **Control Studio** δείχνει κόμβους, δυνατότητες και τελευταίες αναγνώσεις. Υποστηρίζει DISCOVER, GET, SET για συμβατές εξόδους, IDENTIFY και καταγραφή CSV. Για πραγματικό πάγκο ανοίξτε το `studio\Start_Control_Studio.cmd`, διαλέξτε τη σωστή COM και συνδεθείτε. Οι εγγραφές είναι απενεργοποιημένες μέχρι να τις επιτρέψετε. Το Studio δεν εγκαθιστά firmware.
+Replace `COMx` and node IDs with your own discovered values. The I²C scan is an address-only probe on the known I²C pins A4/A5, not a scan of arbitrary GPIO. It changes runtime bus configuration, so the script requires explicit permission; incompatible or already-owned pins must be left alone.
 
-![AI talks to hardware: τρεις φωτογραφίες του πραγματικού πάγκου και ενδεικτικές χρήσεις για LCD, θερμοκρασία, GPS και κίνηση](docs/media/ai-talks-to-hardware.jpg)
-
-*Οι φωτογραφίες δείχνουν τη δοκιμή με τα LED. Το καρτελάκι παρουσιάζει χρήσεις του ίδιου διαύλου πέρα από αυτή τη δοκιμή.*
-
-## Πέρα από τα LED
-
-Το LED είναι η μικρότερη δυνατή επίδειξη. Η ιδέα είναι να ζητάς από το AI **«διάβασε τη θερμοκρασία», «δείξε την στην LCD» ή «πες μου πότε αλλάζει προσανατολισμό»**, και η εντολή να φτάνει στον κατάλληλο κόμβο μέσω του ίδιου NLP-BUS. Οι δυνατότητες που βλέπει το AI εξαρτώνται από το firmware κάθε κόμβου.
-
-| Χρήση | Τι υπάρχει σήμερα |
-| --- | --- |
-| Θερμοκρασία | Drivers DS18B20 και TMP102, στα αντίστοιχα profiles |
-| LCD | Παράδειγμα sketch για LCD με PCF8574 μέσω I²C |
-| GPS | Παράδειγμα λήψης δεδομένων NMEA μέσω SoftwareSerial |
-| Γυροσκόπιο / κίνηση | Πιθανή επέκταση. Χρειάζεται δικό του driver ή sketch και δοκιμή |
-
-Τα παραδείγματα LCD και GPS δείχνουν την ενσωμάτωση περιφερειακών. Για να εμφανιστεί μια δική τους λειτουργία ως εντολή του διαύλου, το firmware πρέπει να την εκθέσει αντίστοιχα. [Παραδείγματα](examples/README.md)
-
-## Γιατί ξεκίνησα με ATmega
-
-Διάλεξα επίτηδες τους **ATmega328P / ATmega328PB**: ένας απλός 8-bit μικροελεγκτής μού επέτρεψε να δοκιμάσω πρώτα την επικοινωνία, χωρίς μοντέλο AI πάνω στο chip και χωρίς εξάρτηση από ασύρματο δίκτυο. Το AI έμενε στον υπολογιστή και οι κόμβοι εκτελούσαν τις εντολές ή το τοπικό firmware.
-
-Τι θα μπορούσε να γίνει με ισχυρότερο υλικό;
-
-| Πλατφόρμα | Πιθανή χρήση |
-| --- | --- |
-| ESP32 | Γέφυρα Wi‑Fi προς κόμβους του διαύλου |
-| Raspberry Pi | Τοπικός κόμβος ελέγχου, καταγραφή δεδομένων και ενσωμάτωση με εφαρμογές Linux |
-| Jetson | Επεξεργασία εικόνας ή τοπική εκτέλεση μοντέλου, με εντολές προς τους κόμβους βάσει όσων ανιχνεύει |
-
-Αυτές είναι κατευθύνσεις για επόμενες δοκιμές. Η **v0.6 έχει δοκιμαστεί στον τρικόμβο πάγκο με ATmega**, όχι σε ESP32, Raspberry Pi ή Jetson.
-
-## Δύο τρόποι ελέγχου από το Dot
-
-- **Live, χωρίς νέο firmware:** Το Dot χρησιμοποιεί `DISCOVER` και `DESCRIBE` για να αναγνωρίσει τους κόμβους και τις δηλωμένες δυνατότητές τους. Ο υπολογιστής αποφασίζει πότε να στείλει `GET` ή `SET` μέσω του USB gateway και το υπάρχον firmware εκτελεί τις εντολές. Δεν απαιτείται compilation ή flash. Η ακολουθία νέων εντολών σταματά όταν σταματήσει η διαδικασία στον υπολογιστή.
-- **Αυτόνομο firmware:** Το Dot μπορεί να κάνει build και να περάσει την εφαρμογή μέσω του εργαλείου OTA ή μέσω ISP όταν χρειάζεται bootloader. Μετά το flash, ο κώδικας εκτελείται πάνω στον AVR. Δεν χρειάζεται να μένει ανοιχτό το Dot ή το PC, αλλά ο κόμβος χρειάζεται τροφοδοσία. Δεν απαιτείται Dot για χειροκίνητη χρήση των εργαλείων.
-
-Στον πάγκο δοκιμάστηκαν και οι δύο τρόποι: πράσινο κάθε 1 s, κόκκινο κάθε 0,5 s και κίτρινο κάθε 2 s. Αυτά είναι διαστήματα μεταξύ αλλαγών κατάστασης, όχι πλήρεις περίοδοι. Με ενεργό αυτόνομο blink, ένα χειροκίνητο SET ισχύει μέχρι την επόμενη αλλαγή του firmware.
-
-## Πραγματικός πάγκος
-
-**USB / 115200 baud** προς έναν κόμβο-gateway. **D8 / 8 kbit/s** μεταξύ των κόμβων, με εξωτερικό pull-up στα 3,3 V στο δοκιμασμένο κύκλωμα και κοινό GND. Όλοι οι κόμβοι και οι bootloaders χρησιμοποιούν το ίδιο PHY. Ξεκινήστε με κοντά καλώδια και ελέγξτε τα λογικά επίπεδα για τις δικές σας πλακέτες.
+For a matching PCF8574 LCD on Node 2 plus a correctly wired parallel LCD on Node 3:
 
 ```powershell
-py .\nlp_agent.py --port COM5 discover
-py .\nlp_client.py --port COM5 --seconds 5 raw GET 2 RED
+py examples/dual_lcd_clock.py --port COMx --i2c-node 2 --parallel-node 3 --address 0x27 --allow-write
 ```
 
-Το `COM5`, το `2` και το `RED` είναι παραδείγματα· χρησιμοποιήστε τα δικά σας στοιχεία discovery.
+On Windows, the same wiring also supports live PC statistics:
 
-## Τι έχει δοκιμαστεί
+```powershell
+py examples/pc_stats_lcd.py --port COMx --i2c-node 2 --parallel-node 3 --address 0x27 --allow-write
+```
 
-| Στον πάγκο τριών κόμβων | Αποτέλεσμα |
+Review the [Agent IO wiring and limits](docs/AGENT_IO_v08.md) first. The demo uses a single host connection; stop it before using another serial client.
+
+## Firmware and local keys
+
+| MCU | v0.8 application-only HEX |
 | --- | --- |
-| Ανάγνωση GPIO στα 8 kbit/s | 200/200 επιτυχείς απομακρυσμένες αναγνώσεις |
-| Πλήρες Fast OTA, 157 σελίδες | 3′14″ μέχρι ACK, 4′45″ μέχρι επιβεβαιωμένη επανένταξη |
-| Differential OTA, μία αλλαγμένη σελίδα | 59″ μέχρι ACK, 2′30″ μέχρι επιβεβαιωμένη επανένταξη |
-| 16 kbit/s | Δεν ολοκληρώθηκε καθαρό discovery σε τρεις σαρώσεις |
+| ATmega328P | [firmware/agent_8k/application.hex](firmware/agent_8k/application.hex) · [manifest](firmware/agent_8k/manifest.json) |
+| ATmega328PB | [firmware/pb_agent_8k/application.hex](firmware/pb_agent_8k/application.hex) · [manifest](firmware/pb_agent_8k/manifest.json) |
 
-Οι χρόνοι αφορούν τη συγκεκριμένη διάταξη και δεν είναι υποσχέσεις για άλλο δίκτυο. [Συνθήκες και περιορισμοί των μετρήσεων](docs/BENCH_GR.md).
+For a new installation, generate your own local key outside the repository. For an existing installation, use the original key, never regenerate it as part of an OTA update. Use the actual MCU signature, the intended target UID and a valid next OTA counter. The bootloader source remains compatible with the v0.6 8 kbit/s authenticated application update mechanism. OTA updates the application, not the bootloader; a different node is required as the USB gateway.
 
-## Περιεχόμενα
+The [v0.8 ISP/OTA build guide](docs/BUILD_GR.md) documents the application profiles, local key flow and ISP/OTA procedure. The v0.8 PDF user manual also walks through installation and runtime device control. No real private key, EEPROM, flash backup, combined HEX, or key-bearing bootloader HEX is distributed. No A/B rollback; keep local ISP recovery available.
 
-| Φάκελος ή αρχείο | Τι περιλαμβάνει |
+## Repository layout
+
+| Path | Purpose |
 | --- | --- |
-| `bootloader/` | Πηγαίος κώδικας και build script για 328P / 328PB |
-| `NLP_BUS_v041/` | Πηγαίος κώδικας εφαρμογής v0.6. Το όνομα φακέλου είναι ιστορικό. |
-| `firmware/` | Έτοιμο application-only HEX και manifest για κάθε MCU στα 8 kbit/s, χωρίς blink από προεπιλογή |
-| `studio/` | Control Studio, συντομεύσεις Windows και δοκιμή demo |
-| `examples/` | Blink, GPS, LCD μέσω I²C, hardware/software SPI, PWM με εξωτερικό driver |
-| `nlp_*.py` | Μεταγλώττιση, δημιουργία τοπικού κλειδιού, CLI, επικύρωση και OTA |
-| `docs/` | Εγχειρίδιο, πλήρης οδηγός build, συνδεσμολογία και αποτελέσματα |
+| `NLP_BUS_v041/` | Application source; historical folder name, current Agent IO code |
+| `bootloader/` | Bootloader source and local-key build script |
+| `firmware/agent_8k/`, `firmware/pb_agent_8k/` | v0.8 application HEX + manifests |
+| `nlp_io.py`, `nlp_agent_io.py` | Typed Agent IO client, resource map and tool schema |
+| `nlp_agent.py`, `nlp_build.py`, `nlp_upload.py` | Discovery, build and authenticated application update |
+| `examples/`, `docs/` | Public examples, protocol/API and user documentation |
 
-## Πριν από το πρώτο flash
+The current branch includes only the v0.8 distribution, [quick start](docs/QUICKSTART_EN.md), [bench results](docs/BENCH_GR.md), and [described examples](examples/README.md). The original v0.6 LED distribution, Control Studio, earlier documents and firmware remain available in the [v0.6 archive](https://github.com/DolceVii/From-Prompt-to-Silicon/releases/tag/v0.6.0).
 
-Για **νέα εγκατάσταση**, δημιουργήστε το δικό σας κλειδί έξω από το αποθετήριο. Για **υπάρχουσα εγκατάσταση**, χρησιμοποιήστε το υπάρχον κλειδί. Δεν διανέμονται `nlp.key`, `key.h`, EEPROM/Flash dumps, bootloader HEX ή combined HEX. Το ιδιωτικό bootloader HEX χτίζεται τοπικά, με το κλειδί της εγκατάστασης. Δείτε τον [οδηγό build](docs/BUILD_GR.md).
+## Γιατί αυτό έχει σημασία
 
-Το OTA εδώ ενημερώνει την **εφαρμογή**, όχι τον bootloader. Χρειάζεται διαφορετικός κόμβος ως USB gateway. Δεν υπάρχει A/B rollback. Τα 16 kbit/s δεν επιβεβαιώθηκαν με τους τρεις κόμβους· η έκδοση αναφοράς είναι στα 8 kbit/s.
+Η v0.8 μετατρέπει τον ATmega σε γενικό κόμβο εισόδων/εξόδων για AI agents. Το AI δεν χρειάζεται να ξέρει εκ των προτέρων σε ποιον κόμβο βρίσκεται ένα περιφερειακό I²C. Στη συγκεκριμένη δοκιμή, αφού σύνδεσα LCD 16×2 μέσω I²C, ζήτησα από το Dot να την εντοπίσει. Ανακαλύφθηκε στον Node 2 στη διεύθυνση 0x27, επιβεβαιώθηκε το interface και ενημερώθηκαν και οι δύο LCD με την ίδια ώρα και ημερομηνία. Ο Node 3 χρησιμοποίησε απλές GPIO, ο Node 2 I²C. Δεν χρειάστηκε νέα εγκατάσταση firmware για την κάθε οθόνη.
 
-**Κατάσταση:** Πειραματική προεπισκόπηση. Δεν είναι πρόταση για παραγωγή ή για έλεγχο κρίσιμου εξοπλισμού.
+Το πρότυπο αυτό θα μπορούσε να εφαρμοστεί σε περισσότερα περιφερειακά ή σε μελλοντικές πλατφόρμες όπως ESP32, Raspberry Pi και Jetson. Η v0.8 παραμένει πειραματική προεπισκόπηση για ATmega και οι άλλες πλατφόρμες **δεν έχουν επιβεβαιωθεί**.
+
+[Εγχειρίδιο χρήσης v0.8 PDF](docs/NLP_BUS_v08_Manual_GR.pdf) · [Τεχνική προδιαγραφή v0.8 PDF](docs/NLP_BUS_v08_Protocol_Reference_GR.pdf)
 
 ## Try it on your bench
 
-Reproduced the demo or added a peripheral? [Share your results](https://github.com/DolceVii/From-Prompt-to-Silicon/issues/new). The most useful report includes the MCU, node count, link speed, approximate cable length, and what did or didn't work. Please keep keys and EEPROM/flash dumps private.
+Reproduced the demo or added a peripheral? [Share your results](https://github.com/DolceVii/From-Prompt-to-Silicon/issues/new). Include MCU, firmware profile, node count, link speed, wiring, and what worked. Keep installation keys and memory backups private.
 
-## Άδεια
+**Early experimental preview, not production-ready or intended for critical control.**
 
-[MIT](LICENSE)
+[MIT License](LICENSE) © 2026 Georgios Kourtidis

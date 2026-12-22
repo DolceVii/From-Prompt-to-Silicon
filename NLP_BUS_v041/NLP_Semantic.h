@@ -12,6 +12,9 @@ static void seal(Frame&f){write16(f.b+15,crc16(f.b,15));}
 static int8_t findKey(uint32_t key){for(uint8_t i=0;i<config.count;i++)if(nameKey(config.cap[i].name)==key)return i;return -1;}
 static void saveConfig(){
   EEPROM.put(0,config.magic);EEPROM.put(2,config.id);
+#if NLP_AGENT
+  return; // Do not write old capability storage in the generic-only profile.
+#else
   // Ανεξάρτητη περιοχή EEPROM από τα UID και bootloader metadata.
   uint16_t old;EEPROM.get(CAP_ADDR,old);
   bool changed=old!=CAP_MAGIC||EEPROM.read(CAP_ADDR+2)!=config.count;
@@ -21,10 +24,14 @@ static void saveConfig(){
   EEPROM.update(CAP_ADDR+2,config.count);
   for(uint8_t i=0;i<config.count;i++)EEPROM.put(CAP_ADDR+3+i*sizeof(Capability),config.cap[i]);
   EEPROM.put(CAP_ADDR,CAP_MAGIC);
+#endif
 }
 static void loadConfig(){
   EEPROM.get(0,config.magic);EEPROM.get(2,config.id);
   if(config.magic!=CONFIG_MAGIC||!permanentId(config.id)){config={};return;}
+  #if NLP_AGENT
+  config.count=0;return; // Old named outputs remain disabled and saved metadata untouched.
+  #else
   uint16_t m;EEPROM.get(CAP_ADDR,m);if(m!=CAP_MAGIC)return;
   config.count=EEPROM.read(CAP_ADDR+2);if(config.count>MAX_CAP){config.count=0;return;}
   for(uint8_t i=0;i<config.count;i++){
@@ -32,11 +39,16 @@ static void loadConfig(){
     if(!validCap(config.cap[i])||!localResourceAllowed(config.cap[i])){config.count=0;return;}
     for(uint8_t j=0;j<i;j++)if(resourceConflict(config.cap[i],config.cap[j])||nameKey(config.cap[i].name)==nameKey(config.cap[j].name)){config.count=0;return;}
   }
+
+#endif
 }
 static void activatePins(){for(uint8_t i=0;i<config.count;i++)startDriver(config.cap[i],runtime[i]);}
 static void releasePins(){for(uint8_t i=0;i<config.count;i++)stopDriver(config.cap[i]);}
 static bool addCapability(const Capability&c){
   if(!validCap(c)||!localResourceAllowed(c))return false;
+#if NLP_RAW
+  if(!strcmp(c.name,"IO")||(ioMask()&(c.driver==TMP102?I2C_PINS:(1UL<<c.pin))))return false;
+#endif
   int8_t i=findKey(nameKey(c.name));
   if(i>=0&&strcmp(c.name,config.cap[i].name))return false;
   for(uint8_t j=0;j<config.count;j++)if(j!=i&&resourceConflict(config.cap[j],c))return false;
@@ -61,20 +73,29 @@ static uint16_t annTarget=0;
 static void announce(uint16_t target,uint8_t seq){annIndex=0;annPart=0;annTarget=target;annSeq=seq;}
 static void serviceAnnouncement(){
   if(queueCount>=2||pending)return;
-  if(annIndex>=config.count){
+  if(annIndex>=config.count+NLP_RAW){
     // End marker for directed descriptors; v0.3 nodes safely ignore kind 68.
     if(annTarget&&annPart!=7){
       Frame f=semanticFrame(DESC_END,annTarget,annSeq,0,0);
-      f.b[11]=config.count;f.b[12]=NLP_ENABLE_DS18B20|(NLP_ENABLE_TMP102<<1);
+      f.b[11]=config.count+NLP_RAW;f.b[12]=NLP_ENABLE_DS18B20|(NLP_ENABLE_TMP102<<1);
       f.b[13]=NLP_MCU;f.b[14]=NLP_PHY_DIV;seal(f);if(queueFrame(f))annPart=7;
     }
     return;
   }
-  const Capability&c=config.cap[annIndex];uint32_t h=nameKey(c.name);
+  #if NLP_RAW
+  #if NLP_AGENT
+  const Capability&c=ioCapability;
+  #else
+  const Capability&c=annIndex==config.count?ioCapability:config.cap[annIndex];
+  #endif
+  #else
+  const Capability&c=config.cap[annIndex];
+  #endif
+  uint32_t h=nameKey(c.name);
   Frame f=semanticFrame(DESC0+annPart,annTarget,annSeq,h,0);
   if(annPart<4)memcpy(f.b+11,c.name+annPart*4,4);
   else if(annPart==4)memcpy(f.b+11,c.unit,4);
-  else{f.b[11]=c.driver;f.b[12]=c.pin;f.b[13]=typeOf(c.driver);f.b[14]=accessOf(c.driver);}
+  else{f.b[11]=c.driver;f.b[12]=c.pin;f.b[13]=c.driver==8?INTEGER:typeOf(c.driver);f.b[14]=c.driver==8?3:accessOf(c.driver);}
   seal(f);if(queueFrame(f)){if(++annPart==6){annPart=0;annIndex++;}}
 }
 struct DescCache { uint16_t node;uint32_t hash;uint8_t flags;Capability c; };
@@ -110,11 +131,19 @@ static void response(const Frame&f){
      (!read16(pendingFrame.b+4)||read16(pendingFrame.b+4)==read16(f.b))){ownMatched=true;pending=false;}
 }
 static bool executeLocal(const Frame&f,bool local){
-  uint32_t h=read32(f.b+7);int8_t i=findKey(h);if(i<0)return false;
+  uint32_t h=read32(f.b+7);
+#if NLP_RAW
+  if(h==nameKey("IO")){int32_t v=0;bool ok=ioDispatch(f,v);Frame reply=semanticFrame(ok?S_INT:S_ERROR,read16(f.b),f.b[6],h,v);if(local)response(reply);else queueFrame(reply);return true;}
+#endif
+  #if NLP_AGENT
+  return false;
+  #else
+  int8_t i=findKey(h);if(i<0)return false;
   const Capability&c=config.cap[i];Runtime&r=runtime[i];int32_t v=0;
   bool ok=(f.b[3]==S_GET||writeDriver(c,r,(int32_t)read32(f.b+11)))&&readDriver(c,r,v);
   uint8_t t=typeOf(c.driver);Frame reply=semanticFrame(ok?(t==BOOLEAN?S_BOOL:t==INTEGER?S_INT:S_MILLI):S_ERROR,read16(f.b),f.b[6],h,v);
   if(local)response(reply);else queueFrame(reply);return true;
+  #endif
 }
 static void startRequest(uint8_t kind,uint16_t target,const char*name,int32_t v){
   if(pending){Serial.println(F("REQUEST BUSY"));return;}

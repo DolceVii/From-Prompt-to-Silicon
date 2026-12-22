@@ -24,7 +24,7 @@ static bool validDriver(uint8_t d,uint8_t p) {
   return true;
 }
 static const char* driverName(uint8_t d) {
-  switch(d){case GPIO_OUT:return "GPIO_OUT";case GPIO_IN:return "GPIO_IN";case PWM_OUT:return "PWM";case ADC_IN:return "ADC";case DS18B20:return "DS18B20";case GPIO_PULLUP:return "GPIO_PULLUP";case TMP102:return "TMP102";default:return "?";}
+  switch(d){case GPIO_OUT:return "GPIO_OUT";case GPIO_IN:return "GPIO_IN";case PWM_OUT:return "PWM";case ADC_IN:return "ADC";case DS18B20:return "DS18B20";case GPIO_PULLUP:return "GPIO_PULLUP";case TMP102:return "TMP102";case 8:return "IO_RAW";default:return "?";}
 }
 static uint8_t driverCode(const char*s){for(uint8_t d=1;d<=TMP102;d++)if(!strcmp(s,driverName(d)))return d;return 0;}
 // Μεταδεδομένα γνωστά σε όλα τα προφίλ, εκτέλεση μόνο στο κατάλληλο προφίλ.

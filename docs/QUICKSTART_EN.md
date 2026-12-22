@@ -1,57 +1,51 @@
-# English quick start
+# NLP-BUS v0.8 Agent IO – Quick start
 
-**From Prompt to Silicon** is an early prototype for controlling ATmega328P and ATmega328PB microcontrollers from an AI assistant. The assistant runs on the PC. An AVR gateway accepts serial text commands; the nodes execute the commands or their local firmware over **NLP-BUS v0.6**. No language model runs on the AVR.
+## Requirements
 
-## 1. Try it without hardware
+- ATmega328P or ATmega328PB board with the matching **Agent IO v0.8** application and compatible, locally provisioned 8 kbit/s NLP-BUS bootloader.
+- USB serial gateway (115200 baud), shared D8 signal line with a suitable external pull-up, common GND, correct power and voltage levels for your hardware.
+- Python 3 and `pyserial` (see `requirements.txt`). Run commands from the repository root.
 
-On Windows, install Python 3 with Tcl/Tk, then run these commands from the repository folder:
+For a new board, follow [Build and local key provisioning (Greek)](BUILD_GR.md) and the [v0.8 user manual](NLP_BUS_v08_Manual_GR.pdf). The bootloader is not distributed as an executable with a key. The application-only HEX for each MCU is in `firmware/agent_8k` and `firmware/pb_agent_8k`. Do not flash the wrong MCU or change fuse values without checking the hardware.
+
+## Discover and inspect
 
 ```powershell
 py -m pip install -r requirements.txt
-.\studio\Start_Demo.cmd
+py nlp_agent.py --port COMx discover
+py nlp_io.py --port COMx --node 2 resources
 ```
 
-You should see three simulated nodes: `GREEN`, `RED`, and `YELLOW`. Click a node to inspect its capability. Output writes start disabled. In **Demo** mode, enable writes and try an ON/OFF command; no serial device is opened.
+Replace the example port and node IDs with your own. Resources reports pin ownership, feature mask and API version 0x0800. It reports what the firmware controls, not what is physically wired.
 
-## 2. Connect a real bench
+## Try known peripherals
 
-Use one USB-connected gateway, common GND, and one shared D8/PB0 signal line. The reference bench used an external 3.3 V pull-up, short wiring, **8 kbit/s** on D8, and **115200 baud** between the gateway and the PC. Verify that all nodes and their bootloaders agree on the bus rate and that your boards' electrical levels are compatible.
-
-Start with discovery and a read. Use the actual COM port, node ID, and capability name from your bench:
+For a compatible, powered I²C device on the standard A4/A5 bus:
 
 ```powershell
-py .\nlp_agent.py --port COM5 discover
-py .\nlp_client.py --port COM5 --seconds 5 raw GET 2 RED
+py examples/i2c_discovery.py --port COMx --nodes 1 2 3 --allow-write
 ```
 
-Close the GUI or serial monitor before opening the same COM port from the CLI. Keep outputs disabled while identifying devices and checking their capabilities.
+This checks address ACKs across the chosen nodes, then releases the I²C resource. An ACK identifies an address, **not** a model.
 
-For new hardware, read the [installation manual](NLP_BUS_v06_Manual_GR.pdf) and the [step-by-step build and provisioning guide](BUILD_GR.md) (Greek). The public HEX files contain the **application only**. Build the bootloader locally with your own private key and use ISP for initial installation. Firmware updates over D8 target a node other than the USB gateway; there is no A/B rollback.
-
-## 3. What the demo shows
-
-After the LED capabilities were configured, the user asked the assistant to blink green every **1 s**, red every **0.5 s**, and yellow every **2 s**. The user did not write code. These are intervals between state changes, not full ON/OFF cycles.
-
-- **Live:** the PC schedules serial `SET` commands. Stopping that PC process stops the sequence of new commands.
-- **Autonomous:** the assistant builds and installs the application; the AVR handles the timing afterward. The node stays autonomous as long as it remains powered.
-
-## 4. What was verified
-
-| On the three-node reference bench | Result |
-| --- | --- |
-| Remote GPIO reads at 8 kbit/s | 200/200 successful; median round trip 79.72 ms |
-| Full Fast OTA, 157 pages | 3 min 14 s to ACK; 4 min 45 s from launch to verified rejoin |
-| Differential OTA, one changed page | 59 s to ACK; 2 min 30 s from launch to verified rejoin |
-| 16 kbit/s | No clean discovery in three scans; OTA was not attempted |
-
-These are bench observations, not guarantees. The full transfer used an identical image; it does not establish the duration of a physical rewrite of every page. The autonomous blink intervals were observed by GPIO polling, not an oscilloscope. See [bench results](BENCH_GR.md) for the full context.
-
-## 5. Run the offline host tests
+For a verified PCF8574-compatible LCD and a parallel LCD wired as described in [Agent IO reference](AGENT_IO_v08.md):
 
 ```powershell
-$env:PYTHONPATH = (Get-Location).Path
+py examples/dual_lcd_clock.py --port COMx --i2c-node 2 --parallel-node 3 --address 0x27 --allow-write
+py examples/pc_stats_lcd.py --port COMx --i2c-node 2 --parallel-node 3 --address 0x27 --allow-write
+```
+
+The first displays the PC clock (default 60 seconds; see `--help` for duration). The second displays Windows CPU and RAM usage, disk capacity used and uptime. Never write to unknown or incompatible hardware. Only one host process may own the serial connection; stop it before starting another one.
+
+```powershell
+py nlp_agent_io.py
 py -m unittest discover -s tests
-py .\studio\test_console.py
 ```
 
-These tests verify the host and simulated Control Studio path without an attached serial device. For the wire format, pulse diagrams, arbitration and command dictionary, open the [protocol reference](NLP_BUS_v06_Protocol_Reference_GR.pdf) (Greek).
+The first prints machine-readable tool schemas; the second runs offline tests.
+
+## OTA
+
+An existing installation must use its existing local key. A distinct functioning node serves as gateway during the target's authenticated application update. Review MCU, UID, PHY and counter before deployment; keep ISP recovery available. The [build guide](BUILD_GR.md) describes the procedure.
+
+The [v0.6 archive](https://github.com/DolceVii/From-Prompt-to-Silicon/releases/tag/v0.6.0) preserves the older LED demo and standalone sketches. They are not required for the v0.8 Agent IO workflow.

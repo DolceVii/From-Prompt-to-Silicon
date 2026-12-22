@@ -27,7 +27,7 @@ class MockAgent(Agent):
 
 class ReleaseTest(unittest.TestCase):
     def test_application_hex(self):
-        for profile in ("basic_8k", "pb_basic_8k"):
+        for profile in ("agent_8k", "pb_agent_8k"):
             d = ROOT / "firmware" / profile
             manifest = json.loads((d / "manifest.json").read_text())
             hx = d / "application.hex"
@@ -36,6 +36,8 @@ class ReleaseTest(unittest.TestCase):
             self.assertEqual(min(data), 0)
             self.assertLess(max(data), 0x7000)
             self.assertEqual(manifest["blink_ms"], 0)
+            self.assertEqual(manifest["drivers"], ["IO_RAW"])
+            self.assertLessEqual(manifest["static_sram"], 1536)
 
     def test_discovery_and_output_guard(self):
         a = MockAgent()

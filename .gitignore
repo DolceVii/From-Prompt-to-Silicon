@@ -24,3 +24,15 @@ firmware/pb_basic_8k/*
 !firmware/basic_8k/manifest.json
 !firmware/pb_basic_8k/application.hex
 !firmware/pb_basic_8k/manifest.json
+!firmware/agent_8k/
+!firmware/pb_agent_8k/
+firmware/agent_8k/*
+firmware/pb_agent_8k/*
+!firmware/agent_8k/application.hex
+!firmware/agent_8k/manifest.json
+!firmware/pb_agent_8k/application.hex
+!firmware/pb_agent_8k/manifest.json
+*.err
+*.pid
+*.stop
+*_status.json

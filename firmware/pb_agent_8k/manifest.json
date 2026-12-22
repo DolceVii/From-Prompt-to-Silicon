@@ -1,0 +1,26 @@
+{
+  "profile": "pb_agent_8k",
+  "mcu": "atmega328pb",
+  "clock_hz": 16000000,
+  "phy_bps": 8000,
+  "blink_ms": 0,
+  "edge": false,
+  "libraries": [
+    "SPI",
+    "SoftwareSerial",
+    "Wire"
+  ],
+  "drivers": [
+    "IO_RAW"
+  ],
+  "flash": 25148,
+  "flash_limit": 28672,
+  "flash_free": 3524,
+  "static_sram": 1363,
+  "sram_total": 2048,
+  "sram_remaining": 685,
+  "static_sram_limit": 1536,
+  "image_bytes": 25148,
+  "hex_sha256": "ec34f5dd7142b8aeceaca0c992ad8f7baa1bce9fbf5178ec44a6458eac6838c3",
+  "elf_sha256": "1bd02962e8c2c439e9e0664555cf478b17bc486242f6f54e7163c763c6d5e929"
+}
