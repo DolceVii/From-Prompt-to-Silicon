@@ -1,4 +1,4 @@
-# NLP-BUS v0.8 Agent IO | Build και εγκατάσταση σε Windows
+# NLP-BUS v0.8 Agent IO | Μεταγλώττιση και εγκατάσταση σε Windows
 
 Η v0.8 είναι η γενική εφαρμογή IO για ATmega. Ο bootloader και η αυθεντικοποίηση OTA της v0.6 παραμένουν συμβατά στα 8 kbit/s. Τα παρακάτω βήματα χρειάζονται μόνο για πρώτη εγκατάσταση ή ενημέρωση της εφαρμογής, όχι για τις καθημερινές live εντολές.
 
@@ -35,9 +35,9 @@ py .\nlp_upload.py keygen --out "$keyDir"
 
 **Μένουν τοπικά:** κλειδιά, τα αρχεία bootloader HEX/ELF, το combined HEX, αντίγραφα Flash/EEPROM, ιδιωτικά πλάνα OTA και logs. Ο bootloader ενσωματώνει το κλειδί στο build. Μην ανεβάζετε ούτε αντίγραφα ούτε παράγωγα που το περιέχουν.
 
-## 3. Build εφαρμογής και bootloader
+## 3. Μεταγλώττιση εφαρμογής και bootloader
 
-| MCU | Signature μέσω ISP | Profile |
+| MCU | Υπογραφή MCU μέσω ISP | Προφίλ |
 | --- | --- | --- |
 | ATmega328P | `1E 95 0F` | `agent_8k` |
 | ATmega328PB | `1E 95 16` | `pb_agent_8k` |
@@ -143,6 +143,7 @@ py .\examples\dual_lcd_clock.py --port COMx --i2c-node 2 --parallel-node 3 --add
 py .\examples\pc_stats_lcd.py --port COMx --i2c-node 2 --parallel-node 3 --address 0x27 --allow-write
 ```
 
-Τα παραδείγματα απαιτούν τη διαμόρφωση του πραγματικού πάγκου, διαθέσιμη COM και συμβατές ηλεκτρικές στάθμες. Το PC stats είναι για Windows. Διαβάστε τη συνδεσμολογία στο [Agent IO reference](AGENT_IO_v08.md) και στα [παραδείγματα](../examples/README.md) πριν επιτρέψετε εγγραφές. Η I²C διεύθυνση δεν πιστοποιεί μόνη της το μοντέλο περιφερειακού. Η εφαρμογή v0.8 δεν αναβαθμίζει τον bootloader μέσω OTA.
+Τα παραδείγματα απαιτούν τη διαμόρφωση του πραγματικού πάγκου, διαθέσιμη COM και συμβατές ηλεκτρικές στάθμες. Το παράδειγμα στατιστικών υπολογιστή αφορά τα Windows. Διαβάστε τη συνδεσμολογία στο [αναφορά Agent IO](AGENT_IO_v08.md) και στα [παραδείγματα](../examples/README.md) πριν επιτρέψετε εγγραφές. Η I²C διεύθυνση δεν πιστοποιεί μόνη της το μοντέλο περιφερειακού. Η εφαρμογή v0.8 δεν αναβαθμίζει τον bootloader μέσω OTA.
 
 Ο πλήρης [τεχνικός οδηγός v0.8](NLP_BUS_v08_Protocol_Reference_GR.pdf) περιγράφει το API και το πρωτόκολλο.
+

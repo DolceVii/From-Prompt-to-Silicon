@@ -1,99 +1,99 @@
-# From Prompt to Silicon: Single-Wire AI Control for ATmega
+# From Prompt to Silicon: Έλεγχος ATmega από AI μέσω μίας γραμμής
 
-**AI talks to hardware.** NLP-BUS v0.8 Agent IO is an early-stage, single-wire communication protocol connecting an AI assistant on a PC to simple ATmega328P and ATmega328PB microcontrollers.
+**Η τεχνητή νοημοσύνη επικοινωνεί με το υλικό.** Το NLP-BUS v0.8 Agent IO είναι ένα πειραματικό πρωτόκολλο επικοινωνίας μίας γραμμής που συνδέει έναν βοηθό AI στον υπολογιστή με απλούς μικροελεγκτές ATmega328P και ATmega328PB.
 
-> **New in v0.8:** discover physical interfaces, inspect free pins, configure peripherals on the fly, and perform real hardware transactions without reflashing the node for each new task.
+> **Νέα στην v0.8:** ανακάλυψη φυσικών διαύλων, έλεγχος ελεύθερων ακροδεκτών, δυναμική διαμόρφωση περιφερειακών και πραγματικές συναλλαγές με το υλικό, χωρίς επαναπρογραμματισμό του κόμβου για κάθε νέα εργασία.
 
-[Agent IO reference](docs/AGENT_IO_v08.md) · [Technical protocol PDF (GR)](docs/NLP_BUS_v08_Protocol_Reference_GR.pdf) · [User manual PDF (GR)](docs/NLP_BUS_v08_Manual_GR.pdf) · [v0.6 archive](https://github.com/DolceVii/From-Prompt-to-Silicon/releases/tag/v0.6.0)
+[Αναφορά Agent IO](docs/AGENT_IO_v08.md) · [Τεχνική προδιαγραφή πρωτοκόλλου PDF](docs/NLP_BUS_v08_Protocol_Reference_GR.pdf) · [Εγχειρίδιο χρήσης PDF](docs/NLP_BUS_v08_Manual_GR.pdf) · [Αρχείο v0.6](https://github.com/DolceVii/From-Prompt-to-Silicon/releases/tag/v0.6.0)
 
-![Two real 16×2 LCDs showing the same time and date, controlled through a single-wire network of three ATmega nodes](docs/media/v08-dual-lcd-live.jpg)
+![Δύο πραγματικές LCD 16×2 με την ίδια ώρα και ημερομηνία, ελεγχόμενες από δίκτυο μίας γραμμής τριών κόμβων ATmega](docs/media/v08-dual-lcd-live.jpg)
 
-*My actual three-node workbench: the upper display uses parallel GPIO on Node 3; the lower display uses I²C via a PCF8574-compatible backpack on Node 2. Both show the same PC time and date. The new I²C device was found by scanning the nodes, not by manually supplying its node or address.*
+*Ο πραγματικός πάγκος μου με τρεις κόμβους: η επάνω οθόνη χρησιμοποιεί παράλληλα GPIO στον Node 3, ενώ η κάτω χρησιμοποιεί I²C μέσω προσαρμογέα συμβατού με PCF8574 στον Node 2. Και οι δύο δείχνουν την ίδια ώρα και ημερομηνία από τον υπολογιστή. Η νέα συσκευή I²C βρέθηκε με σάρωση των κόμβων, χωρίς να δηλώσω χειροκίνητα τον κόμβο ή τη διεύθυνσή της.*
 
-## From a prompt to a working peripheral
+## Από την εντολή σε ένα λειτουργικό περιφερειακό
 
-I chose a small 8-bit ATmega deliberately. The project is about the communication between AI and hardware, not about a particular LED, display or sensor.
+Επέλεξα σκόπιμα έναν μικρό μικροελεγκτή ATmega 8 bit. Το αντικείμενο του έργου είναι η επικοινωνία μεταξύ της τεχνητής νοημοσύνης και του υλικού, όχι ένα συγκεκριμένο LED, μια οθόνη ή ένας αισθητήρας.
 
-The first version demonstrated live blinking of three LEDs and autonomous firmware updates. The next step was more interesting: **I connected a second 16×2 LCD using I²C and asked the assistant to find it.** It scanned the I²C interfaces of the three nodes, found a responding address **0x27 on Node 2**, and then used the standard PCF8574 backpack pin mapping and read back LCD address-counter values `0x01`, `0x40` and `0x48` to verify communication.
+Η πρώτη έκδοση επέδειξε ζωντανό αναβόσβημα τριών LED και ενημέρωση αυτόνομου firmware. Το επόμενο βήμα ήταν ακόμη πιο ενδιαφέρον: **σύνδεσα μια δεύτερη LCD 16×2 μέσω I²C και ζήτησα από τον βοηθό να την εντοπίσει.** Σάρωσε τους διαύλους I²C των τριών κόμβων, βρήκε απόκριση στη διεύθυνση **0x27 στον Node 2** και στη συνέχεια χρησιμοποίησε τη συνηθισμένη αντιστοίχιση ακροδεκτών του προσαρμογέα PCF8574, διαβάζοντας από την LCD τις τιμές του μετρητή διεύθυνσης 0x01, 0x40 και 0x48 για να επιβεβαιώσει την επικοινωνία.
 
-I asked the assistant to display a continuously updated time and date on **both** displays. One used raw parallel GPIO, the other I²C. I did not write the application code for this test or reflash either microcontroller to add an LCD driver. The host generated the hardware operations through the same general-purpose firmware.
+Ζήτησα από τον βοηθό να παρουσιάσει συνεχώς ενημερωμένη ώρα και ημερομηνία **και στις δύο** οθόνες. Η μία χρησιμοποιούσε παράλληλα GPIO και η άλλη I²C. Δεν έγραψα τον κώδικα εφαρμογής για αυτή τη δοκιμή ούτε επαναπρογραμμάτισα κάποιον μικροελεγκτή για να προσθέσω οδηγό LCD. Ο υπολογιστής παρήγαγε τις ενέργειες ελέγχου του υλικού μέσω του ίδιου γενικού firmware.
 
-### A second demonstration: live PC telemetry
+### Δεύτερη επίδειξη: ζωντανή τηλεμετρία υπολογιστή
 
-![Two LCDs showing actual Windows statistics from different ATmega nodes](docs/media/v08-pc-stats-live.jpg)
+![Δύο LCD με πραγματικά στατιστικά Windows από διαφορετικούς κόμβους ATmega](docs/media/v08-pc-stats-live.jpg)
 
-I then asked the assistant to show statistics from my PC. The I²C display showed **CPU and physical RAM usage**; the parallel display showed **system disk capacity used and uptime**. A new task, two interfaces, one common bus. Again, I did not reflash either node. CPU temperature was not exposed by the available Windows sensor providers, so no fictitious value was displayed.
+Στη συνέχεια ζήτησα από τον βοηθό να παρουσιάσει στατιστικά του υπολογιστή μου. Η οθόνη I²C έδειξε **χρήση CPU και φυσικής μνήμης RAM**, ενώ η παράλληλη έδειξε **χρησιμοποιούμενη χωρητικότητα του δίσκου συστήματος και χρόνο συνεχούς λειτουργίας**. Μια νέα εργασία, δύο διαφορετικές διεπαφές, ένας κοινός δίαυλος. Και πάλι δεν επαναπρογραμμάτισα κανέναν κόμβο. Η θερμοκρασία CPU δεν ήταν διαθέσιμη από τις εγκατεστημένες υπηρεσίες αισθητήρων των Windows, επομένως δεν εμφανίστηκε υποθετική τιμή.
 
-**Automatic discovery is not magic device identification:** the address ACK reveals the node and address of a responding I²C device; the model and pin mapping still need a device description, known wiring or verification. The LCD-specific command logic runs on the PC. The ATmegas do not run an AI model.
+**Η αυτόματη ανακάλυψη δεν ισοδυναμεί με αναγνώριση μοντέλου:** η απόκριση ACK αποκαλύπτει τον κόμβο και τη διεύθυνση I²C μιας συσκευής που ανταποκρίνεται. Για το μοντέλο και την αντιστοίχιση ακροδεκτών χρειάζονται ακόμη περιγραφή της συσκευής, γνωστή συνδεσμολογία ή επιβεβαίωση. Η λογική ελέγχου της LCD εκτελείται στον υπολογιστή. Οι ATmega δεν εκτελούν μοντέλο AI.
 
 ```text
-AI assistant / host-side device logic
+Βοηθός AI / λογική ελέγχου στον υπολογιστή
                 |
          USB / 115200 baud
                 |
-         ATmega USB gateway
+         ATmega πύλη USB
                 |
-   ===== NLP-BUS D8, 8 kbit/s =====  + shared GND
+   ===== NLP-BUS D8, 8 kbit/s =====  + κοινή γείωση GND
       |                         |
   Node 2                    Node 3
-  I2C A4/A5                 raw GPIO
-  PCF8574 @ 0x27            4-bit LCD
+  I2C A4/A5                 γενικό GPIO
+  PCF8574 @ 0x27            LCD 4 bit
   16x2 LCD                  16x2 LCD
 ```
 
-## What's new in v0.8 Agent IO
+## Τι νέο φέρνει το v0.8 Agent IO
 
-| Feature | What it enables |
+| Δυνατότητα | Τι προσφέρει |
 | --- | --- |
-| Dynamic pin/resource map | See free, claimed and reserved pins, supported modes and feature flags; API version `0x0800`. Configure resources at runtime instead of fixed LED capabilities. |
-| GPIO / masked port operations | Input, pull-up, output, open-drain, reads and writes. |
-| ADC and PWM | Voltage-compatible analog inputs and hardware PWM on eligible pins. |
-| I²C | Configure the hardware bus, discover ACK addresses locally and transact with devices. **Bench-tested with a 16×2 LCD backpack.** |
-| SPI | Configurable hardware SPI with chip-select ownership and bounded transactions. |
-| 1-Wire | Configure a known safe pin; ROM-search discovery and CRC-checked DS18B20 example. |
-| UART | Configurable bounded software UART transactions; USB UART remains reserved. |
-| Local I/O sequencer | Up to eight validated steps with GPIO reads/writes, masked port operations and delays ≤2 ms per step. No arbitrary code execution. |
-| Agent-facing host API | `nlp_io.py` and `nlp_agent_io.py` expose typed operations and an explicit write guard. |
+| Δυναμικός χάρτης ακροδεκτών και πόρων | Εμφανίζει ελεύθερους, διεκδικημένους και δεσμευμένους ακροδέκτες, υποστηριζόμενες λειτουργίες και σημαίες χαρακτηριστικών. Έκδοση API 0x0800. Δυναμική διαμόρφωση πόρων αντί για προκαθορισμένες δυνατότητες LED. |
+| GPIO / λειτουργίες με μάσκα | Είσοδος, pull-up, έξοδος, open-drain, αναγνώσεις και εγγραφές. |
+| ADC και PWM | Αναλογικές είσοδοι με συμβατές ηλεκτρικές στάθμες και hardware PWM στους κατάλληλους ακροδέκτες. |
+| I²C | Διαμόρφωση του φυσικού διαύλου, τοπική ανακάλυψη διευθύνσεων με ACK και συναλλαγές με συσκευές. **Δοκιμάστηκε σε πραγματική LCD 16×2 με προσαρμογέα.** |
+| SPI | Διαμορφώσιμο hardware SPI με διαχείριση chip select και οριοθετημένες συναλλαγές. |
+| 1-Wire | Διαμόρφωση γνωστού και ασφαλούς ακροδέκτη, αναζήτηση ROM και παράδειγμα DS18B20 με έλεγχο CRC. |
+| UART | Διαμορφώσιμες, οριοθετημένες συναλλαγές software UART. Η USB UART παραμένει δεσμευμένη. |
+| Τοπική ακολουθία ενεργειών I/O | Έως οκτώ ελεγμένα βήματα με αναγνώσεις/εγγραφές GPIO, λειτουργίες θύρας με μάσκα και καθυστερήσεις έως 2 ms ανά βήμα. Δεν εκτελείται αυθαίρετος κώδικας. |
+| API υπολογιστή για τον agent | Τα nlp_io.py και nlp_agent_io.py παρέχουν τυποποιημένες λειτουργίες με ρητή άδεια εγγραφής. |
 
-The frame format, 8 kbit/s nominal physical layer, multi-node addressing, CRC and locally authenticated OTA transport are unchanged. The application is still separate from the bootloader. The new firmware profiles are generic-only: they do not hard-code LED capabilities or preload device-specific application drivers.
+Η μορφή των πλαισίων, το ονομαστικό φυσικό επίπεδο στα 8 kbit/s, η διευθυνσιοδότηση πολλών κόμβων, το CRC και η τοπικά αυθεντικοποιημένη μεταφορά OTA παραμένουν αμετάβλητα. Η εφαρμογή παραμένει χωριστή από τον bootloader. Τα νέα προφίλ firmware είναι αποκλειστικά γενικού σκοπού: δεν ενσωματώνουν προκαθορισμένες δυνατότητες LED ή ειδικούς οδηγούς περιφερειακών.
 
-The GPIO and LCD communication, I²C discovery, address-counter readback and dual-display test were exercised on real boards. Other interfaces are implemented and covered by offline checks where applicable, but SPI, 1-Wire sensors, firmware UART and matrix-keypad peripherals have not yet been individually validated on this bench.
+Η επικοινωνία GPIO και LCD, η ανακάλυψη I²C, η ανάγνωση του μετρητή διεύθυνσης και η δοκιμή των δύο οθονών πραγματοποιήθηκαν σε πραγματικές πλακέτες. Οι λοιπές διεπαφές έχουν υλοποιηθεί και καλύπτονται όπου εφαρμόζεται από δοκιμές χωρίς συνδεδεμένο υλικό, αλλά οι συσκευές SPI, οι αισθητήρες 1-Wire, η UART του firmware και τα πληκτρολόγια μήτρας δεν έχουν ακόμη επαληθευτεί μεμονωμένα στον συγκεκριμένο πάγκο.
 
-## Live vs autonomous firmware
+## Ζωντανός έλεγχος και αυτόνομο firmware
 
-| | Live v0.8 control | Autonomous application |
+| | Ζωντανός έλεγχος v0.8 | Αυτόνομη εφαρμογή |
 | --- | --- | --- |
-| Logic | Host processes the task and issues I/O transactions | Compiled firmware runs locally |
-| Reflash for every new task? | **No**, after installing Agent IO once | Yes, for a changed application |
-| PC needed? | Yes, for continuous updates | No, while the chip is powered |
-| Example | Read a device or update two LCD clocks live | Autonomous LED timing |
+| Λογική | Ο υπολογιστής επεξεργάζεται την εργασία και εκτελεί συναλλαγές I/O | Η μεταγλωττισμένη εφαρμογή εκτελείται τοπικά |
+| Επαναπρογραμματισμός για κάθε νέα εργασία; | **Όχι**, μετά την αρχική εγκατάσταση του Agent IO | Ναι, για αλλαγή εφαρμογής |
+| Απαιτείται υπολογιστής; | Ναι, για συνεχή ενημέρωση | Όχι, όσο ο μικροελεγκτής τροφοδοτείται |
+| Παράδειγμα | Ανάγνωση περιφερειακού ή ζωντανή ενημέρωση δύο ρολογιών LCD | Αυτόνομος χρονισμός LED |
 
-The earlier v0.6 demonstration used a prompt to blink green every 1 s, red every 0.5 s, and yellow every 2 s. I tested both live commands and local firmware. The LEDs were only a simple illustration of the same communication architecture.
+Στην προηγούμενη επίδειξη v0.6 έδωσα εντολή να αναβοσβήνει το πράσινο LED κάθε 1 s, το κόκκινο κάθε 0,5 s και το κίτρινο κάθε 2 s. Δοκίμασα τόσο τις ζωντανές εντολές όσο και την τοπική εφαρμογή. Τα LED ήταν μια απλή απεικόνιση της ίδιας αρχιτεκτονικής επικοινωνίας.
 
-## Results from the real bench
+## Αποτελέσματα από τον πραγματικό πάγκο
 
-| Measurement | Result |
+| Μέτρηση | Αποτέλεσμα |
 | --- | --- |
-| MCU profiles | ATmega328P and ATmega328PB, all three nodes running v0.8 at 8 kbit/s |
-| Application Flash / static SRAM | 24,850 B / 1,363 B (328P); 25,148 B / 1,363 B (328PB) |
-| v0.8 I²C discovery | Node 2, 0x27 (ACK); address-counter reads verified |
-| v0.8 parallel LCD | GPIO mapping, DDRAM and custom CGRAM glyph readback verified |
-| v0.8 PC telemetry | CPU/RAM on I²C, disk capacity and uptime on parallel LCD, live visual verification |
-| Host offline tests | 25/25 passed (including the public examples) |
-| Single parallel LCD clock | Approx. 0.94–0.98 s median write time after optimization |
-| Dual LCD clock | Approx. 1.70 s median update time for both; skipped seconds possible on the shared bus |
-| Earlier v0.6 link trial | 200/200 successful remote GPIO reads at 8 kbit/s |
-| Earlier v0.6 Fast OTA | 157 pages: 3′14″ transfer / 4′45″ total |
-| Earlier v0.6 Differential OTA | One changed page: 59 s transfer / 2′30″ total |
-| Earlier 16 kbit/s trial | Not stable on the three-node setup |
+| Προφίλ μικροελεγκτών | ATmega328P και ATmega328PB, και οι τρεις κόμβοι με v0.8 στα 8 kbit/s |
+| Flash εφαρμογής / στατική SRAM | 24.850 B / 1.363 B (328P), 25.148 B / 1.363 B (328PB) |
+| Ανακάλυψη I²C v0.8 | Node 2, 0x27 (ACK), επιβεβαίωση αναγνώσεων μετρητή διεύθυνσης |
+| Παράλληλη LCD v0.8 | Επιβεβαιώθηκε η αντιστοίχιση GPIO, η ανάγνωση DDRAM και προσαρμοσμένων χαρακτήρων CGRAM |
+| Τηλεμετρία PC v0.8 | CPU/RAM στην I²C LCD, χωρητικότητα δίσκου και χρόνος λειτουργίας στην παράλληλη LCD, οπτικά επιβεβαιωμένα |
+| Δοκιμές λογισμικού υπολογιστή | 25/25 επιτυχείς χωρίς συνδεδεμένο υλικό, μαζί με τα δημόσια παραδείγματα |
+| Ρολόι μόνο στην παράλληλη LCD | Περίπου 0,94–0,98 s διάμεσος χρόνος εγγραφής μετά τη βελτιστοποίηση |
+| Ρολόι δύο LCD | Περίπου 1,70 s διάμεσος χρόνος ενημέρωσης και των δύο, πιθανές παραλείψεις δευτερολέπτων στον κοινό δίαυλο |
+| Παλαιότερη δοκιμή διαύλου v0.6 | 200/200 επιτυχείς απομακρυσμένες αναγνώσεις GPIO στα 8 kbit/s |
+| Παλαιότερο Fast OTA v0.6 | 157 σελίδες: 3′14″ μεταφορά / 4′45″ συνολικά |
+| Παλαιότερο Differential OTA v0.6 | Μία αλλαγμένη σελίδα: 59 s μεταφορά / 2′30″ συνολικά |
+| Παλαιότερη δοκιμή στα 16 kbit/s | Δεν ήταν σταθερή στη διάταξη τριών κόμβων |
 
-These are measured results for this prototype, not universal timing guarantees. In v0.8 the AVR I²C transaction timeout is 2.5 ms; the LCD at 100 kHz needed short transfers (12 expander bytes per transaction worked). The host clock uses the current PC timestamp rather than counting delayed updates. The timing figures are transaction times, not oscilloscope measurements of LCD pixels.
+Τα αποτελέσματα μετρήθηκαν στο συγκεκριμένο πρωτότυπο και δεν αποτελούν γενική εγγύηση χρονισμού. Στη v0.8 το όριο χρόνου συναλλαγής AVR I²C είναι 2,5 ms. Η LCD στα 100 kHz χρειάστηκε μικρές μεταφορές (λειτούργησαν 12 byte του expander ανά συναλλαγή). Το ρολόι του υπολογιστή χρησιμοποιεί την τρέχουσα ώρα PC αντί να μετρά καθυστερημένες ενημερώσεις. Οι χρόνοι αφορούν συναλλαγές, όχι μετρήσεις των pixel της LCD με παλμογράφο.
 
-## Quick start (v0.8)
+## Γρήγορη εκκίνηση (v0.8)
 
-1. Use an ATmega328P or ATmega328PB and the matching application image. The gateway and all nodes must have compatible firmware/bootloader PHY settings (8 kbit/s). See the [Greek v0.8 manual](docs/NLP_BUS_v08_Manual_GR.pdf).
-2. On compatible development boards connect D8 to the shared signal line with a suitable external pull-up, common GND, and one USB gateway. Verify logic levels and wiring for your specific boards. D0/D1 USB serial and D8 NLP-BUS are reserved. Do not blindly drive unknown pins.
-3. Install Python dependencies and discover nodes:
+1. Χρησιμοποιήστε ATmega328P ή ATmega328PB με την αντίστοιχη εικόνα εφαρμογής. Ο gateway και όλοι οι κόμβοι πρέπει να έχουν συμβατές ρυθμίσεις PHY εφαρμογής/bootloader (8 kbit/s). Δείτε το [ελληνικό εγχειρίδιο v0.8](docs/NLP_BUS_v08_Manual_GR.pdf).
+2. Στις συμβατές πλακέτες ανάπτυξης συνδέστε το D8 στην κοινή γραμμή σήματος με κατάλληλο εξωτερικό pull-up, κοινό GND και έναν USB gateway. Επιβεβαιώστε τις λογικές στάθμες και τη συνδεσμολογία των πλακετών σας. D0/D1 USB serial και D8 NLP-BUS είναι δεσμευμένα. Μην οδηγείτε τυφλά άγνωστους ακροδέκτες.
+3. Εγκαταστήστε τις εξαρτήσεις Python και ανακαλύψτε τους κόμβους:
 
 ```powershell
 py -m pip install -r requirements.txt
@@ -102,58 +102,59 @@ py nlp_io.py --port COMx --node 2 resources
 py examples/i2c_discovery.py --port COMx --nodes 1 2 3 --allow-write
 ```
 
-Replace `COMx` and node IDs with your own discovered values. The I²C scan is an address-only probe on the known I²C pins A4/A5, not a scan of arbitrary GPIO. It changes runtime bus configuration, so the script requires explicit permission; incompatible or already-owned pins must be left alone.
+Αντικαταστήστε το COMx και τα ID κόμβων με τις δικές σας τιμές που προέκυψαν από την ανακάλυψη. Η σάρωση I²C δοκιμάζει μόνο διευθύνσεις στους γνωστούς ακροδέκτες A4/A5, όχι αυθαίρετα GPIO. Αλλάζει προσωρινά τη διαμόρφωση του διαύλου, γι' αυτό το πρόγραμμα απαιτεί ρητή άδεια. Ασυμβίβαστοι ή ήδη δεσμευμένοι ακροδέκτες πρέπει να παραμένουν ανέπαφοι.
 
-For a matching PCF8574 LCD on Node 2 plus a correctly wired parallel LCD on Node 3:
+Για συμβατή LCD με PCF8574 στον Node 2 και σωστά συνδεδεμένη παράλληλη LCD στον Node 3:
 
 ```powershell
 py examples/dual_lcd_clock.py --port COMx --i2c-node 2 --parallel-node 3 --address 0x27 --allow-write
 ```
 
-On Windows, the same wiring also supports live PC statistics:
+Στα Windows η ίδια συνδεσμολογία υποστηρίζει και ζωντανά στατιστικά υπολογιστή:
 
 ```powershell
 py examples/pc_stats_lcd.py --port COMx --i2c-node 2 --parallel-node 3 --address 0x27 --allow-write
 ```
 
-Review the [Agent IO wiring and limits](docs/AGENT_IO_v08.md) first. The demo uses a single host connection; stop it before using another serial client.
+Διαβάστε αρχικά τη [συνδεσμολογία και τους περιορισμούς του Agent IO](docs/AGENT_IO_v08.md). Η επίδειξη χρησιμοποιεί μία σύνδεση του υπολογιστή. Σταματήστε την πριν χρησιμοποιήσετε άλλη εφαρμογή στη σειριακή θύρα.
 
-## Firmware and local keys
+## Firmware και τοπικά κλειδιά
 
-| MCU | v0.8 application-only HEX |
+| MCU | Αρχείο HEX μόνο της εφαρμογής v0.8 |
 | --- | --- |
 | ATmega328P | [firmware/agent_8k/application.hex](firmware/agent_8k/application.hex) · [manifest](firmware/agent_8k/manifest.json) |
 | ATmega328PB | [firmware/pb_agent_8k/application.hex](firmware/pb_agent_8k/application.hex) · [manifest](firmware/pb_agent_8k/manifest.json) |
 
-For a new installation, generate your own local key outside the repository. For an existing installation, use the original key, never regenerate it as part of an OTA update. Use the actual MCU signature, the intended target UID and a valid next OTA counter. The bootloader source remains compatible with the v0.6 8 kbit/s authenticated application update mechanism. OTA updates the application, not the bootloader; a different node is required as the USB gateway.
+Για νέα εγκατάσταση, δημιουργήστε το δικό σας τοπικό κλειδί έξω από το αποθετήριο. Για υπάρχουσα εγκατάσταση, χρησιμοποιήστε το αρχικό κλειδί και μην το δημιουργήσετε ξανά κατά την ενημέρωση OTA. Χρησιμοποιήστε την πραγματική signature του μικροελεγκτή, το UID του επιθυμητού στόχου και τον επόμενο έγκυρο μετρητή OTA. Ο πηγαίος κώδικας του bootloader παραμένει συμβατός με τον μηχανισμό αυθεντικοποιημένης ενημέρωσης εφαρμογής v0.6 στα 8 kbit/s. Η OTA ενημερώνει την εφαρμογή, όχι τον bootloader. Απαιτείται άλλος κόμβος ως USB gateway.
 
-The [v0.8 ISP/OTA build guide](docs/BUILD_GR.md) documents the application profiles, local key flow and ISP/OTA procedure. The v0.8 PDF user manual also walks through installation and runtime device control. No real private key, EEPROM, flash backup, combined HEX, or key-bearing bootloader HEX is distributed. No A/B rollback; keep local ISP recovery available.
+Ο [οδηγός μεταγλώττισης ISP/OTA v0.8](docs/BUILD_GR.md) τεκμηριώνει τα προφίλ εφαρμογής, τη διαδικασία τοπικού κλειδιού και τα βήματα ISP/OTA. Το εγχειρίδιο χρήσης PDF v0.8 καλύπτει επίσης την εγκατάσταση και τον ζωντανό έλεγχο περιφερειακών. Δεν διανέμονται πραγματικό ιδιωτικό κλειδί, EEPROM, αντίγραφο Flash, combined HEX ή HEX bootloader που περιέχει κλειδί. Δεν υπάρχει A/B rollback. Διατηρήστε διαθέσιμη τοπική ανάκτηση ISP.
 
-## Repository layout
+## Δομή αποθετηρίου
 
-| Path | Purpose |
+| Διαδρομή | Σκοπός |
 | --- | --- |
-| `NLP_BUS_v041/` | Application source; historical folder name, current Agent IO code |
-| `bootloader/` | Bootloader source and local-key build script |
-| `firmware/agent_8k/`, `firmware/pb_agent_8k/` | v0.8 application HEX + manifests |
-| `nlp_io.py`, `nlp_agent_io.py` | Typed Agent IO client, resource map and tool schema |
-| `nlp_agent.py`, `nlp_build.py`, `nlp_upload.py` | Discovery, build and authenticated application update |
-| `examples/`, `docs/` | Public examples, protocol/API and user documentation |
+| NLP_BUS_v041/ | Πηγαίος κώδικας εφαρμογής, ιστορική ονομασία φακέλου με τον τρέχοντα κώδικα Agent IO |
+| bootloader/ | Πηγαίος κώδικας bootloader και script μεταγλώττισης με τοπικό κλειδί |
+| firmware/agent_8k/, firmware/pb_agent_8k/ | HEX εφαρμογής v0.8 και manifests |
+| nlp_io.py, nlp_agent_io.py | Τυποποιημένος πελάτης Agent IO, χάρτης πόρων και σχήματα εργαλείων |
+| nlp_agent.py, nlp_build.py, nlp_upload.py | Ανακάλυψη, μεταγλώττιση και αυθεντικοποιημένη ενημέρωση εφαρμογής |
+| examples/, docs/ | Δημόσια παραδείγματα, τεκμηρίωση πρωτοκόλλου/API και οδηγίες χρήσης |
 
-The current branch includes only the v0.8 distribution, [quick start](docs/QUICKSTART_EN.md), [bench results](docs/BENCH_GR.md), and [described examples](examples/README.md). The original v0.6 LED distribution, Control Studio, earlier documents and firmware remain available in the [v0.6 archive](https://github.com/DolceVii/From-Prompt-to-Silicon/releases/tag/v0.6.0).
+Ο τρέχων κλάδος περιλαμβάνει αποκλειστικά τη διανομή v0.8, τη [γρήγορη εκκίνηση](docs/QUICKSTART_GR.md), τα [αποτελέσματα πάγκου](docs/BENCH_GR.md) και τα [τεκμηριωμένα παραδείγματα](examples/README.md). Η αρχική διανομή LED v0.6, το Control Studio, τα παλαιότερα έγγραφα και τα firmware παραμένουν διαθέσιμα στο [αρχείο v0.6](https://github.com/DolceVii/From-Prompt-to-Silicon/releases/tag/v0.6.0).
 
 ## Γιατί αυτό έχει σημασία
 
-Η v0.8 μετατρέπει τον ATmega σε γενικό κόμβο εισόδων/εξόδων για AI agents. Το AI δεν χρειάζεται να ξέρει εκ των προτέρων σε ποιον κόμβο βρίσκεται ένα περιφερειακό I²C. Στη συγκεκριμένη δοκιμή, αφού σύνδεσα LCD 16×2 μέσω I²C, ζήτησα από το Dot να την εντοπίσει. Ανακαλύφθηκε στον Node 2 στη διεύθυνση 0x27, επιβεβαιώθηκε το interface και ενημερώθηκαν και οι δύο LCD με την ίδια ώρα και ημερομηνία. Ο Node 3 χρησιμοποίησε απλές GPIO, ο Node 2 I²C. Δεν χρειάστηκε νέα εγκατάσταση firmware για την κάθε οθόνη.
+Η v0.8 μετατρέπει τον ATmega σε γενικό κόμβο εισόδων/εξόδων για βοηθούς AI. Η AI δεν χρειάζεται να ξέρει εκ των προτέρων σε ποιον κόμβο βρίσκεται ένα περιφερειακό I²C. Στη συγκεκριμένη δοκιμή, αφού σύνδεσα LCD 16×2 μέσω I²C, ζήτησα από το Dot να την εντοπίσει. Ανακαλύφθηκε στον Node 2 στη διεύθυνση 0x27, επιβεβαιώθηκε η διεπαφή και ενημερώθηκαν και οι δύο LCD με την ίδια ώρα και ημερομηνία. Ο Node 3 χρησιμοποίησε απλές GPIO, ο Node 2 I²C. Δεν χρειάστηκε νέα εγκατάσταση firmware για κάθε οθόνη.
 
 Το πρότυπο αυτό θα μπορούσε να εφαρμοστεί σε περισσότερα περιφερειακά ή σε μελλοντικές πλατφόρμες όπως ESP32, Raspberry Pi και Jetson. Η v0.8 παραμένει πειραματική προεπισκόπηση για ATmega και οι άλλες πλατφόρμες **δεν έχουν επιβεβαιωθεί**.
 
 [Εγχειρίδιο χρήσης v0.8 PDF](docs/NLP_BUS_v08_Manual_GR.pdf) · [Τεχνική προδιαγραφή v0.8 PDF](docs/NLP_BUS_v08_Protocol_Reference_GR.pdf)
 
-## Try it on your bench
+## Δοκιμάστε το στον δικό σας πάγκο
 
-Reproduced the demo or added a peripheral? [Share your results](https://github.com/DolceVii/From-Prompt-to-Silicon/issues/new). Include MCU, firmware profile, node count, link speed, wiring, and what worked. Keep installation keys and memory backups private.
+Αναπαραγάγατε την επίδειξη ή προσθέσατε κάποιο περιφερειακό; [Μοιραστείτε τα αποτελέσματά σας](https://github.com/DolceVii/From-Prompt-to-Silicon/issues/new). Αναφέρετε MCU, προφίλ firmware, αριθμό κόμβων, ταχύτητα διαύλου, συνδεσμολογία και τι λειτούργησε. Κρατήστε τα κλειδιά εγκατάστασης και τα αντίγραφα μνήμης ιδιωτικά.
 
-**Early experimental preview, not production-ready or intended for critical control.**
+**Πειραματική προεπισκόπηση πρώιμου σταδίου, όχι για χρήση παραγωγής ή κρίσιμες λειτουργίες ελέγχου.**
 
-[MIT License](LICENSE) © 2026 Georgios Kourtidis
+[Άδεια MIT](LICENSE) © 2026 Georgios Kourtidis
+

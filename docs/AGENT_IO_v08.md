@@ -1,16 +1,16 @@
-# NLP-BUS v0.8 Agent IO (experimental preview)
+# NLP-BUS v0.8 Agent IO (πειραματική προεπισκόπηση)
 
-A general-purpose node accepts operations, not device-specific applications. It reports its capabilities and current physical resources; the host agent selects a verified electrical interface, uses a datasheet to construct transactions, and verifies responses. The 17-byte NLP-BUS wire format, CRC, bootloader, UID handling, authenticated OTA transport and local key mechanism are unchanged from v0.6.
+Ένας κόμβος γενικού σκοπού δέχεται ενέργειες ελέγχου, όχι εφαρμογές ειδικές για κάθε συσκευή. Αναφέρει τις δυνατότητες και τους τρέχοντες φυσικούς πόρους του. Ο βοηθός στον υπολογιστή επιλέγει επαληθευμένη ηλεκτρική διεπαφή, χρησιμοποιεί το τεχνικό εγχειρίδιο για να σχηματίσει συναλλαγές και ελέγχει τις αποκρίσεις. Η μορφή πλαισίου NLP-BUS 17 byte, το CRC, ο bootloader, η διαχείριση UID, η αυθεντικοποιημένη μεταφορά OTA και ο μηχανισμός τοπικού κλειδιού παραμένουν αμετάβλητα σε σχέση με τη v0.6.
 
-The new application profiles `agent_8k` (ATmega328P) and `pb_agent_8k` (ATmega328PB) were built and installed on a three-node bench running at 8 kbit/s. These profiles expose only the generic `IO_RAW` interface: no named peripheral capabilities or demo LEDs are predeclared. Legacy capability records are not erased automatically; clear existing legacy claims before upgrading if previously configured. Runtime allocation is volatile. D0/D1 USB UART and D8 NLP data are protected; D13 (IDENTIFY) is available when claimed by hardware SPI. A0–A5 are digital IDs 14–19. The older compatibility profiles remain buildable; use v0.8 Agent profiles for the operations in this document.
+Τα νέα προφίλ εφαρμογής `agent_8k` (ATmega328P) και `pb_agent_8k` (ATmega328PB) μεταγλωττίστηκαν και εγκαταστάθηκαν σε πάγκο τριών κόμβων στα 8 kbit/s. Τα προφίλ αυτά εκθέτουν μόνο τη γενική διεπαφή `IO_RAW`: δεν έχουν προκαθορισμένες ονομασμένες δυνατότητες περιφερειακών ή LED επίδειξης. Οι παλιές εγγραφές δυνατοτήτων δεν διαγράφονται αυτόματα. Καθαρίστε τις προϋπάρχουσες δεσμεύσεις παλαιού τύπου πριν την αναβάθμιση, εφόσον είχαν διαμορφωθεί. Η εκχώρηση πόρων κατά την εκτέλεση χάνεται με την επανεκκίνηση. Προστατεύονται τα D0/D1 USB UART και D8 NLP data. Το D13 (IDENTIFY) είναι διαθέσιμο όταν δεσμεύεται από το hardware SPI. Τα A0–A5 έχουν ψηφιακά ID 14–19. Τα παλαιότερα προφίλ συμβατότητας εξακολουθούν να μεταγλωττίζονται. Χρησιμοποιήστε τα προφίλ v0.8 Agent για τις λειτουργίες του παρόντος εγγράφου.
 
-## Agent-oriented operations
+## Λειτουργίες για τον βοηθό AI
 
-- `GET <node> IO`: free-pin bitmap; `IO_MAP`: free/claimed/named masks, per-pin mode, API version 0x0800, available pins and features. Machine-readable pin table: `python nlp_io.py --port COMx --node N resources`.
-- GPIO modes (input/high impedance, input pull-up, output, open drain), masked port read/write, ADC and PWM with pin checks; configured I2C, hardware SPI, 1-Wire and software UART resource claims.
-- `IO_SCAN`: local bounded I2C address scan (14-byte bitmap, no payload writes) or one 1-Wire ROM search branch (8-byte ID + last discrepancy). Unknown addresses are not proof of device type. 1-Wire candidate pins must be known safe; multiple devices are searched by the host using ROM branch state and CRC validation.
-- `IO_SEQ`: up to 8 operations from the 32-byte staged buffer; writes/reads and masked port operations against already configured pins; delays <=2 ms per step. Validate all operations before changing a single output. Output returns only actual GPIO reads. No arbitrary code execution, loops or unbounded timing. Sequence is a deterministic primitive, not a Linux runtime.
-- `nlp_agent_io.py`: JSON tool schemas and a typed dispatcher with an explicit physical-write guard. `nlp_io.py`: device examples including externally powered DS18B20 via ROM match and scratchpad CRC, generic LCD, matrix keypad open-drain row scan with pull-up columns and bounded sequencer. Matrix keypads have no device ID; wiring must be known and ghosting can occur with multiple keys.
+- `GET <node> IO`: μάσκα ελεύθερων ακροδεκτών. `IO_MAP`: μάσκες ελεύθερων, δεσμευμένων και ονομασμένων πόρων, λειτουργία ανά ακροδέκτη, έκδοση API 0x0800, διαθέσιμοι ακροδέκτες και χαρακτηριστικά. Πίνακας ακροδεκτών σε μορφή αναγνώσιμη από μηχανή: `python nlp_io.py --port COMx --node N resources`.
+- Λειτουργίες GPIO (είσοδος/υψηλή αντίσταση, είσοδος με pull-up, έξοδος, open drain), ανάγνωση/εγγραφή θύρας με μάσκα, ADC και PWM με έλεγχο ακροδεκτών. Διαχείριση δεσμεύσεων πόρων I²C, hardware SPI, 1-Wire και software UART.
+- `IO_SCAN`: οριοθετημένη τοπική σάρωση διευθύνσεων I²C (μάσκα 14 byte, χωρίς εγγραφή δεδομένων) ή αναζήτηση ενός κλάδου ROM 1-Wire (ID 8 byte και τελευταία απόκλιση). Άγνωστες διευθύνσεις δεν αποτελούν απόδειξη τύπου συσκευής. Οι υποψήφιοι ακροδέκτες 1-Wire πρέπει να είναι γνωστοί ως ασφαλείς. Η αναζήτηση πολλαπλών συσκευών εκτελείται από τον υπολογιστή, με την κατάσταση κλάδου ROM και επικύρωση CRC.
+- `IO_SEQ`: έως 8 λειτουργίες από τον προσωρινό καταχωρητή 32 byte. Εγγραφές/αναγνώσεις και λειτουργίες θύρας με μάσκα σε ήδη διαμορφωμένους ακροδέκτες. Καθυστέρηση έως 2 ms ανά βήμα. Όλες οι λειτουργίες ελέγχονται πριν μεταβληθεί έστω και μία έξοδος. Επιστρέφονται μόνο πραγματικές αναγνώσεις GPIO. Δεν υπάρχει εκτέλεση αυθαίρετου κώδικα, βρόχων ή μη οριοθετημένου χρονισμού. Η ακολουθία είναι ένα καθορισμένο δομικό στοιχείο λειτουργίας, όχι περιβάλλον εκτέλεσης Linux.
+- `nlp_agent_io.py`: σχήματα εργαλείων JSON και μηχανισμός δρομολόγησης ελεγχόμενων τύπων με ρητή άδεια φυσικής εγγραφής. `nlp_io.py`: παραδείγματα συσκευών, όπως εξωτερικά τροφοδοτούμενος DS18B20 μέσω αντιστοίχισης ROM και ελέγχου CRC scratchpad, γενική LCD, πληκτρολόγιο μήτρας με σάρωση γραμμής open drain, στήλες με pull-up και οριοθετημένη ακολουθία ενεργειών. Τα πληκτρολόγια μήτρας δεν έχουν ID συσκευής. Απαιτείται γνωστή συνδεσμολογία και ενδέχεται να εμφανιστούν ανεπιθύμητες ενδείξεις (ghosting) κατά την ταυτόχρονη πίεση πολλών πλήκτρων.
 
 ```text
 python nlp_agent_io.py
@@ -19,62 +19,62 @@ python nlp_io.py --port COMx --node N --allow-write i2c-scan
 python nlp_io.py --port COMx --node N --allow-write --pin 4 onewire-scan
 ```
 
-Replace COMx and N with the serial port and verified node ID. Only run hardware examples for verified, voltage-compatible wiring. Software UART is bounded and not a general asynchronous high-speed data logger. The pin map says what firmware owns, not what is electrically connected. No blind pin discovery or writes to unknown peripherals.
+Αντικαταστήστε τα COMx και N με τη σειριακή θύρα και το επαληθευμένο ID κόμβου. Εκτελείτε παραδείγματα υλικού μόνο με επαληθευμένη συνδεσμολογία και συμβατές ηλεκτρικές στάθμες. Η software UART είναι οριοθετημένη και δεν αποτελεί γενικό ασύγχρονο καταγραφέα υψηλής ταχύτητας. Ο χάρτης ακροδεκτών αναφέρει τι διαχειρίζεται το firmware, όχι τι είναι ηλεκτρικά συνδεδεμένο. Δεν επιτρέπεται τυφλή ανακάλυψη ακροδεκτών ή εγγραφή σε άγνωστα περιφερειακά.
 
-## Bench evidence: automatically locate an I2C display
+## Αποτελέσματα πάγκου: αυτόματος εντοπισμός οθόνης I²C
 
-The host requested I2C scans on the A4/A5 interface of three nodes. One node responded at address `0x27` (Node 2 in the demonstration); the other two had unavailable I2C buses, not confirmed empty buses. This automatically located the responding peripheral on the shared NLP-BUS, without a new LCD-specific firmware upload. An I2C ACK identifies only the address. Based on the supplied 16x2 LCD type and the conventional PCF8574 backpack layout, the host initialized the LCD and read back its address counter at 0x01, 0x40 and 0x48; all matched. This confirms the expected control/data mapping on that module, not a unique I2C device identifier.
+Ο υπολογιστής ζήτησε σάρωση I²C στη διεπαφή A4/A5 τριών κόμβων. Ένας κόμβος αποκρίθηκε στη διεύθυνση `0x27` (Node 2 στην επίδειξη). Οι άλλοι δύο είχαν μη διαθέσιμους διαύλους I²C, όχι επιβεβαιωμένα κενούς διαύλους. Έτσι εντοπίστηκε αυτόματα το περιφερειακό που ανταποκρίθηκε πάνω στον κοινό NLP-BUS, χωρίς νέο προγραμματισμό firmware ειδικού για LCD. Το ACK I²C αναγνωρίζει μόνο τη διεύθυνση. Με βάση τον δηλωμένο τύπο LCD 16×2 και τη συνηθισμένη συνδεσμολογία προσαρμογέα PCF8574, ο υπολογιστής αρχικοποίησε την LCD και διάβασε τον μετρητή διεύθυνσής της στις τιμές 0x01, 0x40 και 0x48. Όλες συμφωνούσαν. Αυτό επιβεβαιώνει την αναμενόμενη αντιστοίχιση σημάτων ελέγχου/δεδομένων στη συγκεκριμένη μονάδα, όχι κάποιο μοναδικό αναγνωριστικό συσκευής I²C.
 
 ```text
 python examples/i2c_discovery.py --port COMx --nodes 1 2 3 --allow-write
 ```
 
-The example probes standard I2C pins only, claims them temporarily, uses 100 kHz, sends address probes rather than device payloads, and releases the interface. Supply external pull-ups and common ground; do not connect 5 V pull-ups to a 3.3 V-only input. A timeout is reported separately from an empty scan.
+Το παράδειγμα δοκιμάζει μόνο τους τυπικούς ακροδέκτες I²C, δεσμεύοντάς τους προσωρινά. Χρησιμοποιεί 100 kHz, στέλνει δοκιμές διεύθυνσης αντί δεδομένων προς τις συσκευές και αποδεσμεύει τη διεπαφή. Χρησιμοποιήστε εξωτερικές αντιστάσεις pull-up και κοινή γείωση. Μην συνδέετε pull-up 5 V σε είσοδο αποκλειστικά 3,3 V. Η εκπνοή χρονικού ορίου αναφέρεται χωριστά από τη σάρωση χωρίς αποκρίσεις.
 
-## Two 16x2 displays driven live from one host
+## Δύο ζωντανά ελεγχόμενες LCD 16×2 από έναν υπολογιστή
 
-The parallel display was on Node 3 and the I2C display on Node 2. Both used the same date/time snapshot from the PC, rendered as HH:MM:SS and DD/MM/YYYY, without changing the installed v0.8 application or bootloader. The bus delivers the updates sequentially, so exact simultaneous change is not guaranteed. The photographed bench showed matching date/time on both. The measured median complete dual update was approximately **1.70 s**, with occasional skipped seconds to catch up with the PC clock; the parallel-only optimized host path was approximately 0.98 s per ordinary update. These are host transaction measurements, not guaranteed display refresh periods or oscilloscope measurements. The LCD-specific driver stays on the PC. A running host and serial connection are needed for live clock updates.
+Η παράλληλη LCD ήταν στον Node 3 και η I²C στον Node 2. Και οι δύο χρησιμοποίησαν το ίδιο στιγμιότυπο ώρας/ημερομηνίας του υπολογιστή, στη μορφή HH:MM:SS και DD/MM/YYYY, χωρίς αλλαγή της εγκατεστημένης εφαρμογής v0.8 ή του bootloader. Ο δίαυλος παραδίδει τις ενημερώσεις σειριακά, οπότε δεν εξασφαλίζεται απόλυτα ταυτόχρονη αλλαγή. Στον φωτογραφημένο πάγκο εμφανίστηκαν η ίδια ώρα και ημερομηνία. Η μετρημένη διάμεσος πλήρους διπλής ενημέρωσης ήταν περίπου **1,70 s**, με περιστασιακή παράλειψη δευτερολέπτων για συγχρονισμό με το ρολόι του υπολογιστή. Η βελτιστοποιημένη διαδικασία για την παράλληλη LCD μόνο ήταν περίπου 0,98 s ανά συνηθισμένη ενημέρωση. Πρόκειται για μετρήσεις συναλλαγών του υπολογιστή, όχι εγγυημένες περιόδους ανανέωσης οθόνης ή μετρήσεις παλμογράφου. Ο ειδικός οδηγός LCD παραμένει στον υπολογιστή. Για συνεχή ενημέρωση ρολογιού χρειάζεται ενεργή εφαρμογή στον υπολογιστή και σειριακή σύνδεση.
 
-### Required wiring for the example
+### Απαιτούμενη συνδεσμολογία του παραδείγματος
 
-| LCD signal | Parallel node | I2C backpack |
+| Σήμα LCD | Παράλληλος κόμβος | Προσαρμογέας I²C |
 | --- | --- | --- |
 | RS | Arduino D12 | PCF8574 P0 |
-| RW | Arduino D2 (not GND) | P1 |
+| RW | Arduino D2 (όχι GND) | P1 |
 | E | Arduino D11 | P2 |
 | D4 | Arduino D7 | P4 |
 | D5 | Arduino D6 | P5 |
 | D6 | Arduino D5 | P6 |
 | D7 | Arduino D3 | P7 |
-| Backlight | per module specification | P3, active high |
-| SDA/SCL | not used | Arduino A4/A5 |
+| Οπίσθιος φωτισμός | Σύμφωνα με τις προδιαγραφές της μονάδας | P3, ενεργό HIGH |
+| SDA/SCL | Δεν χρησιμοποιούνται | Arduino A4/A5 |
 
-Verify each connection, module supply voltage, contrast circuit and common GND before enabling physical writes. Do not ground D2 while used as RW. The I2C layout is the common YwRobot-style wiring; other backpacks can differ. The PCF8574 uses standard-mode I2C. Large 30-byte writes exceeded the observed 2.5 ms firmware Wire timeout at 100 kHz, whereas chunks of 12 bytes worked; the example keeps each write to at most 12 bytes and ends batches at LCD-byte boundaries.
+Επαληθεύστε κάθε σύνδεση, την τάση τροφοδοσίας της μονάδας, το κύκλωμα αντίθεσης και το κοινό GND πριν επιτρέψετε φυσικές εγγραφές. Μη γειώνετε το D2 όταν χρησιμοποιείται ως RW. Η συνδεσμολογία I²C είναι η συνηθισμένη τύπου YwRobot. Άλλοι προσαρμογείς μπορεί να διαφέρουν. Ο PCF8574 χρησιμοποιεί I²C standard mode. Μεγάλες εγγραφές 30 byte ξεπέρασαν το παρατηρημένο χρονικό όριο Wire 2,5 ms του firmware στα 100 kHz, ενώ οι μικρές ομάδες των 12 byte λειτούργησαν. Το παράδειγμα περιορίζει κάθε εγγραφή σε 12 byte το πολύ και ολοκληρώνει τις ομάδες εγγραφής σε όρια ολόκληρων byte της LCD.
 
 ```text
 python examples/dual_lcd_clock.py --port COMx --i2c-node 2 --parallel-node 3 --address 0x27 --allow-write
 ```
 
-Default run is 60 seconds; use `--duration 0` for continuous operation until Ctrl+C. The two verified nodes must be distinct. The parallel pin claims remain configured after stopping so the last display persists; only reuse them with `--reuse-parallel` when the documented wiring is unchanged and the pins are still output-mode GPIO. Otherwise reset or explicitly release the claims before reusing them. The I2C claim is released on exit. This host example must have exclusive access to the serial port; do not run it alongside uploads, GUI or other serial clients.
+Η προεπιλεγμένη διάρκεια είναι 60 δευτερόλεπτα. Χρησιμοποιήστε `--duration 0` για συνεχή εκτέλεση μέχρι Ctrl+C. Οι δύο επαληθευμένοι κόμβοι πρέπει να είναι διαφορετικοί. Οι δεσμεύσεις των παράλληλων ακροδεκτών παραμένουν διαμορφωμένες μετά τη διακοπή ώστε να διατηρείται η τελευταία εμφάνιση. Επαναχρησιμοποιήστε τις με `--reuse-parallel` μόνο όταν η τεκμηριωμένη συνδεσμολογία παραμένει αμετάβλητη και οι ακροδέκτες εξακολουθούν να είναι GPIO σε λειτουργία εξόδου. Διαφορετικά, κάντε επανεκκίνηση ή αποδεσμεύστε ρητά τους πόρους πριν την επαναχρησιμοποίηση. Η δέσμευση I²C αποδεσμεύεται στην έξοδο. Το παράδειγμα του υπολογιστή χρειάζεται αποκλειστική χρήση της σειριακής θύρας. Μην το εκτελείτε μαζί με προγραμματισμό, γραφικό περιβάλλον ή άλλες σειριακές εφαρμογές.
 
-## Additional live example: Windows PC metrics
+## Πρόσθετο ζωντανό παράδειγμα: μετρήσεις υπολογιστή Windows
 
-The same two connected 16x2 LCDs were used to display real host measurements: CPU utilization and physical RAM load on the I2C LCD, disk capacity used and system uptime on the parallel LCD. The Windows host uses native GetSystemTimes, GlobalMemoryStatusEx and GetTickCount64, plus the standard Python disk_usage function. This requires no new image on either node. CPU temperature was unavailable from the host's hardware sensor providers and was not invented. Disk percentage is allocated volume capacity, not disk I/O activity.
+Οι ίδιες δύο συνδεδεμένες LCD 16×2 χρησιμοποιήθηκαν για την εμφάνιση πραγματικών μετρήσεων υπολογιστή: χρήση CPU και φυσικής RAM στην I²C LCD, χρησιμοποιούμενη χωρητικότητα δίσκου και χρόνος συνεχούς λειτουργίας στην παράλληλη LCD. Ο υπολογιστής Windows χρησιμοποιεί τις εγγενείς συναρτήσεις GetSystemTimes, GlobalMemoryStatusEx και GetTickCount64, καθώς και την τυπική συνάρτηση Python disk_usage. Δεν απαιτείται νέα εικόνα εφαρμογής σε κανέναν κόμβο. Η θερμοκρασία CPU δεν ήταν διαθέσιμη από τις υπηρεσίες αισθητήρων του υπολογιστή και δεν επινοήθηκε. Το ποσοστό δίσκου αφορά την κατανεμημένη χωρητικότητα του τόμου, όχι τη δραστηριότητα I/O δίσκου.
 
 ```text
 python examples/pc_stats_lcd.py --port COMx --i2c-node 2 --parallel-node 3 --address 0x27 --allow-write
 ```
 
-The example requires Windows and the same verified wiring, exclusive serial access, and PCF8574 mapping as the clock example. It samples every 3 seconds after the preceding update completes by default, sends only changed spans, and runs for 60 seconds unless changed with `--duration`. Select a different volume with `--disk` and use `--reuse-parallel` only if prior parallel LCD claims match the verified wiring. The generalized public script was tested offline and its Windows metric providers were smoke-tested locally; the actual bench demonstration used the equivalent original script.
-## Build evidence and validation scope
+Το παράδειγμα απαιτεί Windows, την ίδια επαληθευμένη συνδεσμολογία, αποκλειστική πρόσβαση στη σειριακή θύρα και την ίδια αντιστοίχιση PCF8574 του παραδείγματος ρολογιού. Λαμβάνει δείγματα κάθε 3 δευτερόλεπτα μετά την ολοκλήρωση της προηγούμενης ενημέρωσης από προεπιλογή, στέλνει μόνο τις αλλαγμένες περιοχές και εκτελείται για 60 δευτερόλεπτα εφόσον δεν τροποποιηθεί μέσω `--duration`. Επιλέξτε διαφορετικό τόμο με `--disk` και χρησιμοποιήστε `--reuse-parallel` μόνο εάν οι προηγούμενες δεσμεύσεις της παράλληλης LCD ταιριάζουν στην επαληθευμένη συνδεσμολογία. Το γενικευμένο δημόσιο script δοκιμάστηκε χωρίς συνδεδεμένο υλικό και έγιναν βασικές τοπικές δοκιμές των συναρτήσεων μετρήσεων Windows. Η πραγματική επίδειξη πάγκου χρησιμοποιούσε το ισοδύναμο αρχικό script.
 
-| MCU | Application Flash | Free within 28672 B | Static SRAM | Remaining SRAM |
+## Αποτελέσματα μεταγλώττισης και έκταση επικύρωσης
+
+| MCU | Flash εφαρμογής | Ελεύθερη από 28.672 B | Στατική SRAM | Υπόλοιπο SRAM |
 | --- | ---: | ---: | ---: | ---: |
 | ATmega328P | 24850 | 3822 | 1363 | 685 |
 | ATmega328PB | 25148 | 3524 | 1363 | 685 |
 
-The application HEX files and manifests are supplied in `firmware/agent_8k` and `firmware/pb_agent_8k`. They are application-only (address range below 0x7000) and do not contain the installation key. The 4 KiB bootloader is unchanged; first-time installation needs a locally generated key and a locally built bootloader, and existing installations use their own key and fresh OTA counters. Never distribute key files, bootloader images containing a key, combined HEX, EEPROM or flash backups.
+Τα αρχεία HEX εφαρμογής και τα manifests παρέχονται στα `firmware/agent_8k` και `firmware/pb_agent_8k`. Περιέχουν αποκλειστικά εφαρμογή (περιοχή διευθύνσεων κάτω από 0x7000) και όχι το κλειδί εγκατάστασης. Ο bootloader 4 KiB παραμένει αμετάβλητος. Η πρώτη εγκατάσταση χρειάζεται τοπικά δημιουργημένο κλειδί και τοπικά μεταγλωττισμένο bootloader. Οι υπάρχουσες εγκαταστάσεις χρησιμοποιούν το δικό τους κλειδί και νέους έγκυρους μετρητές OTA. Μη διανέμετε ποτέ αρχεία κλειδιών, εικόνες bootloader που περιέχουν κλειδί, combined HEX, EEPROM ή αντίγραφα Flash.
 
-All 25 host-side offline tests passed, including eight added tests for the reusable public examples. The generalized CLI examples were tested offline; the hardware measurements above were made with the original bench scripts. The three v0.8 nodes reported API 0x0800, the 8 kbit/s profiles and a bounded local GPIO sequence guard. On-target tests demonstrated the parallel LCD, physical LCD data/AC readback, custom glyph writes, I2C discovery, PCF8574 LCD address-counter readback and the dual-clock demo. SPI, 1-Wire, software UART, matrix keypad and broader sensor configurations are implemented but not bench validated on v0.8. The SRAM reserve is a static linker estimate, not stack high-water; further electrical and multi-master qualification remains required. This is an experimental preview, not production-qualified hardware or software.
-
+Πέρασαν και οι 25 δοκιμές λογισμικού στον υπολογιστή χωρίς συνδεδεμένο υλικό, μαζί με οκτώ επιπλέον δοκιμές για τα επαναχρησιμοποιήσιμα δημόσια παραδείγματα. Τα γενικευμένα παραδείγματα γραμμής εντολών δοκιμάστηκαν χωρίς συνδεδεμένο υλικό, ενώ οι παραπάνω μετρήσεις υλικού έγιναν με τα πρωτότυπα scripts του πάγκου. Οι τρεις κόμβοι v0.8 ανέφεραν API 0x0800, προφίλ 8 kbit/s και έλεγχο ορίων τοπικής ακολουθίας GPIO. Οι δοκιμές στους πραγματικούς στόχους επέδειξαν παράλληλη LCD, φυσική ανάγνωση δεδομένων/μετρητή διεύθυνσης LCD, εγγραφή προσαρμοσμένων χαρακτήρων, ανακάλυψη I²C, ανάγνωση του μετρητή διεύθυνσης LCD μέσω PCF8574 και επίδειξη των δύο ρολογιών. SPI, 1-Wire, software UART, πληκτρολόγιο μήτρας και ευρύτερες διαμορφώσεις αισθητήρων έχουν υλοποιηθεί αλλά δεν έχουν επικυρωθεί στον πάγκο με v0.8. Το υπόλοιπο SRAM υπολογίζεται στατικά από τον linker και δεν είναι μέτρηση μέγιστης χρήσης στοίβας. Χρειάζεται περαιτέρω ηλεκτρική επικύρωση και δοκιμή πολλών ταυτόχρονων εκπομπών. Πρόκειται για πειραματική προεπισκόπηση, όχι υλικό ή λογισμικό επικυρωμένο για παραγωγή.
 

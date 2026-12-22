@@ -1,12 +1,12 @@
-# NLP-BUS v0.8 Agent IO | Examples
+# NLP-BUS v0.8 Agent IO | Παραδείγματα
 
-All examples run on the **host PC** with the generic Agent IO application installed once. They do not generate or flash a device-specific firmware. Run from repository root with verified power, wiring and actual COM/node IDs. Only one serial client at a time.
+Όλα τα παραδείγματα εκτελούνται στον **υπολογιστή**, αφού έχει εγκατασταθεί μία φορά η γενική εφαρμογή Agent IO. Δεν δημιουργούν ούτε προγραμματίζουν firmware ειδικό για κάθε συσκευή. Εκτελέστε τα από τη ρίζα του αποθετηρίου με επαληθευμένη τροφοδοσία, συνδεσμολογία και πραγματικές τιμές COM και ID κόμβων. Μόνο μία εφαρμογή σειριακής επικοινωνίας κάθε φορά.
 
-| Example | What it does |
+| Παράδειγμα | Λειτουργία |
 | --- | --- |
-| [i2c_discovery.py](i2c_discovery.py) | Scans known A4/A5 I²C interfaces on selected nodes for address ACKs; releases resources afterward. Address ACK is not device-model identification. |
-| [dual_lcd_clock.py](dual_lcd_clock.py) | Checks a PCF8574-compatible LCD address-counter mapping, then displays time/date on the parallel and I²C LCD via the same bus. |
-| [pc_stats_lcd.py](pc_stats_lcd.py) | Windows CPU/physical RAM load on I²C; disk capacity used and uptime on parallel LCD. No unsupported temperature value. |
+| [i2c_discovery.py](i2c_discovery.py) | Σαρώνει τις γνωστές διεπαφές I²C A4/A5 των επιλεγμένων κόμβων για αποκρίσεις διευθύνσεων ACK. Αποδεσμεύει τους πόρους μετά τη σάρωση. Το ACK δεν αναγνωρίζει μοντέλο συσκευής. |
+| [dual_lcd_clock.py](dual_lcd_clock.py) | Επαληθεύει την αντιστοίχιση του μετρητή διεύθυνσης LCD συμβατής με PCF8574 και κατόπιν εμφανίζει ώρα/ημερομηνία στην παράλληλη LCD και στην I²C LCD μέσω του ίδιου διαύλου. |
+| [pc_stats_lcd.py](pc_stats_lcd.py) | Χρήση CPU/φυσικής RAM στα Windows στην I²C LCD, χρησιμοποιούμενη χωρητικότητα δίσκου και χρόνος συνεχούς λειτουργίας στην παράλληλη LCD. Δεν εμφανίζει μη υποστηριζόμενη τιμή θερμοκρασίας. |
 
 ```powershell
 py examples/i2c_discovery.py --port COMx --nodes 1 2 3 --allow-write
@@ -14,4 +14,5 @@ py examples/dual_lcd_clock.py --port COMx --i2c-node 2 --parallel-node 3 --addre
 py examples/pc_stats_lcd.py --port COMx --i2c-node 2 --parallel-node 3 --address 0x27 --allow-write
 ```
 
-These example IDs are illustrative. Obtain your actual node and address using discovery, inspect the pin/resource map, and follow the [Agent IO reference](../docs/AGENT_IO_v08.md). The `--allow-write` switch explicitly enables physical operations. See each script's `--help` for time limit, interval and wiring options. Keep connected hardware voltage-compatible. The old v0.6 firmware sketches are in the [historical release](https://github.com/DolceVii/From-Prompt-to-Silicon/releases/tag/v0.6.0).
+Τα ID αυτά είναι ενδεικτικά. Ανακαλύψτε τον πραγματικό κόμβο και τη διεύθυνση, ελέγξτε τον χάρτη ακροδεκτών και πόρων και ακολουθήστε την [αναφορά Agent IO](../docs/AGENT_IO_v08.md). Η επιλογή `--allow-write` ενεργοποιεί ρητά τις ενέργειες ελέγχου του υλικού. Δείτε το `--help` του κάθε προγράμματος για χρονικό όριο, διάστημα ενημέρωσης και επιλογές συνδεσμολογίας. Διατηρήστε συμβατές ηλεκτρικές στάθμες στο συνδεδεμένο υλικό. Τα παλαιότερα παραδείγματα firmware v0.6 βρίσκονται στην [ιστορική έκδοση](https://github.com/DolceVii/From-Prompt-to-Silicon/releases/tag/v0.6.0).
+
