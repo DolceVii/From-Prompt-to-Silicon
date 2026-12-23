@@ -66,15 +66,15 @@ static uint32_t ioSpiRate(uint8_t n){switch(n){case 0:return 125000;case 1:retur
 static bool ioConfigure(uint8_t bus,uint8_t a,uint8_t b){
  if(bus==1){ // I2C hardware, external pull-ups mandatory
   if(b>1||ioI2c||!ioCan(I2C_PINS))return false;
-  Wire.begin();Wire.setClock(b?400000UL:100000UL);Wire.setWireTimeout(2500,true);digitalWrite(A4,LOW);digitalWrite(A5,LOW);ioMark(I2C_PINS,I2C_MODE);ioI2c=true;return true;
+  Wire.begin();if(b)Wire.setClock(400000UL);else Wire.setClock(100000UL);Wire.setWireTimeout(2500,true);digitalWrite(A4,LOW);digitalWrite(A5,LOW);ioMark(I2C_PINS,I2C_MODE);ioI2c=true;return true;
  }
  if(bus==2){ // SPI master, explicit CS, SS (D10) also reserved
-  if(!ioPin(a)||a==11||a==12||!ioSpiRate(b>>2)||ioSpi||!ioCan(SPI_PINS|(1UL<<a)))return false;
+  if(!ioPin(a)||a==11||a==12||(b>>2)>4||ioSpi||!ioCan(SPI_PINS|(1UL<<a)))return false;
   identifying=false;digitalWrite(a,HIGH);pinMode(a,OUTPUT);SPI.begin();ioMark(SPI_PINS|(1UL<<a),SPI_MODE);ioCs=a;ioSpiOpts=b;ioSpi=true;return true;
  }
  if(bus==3){if(!ioPin(a)||ioMode[a]||ioOw!=255)return false;digitalWrite(a,LOW);pinMode(a,INPUT);ioMode[a]=OW_MODE;ioOw=a;return true;}
 #if !NLP_PEER || NLP_COMPACT_USB
- if(bus==4){uint8_t tx=b&31,rate=b>>5;if(!ioBaud(rate)||a==tx||!ioPin(a)||!ioPin(tx)||ioMode[a]||ioMode[tx]||ioUart)return false;
+ if(bus==4){uint8_t tx=b&31,rate=b>>5;if(rate>4||a==tx||!ioPin(a)||!ioPin(tx)||ioMode[a]||ioMode[tx]||ioUart)return false;
   ioSerial=new(ioUartStorage) SoftwareSerial(a,tx);ioSerial->begin(ioBaud(rate));ioSerial->stopListening();ioMode[a]=ioMode[tx]=UART_MODE;ioRx=a;ioTx=tx;ioUart=true;return true;
  }
 #endif
@@ -97,11 +97,22 @@ static __attribute__((noinline)) int8_t ioI2cTransfer(uint8_t a,uint8_t*buffer,u
  return len;
 }
 #include "NLP_Periodic.h"
+static SPISettings ioFixedSpi(uint8_t opts){
+ uint8_t mode=(opts&3)*4;
+ switch(opts>>2){
+ case 0:return SPISettings(125000UL,MSBFIRST,mode);
+ case 1:return SPISettings(250000UL,MSBFIRST,mode);
+ case 2:return SPISettings(500000UL,MSBFIRST,mode);
+ case 3:return SPISettings(1000000UL,MSBFIRST,mode);
+ case 4:return SPISettings(2000000UL,MSBFIRST,mode);
+ default:return SPISettings(0,MSBFIRST,mode);
+ }
+}
 static bool ioXfer(uint8_t bus,uint8_t a,uint8_t b,int32_t&v){
  if(bus==1&&ioI2c&&periodicMode<2){ // a=7-bit address, b=read count; zero-byte write is a scan probe
   if(a<8||a>119||b>32)return false;v=ioI2cTransfer(a,ioBuffer,ioLen,b);return true;
  }
- if(bus==2&&ioSpi){uint8_t mode=(ioSpiOpts&3)*4;SPI.beginTransaction(SPISettings(ioSpiRate(ioSpiOpts>>2),MSBFIRST,mode));digitalWrite(ioCs,LOW);for(uint8_t i=0;i<ioLen;i++)ioBuffer[i]=SPI.transfer(ioBuffer[i]);digitalWrite(ioCs,HIGH);SPI.endTransaction();v=ioLen;return true;}
+ if(bus==2&&ioSpi){SPI.beginTransaction(ioFixedSpi(ioSpiOpts));digitalWrite(ioCs,LOW);for(uint8_t i=0;i<ioLen;i++)ioBuffer[i]=SPI.transfer(ioBuffer[i]);digitalWrite(ioCs,HIGH);SPI.endTransaction();v=ioLen;return true;}
  if(bus==3&&ioOw!=255){if(b>16||ioLen>16)return false;if(a&&!ioOwReset(ioOw)){ioLen=0;v=-1;return true;}for(uint8_t i=0;i<ioLen;i++)ioOwWrite(ioOw,ioBuffer[i]);for(uint8_t i=0;i<b;i++)ioBuffer[i]=ioOwRead(ioOw);ioLen=b;v=b;return true;}
 #if !NLP_PEER || NLP_COMPACT_USB
  if(bus==4&&ioUart){ // write operation; receive window is bounded, software UART only
@@ -175,7 +186,7 @@ static bool ioExecute(uint32_t word,uint16_t owner,int32_t&v){
   if(a==5){v=IO_PINS;return true;}
   if(a==9&&!b&&!c){v=periodicMode|(uint32_t(periodicReason)<<2)|(uint32_t(periodicPin&31)<<5)|(uint32_t(periodicOwner)<<10);return true;}
   #if NLP_PEER
-  if(a==6){v=NLP_HELPER?0x5FFFFFUL:NLP_COMPACT_USB?0xEFFFFFUL:0x7FF7FUL;return true;}
+  if(a==6){v=NLP_HELPER?0x5FFFFFUL:NLP_COMPACT_USB?0x2EFFFFFUL:0x7FF7FUL;return true;}
   if(a==7||a==8)return !c&&peerMap(b,v,a==8);
 #else
   if(a==6){v=0x1FFFFUL;return true;}
@@ -186,7 +197,7 @@ static bool ioExecute(uint32_t word,uint16_t owner,int32_t&v){
  if(op==IO_MODE){if(!ioPin(a)||c<IN||c>OD||ioMode[a]>OD)return false;
   if(c==IN||c==PULLUP)pinMode(a,c==IN?INPUT:INPUT_PULLUP);else if(c==OUT){digitalWrite(a,b&1);pinMode(a,OUTPUT);}else{digitalWrite(a,LOW);pinMode(a,b&1?INPUT:OUTPUT);}ioMode[a]=c;v=c;return true;}
  if(op==IO_WRITE||op==IO_READ||op==IO_PORT){uint8_t value=0;bool ok=ioGPIO(op,a,b,c,value);v=value;return ok;}
- if(op==IO_PWM){if(!ioPin(a)||(a!=3&&a!=5&&a!=6&&a!=9&&a!=10&&a!=11)||(ioMode[a]&&ioMode[a]!=PWM_MODE))return false;pinMode(a,OUTPUT);analogWrite(a,c);ioMode[a]=PWM_MODE;v=c;return true;}
+ if(op==IO_PWM){if(!ioPin(a)||(!((a>=3&&a<=6&&a!=4)||(a>=9&&a<=11)))||(ioMode[a]&&ioMode[a]!=PWM_MODE))return false;pinMode(a,OUTPUT);analogWrite(a,c);ioMode[a]=PWM_MODE;v=c;return true;}
  if(op==IO_ADC){if(a<14||!ioPin(a)||(ioMode[a]&&ioMode[a]!=ADC_MODE))return false;pinMode(a,INPUT);ioMode[a]=ADC_MODE;v=analogRead(a);return true;}
  if(op==IO_RELEASE){if(a==0){if(!ioPin(c)||!ioMode[c]||ioMode[c]>ADC_MODE)return false;ioResetPin(c);return true;}return !ioOwner&&ioRelease(a);}
  if(op==IO_CONFIG)return !ioOwner&&ioConfigure(a,b,c);
@@ -216,5 +227,9 @@ static const Capability ioCapability={{'I','O',0},{'R','A','W',0},8,0};
 #if NLP_AGENT
 #include "NLP_IOBatch.h"
 #endif
+
+
+
+
 
 

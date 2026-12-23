@@ -97,7 +97,7 @@ class CompactLink:
                 if uid is None or info is None:continue
                 features=int.from_bytes(info[:4],"big");api=int.from_bytes(info[4:6],"big")
                 mcu={1:"atmega328p",2:"atmega328pb"}.get(info[6]);phy=info[7]
-                if api!=0x900 or features&FEATURE_COMPACT_USB==0 or features&0x3ff!=0x3ff or mcu is None or phy not in (1,2,4,8,16):
+                if api!=0x900 or features&FEATURE_COMPACT_USB==0 or features&0x3ff!=0x3ff or mcu is None or phy not in (1,2,4,8,12,16):
                     raise CompactUnavailable("Binary profile negotiation failed")
                 if expected_gateway is not None and expected_gateway!=source:raise CompactUnavailable("USB identity differs from expected gateway")
                 if expected_uid is not None and uid.hex().upper()!=expected_uid.upper():raise CompactUnavailable("USB UID differs from expected gateway UID")
@@ -218,7 +218,7 @@ class CompactLink:
         if k in (38,39) and dst==self.bridge:self._line("FW RX "+raw.hex().upper());return
         if k==21 and src==dst and p not in (bytes(8),b"\xff"*8):self._line(f"NODE {src} UID {p.hex().upper()}");return
         if k in range(56,62) and dst in (0,self.bridge):self._descriptor(src,dst,k,seq,p);return
-        if k==68 and dst==self.bridge and p[4]<=5 and p[5]<=3 and p[6] in (1,2) and p[7] in (1,2,4,8,16):
+        if k==68 and dst==self.bridge and p[4]<=5 and p[5]<=3 and p[6] in (1,2) and p[7] in (1,2,4,8,12,16):
             self._line(f"DESCRIBE DONE NODE {src} COUNT {p[4]} PROFILE {p[5]}")
             self._line(f"MCU NODE {src} {'atmega328p' if p[6]==1 else 'atmega328pb'} PHY {p[7]*1000}");return
         if k==23 and dst==self.bridge:self._line(f"IDENTIFY NODE {src}");return

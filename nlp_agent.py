@@ -6,7 +6,7 @@ from nlp_client import parse_capability, collect
 from nlp_build import PROFILES, ROOT, digest, enabled, build, mcu_for, phy_div, FLASH_LIMIT, RAM_LIMIT
 from nlp_upload import to_image, upload
 UID_RE=re.compile(r'^(?:NLP-BUS v\S+ )?NODE (\d+) UID ([0-9A-Fa-f]{16})$')
-MCU_RE=re.compile(r'^MCU NODE (\d+) (atmega328p[b]?) PHY (1000|2000|4000|8000|16000)$')
+MCU_RE=re.compile(r'^MCU NODE (\d+) (atmega328p[b]?) PHY (1000|2000|4000|8000|12000|16000)$')
 # Previously verified physical units; fallback only for this installation during v0.5 migration.
 LEGACY_MCU={}  # No bench-specific UID overrides in this package.
 MARKER_RE=re.compile(r'^(?:READY NODE|DESCRIBE DONE NODE) (\d+) COUNT (\d+) PROFILE ([0-3])$')

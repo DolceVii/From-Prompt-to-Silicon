@@ -53,7 +53,7 @@ static void periodicTick(uint32_t now,bool idle){
   seconds=(periodicAnchor+(now-periodicStart)/1000UL)%86400UL;
   if(seconds==periodicShown)return;
   periodicShown=seconds;
-  periodicBcd[0]=toBcd(seconds/3600UL);periodicBcd[1]=toBcd((seconds/60UL)%60);periodicBcd[2]=toBcd(seconds%60);
+  uint8_t base=seconds>=43200UL?12:0;uint16_t halfDay=(uint16_t)(base?seconds-43200UL:seconds);uint16_t rem=halfDay%3600U;periodicBcd[0]=toBcd(base+halfDay/3600U);periodicBcd[1]=toBcd(rem/60U);periodicBcd[2]=toBcd(rem%60U);
   if(!periodicLCD(0x80,false)){periodicStop(3);return;}periodicStep=9;return;
  }
  if(periodicStep==18){if(!periodicLCD(0x80,false)){periodicStop(3);return;}periodicStep=9;return;}
@@ -62,3 +62,4 @@ static void periodicTick(uint32_t now,bool idle){
  if(!periodicLCD(chr,true)){periodicStop(3);return;}
  if(++periodicStep==17)periodicStep=8;
 }
+

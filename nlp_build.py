@@ -10,12 +10,13 @@ for speed in (4,8,16):
     for kind in ('basic','pb_basic'):
         PROFILES[f'{kind}_{speed}k']=PROFILES[kind]
 PROFILES.update({"universal_8k":(0,0),"pb_universal_8k":(0,0),"agent_8k":(0,0),"pb_agent_8k":(0,0),"peer_agent_8k":(0,0),"pb_peer_agent_8k":(0,0),"compact_peer_agent_8k":(0,0),"pb_compact_peer_agent_8k":(0,0),"helper_compact_peer_agent_8k":(0,0),"pb_helper_compact_peer_agent_8k":(0,0),"size_compact_peer_agent_8k":(0,0),"pb_size_compact_peer_agent_8k":(0,0),"size_helper_compact_peer_agent_8k":(0,0),"pb_size_helper_compact_peer_agent_8k":(0,0)})
+PROFILES.update({p.replace('_8k','_12k'):PROFILES[p] for p in ('size_compact_peer_agent_8k','pb_size_compact_peer_agent_8k')})
 BASE_PROFILES=dict(PROFILES)
 CUSTOM={}
 def is_edge(profile):return CUSTOM.get(profile,profile).removesuffix('_2k').endswith('edge')
 def phy_div(profile):
     import re
-    m=re.search(r'_(2|4|8|16)k$',CUSTOM.get(profile,profile))
+    m=re.search(r'_(2|4|8|12|16)k$',CUSTOM.get(profile,profile))
     return int(m[1]) if m else 1
 def register_custom(profile,base):
     import re
@@ -104,7 +105,7 @@ def build(profile,avr,core,out=None,sketch=None,libraries=(),reserved_pins=(),bl
         if compact:manifest['usb_transport']='binary_v22'
         manifest['controller_only_wire']=os.environ.get('NLP_MASTER_ONLY')=='1'
         if 'size_' in profile:manifest['size_optimization']='v27_exact_compact'
-        if compact and 'helper_' not in profile:manifest['experimental_periodic_service']='v31_one_slot_ttl_local_clock';manifest['feature_mask']=0xefffff;manifest['metadata_peer']=True;manifest['rtc_proof']=True;manifest['bench_only']=True
+        if compact and 'helper_' not in profile:manifest['experimental_periodic_service']='v31_one_slot_ttl_local_clock';manifest['feature_mask']=0x2efffff;manifest['metadata_peer']=True;manifest['rtc_proof']=True;manifest['bench_only']=True
         if peer:manifest['peer_provision']={'local_id':'runtime_joined_1_to_3' if compact else peer_local_id,'allowed_mask':'other_cohort_IDs' if compact else peer_mask,'sample_pin':peer_pin,'policy_authorized_sources':'local_or_provisioned_peer','interval_ms':peer_interval_ms,'default_armed':False,'read_only':True}
         for p in [elf,hx,mapfile]:shutil.copy2(p,out/p.name)
         (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
@@ -113,3 +114,4 @@ load_custom()
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('profile',choices=PROFILES);p.add_argument('--avr',required=True);p.add_argument('--core',required=True);p.add_argument('--out');p.add_argument('--blink-ms',type=int,choices=(0,500,1000,2000),default=0);p.add_argument('--peer-local-id',type=int,default=0);p.add_argument('--peer-mask',type=lambda x:int(x,0),default=0);p.add_argument('--peer-pin',type=int,default=0);p.add_argument('--peer-interval-ms',type=int,default=500);a=p.parse_args()
     print(json.dumps(build(a.profile,a.avr,a.core,out=a.out,blink_ms=a.blink_ms,peer_local_id=a.peer_local_id,peer_mask=a.peer_mask,peer_pin=a.peer_pin,peer_interval_ms=a.peer_interval_ms),indent=2))
+

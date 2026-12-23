@@ -57,3 +57,12 @@ weights/
 *.hex
 !firmware/size_compact_peer_agent_8k/application.hex
 !firmware/pb_size_compact_peer_agent_8k/application.hex
+
+!firmware/size_compact_peer_agent_12k/
+!firmware/pb_size_compact_peer_agent_12k/
+firmware/size_compact_peer_agent_12k/*
+firmware/pb_size_compact_peer_agent_12k/*
+!firmware/size_compact_peer_agent_12k/application.hex
+!firmware/size_compact_peer_agent_12k/manifest.json
+!firmware/pb_size_compact_peer_agent_12k/application.hex
+!firmware/pb_size_compact_peer_agent_12k/manifest.json

@@ -260,7 +260,7 @@ static void startJoin(uint16_t candidate) {
 #if NLP_PEER
   peerReset();
 #endif
-  joined=false; claimReply=false; queueCount=0; pending=false;
+  joined=false; claimReply=false; queueCount=0; pending=false; challengeSource=0; rebootAfterAck=false;
   candidateId=permanentId(candidate)?candidate:1;
   joinPhase=0; joinDue=millis()+joinJitter();
 }
@@ -445,23 +445,19 @@ static __attribute__((noinline)) void firmwareEnter(const Frame &f) {
     queueFrame(makeFrame(FW_ERROR,from,seq,kind,11,NONE,NO_UNIT,0)); return;
   }
   uint32_t now=millis();
+  bool live=challengeSource&&!due(now,challengeDeadline);
+  if(kind==FW_ENTER ? (live&&(challengeSource!=from||challengeSeq!=seq)) :
+     (!live||challengeSource!=from||(kind==FW_ENTER_HI&&!(challengeFlags&1)))) {
+    queueFrame(makeFrame(FW_ERROR,from,seq,kind,10,NONE,NO_UNIT,0));return;
+  }
   if(kind==FW_ENTER) {
-    if(challengeSource && !due(now,challengeDeadline) && (challengeSource!=from || challengeSeq!=seq)) {
-      queueFrame(makeFrame(FW_ERROR,from,seq,kind,10,NONE,NO_UNIT,0)); return;
-    }
-    if(!challengeSource || due(now,challengeDeadline)) {
+    if(!live) {
       EEPROM.get(CHALLENGE_ADDR,challengeNonce);
       if(challengeNonce==0xFFFFFFFFUL) challengeNonce=0;
       ++challengeNonce; EEPROM.put(CHALLENGE_ADDR,challengeNonce);
       challengeSource=from; challengeSeq=seq; challengeFlags=0; challengeDeadline=now+20000;
     }
     queueFrame(makeFrame(FW_ACK,from,seq,kind,1,NONE,NO_UNIT,challengeNonce)); return;
-  }
-  if(challengeSource!=from || due(now,challengeDeadline) || !challengeSource) {
-    queueFrame(makeFrame(FW_ERROR,from,seq,kind,10,NONE,NO_UNIT,0));return;
-  }
-  if(kind==FW_ENTER_HI && !(challengeFlags&1)) {
-    queueFrame(makeFrame(FW_ERROR,from,seq,kind,10,NONE,NO_UNIT,0));return;
   }
   uint8_t half=(kind==FW_ENTER_HI); memcpy(challengeTag+half*4,f.b+11,4); challengeFlags|=1<<half;
   if(challengeFlags==3) {
@@ -495,7 +491,14 @@ static void dispatch(const Frame &f) {
     handleIdentity(f); return; }
   if(!joined) return;
   uint16_t from=read16(f.b),origin=read16(f.b+4);
-  if(config.id && from==config.id) { Serial.println(F("WARNING: DUPLICATE NODE ID")); return; }
+  if(config.id && from==config.id) {
+#if NLP_COMPACT_USB
+    Serial.println(F("WARNING: DUPLICATE NODE ID"));
+#else
+    Serial.println(F("WARNING: DUPLICATE NODE ID"));
+#endif
+    return;
+  }
 #if NLP_PEER
   if(f.b[3]==PEER_REQUEST||f.b[3]==PEER_RESULT){peerDispatch(f);return;}
 #if NLP_HELPER
@@ -890,3 +893,4 @@ void loop() {
   if(!pending&&!queueCount&&busHigh()&&config.count){static uint8_t d=0;if(d>=config.count)d=0;serviceDriver(config.cap[d],runtime[d],millis());d++;}
   #endif
 }
+

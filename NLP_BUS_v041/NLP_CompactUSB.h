@@ -19,7 +19,7 @@ static void usbAck(const Frame&f,uint8_t result){
 static void usbHello(uint8_t seq){
  usbSession=true;
  Frame f=frameHeader(USB_IDENTITY,0,seq);write64(f.b+7,nodeUid);seal(f);usbWrite(f);
- f=frameHeader(USB_INFO,0,seq);write32(f.b+7,NLP_HELPER?0x5FFFFFUL:0xEFFFFFUL);write16(f.b+11,0x0900);
+ f=frameHeader(USB_INFO,0,seq);write32(f.b+7,NLP_HELPER?0x5FFFFFUL:0x2EFFFFFUL);write16(f.b+11,0x0900);
  f.b[13]=NLP_MCU;f.b[14]=NLP_PHY_DIV;seal(f);usbWrite(f);
 }
 static void usbControl(const Frame&f){
@@ -58,7 +58,13 @@ static void usbAccept(const Frame&f){
   else usbAck(f,queueFrame(f)?USB_QUEUED:USB_BUSY);
   return;
  }
- if(usbFW(kind)){if(dst==config.id)usbAck(f,USB_INVALID);else usbAck(f,queueFrame(f)?USB_QUEUED:USB_BUSY);return;}
+ if(usbFW(kind)){
+  if(dst!=config.id){usbAck(f,queueFrame(f)?USB_QUEUED:USB_BUSY);return;}
+  if(kind!=FW_ENTER&&kind!=FW_ENTER_LO&&kind!=FW_ENTER_HI){usbAck(f,USB_INVALID);return;}
+  if(read32(f.b+7)||(kind==FW_ENTER&&read32(f.b+11))){usbAck(f,USB_INVALID);return;}
+  if(pending||queueCount){usbAck(f,USB_BUSY);return;}
+  firmwareEnter(f);if(queueCount==1){usbWrite(queue[0]);popFrame();}return;
+ }
  if(kind==S_GET||kind==S_SET){
   if(pending){usbAck(f,USB_BUSY);return;}
   if(dst==config.id){if(!executeLocal(f,true))usbAck(f,USB_INVALID);return;}
@@ -83,3 +89,5 @@ static void serialService(){
  usbFrame.b[usbCount-2]=b;
  if(++usbCount==19){usbCount=0;usbAccept(usbFrame);}
 }
+
+
