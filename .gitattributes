@@ -7,3 +7,8 @@ bootloader/dual_root.c -text
 bootloader/nlp_mac.h -text
 WireController/** -text
 NLP_BUS_v041/** -text
+
+bootloader/pack8_verify_fix.c -text
+bootloader/pack8_verify_fix_fixed12.c -text
+bootloader/nlp_mac_halfloop.h -text
+bootloader/polling_start.S -text
