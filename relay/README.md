@@ -29,7 +29,7 @@
 Εγκαταστήστε τις εξαρτήσεις Python και το AVR-GCC. Τα παρακάτω σύμβολα `TARGET`, `WRITER`, `STORE`, `...UID`, `...MCU`, `COUNTER` αντικαθίστανται με τις **επαληθευμένες** τιμές του συγκεκριμένου δικού σας δικτύου. Επιλέξτε το κατάλληλο `application.hex` για τον στόχο.
 
 ```powershell
-python relay/build_stage.py --target-id TARGET --target-uid TARGETUID --target-mcu TARGETMCU --writer-id WRITER --writer-uid WRITERUID --writer-mcu WRITERMCU --storage-id STORE --storage-uid STOREUID --storage-mcu STOREMCU --primary firmware/pb_agent_8k/application.hex --counter COUNTER --key-file C:\NLP\private\nlp.key --output C:\NLP\private\stage
+python relay/build_stage.py --target-id TARGET --target-uid TARGETUID --target-mcu TARGETMCU --writer-id WRITER --writer-uid WRITERUID --writer-mcu WRITERMCU --storage-id STORE --storage-uid STOREUID --storage-mcu STOREMCU --primary firmware/pb_agent_8k/application.hex --counter COUNTER --expected-floor FLOOR --key-file C:\NLP\private\nlp.key --output C:\NLP\private\stage
 ```
 
 Εναλλακτικά, χρησιμοποιήστε `--avr-bin` για τη διαδρομή του AVR-GCC. Ορίστε `--plan-only` χωρίς `--key-file` για προϋπολογισμό σελίδων και μεταγλώττιση του εφεδρικού προγράμματος χωρίς υπογραφή. Το εργαλείο ελέγχει τα πραγματικά αποτελέσματα του linker για flash και στατική SRAM. Το πακέτο δημιουργείται σε νέο, **ιδιωτικό φάκελο εκτός του αποθετηρίου Git**. Μη δημοσιεύσετε τα αρχεία του. Περιέχουν υπογεγραμμένες σελίδες και τις δικές σας ταυτότητες, όχι το κλειδί.
@@ -37,7 +37,7 @@ python relay/build_stage.py --target-id TARGET --target-uid TARGETUID --target-m
 ## Έλεγχος χωρίς σειριακή σύνδεση
 
 ```powershell
-python relay/host_relay.py --port COMx --stage C:\NLP\private\stage
+python relay/host_relay.py --stage C:\NLP\private\stage --expected-floor FLOOR
 ```
 
 Η προεπιλογή ελέγχει μόνο το σχέδιο. Δεν ανοίγει τη σειριακή θύρα.
@@ -47,7 +47,7 @@ python relay/host_relay.py --port COMx --stage C:\NLP\private\stage
 Δηλώστε τους νέους, κατάλληλους μετρητές των δύο βοηθών. Η ρητή επιλογή `--accept-isp-recovery-risk` δηλώνει ότι έχετε διαθέσιμη ανάκτηση εάν αποτύχει η εγγραφή της πύλης.
 
 ```powershell
-python relay/host_relay.py --port COMx --stage C:\NLP\private\stage --key-file C:\NLP\private\nlp.key --writer-counter WC --storage-counter SC --execute --accept-isp-recovery-risk --restore-to-release
+python relay/host_relay.py --port COMx --stage C:\NLP\private\stage --expected-floor FLOOR --key-file C:\NLP\private\nlp.key --writer-counter WC --storage-counter SC --execute --accept-isp-recovery-risk --restore-to-release
 ```
 
 Το `--restore-to-release` επαναφέρει τους βοηθούς στις εικόνες v0.15 του αποθετηρίου μετά την επιβεβαιωμένη επιτυχία. Χωρίς αυτήν την επιλογή παραμένουν με τα διαγνωστικά προγράμματα stage. Πριν από την αυθεντικοποίηση μπορείτε να αποτρέψετε την έναρξη τοποθετώντας αρχείο `stop.request` στον ιδιωτικό φάκελο. Μετά την αυθεντικοποίηση **μην αποσυνδέετε τροφοδοσία ή USB και μην επαναφέρετε τους βοηθούς**, μέχρι η πύλη να επαληθευτεί.
@@ -64,3 +64,15 @@ python relay/host_relay.py --port COMx --stage C:\NLP\private\stage --key-file C
 ## Όρια
 
 Η εφεδρική εφαρμογή είναι μικρός σειριακός gateway για ανάκτηση. Οι δοκιμές διακοπής του διπλού ημερολογίου (60 περιπτώσεις) έγιναν στον πραγματικό κώδικα C μέσω προσομοίωσης, όχι με διακοπή τροφοδοσίας του συγκεκριμένου πάγκου. Η εφεδρική διαδρομή δοκιμάστηκε σε μοντέλο αλλά δεν χρειάστηκε στη ζωντανή επιτυχημένη αναβάθμιση. Εάν χαθεί ή αλλοιωθεί η κατάσταση του bootloader, των μετρητών ή όλων των βοηθών, ενδέχεται να απαιτηθεί ISP. Η αντικατάσταση του ίδιου του φυσικού bootloader δεν υποστηρίζεται από αυτήν τη διαδικασία.
+
+## Ακριβής αναμενόμενος υφιστάμενος μετρητής στόχου
+
+Το `--expected-floor FLOOR` δηλώνει τον **ακριβή ήδη επιβεβαιωμένο μετρητή firmware του στόχου**, όχι τον νέο μετρητή του writer/storage και όχι απλώς ένα ανώτατο ή κατώτατο όριο. Ο `--counter COUNTER` είναι ο νέος κύριος μετρητής και ο `COUNTER+1` δεσμεύεται αποκλειστικά για την εφεδρική εικόνα. Το επιτρεπόμενο εύρος είναι `0 <= FLOOR < COUNTER < 65534`. Αν παραλειφθεί το `--expected-floor`, χρησιμοποιείται `COUNTER-1` όπως στο αρχικό εργαλείο.
+
+Επιτρέπεται κενό μεταξύ των μετρητών, για παράδειγμα όταν μια ενδιάμεση τιμή έχει ήδη δεσμευθεί για άλλο υπογεγραμμένο σχέδιο και δεν πρέπει να επαναχρησιμοποιηθεί. Δεν τροποποιείται ο πραγματικός μετρητής του στόχου ούτε παρακάμπτεται η προστασία antirollback. Ο βοηθός απαιτεί επιβεβαιωμένη απάντηση για **ακριβώς** `FLOOR` μετά τον έλεγχο ολόκληρων των αποθηκευμένων κύριων και εφεδρικών δεδομένων και πριν από την εξουσιοδότηση του stage. Αναντιστοιχία διακόπτει το preflight και δεν επιτρέπεται η οπλισμένη μεταφορά.
+
+Ο νέος σχεδιασμός ενσωματώνει `EXPECTED_FLOOR` στο ιδιωτικό header, `expected_floor` στα metadata και τον μετρητή στο SHA-256 plan digest. Αλλαγή του `FLOOR` δημιουργεί διαφορετικό plan digest, άρα νέα αρχεία stage και διαφορετική εξουσιοδότηση, όχι επαναχρησιμοποίηση προηγούμενης εξουσιοδότησης/εγγραφής journal. Το πρωτόκολλο RLY2 και ο έλεγχος MAC δεν αλλάζουν. Η δημιουργία του νέου stage είναι υποχρεωτική όταν αλλάζει το σχέδιο.
+
+Το `host_relay.py --stage ... --expected-floor FLOOR` πραγματοποιεί μόνο τον έλεγχο των metadata και της συμφωνίας με το generated header, χωρίς θύρα COM, ανάγνωση κλειδιού ή σύνδεση συσκευής. Το `--port` απαιτείται μόνο όταν επιλεγεί ρητά `--execute`. Παλαιά metadata χωρίς `expected_floor` παραμένουν συμβατά με την αρχική προεπιλογή εφόσον το πακέτο είναι πράγματι παλαιού τύπου. Ο έλεγχος χωρίς εκτέλεση δεν διαβάζει τον φυσικό μετρητή: αυτός πρέπει να έχει προηγουμένως επιβεβαιωθεί και επαληθεύεται από το preflight του βοηθού πριν από την οπλισμένη μεταφορά.
+
+Μην ανεβάζετε στο αποθετήριο το ιδιωτικό παραγόμενο stage, header, metadata, HEX ή τοπικό κλειδί. Το αποθετήριο περιέχει μόνο τον γενικό πηγαίο κώδικα.

@@ -173,8 +173,8 @@ static uint32_t read32(const uint8_t *p) {
 static uint16_t crc16(const uint8_t *p,uint8_t n) {
   uint16_t crc=0xFFFF;
   while(n--) {
-    crc ^= (uint16_t)*p++<<8;
-    for(uint8_t i=0;i<8;i++) crc= (crc&0x8000) ? (uint16_t)((crc<<1)^0x1021) : (uint16_t)(crc<<1);
+    uint8_t x=(uint8_t)(crc>>8)^*p++;x^=x>>4;
+    crc=(uint16_t)((crc<<8)^((uint16_t)x<<12)^((uint16_t)x<<5)^x);
   }
   return crc;
 }
@@ -457,18 +457,18 @@ static void dispatch(const Frame &f) {
     default: break;
   }
 }
-static bool unsignedDecimal(const char*s,uint32_t limit,uint32_t&out){
+static bool unsignedDecimal(const char*s,uint32_t threshold,uint8_t last,uint32_t&out){
   if(!s||!*s)return false;
-  uint32_t v=0,threshold=limit/10;uint8_t last=limit%10;
+  uint32_t v=0;
   do {uint8_t d=(uint8_t)(*s++-'0');if(d>9||v>threshold||(v==threshold&&d>last))return false;
     v=v*10+d;
   }while(*s);
   out=v;return true;
 }
-static bool number(const char*s,uint16_t&out){uint32_t v;if(!unsignedDecimal(s,65534UL,v))return false;out=(uint16_t)v;return true;}
+static bool number(const char*s,uint16_t&out){uint32_t v;if(!unsignedDecimal(s,6553UL,4,v))return false;out=(uint16_t)v;return true;}
 static bool signedDecimal(const char*s,int32_t&out){
   bool neg=*s=='-';if(neg||*s=='+')++s;
-  uint32_t v;if(!unsignedDecimal(s,neg?2147483648UL:2147483647UL,v))return false;
+  uint32_t v;if(!unsignedDecimal(s,214748364UL,neg?8:7,v))return false;
   out=neg?(v==2147483648UL?INT32_MIN:-(int32_t)v):(int32_t)v;return true;
 }
 static void readyStatus(){

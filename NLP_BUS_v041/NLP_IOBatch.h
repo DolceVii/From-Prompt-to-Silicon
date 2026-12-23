@@ -44,7 +44,8 @@ static bool ibHeaderValid(uint8_t n,uint8_t op,uint8_t a,uint8_t b){
  case 6:case 9:return ioI2c&&!n&&!a&&!b;
  case 7:return ioOw!=255&&(n==0||n==9)&&!a&&!b;
  case 8:case 10:return !n&&!a&&!b; // compact resource snapshot
- case 11:return !n&&ioPin(a)&&(b==0?(ioMode[a]&&ioMode[a]<=OD):(a>=14&&ioMode[a]==ADC_MODE)); // already-claimed scalar read
+ case 11:return !n&&ioPin(a)&&(b==0?(ioMode[a]&&ioMode[a]<=OD):(a>=14&&ioMode[a]==ADC_MODE));
+ case 12:{uint8_t dummy=0;return !n&&a<=2&&b&&ioGPIO(IO_PORT,a|128,b,0,dummy,true);} // already-claimed scalar read
  default:return false;
  }
 }
@@ -53,7 +54,7 @@ static bool ibHeaderValid(uint8_t n,uint8_t op,uint8_t a,uint8_t b){
 static bool ibCompact(bool validate,int32_t& result){
  uint8_t pos=0, out=0;uint16_t delays=0;
  while(pos<ioLen){
-  uint8_t cmd=ioBuffer[pos++],op=0,a=0,b=0,c=0;int32_t v=0;
+  uint8_t cmd=ioBuffer[pos++],op=0,a=0,b=0,c=0,v=0;
   if(cmd<0x40){op=IO_WRITE;a=cmd&31;c=(cmd>>5)&1;}
   else if(cmd<0x60){op=IO_READ;a=cmd&31;}
   else if(cmd<=0x62){
@@ -128,7 +129,7 @@ static void ibDispatch(const Frame& f,bool local){
  }
  if(kind==IB_OPEN||kind==IB_SEMANTIC){
   uint8_t op=f.b[12],a=f.b[13],b=f.b[14];
-  if((kind==IB_OPEN&&op>=9)||(kind==IB_SEMANTIC&&(n||(op==11?(a>=20||b>1):(a||b||(op!=6&&(op<8||op>10))))))){ibPlainReply(f,ticket,IB_INVALID,local);return;}
+  if((kind==IB_OPEN&&op>=9)||(kind==IB_SEMANTIC&&(n||(op==12?(a>2||!b):op==11?(a>=20||b>1):(a||b||(op!=6&&(op<8||op>10))))))){ibPlainReply(f,ticket,IB_INVALID,local);return;}
   if(ibPhase&&ticket==ibTicket&&owner==ioOwner){
    if(n!=ibSize||op!=ibOp||a!=ibA||b!=ibB)ibPlainReply(f,ticket,IB_INVALID,local);
    else ibResult(f,local);
@@ -193,9 +194,10 @@ static void ibDispatch(const Frame& f,bool local){
    result=off+10;
   }
   ok=true;
- }else if(ibOp==11){
-  uint16_t sample=ibB?analogRead(ibA):digitalRead(ibA);
-  ioBuffer[0]=ibA|(ibB<<5);write16(ioBuffer+1,sample);ioLen=3;ibStatus=IB_SPARSE;ibResult(f,local);return;
+ }else if(ibOp>=11){
+  if(ibOp==12){uint8_t sample=0;if(!ioGPIO(IO_PORT,ibA|128,ibB,0,sample)){ibResult(f,local);return;}ioBuffer[0]=ibA;ioBuffer[1]=ibB;ioBuffer[2]=sample;}
+  else{uint16_t sample=ibB?analogRead(ibA):digitalRead(ibA);ioBuffer[0]=ibA|(ibB<<5);write16(ioBuffer+1,sample);}
+  ioLen=3;ibStatus=IB_SPARSE;ibResult(f,local);return;
  }else ok=ioScan(ibOp==9?1:ibOp-5,result);
  if(!ok){ioLen=0;ibStatus=IB_INVALID;}
  else if(result<0){ioLen=0;ibStatus=IB_IO_ERROR;ibError=(int8_t)result;}

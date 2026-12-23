@@ -3,9 +3,9 @@ Pure encoder/decoder; never opens serial. Sending remains in negotiated BatchIO
 and operator-scoped scheduler. Numeric host intent IDs are a separate namespace.
 """
 from enum import IntEnum
-from nlp_batch import (frame,parse,scalar_header,SEMANTIC,QUERY,FEATURE_BATCH,
+from nlp_batch import (frame,parse,scalar_header,group_header,SEMANTIC,QUERY,FEATURE_BATCH,
                        FEATURE_SEMANTIC,FEATURE_SEMANTIC_QUERY,FEATURE_SPARSE_SCAN,
-                       FEATURE_COMPACT_RESOURCES,FEATURE_TYPED_SCALAR,API_BATCH)
+                       FEATURE_COMPACT_RESOURCES,FEATURE_TYPED_SCALAR,FEATURE_TYPED_GROUP,API_BATCH)
 
 class SemanticOp(IntEnum):
     I2C_BITMAP=6
@@ -13,8 +13,9 @@ class SemanticOp(IntEnum):
     I2C_SPARSE=9
     RESOURCE_COMPACT=10
     SCALAR=11
+    GROUP=12
 
-FEATURES={6:0,8:0,9:FEATURE_SPARSE_SCAN,10:FEATURE_COMPACT_RESOURCES,11:FEATURE_TYPED_SCALAR}
+FEATURES={6:0,8:0,9:FEATURE_SPARSE_SCAN,10:FEATURE_COMPACT_RESOURCES,11:FEATURE_TYPED_SCALAR,12:FEATURE_TYPED_GROUP}
 BASE_REQUIRED=FEATURE_BATCH|FEATURE_SEMANTIC|FEATURE_SEMANTIC_QUERY
 
 def required_features(op):
@@ -28,6 +29,7 @@ def _uint(v,lo,hi):
 def semantic_suffix(op,arg_a=0,arg_b=0):
     required_features(op)
     if op==SemanticOp.SCALAR:return scalar_header(arg_a,arg_b)
+    if op==SemanticOp.GROUP:return group_header(arg_a,arg_b)
     if type(arg_a) is not int or type(arg_b) is not int or arg_a!=0 or arg_b!=0:raise ValueError("Reserved arguments must be zero")
     return bytes((1,op,0,0))
 

@@ -3,6 +3,13 @@
 #include "generic_relay_base.inc"
 #include <avr/pgmspace.h>
 #include "generic_stage.h"
+#ifndef EXPECTED_FLOOR
+#define EXPECTED_FLOOR (PRIMARY_COUNTER-1) /* legacy generated header only */
+#endif
+#if EXPECTED_FLOOR < 0 || EXPECTED_FLOOR >= PRIMARY_COUNTER
+#error Invalid expected floor
+#endif
+
 typedef int (*record_reader)(uint16_t,uint8_t*,void*);
 typedef int (*store_exchange)(const uint8_t*,uint8_t*,void*);
 extern int relay_store_handle(void*,uint16_t,uint16_t,uint32_t,uint16_t,const uint8_t*,uint8_t*,record_reader,void*);
@@ -70,7 +77,7 @@ static void resume_stage(void){memcpy_P(plan,stage_plan,8);if(!verified_role())r
 static void handle_role(uint8_t k,uint8_t*q){if(!verified_role()||rd16(q)!=TARGET_ID)return;peer_last=elapsed;
  if(k==72&&q[11]==0x55&&q[12]==0){reply_diag(q,0,(uint8_t)node,0x5913);return;}
  if(k==72&&q[11]==0x55&&q[12]==3){reply_diag(q,0,phase,(uint16_t)outcome);return;}
- if(k==72&&q[11]==0x55&&q[12]==1&&phase==0){reply_diag(q,0,0,0);phase=7;pull_ticket=rd32(q+7);fallback=1;int rb=relay_preflight(FALLBACK_LENGTH,FALLBACK_CRC,image_record,0);fallback=0;int rp=relay_preflight(PRIMARY_LENGTH,PRIMARY_CRC,image_record,0);preflight_ok=!rb&&!rp&&done(PRIMARY_COUNTER-1);outcome=preflight_ok?0:-62;phase=preflight_ok?8:6;return;}
+ if(k==72&&q[11]==0x55&&q[12]==1&&phase==0){reply_diag(q,0,0,0);phase=7;pull_ticket=rd32(q+7);fallback=1;int rb=relay_preflight(FALLBACK_LENGTH,FALLBACK_CRC,image_record,0);fallback=0;int rp=relay_preflight(PRIMARY_LENGTH,PRIMARY_CRC,image_record,0);preflight_ok=!rb&&!rp&&done(EXPECTED_FLOOR);outcome=preflight_ok?0:-62;phase=preflight_ok?8:6;return;}
  if(k==72&&q[11]==0x55&&q[12]==2&&phase==8&&preflight_ok){ticket=rd32(q+7);if(!ticket){result(q,0);return;}nonce=eeprom_read_dword((const uint32_t*)CHALLENGE_ADDR);if(nonce==0xffffffffUL)nonce=0;if(nonce==0xfffffffeUL){result(q,0);return;}++nonce;eeprom_update_dword((uint32_t*)CHALLENGE_ADDR,nonce);started=elapsed;auth_half=0;phase=9;result(q,nonce);return;}
  if((k!=71&&k!=74)||rd32(q+7)!=ticket||elapsed-started>=40000000UL||phase!=9)return;
  if(k==71&&!auth_half){memcpy(tag,q+11,4);auth_half=1;reply_diag(q,0,9,0);return;}

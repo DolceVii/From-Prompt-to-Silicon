@@ -20,12 +20,19 @@ static uint32_t ioNamedMask(){
  uint32_t m=0;for(uint8_t i=0;i<config.count;i++){const Capability&c=config.cap[i];if(c.driver==TMP102)m|=I2C_PINS;else if(c.pin<20)m|=1UL<<c.pin;}return m;
 #endif
 }
-static uint32_t ioMask(){uint32_t m=0;for(uint8_t p=2;p<20;p++)if(ioMode[p])m|=1UL<<p;return m;}
-static bool ioPin(uint8_t p){return p<20&&(IO_PINS&(1UL<<p))&&!(ioNamedMask()&(1UL<<p));}
+static uint32_t ioMask(){uint32_t m=0;for(uint8_t p=20;p>2;)m=(m<<1)|(ioMode[--p]!=FREE);return m<<2;}
+static bool ioPin(uint8_t p){
+ static_assert(IO_PINS==0xFDEFCUL,"IO pin limit changed");
+#if NLP_AGENT
+ return p>=2&&p<20&&p!=8&&p!=13;
+#else
+ return p<20&&(IO_PINS&(1UL<<p))&&!(ioNamedMask()&(1UL<<p));
+#endif
+}
 static bool ioCan(uint32_t m){return !(m&(ioNamedMask()|ioMask()));}
 static void ioResetPin(uint8_t p){if(ioMode[p]==PWM_MODE)analogWrite(p,0);digitalWrite(p,LOW);pinMode(p,INPUT);ioMode[p]=FREE;}
-static void ioMark(uint32_t m,uint8_t mode){for(uint8_t p=2;p<20;p++)if(m&(1UL<<p))ioMode[p]=mode;}
-static void ioReleaseMask(uint32_t m){for(uint8_t p=2;p<20;p++)if(m&(1UL<<p))ioResetPin(p);}
+static __attribute__((noinline)) void ioMark(uint32_t m,uint8_t mode){m>>=2;for(uint8_t p=2;m&&p<20;p++,m>>=1)if(m&1){if(mode==FREE)ioResetPin(p);else ioMode[p]=mode;}}
+static void ioReleaseMask(uint32_t m){ioMark(m,FREE);}
 static void ioLow(uint8_t p){digitalWrite(p,LOW);pinMode(p,OUTPUT);}
 static void ioFloat(uint8_t p){pinMode(p,INPUT);}
 static bool ioOwReset(uint8_t p){ioLow(p);delayMicroseconds(500);ioFloat(p);delayMicroseconds(70);bool ok=!digitalRead(p);delayMicroseconds(410);return ok&&digitalRead(p);}
@@ -72,15 +79,15 @@ static bool ioXfer(uint8_t bus,uint8_t a,uint8_t b,int32_t&v){
  return false;
 }
 // Validate the full I/O operation before executing; sequence can validate every step first.
-static bool ioGPIO(uint8_t op,uint8_t a,uint8_t b,uint8_t c,int32_t&v,bool validate=false){
+static bool ioGPIO(uint8_t op,uint8_t a,uint8_t b,uint8_t c,uint8_t&v,bool validate=false){
  if(op==IO_WRITE){if(!ioPin(a)||(ioMode[a]!=OUT&&ioMode[a]!=OD)||c>1)return false;if(!validate){if(ioMode[a]==OUT)digitalWrite(a,c);else pinMode(a,c?INPUT:OUTPUT);v=c;}return true;}
  if(op==IO_READ){if(!ioPin(a)||!ioMode[a]||ioMode[a]>OD)return false;if(!validate)v=digitalRead(a);return true;}
  if(op!=IO_PORT)return false;
  bool rd=a&128;a&=127;uint8_t start=a*8;if(a>2)return false;
- for(uint8_t i=0;i<8;i++)if(b&(1<<i)){uint8_t p=start+i;if(!ioPin(p)||(rd?(!ioMode[p]||ioMode[p]>OD):ioMode[p]!=OUT))return false;}
- if(validate)return true;v=0;
- for(uint8_t i=0;i<8;i++)if(b&(1<<i)){if(rd){if(digitalRead(start+i))v|=1<<i;}else digitalWrite(start+i,(c>>i)&1);}
- if(!rd)v=c&b;return true;
+ for(uint8_t p=start,mask=b;mask;p++,mask>>=1)if(mask&1){if(!ioPin(p)||(rd?(!ioMode[p]||ioMode[p]>OD):ioMode[p]!=OUT))return false;}
+ if(validate)return true;v=rd?0:c&b;
+ for(uint8_t p=start,mask=b,bit=1;mask;p++,mask>>=1,bit<<=1)if(mask&1){if(rd){if(digitalRead(p))v|=bit;}else digitalWrite(p,(c&bit)!=0);}
+ return true;
 }
 #if NLP_AGENT
 static bool ioScan(uint8_t bus,int32_t&v){
@@ -109,10 +116,10 @@ static bool ioScan(uint8_t bus,int32_t&v){
 static bool ioSequence(int32_t&v){
  // up to eight 4-byte steps; no new pin claims; invalid sequences perform zero writes.
  if(!ioLen||ioLen%4)return false;
- int32_t dummy=0;
+ uint8_t dummy=0;
  for(uint8_t i=0;i<ioLen;i+=4){uint8_t op=ioBuffer[i],a=ioBuffer[i+1],b=ioBuffer[i+2],c=ioBuffer[i+3];if(op==32){if(a||((uint16_t)b<<8|c)>2000)return false;}else if(!ioGPIO(op,a,b,c,dummy,true))return false;}
  uint8_t n=ioLen,out=0;
- for(uint8_t i=0;i<n;i+=4){uint8_t op=ioBuffer[i],a=ioBuffer[i+1],b=ioBuffer[i+2],c=ioBuffer[i+3];if(op==32)delayMicroseconds((uint16_t)b<<8|c);else{int32_t value=0;ioGPIO(op,a,b,c,value);if(op==IO_READ||(op==IO_PORT&&(a&128)))ioBuffer[out++]=(uint8_t)value;}}
+ for(uint8_t i=0;i<n;i+=4){uint8_t op=ioBuffer[i],a=ioBuffer[i+1],b=ioBuffer[i+2],c=ioBuffer[i+3];if(op==32)delayMicroseconds((uint16_t)b<<8|c);else{uint8_t value=0;ioGPIO(op,a,b,c,value);if(op==IO_READ||(op==IO_PORT&&(a&128)))ioBuffer[out++]=(uint8_t)value;}}
  ioLen=out;v=out;return true;
 }
 #endif
@@ -131,13 +138,13 @@ static bool ioExecute(uint32_t word,uint16_t owner,int32_t&v){
   if(a==3&&b<20){v=ioMode[b];return true;}
   if(a==4){v=0x0900;return true;}
   if(a==5){v=IO_PINS;return true;}
-  if(a==6){v=0xFFFFUL;return true;}
+  if(a==6){v=0x1FFFFUL;return true;}
 #endif
   return false;
  }
  if(op==IO_MODE){if(!ioPin(a)||c<IN||c>OD||ioMode[a]>OD)return false;
   if(c==IN||c==PULLUP)pinMode(a,c==IN?INPUT:INPUT_PULLUP);else if(c==OUT){digitalWrite(a,b&1);pinMode(a,OUTPUT);}else{digitalWrite(a,LOW);pinMode(a,b&1?INPUT:OUTPUT);}ioMode[a]=c;v=c;return true;}
- if(op==IO_WRITE||op==IO_READ||op==IO_PORT)return ioGPIO(op,a,b,c,v);
+ if(op==IO_WRITE||op==IO_READ||op==IO_PORT){uint8_t value=0;bool ok=ioGPIO(op,a,b,c,value);v=value;return ok;}
  if(op==IO_PWM){if(!ioPin(a)||(a!=3&&a!=5&&a!=6&&a!=9&&a!=10&&a!=11)||(ioMode[a]&&ioMode[a]!=PWM_MODE))return false;pinMode(a,OUTPUT);analogWrite(a,c);ioMode[a]=PWM_MODE;v=c;return true;}
  if(op==IO_ADC){if(a<14||!ioPin(a)||(ioMode[a]&&ioMode[a]!=ADC_MODE))return false;pinMode(a,INPUT);ioMode[a]=ADC_MODE;v=analogRead(a);return true;}
  if(op==IO_RELEASE){if(a==0){if(!ioPin(c)||!ioMode[c]||ioMode[c]>ADC_MODE)return false;ioResetPin(c);return true;}return !ioOwner&&ioRelease(a);}

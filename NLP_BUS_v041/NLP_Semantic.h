@@ -91,7 +91,12 @@ static void serviceAnnouncement(){
   #else
   const Capability&c=config.cap[annIndex];
   #endif
-  uint32_t h=nameKey(c.name);
+  uint32_t h=
+#if NLP_AGENT
+ 0x61E8FCB1UL;
+#else
+ nameKey(c.name);
+#endif
   Frame f=semanticFrame(DESC0+annPart,annTarget,annSeq,h,0);
   if(annPart<4)memcpy(f.b+11,c.name+annPart*4,4);
   else if(annPart==4)memcpy(f.b+11,c.unit,4);
@@ -133,7 +138,7 @@ static void response(const Frame&f){
 static bool executeLocal(const Frame&f,bool local){
   uint32_t h=read32(f.b+7);
 #if NLP_RAW
-  if(h==nameKey("IO")){int32_t v=0;bool ok=ioDispatch(f,v);Frame reply=semanticFrame(ok?S_INT:S_ERROR,read16(f.b),f.b[6],h,v);if(local)response(reply);else queueFrame(reply);return true;}
+  if(h==0x61E8FCB1UL){int32_t v=0;bool ok=ioDispatch(f,v);Frame reply=semanticFrame(ok?S_INT:S_ERROR,read16(f.b),f.b[6],h,v);if(local)response(reply);else queueFrame(reply);return true;}
 #endif
   #if NLP_AGENT
   return false;

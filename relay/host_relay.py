@@ -10,6 +10,10 @@ from nlp_agent import Agent
 from nlp_upload import upload,to_image,nlp_mac
 from nlp_batch import frame,parse
 from nlp_io import IO,Op
+try:
+    from .relay_floor import resolve_floor
+except ImportError:
+    from relay_floor import resolve_floor
 
 def require(c,msg):
     if not c:raise RuntimeError(msg)
@@ -27,8 +31,28 @@ def validate_meta(m):
     require(2<=m['length']<=28672 and 2<=m['fallback_length']<=28672,'Μήκος εκτός εφαρμογής.')
     require(m['pages']==(m['length']+127)//128 and m['fallback_pages']==(m['fallback_length']+127)//128,'Λανθασμένος αριθμός σελίδων.')
     require(1<=m['remote_pages']<=m['pages'] and 1<=m['counter']<65534 and m['fallback_counter']==m['counter']+1,'Λανθασμένη κατανομή ή μετρητής.')
+    resolve_floor(m['counter'],m['expected_floor'] if 'expected_floor' in m else None)
+    if 'expected_floor' in m:require(type(m['expected_floor']) is int,'Μη έγκυρος αναμενόμενος μετρητής.')
     require(len(bytes.fromhex(m['plan']))==8 and len(auth_message(m,1))==62,'Μη έγκυρο σχέδιο.')
     return t,w,s
+
+def validate_stage_floor(stage,m,requested=None):
+    floor=resolve_floor(m['counter'],m.get('expected_floor'))
+    if requested is not None:
+        require(resolve_floor(m['counter'],requested)==floor,'Ο αναμενόμενος μετρητής CLI δεν συμφωνεί με το πακέτο.')
+    header=stage/'generic_stage.h'
+    if header.is_file():
+        text=header.read_text(encoding='ascii')
+        matches=re.findall(r'^#define EXPECTED_FLOOR ([0-9]+)\s*$',text,re.M)
+        require(len(matches)==(1 if 'expected_floor' in m else 0),'Ασυμφωνία έκδοσης metadata και stage header.')
+        if matches:
+            require(int(matches[0])==floor,'Ασυμφωνία αναμενόμενου μετρητή και stage header.')
+            plans=re.findall(r'static const uint8_t stage_plan\[8\] PROGMEM=\{([^}]+)\};',text)
+            require(len(plans)==1,'Λείπει η ταυτότητα σχεδίου από το stage header.')
+            require(bytes(int(x,16) for x in plans[0].split(','))==bytes.fromhex(m['plan']),'Ασυμφωνία plan digest και stage header.')
+    else:require('expected_floor' not in m,'Λείπει το header του νέου ιδιωτικού stage.')
+    return floor
+
 
 class RelayHost:
     def __init__(self,port,m,key,stop):
@@ -101,10 +125,12 @@ class RelayHost:
             print('Επαναφέρθηκαν και οι δύο βοηθοί στη v0.15.',flush=True)
 
 def main(argv=None):
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--port',required=True);p.add_argument('--stage',type=Path,required=True);p.add_argument('--key-file',type=Path);p.add_argument('--writer-counter',type=int);p.add_argument('--storage-counter',type=int);p.add_argument('--execute',action='store_true');p.add_argument('--accept-isp-recovery-risk',action='store_true');p.add_argument('--restore-to-release',action='store_true');a=p.parse_args(argv)
-    stage=a.stage.resolve();m=json.loads((stage/'metadata.json').read_text(encoding='utf-8'));validate_meta(m)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--port');p.add_argument('--expected-floor',type=int,help='Επιβεβαίωση ακριβούς μετρητή στόχου στο πακέτο.');p.add_argument('--stage',type=Path,required=True);p.add_argument('--key-file',type=Path);p.add_argument('--writer-counter',type=int);p.add_argument('--storage-counter',type=int);p.add_argument('--execute',action='store_true');p.add_argument('--accept-isp-recovery-risk',action='store_true');p.add_argument('--restore-to-release',action='store_true');a=p.parse_args(argv)
+    stage=a.stage.resolve();m=json.loads((stage/'metadata.json').read_text(encoding='utf-8'));validate_meta(m);floor=validate_stage_floor(stage,m,a.expected_floor)
+    print(f'Αναμενόμενος μετρητής στόχου: {floor}. Κύρια εικόνα: {m["counter"]}. Εφεδρική: {m["fallback_counter"]}.')
     if not a.execute:
         print('Έλεγχος σχεδίου ΟΚ. Χωρίς --execute δεν ανοίγει η σειριακή θύρα.');return
+    require(a.port is not None,'Απαιτείται --port μόνο με --execute.')
     require(a.accept_isp_recovery_risk,'Απαιτείται ρητή αποδοχή πιθανής ανάκτησης μέσω ISP.');require(a.key_file is not None and a.writer_counter is not None and a.storage_counter is not None and 1<=a.writer_counter<65534 and 1<=a.storage_counter<65534,'Απουσιάζει κλειδί ή μετρητής βοηθού.')
     h=RelayHost(a.port,m,a.key_file,stage/'stop.request')
     try:h.execute(stage,a.writer_counter,a.storage_counter,a.restore_to_release)

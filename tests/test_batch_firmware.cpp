@@ -44,7 +44,8 @@ static bool queueFrame(const Frame& f){if(queueCount>=QUEUE_SIZE)return false;qu
 static void delayMicroseconds(uint16_t){delayCount++;}
 static bool validPin(uint8_t p){return p>=2&&p<20&&p!=8&&p!=13;}
 static bool ioPin(uint8_t p){return validPin(p);}
-static bool ioGPIO(uint8_t op,uint8_t a,uint8_t b,uint8_t c,int32_t& v,bool validate=false){
+static bool strictPort=false;
+static bool ioGPIO(uint8_t op,uint8_t a,uint8_t b,uint8_t c,uint8_t& v,bool validate=false){
  if(op==IO_WRITE||op==IO_READ){
   if(!validPin(a)||c>1)return false;
   if(!validate){if(op==IO_WRITE){values[a]=c;effects++;}else v=values[a];}
@@ -52,9 +53,9 @@ static bool ioGPIO(uint8_t op,uint8_t a,uint8_t b,uint8_t c,int32_t& v,bool vali
  }
  if(op!=IO_PORT||(a&127)>2)return false;
  uint8_t start=(a&127)*8;
- for(uint8_t i=0;i<8;i++)if((b&(1<<i))&&!validPin(start+i))return false;
+ for(uint8_t i=0;i<8;i++)if(b&(1<<i)){if(!validPin(start+i))return false;if(strictPort&&(!ioMode[start+i]||ioMode[start+i]>OD))return false;}
  if(!validate)for(uint8_t i=0;i<8;i++)if(b&(1<<i)){
-  if(a&128)v|=values[start+i]<<i;else{values[start+i]=(c>>i)&1;effects++;}
+  if(a&128){v|=values[start+i]<<i;if(strictPort)scalarReads++;}else{values[start+i]=(c>>i)&1;effects++;}
  }
  return true;
 }
@@ -68,7 +69,7 @@ static bool ioScan(uint8_t,int32_t& v){scanCount++;v=nextScan;memcpy(ioBuffer,sc
 static void printBatchFrame(const Frame& f){replies.push_back(f);}
 
 static void reset(){
- ibClear();ibSeed(100);scalarReads=0;memset(analogValues,0,sizeof(analogValues));namedMask=0;memset(ioMode,0,sizeof(ioMode));fakeTime=0;effects=xferCount=delayCount=scanCount=0;ioI2c=true;nextXfer=0;nextScan=14;memset(scanBits,0x22,14);memset(values,0,sizeof(values));replies.clear();queueCount=0;
+ ibClear();ibSeed(100);strictPort=false;scalarReads=0;memset(analogValues,0,sizeof(analogValues));namedMask=0;memset(ioMode,0,sizeof(ioMode));fakeTime=0;effects=xferCount=delayCount=scanCount=0;ioI2c=true;nextXfer=0;nextScan=14;memset(scanBits,0x22,14);memset(values,0,sizeof(values));replies.clear();queueCount=0;
 }
 static Frame request(uint8_t kind,uint32_t ticket,uint8_t seq=1,uint16_t owner=1){
  Frame f={};write16(f.b,owner);f.b[2]=2;f.b[3]=kind;write16(f.b+4,config.id);f.b[6]=seq;write32(f.b+7,ticket);return f;
@@ -272,4 +273,30 @@ static void scalarChecks(){
  reset();ioMode[4]=OUT;open(100,2);receive(scalar(101,4,0,2));assert(status()==IB_BUSY&&scalarReads==0);
  reset();f=scalar(100,4,0);write16(f.b+4,10);receive(f);assert(replies.empty()&&scalarReads==0&&ibNext==100);
 }
-int main(){scalarChecks();compactResourceChecks();checks();semanticChecks();sparseChecks();strobeChecks();legacyGatewayChecks();puts("Native firmware batch state machine: ALL MOCKED CHECKS PASSED");}
+
+static Frame groupSample(uint32_t ticket,uint8_t group,uint8_t mask,uint16_t owner=1){Frame f=querySemantic(ticket,12,owner);f.b[13]=group;f.b[14]=mask;return f;}
+static void groupChecks(){
+ reset();strictPort=true;ioMode[2]=1;ioMode[7]=3;values[2]=1;values[7]=1;
+ Frame f=groupSample(100,0,0x84);receive(f);
+ assert(status()==IB_SPARSE&&scalarReads==2&&ibNext==101&&effects==0&&replies.size()==1);
+ assert(replies[0].b[12]==0&&replies[0].b[13]==0x84&&replies[0].b[14]==0x84);
+ Frame cached=replies[0];values[2]=0;ioMode[7]=0;receive(f);assert(!memcmp(cached.b,replies[0].b,17)&&scalarReads==2);
+ Frame native=request(IB_SEMANTIC,100,4);native.b[12]=12;native.b[14]=0x84;receive(native);assert(!memcmp(cached.b,replies[0].b,17)&&scalarReads==2);
+ receive(groupSample(100,0,4));assert(status()==IB_INVALID&&scalarReads==2);
+ receive(groupSample(100,0,0x84,2));assert(status()==IB_STALE&&scalarReads==2);
+ fakeTime=15001;receive(f);assert(status()==IB_STALE&&scalarReads==2);
+ for(unsigned g=0;g<256;g++)for(unsigned m=0;m<256;m++){
+  reset();strictPort=true;for(unsigned p=0;p<20;p++)ioMode[p]=1;
+  receive(groupSample(100,g,m));
+  bool valid=g<=2&&m&&((uint32_t(m)<<(g*8))&~IO_PINS)==0;
+  if(valid){assert(status()==IB_SPARSE&&ibNext==101&&effects==0);unsigned n=0;for(unsigned x=m;x;x>>=1)n+=x&1;assert(scalarReads==n);}
+  else assert(status()==IB_INVALID&&ibNext==100&&scalarReads==0&&effects==0);
+ }
+ for(unsigned mode=0;mode<=10;mode++){reset();strictPort=true;ioMode[2]=1;ioMode[3]=mode;receive(groupSample(100,0,12));
+  if(mode>=1&&mode<=4)assert(status()==IB_SPARSE&&scalarReads==2);
+  else assert(status()==IB_INVALID&&scalarReads==0&&ibNext==100);
+ }
+ reset();strictPort=true;ioMode[2]=1;open(100,0,12,0,4);assert(status()==IB_INVALID&&ibNext==100&&scalarReads==0);
+ f=groupSample(100,0,4);write16(f.b+4,10);receive(f);assert(replies.empty()&&ibNext==100&&scalarReads==0);
+}
+int main(){groupChecks();scalarChecks();compactResourceChecks();checks();semanticChecks();sparseChecks();strobeChecks();legacyGatewayChecks();puts("Native firmware batch state machine: ALL MOCKED CHECKS PASSED");}

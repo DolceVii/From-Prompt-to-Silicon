@@ -177,13 +177,27 @@ class ScopedOps:
                 if kind=="read":steps.append((Op.READ,p,0,0))
                 elif kind=="write":steps.append((Op.WRITE,p,0,st["value"]))
                 elif kind=="pulse":steps.append((33,p,0,st["us"]))
+            transport="batch" if batch else "legacy"
+            # Preserve requested order and sampling multiplicity: only ascending,
+            # unique reads in one group may collapse. The same scope/ownership
+            # checks above still run for every pin; no mode/claim is implicit.
+            pins=[step[1] for step in steps]
+            grouped=(len(pins)>1 and all(step[0]==Op.READ for step in steps)
+                     and sorted(set(pins))==pins and pins[0]//8==pins[-1]//8
+                     and callable(getattr(io,"supports_group",None)) and io.supports_group())
             try:
-                result=bytes(io.sequence(steps))
+                if grouped:
+                    group=pins[0]//8;mask=sum(1<<(p%8) for p in pins)
+                    value=io.group_read(group,mask)
+                    if type(value) is not int or not 0<=value<=255 or value&~mask:
+                        raise RuntimeError("Unexpected group readback")
+                    result=bytes((value>>(p%8))&1 for p in pins);transport="typed_group"
+                else:result=bytes(io.sequence(steps))
                 if len(result)!=sum(s[0]==Op.READ for s in steps) or any(v not in (0,1) for v in result):
                     raise RuntimeError("Unexpected sequence readback")
             except Exception:
                 self.uncertain.update(used);raise
-            return {"node":n,"status":"acknowledged","transport":"batch" if batch else "legacy","reads":list(result),"steps":len(steps)}
+            return {"node":n,"status":"acknowledged","transport":transport,"reads":list(result),"steps":len(steps)}
         if name=="i2c_transfer":
             key=(n,"i2c")
             if key in self.uncertain:raise PermissionError("I2C outcome/ownership uncertain; inspect before retry")

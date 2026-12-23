@@ -15,6 +15,8 @@ FEATURE_SEMANTIC = 0x400
 FEATURE_SEMANTIC_QUERY = 0x2000
 FEATURE_COMPACT_RESOURCES = 0x4000
 FEATURE_TYPED_SCALAR = 0x8000
+FEATURE_TYPED_GROUP = 0x10000
+GROUP_OPERATION = 12
 SCALAR_GPIO = 0
 SCALAR_ADC10 = 1
 SCALAR_OPERATION = 11
@@ -129,6 +131,23 @@ def decode_scalar(reply,pin,scalar_type):
         raise BatchUncertain("Malformed typed scalar result; no physical value established")
     return value
 
+def group_header(group, mask):
+    """Typed ordered GPIO group sample. All requested pins must already be claimed."""
+    if type(group) is not int or not 0 <= group <= 2 or type(mask) is not int or not 1 <= mask <= 255:
+        raise ValueError("Invalid group/mask")
+    if (mask << (8*group)) & ~COMPACT_SUPPORTED_PINS:
+        raise ValueError("Group contains a reserved pin")
+    return bytes((SEMANTIC_QUERY_MARKER,GROUP_OPERATION,group,mask))
+
+
+def decode_group(reply,group,mask):
+    group_header(group,mask)
+    value=reply.error&255
+    if reply.status!=Status.SPARSE or reply.size!=group or reply.bitmap!=mask or value&~mask:
+        raise BatchUncertain("Malformed typed group result; no physical value established")
+    return value
+
+
 class BatchIO(IO):
     """Fast client for a verified bridge and target. One serial client at a time."""
     def __init__(self, serial, node, bridge):
@@ -141,6 +160,7 @@ class BatchIO(IO):
         self._semantic_query_supported = False
         self._compact_resources_supported = False
         self._scalar_supported = False
+        self._group_supported = False
         self._scalar_poisoned = False
         self._sparse_supported = False
         self._strobe_supported = False
@@ -162,6 +182,7 @@ class BatchIO(IO):
             self._sparse_supported = self._semantic_supported and bool(target_features & FEATURE_SPARSE_SCAN)
             self._compact_resources_supported = self._semantic_query_supported and bool(target_features & FEATURE_COMPACT_RESOURCES)
             self._scalar_supported = self._semantic_query_supported and bool(target_features & FEATURE_TYPED_SCALAR)
+            self._group_supported = self._semantic_query_supported and bool(target_features & FEATURE_TYPED_GROUP)
             self._strobe_supported = self._batch_supported and bool(target_features & FEATURE_STROBE)
         return self._batch_supported
 
@@ -288,6 +309,9 @@ class BatchIO(IO):
     def supports_scalar(self):
         return self.supports_batch() and self._scalar_supported
 
+    def supports_group(self):
+        return self.supports_batch() and self._group_supported
+
     def _scalar_exchange(self, raw, ticket):
         # Never resend into an unconfirmed gateway queue. A lost result may
         # retry only the exact frame after the prior TX acknowledgement.
@@ -314,9 +338,17 @@ class BatchIO(IO):
         ADC10 is intentionally NOT an implicit claim; existing scope's adc_sample
         remains legacy claim/read/release.
         """
-        suffix=scalar_header(pin,scalar_type)
+        return self._typed_read(scalar_header(pin,scalar_type),self.supports_scalar,lambda reply:decode_scalar(reply,pin,scalar_type))
+
+    def group_read(self,group,mask):
+        """Typed operation 12: ascending reads of already claimed pins; no write/claim.
+        Returns a mask of bits read high. Does NOT promise simultaneous samples.
+        """
+        return self._typed_read(group_header(group,mask),self.supports_group,lambda reply:decode_group(reply,group,mask))
+
+    def _typed_read(self,suffix,probe,decode):
         if self._scalar_poisoned:raise BatchUncertain("Prior scalar uncertainty; operator recovery required")
-        if not self.supports_scalar():raise ValueError("Target does not advertise typed scalar capability")
+        if not probe():raise ValueError("Target does not advertise required typed read capability")
         for attempt in range(2):
             if self._next_ticket is None:
                 ready=self._scalar_exchange(self._frame(QUERY,0),0)
@@ -329,12 +361,12 @@ class BatchIO(IO):
                 # Explicit rejection. Refresh the actual feature profile before
                 # issuing any new typed op after a possible target reset.
                 self._batch_supported=None
-                if not self.supports_scalar():raise ValueError("Target scalar feature disappeared after STALE")
+                if not probe():raise ValueError("Target typed read feature disappeared after STALE")
                 continue
             if reply.status!=Status.SPARSE:
                 if reply.status not in (Status.INVALID,Status.BUSY,Status.STALE):self._scalar_poisoned=True
                 raise BatchUncertain(f"Typed scalar rejected/unavailable: {reply.status.name}")
-            try:value=decode_scalar(reply,pin,scalar_type)
+            try:value=decode(reply)
             except BatchUncertain:
                 self._scalar_poisoned=True;raise
             self._next_ticket=(ticket+1)&0xffffffff or 1
@@ -481,7 +513,7 @@ class BatchIO(IO):
                      status="CLAIMED" if mode or named&(1<<p) else "RESERVED" if not supported&(1<<p) else "FREE",
                      mode=labels.get(mode,"UNKNOWN"), adc=p>=14, pwm=p in (3,5,6,9,10,11))
                 for p,mode in enumerate(modes)]
-        return dict(node=self.node, api_version=API_BATCH, features=(0x3FF | (FEATURE_SEMANTIC if self._semantic_supported else 0) | (FEATURE_SPARSE_SCAN if self._sparse_supported else 0) | (FEATURE_STROBE if self._strobe_supported else 0) | (FEATURE_SEMANTIC_QUERY if self._semantic_query_supported else 0) | (FEATURE_COMPACT_RESOURCES if self._compact_resources_supported else 0) | (FEATURE_TYPED_SCALAR if self._scalar_supported else 0)), fast_batch=True,
+        return dict(node=self.node, api_version=API_BATCH, features=(0x3FF | (FEATURE_SEMANTIC if self._semantic_supported else 0) | (FEATURE_SPARSE_SCAN if self._sparse_supported else 0) | (FEATURE_STROBE if self._strobe_supported else 0) | (FEATURE_SEMANTIC_QUERY if self._semantic_query_supported else 0) | (FEATURE_COMPACT_RESOURCES if self._compact_resources_supported else 0) | (FEATURE_TYPED_SCALAR if self._scalar_supported else 0) | (FEATURE_TYPED_GROUP if self._group_supported else 0)), fast_batch=True,
                     semantic_fast=self._semantic_supported,
                     pins=pins, maps=dict(free=supported&~(named|claimed), raw_claimed=claimed, named_claimed=named),
                     i2c_pins=[18,19], spi_pins=[10,11,12,13], usb_uart=[0,1], nlp_bus=8)
