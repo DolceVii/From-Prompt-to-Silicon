@@ -10,6 +10,9 @@
 #include <ctype.h>
 #include <stdlib.h>
 #include <string.h>
+#ifndef NLP_SIZE_OPT
+#define NLP_SIZE_OPT 0
+#endif
 #include "NLP_MAC.h"
 #if defined(__AVR__)
 #define NLP_STREQ(s, lit) (!strcmp_P((s), PSTR(lit)))
@@ -74,11 +77,23 @@ enum SemanticKind : uint8_t { S_GET=50,S_SET=51,S_BOOL=52,S_INT=53,S_MILLI=54,S_
   CFG0=62,CFG1=63,CFG_COMMIT=64,CFG_DEL=65,CFG_ACK=66,DESCRIBE=67, DESC_END=68 };
 const uint8_t ANY=0, NO_UNIT=0;
 struct Frame { uint8_t b[FRAME_SIZE]; };
-struct Configuration { uint16_t magic,id; uint8_t count; Capability cap[MAX_CAP]; };
+struct Configuration { uint16_t magic,id;
+#if !NLP_SIZE_OPT
+ uint8_t count; Capability cap[MAX_CAP];
+#endif
+};
 Configuration config={};
+#if !NLP_SIZE_OPT
 Runtime runtime[MAX_CAP]={};
+#endif
 const uint16_t CAP_ADDR=128, CAP_MAGIC=0x3301;
 struct StoredCaps { uint16_t magic; uint8_t count; Capability cap[MAX_CAP]; };
+#if NLP_COMPACT_USB
+static bool usbSession=false;
+static void usbWrite(const Frame&f);
+static void usbAck(const Frame&f,uint8_t result);
+static bool usbFW(uint8_t k);
+#endif
 Frame queue[QUEUE_SIZE], pendingFrame;
 uint8_t queueCount=0, nextSeq=0, attempts=0;
 bool pending=false, ownMatched=false;
@@ -170,6 +185,16 @@ static void write32(uint8_t *p,uint32_t v) {
 static uint32_t read32(const uint8_t *p) {
   return ((uint32_t)p[0]<<24)|((uint32_t)p[1]<<16)|((uint32_t)p[2]<<8)|p[3];
 }
+#if NLP_SIZE_OPT
+static uint16_t crc16Update(uint16_t crc,const uint8_t *p,uint8_t n) {
+  while(n--) {
+    uint8_t x=(uint8_t)(crc>>8)^*p++;x^=x>>4;
+    crc=(uint16_t)((crc<<8)^((uint16_t)x<<12)^((uint16_t)x<<5)^x);
+  }
+  return crc;
+}
+static uint16_t crc16(const uint8_t *p,uint8_t n){return crc16Update(0xFFFF,p,n);}
+#else
 static uint16_t crc16(const uint8_t *p,uint8_t n) {
   uint16_t crc=0xFFFF;
   while(n--) {
@@ -178,15 +203,19 @@ static uint16_t crc16(const uint8_t *p,uint8_t n) {
   }
   return crc;
 }
+#endif
 static bool validFrame(const Frame &f) {
   return f.b[2]==VERSION && read16(f.b)>0 && read16(f.b)!=0xFFFF &&
     read16(f.b+15)==crc16(f.b,15);
 }
+static Frame frameHeader(uint8_t kind,uint16_t origin,uint8_t seq) {
+  Frame f={};
+  write16(f.b,wireId()); f.b[2]=VERSION;f.b[3]=kind;write16(f.b+4,origin);f.b[6]=seq;
+  return f;
+}
 static Frame makeFrame(uint8_t kind,uint16_t origin,uint8_t seq,
                        uint8_t sub,uint8_t sel,uint8_t type,uint8_t unit,uint32_t val) {
-  Frame f={};
-  write16(f.b,wireId());
-  f.b[2]=VERSION; f.b[3]=kind; write16(f.b+4,origin); f.b[6]=seq;
+  Frame f=frameHeader(kind,origin,seq);
   f.b[7]=sub; f.b[8]=sel; f.b[9]=type; f.b[10]=unit;
   write32(f.b+11,val);
   write16(f.b+15,crc16(f.b,15));
@@ -195,21 +224,36 @@ static Frame makeFrame(uint8_t kind,uint16_t origin,uint8_t seq,
 
 // Κάθε σύμβολο ξεκινά με κατερχόμενο μέτωπο. 0 = μακρύς LOW, 1 = σύντομος LOW.
 static Frame identityFrame(uint8_t kind,uint8_t report=0) {
-  Frame f=makeFrame(kind,wireId(),report,ANY,0,NONE,NO_UNIT,0);
+  Frame f=frameHeader(kind,wireId(),report);
   write64(f.b+7,nodeUid); write16(f.b+15,crc16(f.b,15)); return f;
 }
-static void printUID(uint64_t u) {
-  const char h[]="0123456789ABCDEF";
-  uint8_t bytes[8];write64(bytes,u);
-  for(uint8_t b:bytes){Serial.print(h[b>>4]);Serial.print(h[b&15]);}
+static void printHex(const uint8_t* bytes,uint8_t n) {
+  while(n--){
+    uint8_t b=*bytes++;uint8_t hi=b>>4,lo=b&15;
+    Serial.write(hi<10?'0'+hi:'A'+hi-10);
+    Serial.write(lo<10?'0'+lo:'A'+lo-10);
+  }
 }
+static void printUID(uint64_t u) {uint8_t bytes[8];write64(bytes,u);printHex(bytes,8);}
 static void printIdentity(uint16_t id,uint64_t uid) {
+#if !NLP_COMPACT_USB
   Serial.print(F("NODE ")); Serial.print(id); Serial.print(F(" UID ")); printUID(uid); Serial.println();
+#endif
 }
 static uint32_t joinJitter() {
   return 20+((uint32_t)nodeUid^(uint32_t)(nodeUid>>32)^micros())%101;
 }
+#if NLP_PEER
+static void peerReset();
+static void peerObserveIdentity(uint16_t id,const uint8_t* uid);
+#endif
 static void startJoin(uint16_t candidate) {
+#if NLP_COMPACT_USB
+  usbSession=false;
+#endif
+#if NLP_PEER
+  peerReset();
+#endif
   joined=false; claimReply=false; queueCount=0; pending=false;
   candidateId=permanentId(candidate)?candidate:1;
   joinPhase=0; joinDue=millis()+joinJitter();
@@ -224,7 +268,12 @@ static __attribute__((noinline)) void handleIdentity(const Frame &f) {
   uint16_t other=read16(f.b); uint64_t uid=read64(f.b+7);
   if(!permanentId(other) || !uid || uid==UINT64_MAX) return;
   if(f.b[3]==JOIN_CLAIM && f.b[6]) printIdentity(other,uid);
-  if(other!=wireId()) return;
+  if(other!=wireId()){
+#if NLP_PEER
+    if(f.b[3]==JOIN_CLAIM&&read16(f.b+4)==other)peerObserveIdentity(other,f.b+7);
+#endif
+    return;
+  }
   if(uid==nodeUid) {
     // Αν παρατηρηθεί άλλο ίδιο UID, επαναδημιουργείται χωρίς jumper.
     // Απόλυτα πανομοιότυπη και σύγχρονη εκπομπή δεν ανιχνεύεται πάντοτε.
@@ -312,8 +361,13 @@ static TxResult transmitFrame(const Frame &out,Frame &received) {
 }
 
 static bool queueFrame(const Frame &f) {
-  if(queueCount==QUEUE_SIZE) { Serial.println(F("QUEUE FULL")); return false; }
-  if(!queueCount) queueAt=millis()+8+((uint32_t)config.id*17+f.b[6]*13)%(f.b[3]==FW_BURST?11:41);
+  if(queueCount==QUEUE_SIZE) {
+#if !NLP_COMPACT_USB
+    Serial.println(F("QUEUE FULL"));
+#endif
+    return false;
+  }
+  if(!queueCount){uint8_t m=f.b[3]==FW_BURST?11:41;queueAt=millis()+8+((uint16_t)(config.id%m)*17U+(uint16_t)f.b[6]*13U)%m;}
   queue[queueCount++]=f;
   return true;
 }
@@ -324,9 +378,13 @@ static void popFrame() {
   bool reset=false;
   if(queueCount) {
     const Frame &sent=queue[0];
+    #if NLP_COMPACT_USB
+    if(usbFW(sent.b[3])||ibRequest(sent.b[3]))usbAck(sent,0);
+#else
     if((sent.b[3]>=FW_ENTER && sent.b[3]<=FW_FINISH) || sent.b[3]==FW_ENTER_LO || sent.b[3]==FW_ENTER_HI || sent.b[3]==FW_BURST || sent.b[3]==FW_QUERY) { Serial.print(F("FW TX OK ")); Serial.println(sent.b[6]); }
 #if NLP_AGENT
     if(ibRequest(sent.b[3])) { Serial.print(F("IO TX OK ")); Serial.println(sent.b[6]); }
+#endif
 #endif
     if(rebootAfterAck && sent.b[3]==FW_ACK && sent.b[6]==rebootSeq &&
        read16(sent.b+4)==rebootOrigin && sent.b[7]==FW_ENTER_HI) reset=true;
@@ -344,18 +402,32 @@ static void popFrame() {
 }
 static bool number(const char*s,uint16_t&out);
 #if NLP_RAW
+#if NLP_PEER
+static bool peerMap(uint8_t id,int32_t&v,bool directory=false);
+static bool peerEnabled();
+static bool peerPolicy(uint16_t owner,uint8_t a,uint8_t b,uint8_t c,int32_t&v);
+#endif
 #include "NLP_IO.h"
 #endif
 #include "NLP_Semantic.h"
 static void printRawFrame(const Frame &f,bool batch) {
-  const char h[]="0123456789ABCDEF";
+#if NLP_COMPACT_USB
+  usbWrite(f);
+#else
   Serial.print(batch?F("IO RX "):F("FW RX "));
-  for(uint8_t i=0;i<FRAME_SIZE;i++) { Serial.print(h[f.b[i]>>4]); Serial.print(h[f.b[i]&15]); }
+  printHex(f.b,FRAME_SIZE);
   Serial.println();
+#endif
 }
 static void printFirmwareFrame(const Frame &f){printRawFrame(f,false);}
 #if NLP_AGENT
 static void printBatchFrame(const Frame &f){printRawFrame(f,true);}
+#if NLP_PEER
+#include "NLP_Peer.h"
+#if NLP_HELPER
+#include "NLP_Helper.h"
+#endif
+#endif
 #endif
 static __attribute__((noinline)) void firmwareEnter(const Frame &f) {
   uint16_t from=read16(f.b); uint8_t kind=f.b[3],seq=f.b[6];
@@ -383,12 +455,17 @@ static __attribute__((noinline)) void firmwareEnter(const Frame &f) {
   }
   uint8_t half=(kind==FW_ENTER_HI); memcpy(challengeTag+half*4,f.b+11,4); challengeFlags|=1<<half;
   if(challengeFlags==3) {
-    uint8_t msg[18],key[16],tag[8],diff=0;
+    #if NLP_SIZE_OPT
+uint8_t key[16];for(uint8_t i=0;i<16;i++)key[i]=EEPROM.read(KEY_ADDR+i);
+    bool diff=!nlp_enter_verify(key,nodeUid,challengeNonce,from,challengeTag);
+#else
+uint8_t msg[18],key[16],tag[8],diff=0;
     write64(msg,nodeUid); write32(msg+8,challengeNonce); write16(msg+12,from);
     memcpy(msg+14,"ENTR",4);
     for(uint8_t i=0;i<16;i++)key[i]=EEPROM.read(KEY_ADDR+i);
     nlp_mac(key,msg,18,tag);
     for(uint8_t i=0;i<8;i++)diff|=tag[i]^challengeTag[i];
+#endif
     challengeSource=0;
     if(diff) { queueFrame(makeFrame(FW_ERROR,from,seq,kind,3,NONE,NO_UNIT,0));return; }
     if(queueFrame(makeFrame(FW_ACK,from,seq,kind,0,NONE,NO_UNIT,0))) {
@@ -401,10 +478,22 @@ static void printHardware(uint16_t n,uint8_t m,uint8_t d){
   Serial.print(F("MCU NODE "));Serial.print(n);Serial.print(m==2?F(" atmega328pb PHY "):F(" atmega328p PHY "));Serial.println(d*1000U);
 }
 static void dispatch(const Frame &f) {
-  if(f.b[3]==JOIN_PROBE || f.b[3]==JOIN_CLAIM) { handleIdentity(f); return; }
+  if(f.b[3]==JOIN_PROBE || f.b[3]==JOIN_CLAIM) {
+#if NLP_COMPACT_USB
+    if(f.b[3]==JOIN_CLAIM&&f.b[6])usbWrite(f);
+#endif
+    handleIdentity(f); return; }
   if(!joined) return;
   uint16_t from=read16(f.b),origin=read16(f.b+4);
   if(config.id && from==config.id) { Serial.println(F("WARNING: DUPLICATE NODE ID")); return; }
+#if NLP_PEER
+  if(f.b[3]==PEER_REQUEST||f.b[3]==PEER_RESULT){peerDispatch(f);return;}
+#if NLP_HELPER
+  if(f.b[3]==HELP_REQUEST){helperDispatch(f);return;}
+  if(f.b[3]==HELP_RESULT){if(origin==config.id&&peerAllowed(from))usbWrite(f);return;}
+  if(origin==config.id&&(ibRequest(f.b[3])||f.b[3]==S_SET||f.b[3]==FW_ENTER||f.b[3]==FW_ENTER_LO||f.b[3]==FW_ENTER_HI||f.b[3]==IDENTIFY))helperErase();
+#endif
+#endif
   #if NLP_AGENT
   if(ibRequest(f.b[3])){if(origin==config.id)ibDispatch(f,false);return;}
   if(f.b[3]==IB_RESULT||f.b[3]==IB_BYTES){if(origin==config.id)printBatchFrame(f);return;}
@@ -412,18 +501,28 @@ static void dispatch(const Frame &f) {
   switch(f.b[3]) {
     case DISCOVER: case DESCRIBE:
       if(f.b[3]==DISCOVER||origin==config.id){queueFrame(identityFrame(JOIN_CLAIM,1));announce(from,f.b[6]);}break;
-    case DESC0: case DESC1: case DESC2: case DESC3: case DESC_UNIT: case DESC_META: receiveDescription(f);break;
+    case DESC0: case DESC1: case DESC2: case DESC3: case DESC_UNIT: case DESC_META:
+#if NLP_COMPACT_USB
+      if(!origin||origin==config.id)usbWrite(f);
+#else
+      receiveDescription(f);
+#endif
+      break;
     case DESC_END:
       if(origin==config.id&&f.b[11]<=MAX_CAP+NLP_RAW&&f.b[12]<=3){
+#if NLP_COMPACT_USB
+        usbWrite(f);
+#else
         Serial.print(F("DESCRIBE DONE NODE "));Serial.print(from);
         Serial.print(F(" COUNT "));Serial.print(f.b[11]);
         Serial.print(F(" PROFILE "));Serial.println(f.b[12]);
         printHardware(from,f.b[13],f.b[14]);
+#endif
       }break;
     case S_GET: case S_SET: if(!origin||origin==config.id) executeLocal(f,false);break;
     case CFG0: case CFG1: case CFG_COMMIT: case CFG_DEL:
 #if NLP_AGENT
-      if(origin==config.id){Frame a=semanticFrame(CFG_ACK,from,f.b[6],0,0);a.b[7]=f.b[3];a.b[8]=0;seal(a);queueFrame(a);}
+      if(origin==config.id){Frame a=frameHeader(CFG_ACK,from,f.b[6]);a.b[7]=f.b[3];a.b[8]=0;seal(a);queueFrame(a);}
 #else
       if(origin==config.id) applyConfig(f,false);
 #endif
@@ -452,7 +551,13 @@ static void dispatch(const Frame &f) {
         queueFrame(makeFrame(IDENTIFY_ACK,origin,f.b[6],ANY,0,INTEGER,NO_UNIT,config.id));
       } break;
     case IDENTIFY_ACK:
-      if(origin==config.id) { Serial.print(F("IDENTIFY NODE ")); Serial.println(from); }
+      if(origin==config.id) {
+#if NLP_COMPACT_USB
+        usbWrite(f);
+#else
+        Serial.print(F("IDENTIFY NODE ")); Serial.println(from);
+#endif
+      }
       break;
     default: break;
   }
@@ -471,9 +576,18 @@ static bool signedDecimal(const char*s,int32_t&out){
   uint32_t v;if(!unsignedDecimal(s,214748364UL,neg?8:7,v))return false;
   out=neg?(v==2147483648UL?INT32_MIN:-(int32_t)v):(int32_t)v;return true;
 }
+#if NLP_COMPACT_USB
+#include "NLP_CompactUSB.h"
+static void readyStatus(){}
+#else
 static void readyStatus(){
   Serial.print(joined?F("READY NODE "):F("JOINING NODE "));
-  Serial.print(wireId());Serial.print(F(" COUNT "));Serial.print(config.count+NLP_RAW);
+  Serial.print(wireId());Serial.print(F(" COUNT "));
+#if NLP_AGENT
+  Serial.print(1);
+#else
+  Serial.print(config.count+NLP_RAW);
+#endif
   Serial.print(F(" PROFILE "));Serial.println((uint8_t)(NLP_ENABLE_DS18B20|(NLP_ENABLE_TMP102<<1)));
 }
 static void status() {
@@ -618,6 +732,7 @@ static void serialService() {
     commandLine[commandLen++]=(char)toupper((unsigned char)ch);
   } else commandOverflow=true;
 }
+#endif
 // Autonomous D4 demo for the three provisioned units only.
 // The interval is time between edges, not a full on/off cycle.
 static uint16_t blinkPeriodMs;
@@ -645,7 +760,10 @@ void setup() {
   loadUID();
   loadConfig();
   #if NLP_AGENT
-  ibSeed((uint32_t)generateUID()); // new anti-stale ticket generation each reset; no EEPROM write
+  ibSeed((uint32_t)generateUID());
+#if NLP_PEER
+  peerSeed(ibNext^0xA5763CB1UL);
+#endif // new anti-stale ticket generation each reset; no EEPROM write
   #endif
   #if !NLP_AGENT
   activatePins();
@@ -655,10 +773,15 @@ void setup() {
   nlp_user_setup();
 #endif
   lastActivity=millis();
+  #if !NLP_COMPACT_USB
   status(); help();
+#endif
   startJoin(config.id?config.id:1);
 }
 void loop() {
+#if NLP_HELPER
+ helperTick(millis());
+#endif
   // Ο δίαυλος παρακολουθείται ακόμη και όταν δεν υπάρχει αίτημα.
   if(!busHigh()) {
     Frame incoming;
@@ -671,6 +794,9 @@ void loop() {
 #endif
   uint32_t now=millis();
   serviceAutonomousBlink(now);
+#if NLP_PEER
+  peerTick(now);
+#endif
   #ifndef NLP_SKETCH_SPI
   #if NLP_RAW
   if(ioSpi)identifying=false;
@@ -704,20 +830,31 @@ void loop() {
   }
   serviceAnnouncement();
   if(queueCount && due(now,queueAt)) {
+#if NLP_PEER
+    if(peerDiscard(queue[0],now)
+#if NLP_HELPER
+       ||helperDiscard(queue[0],now)
+#endif
+      ){popFrame();return;}
+#endif
     TxResult r=transmitFrame(queue[0],received);
     lastActivity=millis();
     if(r==TX_SENT) popFrame();
     else {
-      queueAt=millis()+12+(config.id*7UL+queue[0].b[6])%47;
+      queueAt=millis()+12+((config.id%47U)*7U+queue[0].b[6])%47U;
       if(r==TX_LOST_RECEIVED) dispatch(received);
     }
     return;
   }
   if(pending && due(now,dueAt)) {
     if(attempts>=3) {
+      #if NLP_COMPACT_USB
+      if(!ownMatched)usbAck(pendingFrame,4);
+#else
       if(pendingFrame.b[3]>=CFG0 && pendingFrame.b[3]<=CFG_DEL)
         Serial.println(F("NO CONFIG CONFIRMATION: check ID and DISCOVER"));
       else if(!ownMatched) Serial.println(F("NO CONFIRMATION"));
+#endif
       pending=false; return;
     }
     TxResult r=transmitFrame(pendingFrame,received);

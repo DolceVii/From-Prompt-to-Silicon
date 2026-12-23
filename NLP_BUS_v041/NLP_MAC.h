@@ -26,4 +26,14 @@ static void nlp_mac(const uint8_t *key,const uint8_t *data,uint16_t len,uint8_t 
  if(len){uint8_t tail[8]={0};for(uint8_t i=0;i<len;i++)tail[i]=data[i];a^=macRd32(tail);b^=macRd32(tail+4);nlp_xtea(&a,&b,k);}
  macWr32(tag,a);macWr32(tag+4,b);
 }
+// Exact 18-byte ENTR MAC only: equivalent to nlp_mac with big-endian UID,
+// nonce, source and literal ENTR. Same 64-bit tag, no shortened comparison.
+static bool nlp_enter_verify(const uint8_t *auth,uint64_t uid,uint32_t nonce,uint16_t from,const uint8_t *expected){
+ uint32_t k[4];for(uint8_t i=0;i<4;i++)k[i]=macRd32(auth+4*i);
+ uint32_t a=0x4E4C5032UL,b=18;nlp_xtea(&a,&b,k);
+ a^=(uint32_t)(uid>>32);b^=(uint32_t)uid;nlp_xtea(&a,&b,k);
+ a^=nonce;b^=((uint32_t)from<<16)|0x454EUL;nlp_xtea(&a,&b,k);
+ a^=0x54520000UL;nlp_xtea(&a,&b,k);
+ uint32_t diff=(a^macRd32(expected))|(b^macRd32(expected+4));return diff==0;
+}
 #endif

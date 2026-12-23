@@ -3,7 +3,7 @@
 import argparse, contextlib, time
 from enum import IntEnum
 class Op(IntEnum):
-    MAP=1;MODE=2;WRITE=3;READ=4;PORT=5;PWM=6;ADC=7;RELEASE=8;CONFIG=9;BEGIN=10;PUSH=11;XFER=12;FETCH=13;END=14;SCAN=15;SEQ=16
+    MAP=1;MODE=2;WRITE=3;READ=4;PORT=5;PWM=6;ADC=7;RELEASE=8;CONFIG=9;BEGIN=10;PUSH=11;XFER=12;FETCH=13;END=14;SCAN=15;SEQ=16;PEER_POLICY=17
 class Mode(IntEnum):
     IN=1;PULLUP=2;OUT=3;OD=4
 class Bus(IntEnum):
@@ -11,7 +11,7 @@ class Bus(IntEnum):
 
 def pack(op,a=0,b=0,c=0):
     vals=tuple(int(x) for x in (op,a,b,c))
-    if not 1<=vals[0]<=16 or any(not 0<=x<=255 for x in vals[1:]):raise ValueError('Invalid operation field')
+    if not 1<=vals[0]<=17 or any(not 0<=x<=255 for x in vals[1:]):raise ValueError('Invalid operation field')
     return (vals[0]<<24)|(vals[1]<<16)|(vals[2]<<8)|vals[3]
 
 class IO:

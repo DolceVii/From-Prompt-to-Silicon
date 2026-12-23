@@ -1,18 +1,31 @@
 #pragma once
+#ifndef NLP_HELPER
+#define NLP_HELPER 0
+#endif
 // v0.7 experimental: runtime resource ownership and generic transactions.
 #include <Wire.h>
 #include <SPI.h>
+#if !NLP_PEER || NLP_COMPACT_USB
 #include <SoftwareSerial.h>
+#endif
 #include <new.h>
 static constexpr uint32_t IO_PINS=0xFFFFCUL & ~(1UL<<8) & ~(1UL<<13);
 static constexpr uint32_t I2C_PINS=(1UL<<18)|(1UL<<19), SPI_PINS=0x3C00UL;
 enum IoMode:uint8_t { FREE, IN, PULLUP, OUT, OD, PWM_MODE, ADC_MODE, I2C_MODE, SPI_MODE, OW_MODE, UART_MODE };
 enum IoOp:uint8_t { IO_MAP=1, IO_MODE=2, IO_WRITE=3, IO_READ=4, IO_PORT=5, IO_PWM=6, IO_ADC=7, IO_RELEASE=8, IO_CONFIG=9, IO_BEGIN=10, IO_PUSH=11, IO_XFER=12, IO_FETCH=13, IO_END=14, IO_SCAN=15, IO_SEQ=16 };
 static uint8_t ioMode[20]={}, ioBuffer[32]={}, ioLen=0, ioCs=255, ioOw=255, ioRx=255, ioTx=255, ioSpiOpts=0;
-static bool ioSpi=false,ioI2c=false,ioUart=false;
+static bool ioSpi=false,ioI2c=false;
+#if NLP_PEER && !NLP_COMPACT_USB
+static const bool ioUart=false;
+#else
+static bool ioUart=false;
+#endif
 static uint16_t ioOwner=0;static uint32_t ioUntil=0;
+
+#if !NLP_PEER || NLP_COMPACT_USB
 alignas(SoftwareSerial) static uint8_t ioUartStorage[sizeof(SoftwareSerial)];
 static SoftwareSerial* ioSerial=nullptr;
+#endif
 static uint32_t ioNamedMask(){
 #if NLP_AGENT
  return 0;
@@ -40,8 +53,15 @@ static void ioOwBitWrite(uint8_t p,bool bit){uint8_t old=SREG;cli();ioLow(p);if(
 static void ioOwWrite(uint8_t p,uint8_t b){for(uint8_t i=0;i<8;i++,b>>=1)ioOwBitWrite(p,b&1);}
 static bool ioOwBitRead(uint8_t p){uint8_t old=SREG;cli();ioLow(p);delayMicroseconds(3);ioFloat(p);delayMicroseconds(10);bool b=digitalRead(p);SREG=old;delayMicroseconds(53);return b;}
 static uint8_t ioOwRead(uint8_t p){uint8_t b=0;for(uint8_t i=0;i<8;i++)if(ioOwBitRead(p))b|=1<<i;return b;}
+#if NLP_SIZE_OPT
+static uint32_t ioBaud(uint8_t n){return n<=4?(1200UL<<n):0;}
+static uint32_t ioSpiRate(uint8_t n){return n<=4?(125000UL<<n):0;}
+
+#else
 static uint32_t ioBaud(uint8_t n){switch(n){case 0:return 1200;case 1:return 2400;case 2:return 4800;case 3:return 9600;case 4:return 19200;default:return 0;}}
 static uint32_t ioSpiRate(uint8_t n){switch(n){case 0:return 125000;case 1:return 250000;case 2:return 500000;case 3:return 1000000;case 4:return 2000000;default:return 0;}}
+
+#endif
 static bool ioConfigure(uint8_t bus,uint8_t a,uint8_t b){
  if(bus==1){ // I2C hardware, external pull-ups mandatory
   if(b>1||ioI2c||!ioCan(I2C_PINS))return false;
@@ -52,16 +72,20 @@ static bool ioConfigure(uint8_t bus,uint8_t a,uint8_t b){
   identifying=false;digitalWrite(a,HIGH);pinMode(a,OUTPUT);SPI.begin();ioMark(SPI_PINS|(1UL<<a),SPI_MODE);ioCs=a;ioSpiOpts=b;ioSpi=true;return true;
  }
  if(bus==3){if(!ioPin(a)||ioMode[a]||ioOw!=255)return false;digitalWrite(a,LOW);pinMode(a,INPUT);ioMode[a]=OW_MODE;ioOw=a;return true;}
+#if !NLP_PEER || NLP_COMPACT_USB
  if(bus==4){uint8_t tx=b&31,rate=b>>5;if(!ioBaud(rate)||a==tx||!ioPin(a)||!ioPin(tx)||ioMode[a]||ioMode[tx]||ioUart)return false;
   ioSerial=new(ioUartStorage) SoftwareSerial(a,tx);ioSerial->begin(ioBaud(rate));ioSerial->stopListening();ioMode[a]=ioMode[tx]=UART_MODE;ioRx=a;ioTx=tx;ioUart=true;return true;
  }
+#endif
  return false;
 }
 static bool ioRelease(uint8_t bus){
  if(bus==1&&ioI2c){Wire.end();ioReleaseMask(I2C_PINS);ioI2c=false;return true;}
  if(bus==2&&ioSpi){SPI.end();ioReleaseMask(SPI_PINS|(1UL<<ioCs));pinMode(13,OUTPUT);digitalWrite(13,LOW);ioSpi=false;return true;}
  if(bus==3&&ioOw!=255){ioResetPin(ioOw);ioOw=255;return true;}
+#if !NLP_PEER || NLP_COMPACT_USB
  if(bus==4&&ioUart){ioSerial->end();ioSerial->~SoftwareSerial();ioResetPin(ioRx);ioResetPin(ioTx);ioSerial=nullptr;ioUart=false;return true;}
+#endif
  return false;
 }
 static bool ioXfer(uint8_t bus,uint8_t a,uint8_t b,int32_t&v){
@@ -73,9 +97,11 @@ static bool ioXfer(uint8_t bus,uint8_t a,uint8_t b,int32_t&v){
  }
  if(bus==2&&ioSpi){uint8_t mode=(ioSpiOpts&3)*4;SPI.beginTransaction(SPISettings(ioSpiRate(ioSpiOpts>>2),MSBFIRST,mode));digitalWrite(ioCs,LOW);for(uint8_t i=0;i<ioLen;i++)ioBuffer[i]=SPI.transfer(ioBuffer[i]);digitalWrite(ioCs,HIGH);SPI.endTransaction();v=ioLen;return true;}
  if(bus==3&&ioOw!=255){if(b>16||ioLen>16)return false;if(a&&!ioOwReset(ioOw)){ioLen=0;v=-1;return true;}for(uint8_t i=0;i<ioLen;i++)ioOwWrite(ioOw,ioBuffer[i]);for(uint8_t i=0;i<b;i++)ioBuffer[i]=ioOwRead(ioOw);ioLen=b;v=b;return true;}
+#if !NLP_PEER || NLP_COMPACT_USB
  if(bus==4&&ioUart){ // write operation; receive window is bounded, software UART only
   if(b>32||ioLen>16)return false;ioSerial->listen();for(uint8_t i=0;i<ioLen;i++)ioSerial->write(ioBuffer[i]);ioLen=0;uint32_t until=millis()+30;while(ioLen<b&&!due(millis(),until)){if(ioSerial->available())ioBuffer[ioLen++]=ioSerial->read();}ioSerial->stopListening();v=ioLen;return true;
  }
+#endif
  return false;
 }
 // Validate the full I/O operation before executing; sequence can validate every step first.
@@ -132,13 +158,21 @@ static bool ioExecute(uint32_t word,uint16_t owner,int32_t&v){
  if(op!=IO_MAP&&ibBlockOld())return false;
  #endif
  if(ioOwner&&due(millis(),ioUntil)){ioOwner=0;ioLen=0;}
+ #if NLP_PEER
+ if(op==17)return peerPolicy(owner,a,b,c,v);
+#endif
  if(op==IO_MAP){
   if(a<=2){v=a==0?(IO_PINS&~(ioMask()|ioNamedMask())):a==1?ioMask():ioNamedMask();return true;}
 #if NLP_AGENT
   if(a==3&&b<20){v=ioMode[b];return true;}
   if(a==4){v=0x0900;return true;}
   if(a==5){v=IO_PINS;return true;}
+  #if NLP_PEER
+  if(a==6){v=NLP_HELPER?0x1FFFFFUL:NLP_COMPACT_USB?0xFFFFFUL:0x7FF7FUL;return true;}
+  if(a==7||a==8)return !c&&peerMap(b,v,a==8);
+#else
   if(a==6){v=0x1FFFFUL;return true;}
+#endif
 #endif
   return false;
  }
@@ -168,7 +202,7 @@ static bool ioDispatch(const Frame&f,int32_t&v){
  if(read16(f.b+4)!=config.id)return false;
  uint16_t owner=read16(f.b);uint32_t word=read32(f.b+11);
  for(auto&r:ioReplay)if(r.owner==owner&&r.seq==f.b[6]&&r.word==word&&!due(millis(),r.until)){v=r.value;return r.ok;}
- bool ok=ioExecute(word,owner,v);IoReplay&r=ioReplay[ioReplayNext++%3];r={owner,f.b[6],ok,word,v,millis()+5000};return ok;
+ bool ok=ioExecute(word,owner,v);IoReplay&r=ioReplay[ioReplayNext];if(++ioReplayNext==3)ioReplayNext=0;r={owner,f.b[6],ok,word,v,millis()+5000};return ok;
 }
 static const Capability ioCapability={{'I','O',0},{'R','A','W',0},8,0};
 

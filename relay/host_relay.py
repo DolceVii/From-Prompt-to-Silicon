@@ -56,6 +56,7 @@ def validate_stage_floor(stage,m,requested=None):
 
 class RelayHost:
     def __init__(self,port,m,key,stop):
+        raise RuntimeError('Legacy relay runtime is disabled in this v27/v28 source release; no COM opened. Use the archived verified v17 release.')
         self.port=port;self.m=m;self.key=key;self.stop=stop;self.t,self.w,self.s=validate_meta(m);self.seq=0;self.tick=0x790000;self.a=Agent(port,allow_write=True);self.armed=False
     def close(self):self.a.close()
     def reconnect(self):self.close();time.sleep(5);self.a=Agent(self.port,allow_write=True)
@@ -126,6 +127,7 @@ class RelayHost:
 
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--port');p.add_argument('--expected-floor',type=int,help='Επιβεβαίωση ακριβούς μετρητή στόχου στο πακέτο.');p.add_argument('--stage',type=Path,required=True);p.add_argument('--key-file',type=Path);p.add_argument('--writer-counter',type=int);p.add_argument('--storage-counter',type=int);p.add_argument('--execute',action='store_true');p.add_argument('--accept-isp-recovery-risk',action='store_true');p.add_argument('--restore-to-release',action='store_true');a=p.parse_args(argv)
+    if a.execute:raise RuntimeError('Legacy relay runtime is disabled in this v27/v28 source release; no COM opened.')
     stage=a.stage.resolve();m=json.loads((stage/'metadata.json').read_text(encoding='utf-8'));validate_meta(m);floor=validate_stage_floor(stage,m,a.expected_floor)
     print(f'Αναμενόμενος μετρητής στόχου: {floor}. Κύρια εικόνα: {m["counter"]}. Εφεδρική: {m["fallback_counter"]}.')
     if not a.execute:

@@ -70,7 +70,7 @@ class Agent:
         with self.lock:
             self.nodes={};self.caps={};self.bridge=None;self.hardware={}
             lines=self.lines('DISCOVER',seconds)
-            seen={};local=None;expected={};profiles={}
+            seen={};local=None;expected={};profiles={};local_ids=set()
             for line in lines:
                 m=UID_RE.fullmatch(line)
                 if m:
@@ -78,7 +78,7 @@ class Agent:
                     if not 1<=node<=65533:continue
                     if node in seen and seen[node]!=uid:raise RuntimeError('Node ID collision during discovery')
                     seen[node]=uid
-                    if line.startswith('NLP-BUS'):local=node
+                    if line.startswith('NLP-BUS'):local=node;local_ids.add(node)
                 hw=MCU_RE.fullmatch(line)
                 if hw:self.hardware[int(hw[1])]=(hw[2],int(hw[3]))
                 marker=MARKER_RE.fullmatch(line)
@@ -87,6 +87,7 @@ class Agent:
                 cap=parse_capability(line)
                 if cap:self.caps[(cap['node'],cap['name'])]=cap
             if local is None:raise RuntimeError('No gateway status; check port and join')
+            if len(local_ids)>1:raise RuntimeError('Conflicting local USB identities')
             if len(set(seen.values()))!=len(seen):raise RuntimeError('Duplicate UID')
             self.bridge=local; self.nodes=seen
             for n,u in seen.items():
@@ -196,18 +197,46 @@ class Agent:
                 raise RuntimeError('Rejoin confirmed but capabilities changed; inspect hardware')
             return {'verified_image_ack':True,'rejoined':matches[0],'warning':'Functional hardware test still required'}
 def main():
+    global ROOT
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--port',required=True)
-    s=p.add_subparsers(dest='cmd',required=True);s.add_parser('discover')
-    a=s.add_parser('prepare');a.add_argument('node',type=int);a.add_argument('profile',choices=PROFILES);a.add_argument('counter',type=int);a.add_argument('--out',required=True);a.add_argument('--fast',action='store_true');a.add_argument('--differential',action='store_true')
-    a=s.add_parser('deploy');a.add_argument('--plan',required=True);a.add_argument('--approve',required=True);a.add_argument('--key',required=True)
-    args=p.parse_args();agent=Agent(args.port,allow_write=args.cmd=='deploy')
+    p.add_argument('--transport',choices=('legacy','compact'),default='legacy',help='Explicit transport, never auto-detect or downgrade')
+    p.add_argument('--gateway',type=int);p.add_argument('--gateway-uid');p.add_argument('--image-root',type=pathlib.Path,help='Verified local application bundle directory')
+    sub=p.add_subparsers(dest='cmd',required=True);sub.add_parser('discover')
+    a=sub.add_parser('prepare');a.add_argument('node',type=int);a.add_argument('profile',choices=PROFILES);a.add_argument('counter',type=int);a.add_argument('--out',required=True);a.add_argument('--fast',action='store_true');a.add_argument('--differential',action='store_true')
+    a=sub.add_parser('deploy');a.add_argument('--plan',required=True);a.add_argument('--approve',required=True);a.add_argument('--key',required=True)
+    args=p.parse_args();agent=None;raw=None;receipt=None
+    if args.gateway is not None:checked_node(args.gateway)
+    if args.gateway_uid is not None and not re.fullmatch(r"[0-9A-Fa-f]{16}",args.gateway_uid):p.error("Invalid gateway UID")
+    if args.image_root is not None:
+        ROOT=args.image_root.resolve()
+        if not (ROOT/'firmware').is_dir():p.error('Image root must contain verified firmware profiles')
     try:
-        if args.cmd=='discover':result=agent.discover()
+        if args.cmd=='deploy':
+            receipt=json.loads(pathlib.Path(args.plan).read_text());plan=receipt['plan']
+            if plan_hash(plan)!=args.approve:raise ValueError('Plan digest mismatch before opening serial')
+            if plan.get('transport','legacy')!=args.transport:raise ValueError('Approved plan transport mismatch')
+            if args.gateway is not None and args.gateway!=plan['bridge'] or args.gateway_uid is not None and args.gateway_uid.upper()!=plan['bridge_uid'].upper():raise ValueError('Approved gateway identity mismatch')
+        if args.transport=='compact':
+            import serial
+            from nlp_compact_usb import select_transport
+            from nlp_safe_session import GuardedSession
+            expected_gateway=plan['bridge'] if receipt else args.gateway;expected_uid=plan['bridge_uid'] if receipt else args.gateway_uid
+            raw=serial.Serial(port=None,baudrate=115200,timeout=.25,write_timeout=2);raw.dtr=False;raw.rts=False;raw.port=args.port;raw.open();time.sleep(.8);raw.reset_input_buffer()
+            link,bridge=select_transport(raw,'compact',expected_gateway=expected_gateway,expected_uid=expected_uid)
+            if receipt:link=GuardedSession(link,bridge,allowed_nodes=[plan['node']],allow_ota=True)
+            agent=Agent(args.port,allow_write=args.cmd=='deploy',connection=link)
+        else:agent=Agent(args.port,allow_write=args.cmd=='deploy')
+        if args.cmd=='discover':
+            result=agent.discover()
+            if args.gateway is not None and result['bridge']!=args.gateway or args.gateway_uid is not None and agent.nodes.get(agent.bridge)!=args.gateway_uid.upper():raise RuntimeError('Discovered gateway differs from requested identity')
         elif args.cmd=='prepare':
             result=agent.prepare(args.node,args.profile,args.counter,args.fast,args.differential)
+            if args.gateway is not None and result['plan']['bridge']!=args.gateway or args.gateway_uid is not None and result['plan']['bridge_uid']!=args.gateway_uid.upper():raise RuntimeError('Prepared gateway identity differs from requested')
+            result['plan']['transport']=args.transport;result['approval_sha256']=plan_hash(result['plan'])
             pathlib.Path(args.out).write_text(json.dumps(result,indent=2)+'\n')
-        else:
-            receipt=json.loads(pathlib.Path(args.plan).read_text());result=agent.deploy(receipt['plan'],args.approve,args.key)
+        else:result=agent.deploy(receipt['plan'],args.approve,args.key)
         print(json.dumps(result,indent=2))
-    finally:agent.close()
+    finally:
+        if agent is not None:agent.close()
+        elif raw is not None:raw.close()
 if __name__=='__main__':main()

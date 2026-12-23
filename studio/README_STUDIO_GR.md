@@ -1,4 +1,7 @@
-# NLP Agent Studio | SDK v0.17
+# NLP Agent Studio | SDK v0.27
+
+**Οδηγός συμβατής legacy λειτουργίας v0.17.** Για το νέο compact firmware v0.27 απαιτείται ρητά επιλεγμένο compact transport και host v0.28. Βλ. [compact USB](../docs/COMPACT_USB_GR.md). Μη χρησιμοποιείτε τις παλιές ASCII εντολές προς compact firmware. Η έκδοση host v0.28 έχει περάσει 217 offline δοκιμές, δεν υποστηρίζεται αυτόματη επιλογή transport.
+
 
 Ανεξάρτητη εφαρμογή desktop Windows για πραγματικό AI tool calling προς το NLP-BUS. Το μοντέλο βρίσκεται στον υπολογιστή ή σε API που επιλέγει ο χειριστής, όχι στον ATmega. Δεν είναι προσομοίωση AI, chatbot κανόνων ούτε firmware loader.
 

@@ -68,7 +68,7 @@ class MockWire:
     def kinds(self):return [parse(raw)[2] for raw in self.sent]
 
 def fake_client(mock):
-    io=BatchIO(mock,2,1);io._batch_supported=True
+    io=BatchIO(mock,2,1);io._batch_supported=True;io.target_features=0x3ff # fixture supplies negotiated metadata
     return io
 
 class BatchTests(unittest.TestCase):

@@ -29,9 +29,15 @@ static bool ibBlockOld(){
 static bool ibRequest(uint8_t kind){return kind==IB_OPEN||kind==IB_DATA||kind==IB_COMMIT||kind==IB_QUERY||kind==IB_READ||kind==IB_SEMANTIC;}
 static uint8_t ibMask(){return (uint8_t)((1U<<((ibSize+3)/4))-1);}
 static uint16_t ibDigest(){
+#if NLP_SIZE_OPT
+ uint8_t head[4]={ibSize,ibOp,ibA,ibB};
+ return crc16Update(crc16(head,4),ioBuffer,ibSize);
+#else
  uint8_t buf[36]={ibSize,ibOp,ibA,ibB};
  memcpy(buf+4,ioBuffer,ibSize);
  return crc16(buf,(uint8_t)(ibSize+4));
+#endif
+
 }
 static bool ibHeaderValid(uint8_t n,uint8_t op,uint8_t a,uint8_t b){
  if(n>32)return false;
@@ -94,7 +100,7 @@ static void ibSend(Frame& f,bool local){
  if(local)printBatchFrame(f);else queueFrame(f);
 }
 static void ibReply(const Frame& request,uint32_t ticket,uint8_t status,uint8_t n,uint8_t bitmap,int8_t error,bool local){
- Frame f=makeFrame(IB_RESULT,read16(request.b),request.b[6],0,0,0,0,0);
+ Frame f=frameHeader(IB_RESULT,read16(request.b),request.b[6]);
  write32(f.b+7,ticket);f.b[11]=status;f.b[12]=n;f.b[13]=bitmap;f.b[14]=(uint8_t)error;ibSend(f,local);
 }
 static __attribute__((noinline)) void ibPlainReply(const Frame& f,uint32_t ticket,uint8_t status,bool local){ibReply(f,ticket,status,0,0,0,local);}
@@ -103,7 +109,7 @@ static void ibResult(const Frame& request,bool local){
 }
 static void ibBytes(const Frame& request,uint8_t slot,bool local){
  uint8_t offset=slot*4;
- Frame f=makeFrame(IB_BYTES,read16(request.b),slot,0,0,0,0,0);
+ Frame f=frameHeader(IB_BYTES,read16(request.b),slot);
  write32(f.b+7,ibTicket);
  uint8_t n=ioLen-offset;if(n>4)n=4;
  memcpy(f.b+11,ioBuffer+offset,n);

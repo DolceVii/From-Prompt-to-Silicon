@@ -16,14 +16,14 @@ key.h
 *backup*/
 *_plan.json
 firmware/*
-!firmware/agent_8k/
-!firmware/pb_agent_8k/
-firmware/agent_8k/*
-firmware/pb_agent_8k/*
-!firmware/agent_8k/application.hex
-!firmware/agent_8k/manifest.json
-!firmware/pb_agent_8k/application.hex
-!firmware/pb_agent_8k/manifest.json
+!firmware/size_compact_peer_agent_8k/
+!firmware/pb_size_compact_peer_agent_8k/
+firmware/size_compact_peer_agent_8k/*
+firmware/pb_size_compact_peer_agent_8k/*
+!firmware/size_compact_peer_agent_8k/application.hex
+!firmware/size_compact_peer_agent_8k/manifest.json
+!firmware/pb_size_compact_peer_agent_8k/application.hex
+!firmware/pb_size_compact_peer_agent_8k/manifest.json
 *.err
 *.pid
 *.stop
@@ -47,3 +47,13 @@ weights/
 **/emergency.application.hex
 **/metadata.json
 **/stop.request
+
+# Source-only experimental helper/host build outputs
+*.dll
+*.lib
+*.exp
+*.map
+*.su
+*.hex
+!firmware/size_compact_peer_agent_8k/application.hex
+!firmware/pb_size_compact_peer_agent_8k/application.hex

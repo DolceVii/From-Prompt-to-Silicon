@@ -28,7 +28,7 @@ class RelayReleaseTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             with self.assertRaises(ValueError):build_stage.generate(pathlib.Path(d),self.roles,self.uids,b'abc',b'def',65534,bytes(range(16)),1,self.mcus)
     def test_refuse_stage_inside_git(self):
-        args=['--target-id','1','--target-uid',self.uids[0].hex(),'--target-mcu',self.mcus[0],'--writer-id','3','--writer-uid',self.uids[1].hex(),'--writer-mcu',self.mcus[1],'--storage-id','2','--storage-uid',self.uids[2].hex(),'--storage-mcu',self.mcus[2],'--primary',str(build_stage.ROOT/'firmware/pb_agent_8k/application.hex'),'--counter','7','--output',str(build_stage.ROOT/'stage-never-create'),'--plan-only']
+        args=['--target-id','1','--target-uid',self.uids[0].hex(),'--target-mcu',self.mcus[0],'--writer-id','3','--writer-uid',self.uids[1].hex(),'--writer-mcu',self.mcus[1],'--storage-id','2','--storage-uid',self.uids[2].hex(),'--storage-mcu',self.mcus[2],'--primary',str(build_stage.ROOT/'firmware/pb_size_compact_peer_agent_8k/application.hex'),'--counter','7','--output',str(build_stage.ROOT/'stage-never-create'),'--plan-only']
         with self.assertRaises(ValueError):build_stage.main(args)
         self.assertFalse((build_stage.ROOT/'stage-never-create').exists())
 if __name__=='__main__':unittest.main()

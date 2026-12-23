@@ -1,0 +1,37 @@
+{
+  "profile": "pb_size_compact_peer_agent_8k",
+  "mcu": "atmega328pb",
+  "clock_hz": 16000000,
+  "phy_bps": 8000,
+  "blink_ms": 0,
+  "edge": false,
+  "libraries": [
+    "SPI",
+    "SoftwareSerial",
+    "Wire"
+  ],
+  "drivers": [
+    "IO_RAW"
+  ],
+  "flash": 26648,
+  "flash_limit": 28672,
+  "flash_free": 2024,
+  "static_sram": 997,
+  "sram_total": 2048,
+  "sram_remaining": 1051,
+  "static_sram_limit": 1536,
+  "image_bytes": 26648,
+  "hex_sha256": "bee29e1c9a47aee3645693c6ba66e97090edf51c230d5953b6068f8c139bf998",
+  "elf_sha256": "1aa0f7663f8edb12bb270e0dc50e45ca9852e6b5f96783f7fc2f34821f593ee4",
+  "usb_transport": "binary_v22",
+  "size_optimization": "v27_exact_compact",
+  "peer_provision": {
+    "local_id": "runtime_joined_1_to_3",
+    "allowed_mask": "other_cohort_IDs",
+    "sample_pin": 9,
+    "policy_authorized_sources": "local_or_provisioned_peer",
+    "interval_ms": 500,
+    "default_armed": false,
+    "read_only": true
+  }
+}

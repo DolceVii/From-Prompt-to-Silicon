@@ -1,4 +1,7 @@
-# NLP-BUS v0.17 | Γρήγορη εκκίνηση
+# NLP-BUS v0.27 | Γρήγορη εκκίνηση
+
+**Οδηγός συμβατής legacy λειτουργίας v0.17.** Για το νέο compact firmware v0.27 απαιτείται ρητά επιλεγμένο compact transport και host v0.28. Βλ. [compact USB](COMPACT_USB_GR.md). Μη χρησιμοποιείτε τις παλιές ASCII εντολές προς compact firmware. Η έκδοση host v0.28 έχει περάσει 217 offline δοκιμές, δεν υποστηρίζεται αυτόματη επιλογή transport.
+
 
 1. Χρησιμοποιήστε ATmega328P ή ATmega328PB με την αντίστοιχη εφαρμογή Agent IO v0.17 και τον συμβατό, τοπικά προγραμματισμένο bootloader στα 8 kbit/s. Ο πλήρης [οδηγός εγκατάστασης](BUILD_GR.md) εξηγεί το κλειδί, το ISP και το OTA. Ο φυσικός bootloader παραμένει συμβατός και αμετάβλητος.
 2. Συνδέστε το γνωστό, κατάλληλα τροφοδοτούμενο hardware στον κοινό δίαυλο D8/GND με συμβατές ηλεκτρικές στάθμες και κατάλληλο pull-up. Ένας κόμβος λειτουργεί ως USB gateway στα 115200 baud.
@@ -42,7 +45,7 @@ py -m unittest discover -s tests
 py -m unittest discover -s studio/tests
 ```
 
-Δείτε [πραγματικές μετρήσεις](BENCH_GR.md), [εγχειρίδιο PDF](NLP_BUS_v017_Manual_GR.pdf) και [τεχνική προδιαγραφή PDF](NLP_BUS_v017_Protocol_Reference_GR.pdf).
+Δείτε [πραγματικές μετρήσεις](BENCH_GR.md), [εγχειρίδιο PDF](NLP_BUS_v027_Manual_GR.pdf) και [τεχνική προδιαγραφή PDF](NLP_BUS_v027_Protocol_Reference_GR.pdf).
 
 ## Ενημέρωση εφαρμογής κόμβου USB
 

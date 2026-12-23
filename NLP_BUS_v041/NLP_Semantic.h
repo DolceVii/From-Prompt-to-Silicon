@@ -6,10 +6,12 @@ static bool validName(const char*s){uint8_t n=0;while(n<17&&s[n]){char c=s[n++];
 static bool validUnit(const char*s){uint8_t i=0;while(i<5&&s[i]){if(s[i]<33||s[i]>126)return false;i++;}return i<=4;}
 static bool validCap(const Capability&c){return validName(c.name)&&validUnit(c.unit)&&validDriver(c.driver,c.pin);}
 static Frame semanticFrame(uint8_t kind,uint16_t target,uint8_t seq,uint32_t key,uint32_t value){
-  Frame f=makeFrame(kind,target,seq,0,0,0,0,0);write32(f.b+7,key);write32(f.b+11,value);write16(f.b+15,crc16(f.b,15));return f;
+  Frame f=frameHeader(kind,target,seq);write32(f.b+7,key);write32(f.b+11,value);write16(f.b+15,crc16(f.b,15));return f;
 }
 static void seal(Frame&f){write16(f.b+15,crc16(f.b,15));}
+ #if !NLP_SIZE_OPT
 static int8_t findKey(uint32_t key){for(uint8_t i=0;i<config.count;i++)if(nameKey(config.cap[i].name)==key)return i;return -1;}
+#endif
 static void saveConfig(){
   EEPROM.put(0,config.magic);EEPROM.put(2,config.id);
 #if NLP_AGENT
@@ -30,7 +32,10 @@ static void loadConfig(){
   EEPROM.get(0,config.magic);EEPROM.get(2,config.id);
   if(config.magic!=CONFIG_MAGIC||!permanentId(config.id)){config={};return;}
   #if NLP_AGENT
-  config.count=0;return; // Old named outputs remain disabled and saved metadata untouched.
+   #if !NLP_SIZE_OPT
+  config.count=0;
+  #endif
+  return; // Old named outputs remain disabled and saved metadata untouched.
   #else
   uint16_t m;EEPROM.get(CAP_ADDR,m);if(m!=CAP_MAGIC)return;
   config.count=EEPROM.read(CAP_ADDR+2);if(config.count>MAX_CAP){config.count=0;return;}
@@ -42,6 +47,7 @@ static void loadConfig(){
 
 #endif
 }
+#if !NLP_SIZE_OPT
 static void activatePins(){for(uint8_t i=0;i<config.count;i++)startDriver(config.cap[i],runtime[i]);}
 static void releasePins(){for(uint8_t i=0;i<config.count;i++)stopDriver(config.cap[i]);}
 static bool addCapability(const Capability&c){
@@ -62,6 +68,7 @@ static bool deleteCapability(uint32_t key){
   for(uint8_t j=i;j<config.count;j++){config.cap[j]=config.cap[j+1];runtime[j]=runtime[j+1];}
   saveConfig();return true;
 }
+#endif
 static void printCapability(uint16_t node,const Capability&c,uint8_t type,uint8_t access){
   Serial.print(F("CAPABILITY NODE "));Serial.print(node);Serial.print(' ');Serial.print(c.name);
   Serial.print(F(" DRIVER "));Serial.print(driverName(c.driver));Serial.print(F(" PIN "));Serial.print(c.pin);
@@ -71,6 +78,24 @@ static void printCapability(uint16_t node,const Capability&c,uint8_t type,uint8_
 static uint8_t annIndex=0,annPart=6,annSeq=0;
 static uint16_t annTarget=0;
 static void announce(uint16_t target,uint8_t seq){annIndex=0;annPart=0;annTarget=target;annSeq=seq;}
+#if NLP_AGENT
+static void serviceAnnouncement(){
+ if(queueCount>=2||pending)return;
+ if(annIndex){
+  if(annTarget&&annPart!=7){
+   Frame f=frameHeader(DESC_END,annTarget,annSeq);f.b[11]=1;
+   f.b[12]=NLP_ENABLE_DS18B20|(NLP_ENABLE_TMP102<<1);f.b[13]=NLP_MCU;f.b[14]=NLP_PHY_DIV;
+   seal(f);if(queueFrame(f))annPart=7;
+  }
+  return;
+ }
+ Frame f=frameHeader(DESC0+annPart,annTarget,annSeq);write32(f.b+7,0x61E8FCB1UL);
+ if(annPart==0){f.b[11]='I';f.b[12]='O';}
+ else if(annPart==4){f.b[11]='R';f.b[12]='A';f.b[13]='W';}
+ else if(annPart==5){f.b[11]=8;f.b[13]=INTEGER;f.b[14]=3;}
+ seal(f);if(queueFrame(f)){if(++annPart==6){annPart=0;annIndex=1;}}
+}
+#else
 static void serviceAnnouncement(){
   if(queueCount>=2||pending)return;
   if(annIndex>=config.count+NLP_RAW){
@@ -103,6 +128,8 @@ static void serviceAnnouncement(){
   else{f.b[11]=c.driver;f.b[12]=c.pin;f.b[13]=c.driver==8?INTEGER:typeOf(c.driver);f.b[14]=c.driver==8?3:accessOf(c.driver);}
   seal(f);if(queueFrame(f)){if(++annPart==6){annPart=0;annIndex++;}}
 }
+
+#endif
 struct DescCache { uint16_t node;uint32_t hash;uint8_t flags;Capability c; };
 static DescCache desc[4]={};
 static uint8_t descNext=0;
@@ -129,9 +156,13 @@ static void printValue(uint8_t kind,int32_t v){
 }
 static void response(const Frame&f){
   uint32_t h=read32(f.b+7);
-  Serial.print(f.b[3]==S_ERROR?F("ERROR NODE "):F("ANSWER NODE "));Serial.print(read16(f.b));Serial.print(' ');
+  #if NLP_COMPACT_USB
+    usbWrite(f);
+#else
+    Serial.print(f.b[3]==S_ERROR?F("ERROR NODE "):F("ANSWER NODE "));Serial.print(read16(f.b));Serial.print(' ');
   if(requestName[0]&&h==nameKey(requestName))Serial.print(requestName);else Serial.print(h);
   Serial.print(' ');if(f.b[3]==S_ERROR)Serial.print(F("UNAVAILABLE/INVALID"));else printValue(f.b[3],(int32_t)read32(f.b+11));Serial.println();
+#endif
   if(pending&&f.b[6]==pendingFrame.b[6]&&read32(pendingFrame.b+7)==h&&pendingFrame.b[3]>=S_GET&&pendingFrame.b[3]<=S_SET&&
      (!read16(pendingFrame.b+4)||read16(pendingFrame.b+4)==read16(f.b))){ownMatched=true;pending=false;}
 }
@@ -160,6 +191,7 @@ static void startRequest(uint8_t kind,uint16_t target,const char*name,int32_t v)
   pending=true;attempts=0;dueAt=millis()+8+(config.id%17)*3;
 }
 // CONFIG: 2 τμήματα ονόματος + commit. Κάθε frame επιβεβαιώνεται χωριστά.
+#if !NLP_SIZE_OPT
 static Capability txConfig={},rxConfig={};
 static uint16_t rxOwner=0;
 static uint8_t rxSeq=0,rxFlags=0;
@@ -185,7 +217,7 @@ static void applyConfig(const Frame&f,bool local){
     ok=addCapability(rxConfig);lastCommitOwner=from;lastCommitSeq=f.b[6];lastCommitOK=ok;lastCommitUntil=millis()+10000;rxOwner=0;rxFlags=0;
   }
   if(local)printConfigResult(config.id,ok);
-  else{Frame a=semanticFrame(CFG_ACK,from,f.b[6],0,0);a.b[7]=k;a.b[8]=ok;seal(a);queueFrame(a);}
+  else{Frame a=frameHeader(CFG_ACK,from,f.b[6]);a.b[7]=k;a.b[8]=ok;seal(a);queueFrame(a);}
   if(ok&&(k==CFG_COMMIT||k==CFG_DEL))announce(0,0);
 }
 static void nextConfigFrame(uint8_t kind,uint16_t target,uint8_t seq){
@@ -223,3 +255,5 @@ static void parseConfig(char**t,uint8_t n){
   txConfig=c;nextConfigFrame(del?CFG_DEL:CFG0,id,++nextSeq);return;
 invalid:Serial.println(F("INVALID CONFIG"));
 }
+
+#endif

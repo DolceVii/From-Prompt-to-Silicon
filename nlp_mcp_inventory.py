@@ -2,11 +2,13 @@
 """Minimal MCP stdio tools adapter, protocol 2025-11-25. Local transport only."""
 import argparse
 import copy
+import re
 import json
 import sys
 import time
 from nlp_inventory import Inventory, execute, _node, _pin, TOOL_SCHEMA
 from nlp_mcp_scope_ops import ScopedOps, OPS
+from nlp_peer import peer_id, read_observation, discover_peer_bridge, PeerHealthTracker, read_directory_hint
 
 VERSION = "2025-11-25"
 MAX_REQUESTS = 10000
@@ -22,10 +24,13 @@ def schema(name, description, properties, required, read_only):
 
 class Scope:
     def __init__(self, nodes, *, i2c_nodes=(), onewire=(), gpio_in=(), gpio_out=(), adc=(),
-                 i2c_addresses=(), allow_write=False, wiring_verified=False):
+                 i2c_addresses=(), allow_write=False, wiring_verified=False, peer_pairs=()):
         self.nodes = [_node(n) for n in nodes]
         if not 1 <= len(self.nodes) <= 64 or len(set(self.nodes)) != len(self.nodes):
             raise ValueError("Scope must contain 1..64 distinct nodes")
+        self.peer_health=PeerHealthTracker()
+        self.peer_pairs=frozenset((peer_id(n),peer_id(p)) for n,p in peer_pairs)
+        if any(n==p or n not in self.nodes or p not in self.nodes for n,p in self.peer_pairs):raise ValueError("Peer observation pair outside startup scope")
         self.i2c = frozenset(_node(n) for n in i2c_nodes)
         self.ow = frozenset((_node(n), _pin(p)) for n,p in onewire)
         if not self.i2c <= set(self.nodes) or any(n not in self.nodes for n,p in self.ow):
@@ -44,6 +49,9 @@ class Scope:
                      {"nodes":{"type":"array","minItems":1,"maxItems":len(self.nodes),"uniqueItems":True,
                                "items":node_props}, "fresh":{"type":"boolean","default":False},
                       "detailed_modes":{"type":"boolean","default":False}}, ["nodes"], True)]
+        if self.peer_pairs:
+            tools.append(schema("peer_observation","Read last autonomous observation from a provisioned node; no new electrical read or write.",{"node":node_props,"peer":node_props},["node","peer"],True))
+            tools.append(schema("peer_directory_hint","Read negotiated passive UID fingerprint cache, not authenticated UID or actual wiring.",{"node":node_props,"peer":node_props},["node","peer"],True))
         if self.i2c:
             tools.append(schema("i2c_address_scan",
                 "Scan ACK addresses on an operator-scoped A4/A5 bus; no model identity or device payload writes. May claim/release pins.",
@@ -88,6 +96,11 @@ class Scope:
         raise ValueError("Unknown tool")
 
     def call(self, inv_factory, name, args):
+        if name in ("peer_observation","peer_directory_hint"):
+            if not isinstance(args,dict) or set(args)!={"node","peer"} or (peer_id(args["node"]),peer_id(args["peer"])) not in self.peer_pairs:raise PermissionError("Peer pair outside startup scope")
+            inv=inv_factory();node=args["node"];io=inv.client(node)
+            if name=="peer_directory_hint":return read_directory_hint(io,node,args["peer"])
+            return self.peer_health.observe(read_observation(io,node,args["peer"]))
         if name in OPS:
             validated=self.ops.validate(name,args)
             return self.ops.call(inv_factory(),name,validated)
@@ -198,8 +211,12 @@ class MCPServer:
 
 
 class LocalSerial:
-    def __init__(self, port, gateway=None):
-        self.port=port;self.gateway=gateway;self.link=None;self.inv=None
+    def __init__(self, port, gateway=None, peer_scope=(), transport="legacy", gateway_uid=None, allowed_nodes=(), active=False):
+        self.port=port;self.gateway=gateway;self.link=None;self.inv=None;self.peer_scope=tuple(peer_scope);self.transport=transport
+        self.gateway_uid=gateway_uid;self.allowed_nodes=tuple(allowed_nodes);self.active=active
+        if gateway_uid is not None and (type(gateway_uid) is not str or not re.fullmatch(r"[0-9A-Fa-f]{16}",gateway_uid)):raise ValueError("Invalid gateway UID")
+        if transport=="compact" and active and (gateway is None or gateway_uid is None or not self.allowed_nodes):raise PermissionError("Active compact scope requires verified gateway ID, UID and node scope")
+        if transport not in ("legacy","compact"):raise ValueError("Explicit transport required")
         if gateway is not None:_node(gateway)
     def inventory(self):
         if self.inv is None:
@@ -208,6 +225,17 @@ class LocalSerial:
             try:
                 link.dtr=False;link.rts=False;link.port=self.port
                 link.open();time.sleep(.8);link.reset_input_buffer()
+                if self.transport=="compact":
+                    from nlp_compact_usb import select_transport
+                    link,self.gateway=select_transport(link,"compact",expected_gateway=self.gateway,expected_uid=self.gateway_uid,timeout=8)
+                if self.peer_scope:
+                    from nlp_agent import Agent
+                    actual=discover_peer_bridge(Agent(connection=link),self.peer_scope)
+                    if self.gateway is not None and actual!=self.gateway:raise ValueError("Specified gateway differs from discovered USB identity")
+                    self.gateway=actual
+                if self.transport=="compact" and self.allowed_nodes:
+                    from nlp_safe_session import GuardedSession
+                    link=GuardedSession(link,self.gateway,allowed_nodes=self.allowed_nodes,allow_write=self.active,verified_wiring=self.active)
             except Exception:
                 link.close();raise
             self.link=link
@@ -249,6 +277,8 @@ def main():
     parser.add_argument("--port",help="Gateway serial port; exclusive access")
     parser.add_argument("--nodes",type=int,nargs="+",required=True)
     parser.add_argument("--gateway",type=int,help="Verified USB gateway node ID; negotiate v0.9 batch or v0.8 fallback")
+    parser.add_argument("--transport",choices=("legacy","compact"),default="legacy",help="Explicit USB protocol; no automatic downgrade")
+    parser.add_argument("--gateway-uid",help="Verified 16-hex UID; mandatory for active compact tools")
     parser.add_argument("--i2c-node",type=int,action="append",default=[])
     parser.add_argument("--gpio-in",type=int,nargs=2,action="append",default=[],metavar=("NODE","PIN"))
     parser.add_argument("--gpio-out",type=int,nargs=2,action="append",default=[],metavar=("NODE","PIN"))
@@ -256,6 +286,7 @@ def main():
     parser.add_argument("--i2c-address",nargs=2,action="append",default=[],metavar=("NODE","ADDR"),
                         help="Verified device/datasheet and payload scope, decimal or 0xNN")
     parser.add_argument("--onewire",type=int,action="append",nargs=2,default=[],metavar=("NODE","PIN"))
+    parser.add_argument("--peer-pair",type=int,nargs=2,action="append",default=[],metavar=("NODE","PEER"))
     parser.add_argument("--allow-write",action="store_true")
     parser.add_argument("--verified-wiring",action="store_true")
     parser.add_argument("--list-tools-only",action="store_true",help="Print scoped descriptors without opening serial")
@@ -263,14 +294,15 @@ def main():
     try:
         scope=Scope(a.nodes,i2c_nodes=a.i2c_node,onewire=a.onewire,gpio_in=a.gpio_in,
                     gpio_out=a.gpio_out,adc=a.adc,i2c_addresses=[(int(n),int(v,0)) for n,v in a.i2c_address],
-                    allow_write=a.allow_write,wiring_verified=a.verified_wiring)
+                    allow_write=a.allow_write,wiring_verified=a.verified_wiring,peer_pairs=a.peer_pair)
         if a.gateway is not None:_node(a.gateway)
     except (ValueError,PermissionError) as exc:
         parser.error(str(exc))
     if a.list_tools_only:
         print(json.dumps({"tools":scope.tools()},ensure_ascii=True,indent=2));return
     if not a.port:parser.error("--port required")
-    local=LocalSerial(a.port,a.gateway)
+    try:local=LocalSerial(a.port,a.gateway,{n for pair in scope.peer_pairs for n in pair},a.transport,gateway_uid=a.gateway_uid,allowed_nodes=scope.nodes,active=scope.active)
+    except (ValueError,PermissionError) as exc:parser.error(str(exc))
     try: run_stdin(MCPServer(scope,local.inventory),sys.stdin,sys.stdout)
     finally:
         try:

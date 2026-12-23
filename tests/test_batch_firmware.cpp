@@ -40,6 +40,7 @@ static uint16_t crc16(const uint8_t*p,uint8_t n){
 static Frame makeFrame(uint8_t kind,uint16_t dst,uint8_t seq,uint8_t,uint8_t,uint8_t,uint8_t,uint32_t){
  Frame f={};write16(f.b,config.id);f.b[2]=2;f.b[3]=kind;write16(f.b+4,dst);f.b[6]=seq;return f;
 }
+static Frame frameHeader(uint8_t kind,uint16_t target,uint8_t seq){return makeFrame(kind,target,seq,0,0,0,0,0);}
 static bool queueFrame(const Frame& f){if(queueCount>=QUEUE_SIZE)return false;queueCount++;replies.push_back(f);return true;}
 static void delayMicroseconds(uint16_t){delayCount++;}
 static bool validPin(uint8_t p){return p>=2&&p<20&&p!=8&&p!=13;}

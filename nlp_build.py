@@ -9,7 +9,7 @@ PROFILES.update({p+'_2k':v for p,v in list(PROFILES.items())})
 for speed in (4,8,16):
     for kind in ('basic','pb_basic'):
         PROFILES[f'{kind}_{speed}k']=PROFILES[kind]
-PROFILES.update({"universal_8k":(0,0),"pb_universal_8k":(0,0),"agent_8k":(0,0),"pb_agent_8k":(0,0)})
+PROFILES.update({"universal_8k":(0,0),"pb_universal_8k":(0,0),"agent_8k":(0,0),"pb_agent_8k":(0,0),"peer_agent_8k":(0,0),"pb_peer_agent_8k":(0,0),"compact_peer_agent_8k":(0,0),"pb_compact_peer_agent_8k":(0,0),"helper_compact_peer_agent_8k":(0,0),"pb_helper_compact_peer_agent_8k":(0,0),"size_compact_peer_agent_8k":(0,0),"pb_size_compact_peer_agent_8k":(0,0),"size_helper_compact_peer_agent_8k":(0,0),"pb_size_helper_compact_peer_agent_8k":(0,0)})
 BASE_PROFILES=dict(PROFILES)
 CUSTOM={}
 def is_edge(profile):return CUSTOM.get(profile,profile).removesuffix('_2k').endswith('edge')
@@ -34,7 +34,7 @@ def enabled(profile):
     if "agent" in profile:return ["IO_RAW"]
     return COMMON+(['DS18B20'] if ds else [])+(['TMP102'] if i2c else [])+(['IO_RAW'] if 'universal' in profile else [])
 def digest(p):return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
-def build(profile,avr,core,out=None,sketch=None,libraries=(),reserved_pins=(),blink_ms=0):
+def build(profile,avr,core,out=None,sketch=None,libraries=(),reserved_pins=(),blink_ms=0,peer_local_id=0,peer_mask=0,peer_pin=0,peer_interval_ms=500):
     if blink_ms not in (0,500,1000,2000):raise ValueError('Blink interval must be 0, 500, 1000 or 2000 ms')
     if profile not in PROFILES:raise ValueError('Unknown profile')
     avr=pathlib.Path(avr).resolve();core=pathlib.Path(core).resolve()
@@ -43,9 +43,17 @@ def build(profile,avr,core,out=None,sketch=None,libraries=(),reserved_pins=(),bl
     libraries=set(libraries)
     if not libraries<= {'Wire','SPI','SoftwareSerial'}:raise ValueError('Unsupported Arduino library')
     agent="agent" in profile
+    peer="peer_agent" in profile
+    compact="compact_peer_agent" in profile
+    if compact:
+        if peer_local_id or peer_mask or peer_interval_ms not in (250,500,1000,2000,5000) or peer_pin not in (2,3,4,5,6,7,9,10,11,12,14,15,16,17,18,19):raise ValueError("Compact common image uses actual joined ID; explicit safe sample pin required")
+    elif peer:
+        if peer_interval_ms not in (250,500,1000,2000,5000) or peer_local_id not in (1,2,3) or type(peer_mask) is not int or not peer_mask or peer_mask&~0x0E or peer_mask&(1<<peer_local_id) or peer_pin not in (2,3,4,5,6,7,9,10,11,12,14,15,16,17,18,19):raise ValueError("Explicit provisioned peer role and sample pin required")
+    elif peer_local_id or peer_mask or peer_pin:raise ValueError("Peer provision requires peer profile")
     raw="universal" in profile or agent
     if agent and blink_ms:raise ValueError("Agent profile prohibits demo blink")
-    if raw:libraries.update(("Wire","SPI","SoftwareSerial"))
+    if raw:libraries.update(("Wire","SPI"))
+    if raw and (not peer or compact):libraries.add("SoftwareSerial")
     if i2c:libraries.add('Wire')
     libs += [core/'libraries'/lib/'src' for lib in sorted(libraries)]
     for lib in libs:
@@ -61,7 +69,7 @@ def build(profile,avr,core,out=None,sketch=None,libraries=(),reserved_pins=(),bl
     with tempfile.TemporaryDirectory(prefix='nlp-build-') as name:
         work=pathlib.Path(name)
         flags=['-g','-Os','-mcall-prologues','-mrelax','-ffunction-sections','-fdata-sections','-flto',f'-mmcu={mcu}','-DF_CPU=16000000L','-DARDUINO=10819','-DARDUINO_AVR_UNO','-DARDUINO_ARCH_AVR',f'-DNLP_ENABLE_DS18B20={ds}',f'-DNLP_ENABLE_TMP102={i2c}',f'-DNLP_PHY_DIV={phy_div(profile)}',f'-DNLP_DEMO_BLINK_MS={blink_ms}',f'-DNLP_EDGE={int(is_edge(profile))}']+[f'-I{p}' for p in [core/'cores/arduino',core/'variants/standard',*libs]]
-        flags+=[f"-DNLP_RAW={int(raw)}",f"-DNLP_AGENT={int(agent)}"]
+        flags+=[f"-DNLP_RAW={int(raw)}",f"-DNLP_AGENT={int(agent)}",f"-DNLP_PEER={int(peer)}",f"-DNLP_COMPACT_USB={int(compact)}",f"-DNLP_SIZE_OPT={int('size_' in profile)}",f"-DNLP_HELPER={int('helper_compact' in profile)}",f"-DNLP_PEER_ID={peer_local_id}",f"-DNLP_PEER_MASK={peer_mask}",f"-DNLP_PEER_PIN={peer_pin}",f"-DNLP_PEER_INTERVAL_MS={peer_interval_ms}"]
         if mcu=='atmega328pb':
             # Arduino AVR standard Nano variant uses legacy TWI names, map only TWI0.
             flags += ['-DTWBR=TWBR0','-DTWSR=TWSR0','-DTWAR=TWAR0','-DTWDR=TWDR0','-DTWCR=TWCR0','-DTWI_vect=TWI0_vect','-DSPCR=SPCR0','-DSPSR=SPSR0','-DSPDR=SPDR0']
@@ -83,19 +91,22 @@ def build(profile,avr,core,out=None,sketch=None,libraries=(),reserved_pins=(),bl
             user=work/'user.o'
             run('avr-g++',*flags,'-std=gnu++11','-fno-exceptions','-fno-threadsafe-statics','-c',wrapper,'-o',user)
             extra_objects.append(user)
-        app=work/'app.o';elf=work/'application.elf';hx=work/'application.hex'
+        app=work/'app.o';elf=work/'application.elf';hx=work/'application.hex';mapfile=work/'application.map'
         run('avr-g++',*flags,'-std=gnu++11','-fno-exceptions','-fno-threadsafe-statics','-x','c++','-c',ROOT/'NLP_BUS_v041/NLP_BUS_v041.ino','-o',app)
-        run('avr-gcc','-Os','-g','-mcall-prologues','-mrelax','-flto','-fuse-linker-plugin','-Wl,--gc-sections',f'-mmcu={mcu}','-o',elf,app,*extra_objects,archive,'-lm')
+        run('avr-gcc','-Os','-g','-mcall-prologues','-mrelax','-flto','-fuse-linker-plugin','-Wl,--gc-sections',f'-Wl,-Map,{mapfile}',f'-mmcu={mcu}','-o',elf,app,*extra_objects,archive,'-lm')
         size=run('avr-size',elf);text,data,bss=map(int,size.splitlines()[1].split()[:3])
         run('avr-objcopy','-O','ihex','-R','.eeprom',elf,hx)
         flash=text+data;ram=data+bss
         if flash>FLASH_LIMIT or ram>RAM_LIMIT:raise RuntimeError(f'Profile exceeds bounds: flash={flash}, static SRAM={ram}')
         image=to_image(hx)
         manifest={'profile':profile,'mcu':mcu,'clock_hz':16000000,'phy_bps':1000*phy_div(profile),'blink_ms':blink_ms,'edge':is_edge(profile),'libraries':sorted(libraries),'drivers':enabled(profile),'flash':flash,'flash_limit':FLASH_LIMIT,'flash_free':FLASH_LIMIT-flash,'static_sram':ram,'sram_total':2048,'sram_remaining':2048-ram,'static_sram_limit':RAM_LIMIT,'image_bytes':len(image),'hex_sha256':digest(hx),'elf_sha256':digest(elf)}
-        for p in [elf,hx]:shutil.copy2(p,out/p.name)
+        if compact:manifest['usb_transport']='binary_v22'
+        if 'size_' in profile:manifest['size_optimization']='v27_exact_compact'
+        if peer:manifest['peer_provision']={'local_id':'runtime_joined_1_to_3' if compact else peer_local_id,'allowed_mask':'other_cohort_IDs' if compact else peer_mask,'sample_pin':peer_pin,'policy_authorized_sources':'local_or_provisioned_peer','interval_ms':peer_interval_ms,'default_armed':False,'read_only':True}
+        for p in [elf,hx,mapfile]:shutil.copy2(p,out/p.name)
         (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
         return manifest
 load_custom()
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('profile',choices=PROFILES);p.add_argument('--avr',required=True);p.add_argument('--core',required=True);p.add_argument('--out');p.add_argument('--blink-ms',type=int,choices=(0,500,1000,2000),default=0);a=p.parse_args()
-    print(json.dumps(build(a.profile,a.avr,a.core,out=a.out,blink_ms=a.blink_ms),indent=2))
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('profile',choices=PROFILES);p.add_argument('--avr',required=True);p.add_argument('--core',required=True);p.add_argument('--out');p.add_argument('--blink-ms',type=int,choices=(0,500,1000,2000),default=0);p.add_argument('--peer-local-id',type=int,default=0);p.add_argument('--peer-mask',type=lambda x:int(x,0),default=0);p.add_argument('--peer-pin',type=int,default=0);p.add_argument('--peer-interval-ms',type=int,default=500);a=p.parse_args()
+    print(json.dumps(build(a.profile,a.avr,a.core,out=a.out,blink_ms=a.blink_ms,peer_local_id=a.peer_local_id,peer_mask=a.peer_mask,peer_pin=a.peer_pin,peer_interval_ms=a.peer_interval_ms),indent=2))

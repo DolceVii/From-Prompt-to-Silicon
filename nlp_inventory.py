@@ -175,11 +175,12 @@ class Inventory:
                              "mode":MODES.get(m), "gpio_supported":bool(supported&b),"mode_not_read":False})
             # Read actual advertised feature mask; do not assume future bits.
             features=io.call(Op.MAP,6)
-            if type(features) is not int or not 0 <= features <= 0xFFFFFFFF or features&0x3FF!=0x3FF:
+            if type(features) is not int or not 0 <= features <= 0xFFFFFFFF or (features&0x3FF!=0x3FF and not (features&0x20000 and features&0x3FF==0x37F)):
                 raise ValueError("Inconsistent negotiated feature bitmap")
             info={"api_version":API_V09,"api_version_hex":"0x0900",
                   "feature_mask":features,"feature_mask_hex":f"0x{features:X}",
-                  "base_v08_feature_profile_present":True,"known_base_features":BASE_FEATURE_NAMES,
+                  "base_v08_feature_profile_present":bool(features&0x1FF==0x1FF),"known_base_features":[name for i,name in enumerate(BASE_FEATURE_NAMES) if features&(1<<i)],
+                  "peer_semantic_readonly":bool(features&0x20000),"peer_directory_hint":bool(features&0x40000),"software_uart_available":bool(features&0x80),
                   "unknown_extra_feature_bits":features&~0x3FF,"batch_feature":True,
                   "generic_gpio_mask":supported,"maps":{"free":free,"raw_claimed":raw,"named_claimed":named},
                   "pins":pins,"source":"live","age_s":0.0,"metadata_remote_calls":None,

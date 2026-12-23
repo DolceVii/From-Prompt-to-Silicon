@@ -1,3 +1,5 @@
+> **LEGACY v17 REFERENCE ONLY:** This archived relay source is not validated for the v27/v28 application profiles. Runtime execution is disabled before COM access in this release. Do not use the legacy relay or restoration commands below with v27 nodes. They are retained for historical reproducibility only.
+
 # Αναβάθμιση του κόμβου USB μέσω NLP-BUS
 
 Η αναβάθμιση της **εφαρμογής firmware** του κόμβου που είναι συνδεδεμένος στον υπολογιστή επιβεβαιώθηκε σε πραγματικό δίκτυο τριών ATmega, χωρίς μετακίνηση USB και χωρίς ISP. Ο φυσικός bootloader δεν άλλαξε. Ο δεύτερος κόμβος αποθήκευσε τα δεδομένα και ο τρίτος εκτέλεσε αυτόνομα την εγγραφή.

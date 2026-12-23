@@ -16,6 +16,8 @@ FEATURE_SEMANTIC_QUERY = 0x2000
 FEATURE_COMPACT_RESOURCES = 0x4000
 FEATURE_TYPED_SCALAR = 0x8000
 FEATURE_TYPED_GROUP = 0x10000
+FEATURE_PEER_PROFILE = 0x20000
+FEATURE_PEER_DIRECTORY = 0x40000
 GROUP_OPERATION = 12
 SCALAR_GPIO = 0
 SCALAR_ADC10 = 1
@@ -156,6 +158,7 @@ class BatchIO(IO):
             raise ValueError("Verified bridge ID required")
         self.bridge = bridge
         self._batch_supported = None
+        self.target_features=None
         self._semantic_supported = False
         self._semantic_query_supported = False
         self._compact_resources_supported = False
@@ -174,8 +177,10 @@ class BatchIO(IO):
             gateway = self if self.node == self.bridge else IO(self.ser, self.bridge)
             features = [io.call(Op.MAP, 6) if io.version() == API_BATCH else 0
                         for io in ((self,) if gateway is self else (gateway, self))]
+            if any(type(f) is not int or not 0<=f<=0xffffffff for f in features):raise ValueError("Invalid advertised feature mask")
             self._batch_supported = all(f & FEATURE_BATCH for f in features)
             target_features = features[-1]
+            self.target_features=target_features
             self._semantic_query_supported = self._batch_supported and (target_features & (FEATURE_SEMANTIC|FEATURE_SEMANTIC_QUERY)) == (FEATURE_SEMANTIC|FEATURE_SEMANTIC_QUERY)
             native_semantic = all(f & FEATURE_SEMANTIC for f in features)
             self._semantic_supported = self._batch_supported and (self._semantic_query_supported or native_semantic)
@@ -513,7 +518,7 @@ class BatchIO(IO):
                      status="CLAIMED" if mode or named&(1<<p) else "RESERVED" if not supported&(1<<p) else "FREE",
                      mode=labels.get(mode,"UNKNOWN"), adc=p>=14, pwm=p in (3,5,6,9,10,11))
                 for p,mode in enumerate(modes)]
-        return dict(node=self.node, api_version=API_BATCH, features=(0x3FF | (FEATURE_SEMANTIC if self._semantic_supported else 0) | (FEATURE_SPARSE_SCAN if self._sparse_supported else 0) | (FEATURE_STROBE if self._strobe_supported else 0) | (FEATURE_SEMANTIC_QUERY if self._semantic_query_supported else 0) | (FEATURE_COMPACT_RESOURCES if self._compact_resources_supported else 0) | (FEATURE_TYPED_SCALAR if self._scalar_supported else 0) | (FEATURE_TYPED_GROUP if self._group_supported else 0)), fast_batch=True,
+        return dict(node=self.node, api_version=API_BATCH, features=self.target_features, fast_batch=True,
                     semantic_fast=self._semantic_supported,
                     pins=pins, maps=dict(free=supported&~(named|claimed), raw_claimed=claimed, named_claimed=named),
                     i2c_pins=[18,19], spi_pins=[10,11,12,13], usb_uart=[0,1], nlp_bus=8)
