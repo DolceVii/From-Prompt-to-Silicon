@@ -6,7 +6,7 @@ from examples.typed_group_node2_benchmark import benchmark
 
 class SchemaBenchTests(unittest.TestCase):
     def test_numeric_schema_vector(self):
-        d=json.loads((Path(__file__).resolve().parents[1]/"docs/chip_language_v017.json").read_text())
+        d=json.loads((Path(__file__).resolve().parents[1]/"tests/fixtures/typed_group.json").read_text())
         self.assertEqual(d["negotiation"]["typed_group_target_required_mask"],required_features(12))
         row=d["test_vectors"][-1]
         req=encode_semantic(source=1,target=2,sequence=42,ticket=100,op=12,arg_a=0,arg_b=252,gateway_api=0x900,target_api=0x900,gateway_features=0x3ff,target_features=0x1ffff)

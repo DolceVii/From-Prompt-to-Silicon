@@ -31,7 +31,7 @@ class ChipCodecTests(unittest.TestCase):
         raw=encode_semantic(**self.args(arg_a=4,arg_b=0));bad=raw[:-1]+bytes([raw[-1]^1])
         with self.assertRaises(ValueError):decode_semantic(bad)
     def test_machine_schema_matches_execution_codec_and_vectors(self):
-        d=json.loads((Path(__file__).resolve().parents[1]/'docs/chip_language_v015.json').read_text(encoding='utf-8-sig'))
+        d=json.loads((Path(__file__).resolve().parents[1]/'tests/fixtures/typed_scalar.json').read_text(encoding='utf-8-sig'))
         self.assertEqual(d['negotiation']['typed_scalar_target_required_mask'],required_features(11))
         self.assertEqual(d['physical_wire']['frame_bytes'],17)
         for vector,value in zip(d['test_vectors'],(1,1023)):

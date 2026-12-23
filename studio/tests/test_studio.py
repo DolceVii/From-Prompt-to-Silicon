@@ -108,10 +108,10 @@ class StudioTests(unittest.TestCase):
             s=pathlib.Path(d)/"nlp_mcp_inventory.py";s.touch()
             kwargs={"python":sys.executable,"server":str(s),"port":"COM999","nodes":(1,2)}
             default=ScopeConfig(**kwargs).argv()
-            self.assertNotIn("--allow-write",default)
+            self.assertNotIn("--allow-write",default);self.assertEqual(default[default.index("--transport")+1],"compact")
             with self.assertRaises(ValueError):ScopeConfig(**kwargs,i2c_nodes=(1,)).argv()
-            active=ScopeConfig(**kwargs,i2c_nodes=(2,),bridge=1,verified_wiring=True,active_allowed=True,extra=(("--i2c-address",("2","39")),)).argv()
-            self.assertIn("--gateway",active);self.assertIn("--i2c-address",active)
+            active=ScopeConfig(**kwargs,i2c_nodes=(2,),bridge=1,gateway_uid="0000000000000001",verified_wiring=True,active_allowed=True,extra=(("--i2c-address",("2","39")),)).argv()
+            self.assertIn("--gateway-uid",active);self.assertIn("--gateway",active);self.assertIn("--i2c-address",active)
             self.assertIn("--verified-wiring",active)
             with self.assertRaises(ValueError):
                 ScopeConfig(**kwargs,active_allowed=True,verified_wiring=True,extra=(("--gpio-out",("2","8")),)).argv()

@@ -81,6 +81,7 @@ class ScopeConfig:
     bridge: int | None = None
     # Extra operational scope flags are deterministic GUI-generated values only.
     extra: tuple[tuple[str,tuple[str,...]],...] = ()
+    gateway_uid: str | None = None
 
     def argv(self):
         p=Path(self.python).expanduser().resolve()
@@ -92,7 +93,11 @@ class ScopeConfig:
         if any(n not in self.nodes for n in self.i2c_nodes) or any(n not in self.nodes or not 2<=pin<=19 or pin in (8,13) for n,pin in self.onewire): raise ValueError("Active scopes must use selected nodes and valid pins.")
         if self.bridge is not None and self.bridge not in self.nodes: raise ValueError("Bridge ID must be in the allowed node list.")
         if (self.i2c_nodes or self.onewire or self.extra) and not (self.verified_wiring and self.active_allowed): raise ValueError("Active operations require both explicit permission and verified wiring.")
-        argv=[str(p),"-u",str(s),"--port",self.port.upper(),"--nodes",*map(str,self.nodes)]
+        active=bool(self.i2c_nodes or self.onewire or self.extra)
+        if self.gateway_uid is not None and not re.fullmatch(r"[0-9A-Fa-f]{16}",self.gateway_uid):raise ValueError("Invalid gateway UID; use 16 hex characters.")
+        if active and (self.bridge is None or self.gateway_uid is None):raise ValueError("Active compact scope requires verified gateway ID and UID.")
+        argv=[str(p),"-u",str(s),"--port",self.port.upper(),"--transport","compact","--nodes",*map(str,self.nodes)]
+        if self.gateway_uid is not None:argv.extend(("--gateway-uid",self.gateway_uid))
         if self.bridge is not None: argv += ["--gateway",str(self.bridge)]
         for n in self.i2c_nodes: argv += ["--i2c-node",str(n)]
         for n,pin in self.onewire: argv += ["--onewire",str(n),str(pin)]

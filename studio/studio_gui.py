@@ -14,7 +14,7 @@ from studio_core import (Agent, Cancelled, MCPClient, Provider, ScopeConfig, Stu
                          compact,parse_decimal_list,parse_pairs,validate_endpoint,sanitize)
 
 APP="NLP Agent Studio"
-VERSION="v0.15"
+VERSION="v0.49"
 HERE=pathlib.Path(sys.executable if getattr(sys,"frozen",False) else __file__).resolve().parent
 
 def default_python():
@@ -46,7 +46,7 @@ class Studio(tk.Tk):
         self.v={
           "endpoint":tk.StringVar(value="http://localhost:11434/v1"),"model":tk.StringVar(value="qwen3:4b"),
           "key":tk.StringVar(),"env_key":tk.BooleanVar(value=False),"port":tk.StringVar(),"nodes":tk.StringVar(value="1"),
-          "gateway":tk.StringVar(),"server":tk.StringVar(value=default_server()),"python":tk.StringVar(value=default_python()),
+          "gateway":tk.StringVar(),"gateway_uid":tk.StringVar(),"server":tk.StringVar(value=default_server()),"python":tk.StringVar(value=default_python()),
           "i2c":tk.StringVar(),"onewire":tk.StringVar(),"gpioin":tk.StringVar(),"gpioout":tk.StringVar(),"adc":tk.StringVar(),
           "i2caddr":tk.StringVar(),"wiring":tk.BooleanVar(value=False),"active":tk.BooleanVar(value=False),
           "privacy":tk.BooleanVar(value=False)}
@@ -118,6 +118,7 @@ class Studio(tk.Tk):
         b=ttk.Button(hw,text="COM refresh",command=self.refresh_ports);b.grid(row=2,column=2,padx=(0,8));self.fields.append(b)
         self.row(hw,3,"Node IDs (π.χ. 1 2)","nodes")
         self.row(hw,4,"Gateway node (προαιρετικό)","gateway")
+        self.row(hw,5,"Gateway UID (16 hex, για ενεργό scope)","gateway_uid")
         sc=ttk.Labelframe(p,text="Περιορισμένο ηλεκτρικό scope · προεπιλογή: metadata only",padding=(6,6));sc.grid(row=2,column=0,sticky="ew");sc.columnconfigure(1,weight=1);sc.columnconfigure(3,weight=1)
         for i,(l,k,l2,k2) in enumerate([
           ("I²C scan nodes","i2c","1-Wire node:pin","onewire"),
@@ -180,7 +181,7 @@ class Studio(tk.Tk):
         g=d["gateway"].strip()
         scope=ScopeConfig(python=d["python"],server=d["server"],port=d["port"].strip(),nodes=parse_decimal_list(d["nodes"]),
             i2c_nodes=parse_decimal_list(d["i2c"]),onewire=parse_pairs(d["onewire"],right_max=19),verified_wiring=d["wiring"],
-            active_allowed=d["active"],bridge=int(g) if g else None,extra=tuple(extra))
+            active_allowed=d["active"],bridge=int(g) if g else None,extra=tuple(extra),gateway_uid=d["gateway_uid"].strip() or None)
         argv=scope.argv()
         if not d["privacy"]:raise ValueError("Confirm the provider data-sharing checkbox before sending.")
         endpoint,_=validate_endpoint(d["endpoint"])

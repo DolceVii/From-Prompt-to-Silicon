@@ -5,8 +5,8 @@ from packed_uart_exchange import PackedUARTExchange
 BASE=pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(BASE))
 from nlp_upload import to_image
-OLD=to_image(BASE/'firmware/pb_size_compact_peer_agent_8k/application.hex')
 NEW=to_image(BASE/'firmware/pb_size_compact_peer_agent_12k/application.hex')
+OLD=NEW+b'NLP12OT1'
 assert hashlib.sha256(NEW).hexdigest()=='aa30549c9aafc595e4d199c36e53f61d2d9a49c9327c9a323ac16a03065eeb40'
 class Raw:
  def __init__(self,old=OLD):
@@ -23,7 +23,7 @@ class Raw:
   return len(p)
  def read(self,n):r=self.rx[:min(n,3)];del self.rx[:min(n,3)];return bytes(r)
 class T(unittest.TestCase):
- def test_exact_v49_8_to_12_diff_and_loss(self):
+ def test_exact_v49_marker_to_12_diff_and_loss(self):
   raw=Raw();e=PackedUARTExchange(raw,authorized=True,clock=raw.clock);h=Packed8(65533,1,e,transport='uart',authorized=True);h.prove();r=h.upload(UID,13,NEW,sign)
   pages=(len(NEW)+127)//128;unchanged=sum(OLD[i:i+128].ljust(128,b'\xff')==NEW[i:i+128].ljust(128,b'\xff') for i in range(0,len(NEW),128));self.assertEqual((r['pages'],r['unchanged_pages'],r['packed_frames']),(pages,unchanged,(pages-unchanged)*16));self.assertEqual(raw.root.flash[:len(NEW)],NEW);self.assertEqual(raw.replays,3);self.assertTrue(raw.root.finished)
  def test_legacy_reject_before_write(self):

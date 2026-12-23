@@ -48,6 +48,11 @@ class Tests(unittest.TestCase):
         f=wire(30,1,2,44,bytes.fromhex('0102030405060708'));args.serial_port.write(b'FW RAW '+f.hex().encode()+b'\n');lines=[args.serial_port.readline() for _ in range(30)];self.assertIn(b'FW TX OK 44\n',lines)
     try:
      with tempfile.TemporaryDirectory() as td:
+      import hashlib
+      from nlp_upload import hex_record
+      root=pathlib.Path(td);bundle=root/'firmware'/'size_compact_peer_agent_8k';bundle.mkdir(parents=True)
+      image=(hex_record(0,0,b'\x00\x00')+'\n'+hex_record(0,1,b'')+'\n').encode('ascii');(bundle/'application.hex').write_bytes(image)
+      manifest=dict(profile='size_compact_peer_agent_8k',mcu='atmega328p',clock_hz=16000000,phy_bps=8000,drivers=['IO_RAW'],hex_sha256=hashlib.sha256(image).hexdigest(),elf_sha256='0'*64,flash=2,static_sram=0,image_bytes=2);(bundle/'manifest.json').write_text(json.dumps(manifest))
       planfile=pathlib.Path(td)/'plan.json';common=['nlp_agent','--port','MOCK-NOT-A-DEVICE','--transport','compact','--gateway','1','--gateway-uid','0000000000000001','--image-root',str(root)]
       with patch('serial.Serial',side_effect=factory),patch('nlp_agent.time.sleep'),patch('nlp_client.time.monotonic',side_effect=Clock()),patch.object(sys,'argv',common+['prepare','2','size_compact_peer_agent_8k','1','--out',str(planfile)]),redirect_stdout(io.StringIO()):nlp_agent.main()
       receipt=json.loads(planfile.read_text());self.assertEqual(receipt['plan']['transport'],'compact');self.assertEqual(receipt['approval_sha256'],nlp_agent.plan_hash(receipt['plan']))

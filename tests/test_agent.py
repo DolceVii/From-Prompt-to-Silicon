@@ -27,7 +27,7 @@ class MockAgent(Agent):
 
 class ReleaseTest(unittest.TestCase):
     def test_application_hex(self):
-        for profile in ("size_compact_peer_agent_8k", "pb_size_compact_peer_agent_8k"):
+        for profile in ("size_compact_peer_agent_12k", "pb_size_compact_peer_agent_12k"):
             d = ROOT / "firmware" / profile
             manifest = json.loads((d / "manifest.json").read_text())
             hx = d / "application.hex"

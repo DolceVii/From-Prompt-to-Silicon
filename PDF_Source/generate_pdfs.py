@@ -9,7 +9,7 @@ from xml.sax.saxutils import escape
 from pathlib import Path
 import fitz
 from PIL import Image
-BASE=Path(__file__).parent; OUT=BASE.parent/'docs'; QA=BASE/'qa'; QA.mkdir(exist_ok=True)
+BASE=Path(__file__).parent; OUT=(BASE.parent/'docs') if BASE.name=='PDF_Source' else BASE; MEDIA=(BASE.parent/'docs'/'media') if BASE.name=='PDF_Source' else BASE/'media'; QA=BASE/'qa'; QA.mkdir(exist_ok=True)
 for n,f in [('Cal','calibri.ttf'),('B','calibrib.ttf'),('Mono','consola.ttf')]:
  pdfmetrics.registerFont(TTFont(n,str(Path(r'C:\Windows\Fonts')/f)))
 W,H=A4; M=45; CW=W-2*M
@@ -20,7 +20,7 @@ cell=ParagraphStyle('cell',fontName='Cal',fontSize=10.5,leading=13.0,textColor=B
 head=ParagraphStyle('head',fontName='B',fontSize=10.5,leading=13.0,textColor=colors.white)
 class Book:
  def __init__(s,file,section,total):
-  s.c=canvas.Canvas(str(OUT/file),pagesize=A4,pageCompression=1);s.c.setTitle('NLP-BUS v0.45 | '+section);s.c.setAuthor('Georgios Kourtidis');s.c.setSubject('Ερευνητικό πρωτόκολλο AI και hardware');s.section=section;s.total=total;s.i=0
+  s.c=canvas.Canvas(str(OUT/file),pagesize=A4,pageCompression=1);s.c.setTitle('NLP-BUS v0.49 | '+section);s.c.setAuthor('Georgios Kourtidis');s.c.setSubject('Ερευνητικό πρωτόκολλο AI και hardware');s.section=section;s.total=total;s.i=0
  def t(s,x,y,t,n=11,f='Cal',col=BLACK,center=False):
   s.c.setFillColor(col);s.c.setFont(f,n);(s.c.drawCentredString if center else s.c.drawString)(x,y,t)
  def line(s,x,y,X,Y,col=LINE,w=.7):
@@ -28,8 +28,8 @@ class Book:
  def box(s,x,y,w,h,fill=PALE,stroke=LINE):
   s.c.setFillColor(fill);s.c.setStrokeColor(stroke);s.c.setLineWidth(.7);s.c.rect(x,y,w,h,fill=1,stroke=1)
  def page(s,k,t,lead=''):
-  s.i+=1;s.t(M,H-30,'NLP-BUS  /  FROM PROMPT TO SILICON',9.3,'B',GRAY);s.c.setFillColor(GRAY);s.c.setFont('B',9.3);s.c.drawRightString(W-M,H-30,'v0.45  /  ΤΕΚΜΗΡΙΩΣΗ')
-  s.line(M,H-41,W-M,H-41,BLACK,1);s.t(M,H-67,k,10,'B',GRAY);s.t(M,H-103,t,21,'B');s.y=H-122
+  s.i+=1;s.t(M,H-30,'NLP-BUS  /  FROM PROMPT TO SILICON',9.3,'B',GRAY);s.c.setFillColor(GRAY);s.c.setFont('B',9.3);s.c.drawRightString(W-M,H-30,'v0.49  /  ΤΕΚΜΗΡΙΩΣΗ')
+  s.line(M,H-41,W-M,H-41,BLACK,1);s.t(M,H-67,k,10,'B',GRAY);s.t(M,H-103,t,min(21,21*CW/max(CW,pdfmetrics.stringWidth(t,'B',21))),'B');s.y=H-122
   if lead:s.p(lead)
  def p(s,t,style=body,gap=9):
   p=Paragraph(escape(t).replace('\n','<br/>'),style);_,h=p.wrap(CW,1000);p.drawOn(s.c,M,s.y-h);s.y-=h+gap
@@ -38,8 +38,9 @@ class Book:
  def code(s,t):
   ls=t.split('\n');h=12*len(ls)+17;s.box(M,s.y-h,CW,h,PALE,LINE)
   for i,l in enumerate(ls):
-   if pdfmetrics.stringWidth(l,'Mono',9.1)>CW-18:raise Exception('Code too wide '+l)
-   s.t(M+9,s.y-14-i*12,l,9.1,'Mono')
+   fsize=min(9.1,9.1*(CW-18)/max(CW-18,pdfmetrics.stringWidth(l,'Mono',9.1)))
+   if fsize<7.7:raise Exception('Code too wide '+l)
+   s.t(M+9,s.y-14-i*12,l,fsize,'Mono')
   s.y-=h+11
  def table(s,headers,rows,weights):
   ds=[[Paragraph(escape(x),head) for x in headers]]+[[Paragraph(escape(str(x)),cell) for x in r] for r in rows]
@@ -69,11 +70,11 @@ class Book:
    s.t(x+w/2,yy+24,f'D{i}' if i<14 else f'A{i-14}',11,'B',c,True);s.t(x+w/2,yy+9,{0:'USB',1:'USB',8:'NLP',13:'ID/SPI',18:'SDA',19:'SCL',10:'SS',11:'MOSI',12:'MISO'}.get(i,'PWM' if i in (3,5,6,9) else ('ADC' if i>=14 else 'GPIO')),8.2,'Cal',c,True)
   s.y=y-99
  def waveform(s):
-  s.cap('ΣΧΗΜΑ  /  ΟΝΟΜΑΣΤΙΚΗ ΚΥΜΑΤΟΜΟΡΦΗ 8 kbit/s');y=s.y;x=M+55;scale=(CW-70)/750;hi=y-18;lo=y-54;s.t(M,hi-4,'HIGH',10,'B');s.t(M,lo-4,'LOW',10,'B')
-  pts=[(-25,hi),(0,hi),(0,lo),(375,lo),(375,hi),(500,hi),(500,lo),(531,lo),(531,hi),(625,hi),(625,lo),(718,lo),(718,hi),(750,hi)]
+  s.cap('ΣΧΗΜΑ / ΟΝΟΜΑΣΤΙΚΟΙ ΧΡΟΝΟΙ 12 kbit/s (ακέραια μs)');y=s.y;x=M+55;scale=(CW-75)/499;hi=y-18;lo=y-54;s.t(M,hi-4,'HIGH',10,'B');s.t(M,lo-4,'LOW',10,'B')
+  pts=[(-25,hi),(0,hi),(0,lo),(250,lo),(250,hi),(333,hi),(333,lo),(353,lo),(353,hi),(416,hi),(416,lo),(478,lo),(478,hi),(499,hi)]
   for (a,b),(d,e) in zip(pts,pts[1:]):s.line(x+a*scale,b,x+d*scale,e,BLACK,1.65)
-  for a in (0,375,500,625,750):s.t(x+a*scale,lo-20,str(a),9,'Mono',GRAY,True)
-  s.t(x+187*scale,lo+10,'SOF LOW',10,'B',BLACK,True);s.t(x+562*scale,hi+5,'bit 1',10,'B',BLACK,True);s.t(x+687*scale,hi+5,'bit 0',10,'B',BLACK,True);s.t(M,lo-36,'Χρόνος (μs)',9,'Cal',GRAY);s.y=lo-49
+  for a in (0,250,333,416,499):s.t(x+a*scale,lo-20,str(a),9,'Mono',GRAY,True)
+  s.t(x+125*scale,lo+10,'SOF LOW',10,'B',BLACK,True);s.t(x+374*scale,hi+5,'bit 1',10,'B',BLACK,True);s.t(x+457*scale,hi+5,'bit 0',10,'B',BLACK,True);s.t(M,lo-36,'Χρόνος (μs)',9,'Cal',GRAY);s.y=lo-49
  def frame(s):
   s.cap('ΣΧΗΜΑ / 17 BYTE, ΚΑΘΕ BYTE MSB FIRST');x=M;y=s.y-40
   for (a,b,w) in [('Source','0-1',65),('Ver','2',40),('Kind','3',45),('Address','4-5',68),('Seq','6',40),('Payload','7-14',170),('CRC','15-16',77)]:
@@ -82,28 +83,27 @@ class Book:
  def displays(s):
   s.cap('ΣΧΗΜΑ / ΙΔΙΑ ΛΟΓΙΚΗ HOST, ΔΥΟ INTERFACES');y=s.y;s.box(M,y-34,CW,34,GRAY,GRAY);s.t(W/2,y-21,'PC / Agent IO + πρόγραμμα ρολογιού',12,'B',colors.white,True)
   for i,(a,b) in enumerate([('Node 2 / I²C 0x27','A4 SDA, A5 SCL'),('Node 3 / GPIO','RS, E, RW, DB4-DB7')]):
-   w=(CW-12)/2;x=M+i*(w+12);yy=y-83;s.line(x+w/2,y-34,x+w/2,yy+36,GRAY,1);s.box(x,yy,w,36);s.t(x+w/2,yy+21,a,11,'B',BLACK,True);s.t(x+w/2,yy+8,b,9,'Cal',BLACK,True);s.box(x+15,yy-61,w-30,50,GRAY,GRAY);s.box(x+24,yy-53,w-48,34,colors.white,LINE);s.t(x+w/2,yy-32,('23:59:57 N2 I2C' if i==0 else '23:59:57 N3 GPIO'),10.5,'Mono',BLACK,True);s.t(x+w/2,yy-46,('ACK27 OK 0026' if i==0 else 'LED OK 0181'),10.5,'Mono',BLACK,True)
+   w=(CW-12)/2;x=M+i*(w+12);yy=y-83;s.line(x+w/2,y-34,x+w/2,yy+36,GRAY,1);s.box(x,yy,w,36);s.t(x+w/2,yy+21,a,11,'B',BLACK,True);s.t(x+w/2,yy+8,b,9,'Cal',BLACK,True);s.box(x+15,yy-61,w-30,50,GRAY,GRAY);s.box(x+24,yy-53,w-48,34,colors.white,LINE);s.t(x+w/2,yy-32,('LCD I2C 16x2' if i==0 else 'LCD GPIO 16x2'),10.5,'Mono',BLACK,True);s.t(x+w/2,yy-46,('PCF8574 0x27' if i==0 else 'HD44780 4-bit'),10.5,'Mono',BLACK,True)
   s.y=y-157
  def end(s):
   if s.y<55:raise RuntimeError(f'Overflow {s.section} page {s.i}: {s.y:.1f}')
-  s.line(M,47,W-M,47,BLACK,.7);s.t(M,30,s.section+'  /  v0.45',9,'B',GRAY);s.c.setFillColor(GRAY);s.c.setFont('B',9);s.c.drawRightString(W-M,30,f'{s.i:02} / {s.total:02}');s.c.showPage()
+  s.line(M,47,W-M,47,BLACK,.7);s.t(M,30,s.section+'  /  v0.49',9,'B',GRAY);s.c.setFillColor(GRAY);s.c.setFont('B',9);s.c.drawRightString(W-M,30,f'{s.i:02} / {s.total:02}');s.c.showPage()
  def save(s):
   assert s.i==s.total;s.c.save();print(s.section,s.i,'pages')
 
 
 
- def relay(s):
-  s.cap('ΣΧΗΜΑ  /  ΑΥΤΟΝΟΜΗ ΕΝΗΜΕΡΩΣΗ ΚΟΜΒΟΥ USB');y=s.y;w=(CW-22)/3
-  items=[('NODE 1','USB / στόχος','224 σελίδες'),('NODE 2','Αποθήκη','148 σελίδες'),('NODE 3','Writer','76 + 31 σελίδες')]
-  for i,(a,b,c) in enumerate(items):
-   x=M+i*(w+11);s.box(x,y-56,w,56,GRAY if i==0 else PALE,LINE);cl=colors.white if i==0 else BLACK;s.t(x+w/2,y-17,a,11,'B',cl,True);s.t(x+w/2,y-32,b,10,'Cal',cl,True);s.t(x+w/2,y-46,c,9.4,'Cal',cl,True);s.line(x+w/2,y-56,x+w/2,y-68,BLACK,1)
-  s.line(M+9,y-68,W-M-9,y-68,BLACK,1.5);s.t(W/2,y-81,'NLP-BUS 8 kbit/s / PC χωρίς αποστολή σελίδων',9,'B',GRAY,True);s.y=y-93
-
-def lcd_chart(b):
- b.cap('ΜΕΤΡΗΜΕΝΗ ΕΓΓΡΑΦΗ 16 ΧΑΡΑΚΤΗΡΩΝ / ms'); yy=b.y-12;x=M+116;w=CW-180;scale=w/5500
- for lab,v,col in [('Πριν (v0.12b)',5217.14,GRAY),('Μετά (v0.12b)',1121.43,LINE)]:
-  b.t(M,yy-5,lab,9.7,'B');b.box(x,yy-10,v*scale,13,col,col);b.t(x+v*scale+6,yy-4,f'{v:.0f}',9,'Mono',GRAY);yy-=22
- b.y=yy-2
+ def ds18(s):
+  s.cap('ΣΧΗΜΑ / ΕΝΔΕΙΚΤΙΚΗ ΣΥΝΔΕΣΗ DS18B20, ΟΧΙ ΜΕΤΡΗΜΕΝΗ ΣΤΗ ΔΟΚΙΜΗ');y=s.y;x1=M+50;x2=W-M-85;yy=y-48
+  s.box(x1-25,yy-34,125,62);s.t(x1+37,yy+8,'AVR',11,'B',BLACK,True);s.t(x1+37,yy-10,'Ελεύθερο GPIO',10,'Cal',BLACK,True)
+  s.box(x2-40,yy-34,100,62);s.t(x2+10,yy+8,'DS18B20',10.5,'B',BLACK,True);s.t(x2+10,yy-10,'DQ / VDD / GND',9,'Cal',BLACK,True)
+  s.line(x1+100,yy,x2-40,yy,BLACK,1);s.t((x1+100+x2-40)/2,yy-13,'DQ',8.8,'B',GRAY,True)
+  mid=(x1+100+x2-40)/2;s.line(mid,yy,mid,yy+13,BLACK,1);s.box(mid-5,yy+13,10,19,colors.white,BLACK);s.line(mid,yy+32,mid,yy+42,BLACK,1);s.line(mid,yy+42,x2+10,yy+42,BLACK,1);s.line(x2+10,yy+42,x2+10,yy+28,BLACK,1);s.t(mid+10,yy+25,'4,7 kΩ',9);s.t(mid+10,yy+47,'VDD κατάλληλη',9,'B')
+  s.line(x1+37,yy-34,x1+37,yy-43,GRAY,1);s.line(x2+10,yy-34,x2+10,yy-43,GRAY,1);s.line(x1+37,yy-43,x2+10,yy-43,GRAY,1);s.t((x1+37+x2+10)/2,yy-54,'Κοινό GND',8.8,'B',GRAY,True);s.y=yy-62
+ def photo(s,name,caption):
+  img=Image.open(MEDIA/name).convert('L');iw,ih=img.size;scale=min(CW/iw,160/ih);pw,ph=iw*scale,ih*scale
+  from reportlab.lib.utils import ImageReader
+  s.c.drawImage(ImageReader(img),M+(CW-pw)/2,s.y-ph,pw,ph,mask='auto');s.y-=ph+3;s.cap(caption)
 
 def process(b,ls):
  i=0
@@ -112,7 +112,9 @@ def process(b,ls):
   if not l:continue
   if l.startswith('|'):
    rows=[l]
-   while i<len(ls) and ls[i].strip().startswith('|'):rows.append(ls[i]);i+=1
+   while i<len(ls) and ls[i].strip().startswith('|'):
+    if i+1<len(ls) and ls[i+1].strip().startswith('|---'):break
+    rows.append(ls[i]);i+=1
    cols=[[c.strip() for c in r.strip('|').split('|')] for r in rows]; n=len(cols[0]);weights=[1.35]+[1]*(n-1)
    if n==2:weights=[1.3,1.8]
    if n==3:weights=[1,1.1,1.8]
@@ -129,10 +131,12 @@ def process(b,ls):
    elif l=='@waveform':b.waveform()
    elif l=='@frame':b.frame()
    elif l=='@displays':b.displays()
-   elif l=='@relay':b.relay()
+   elif l=='@flowota':b.flow('ΣΧΗΜΑ / ΕΝΗΜΕΡΩΣΗ ΕΦΑΡΜΟΓΗΣ',[('ENTRY','MAC'),('BEGIN','Manifest'),('PAGE','128 B + MAC'),('FINISH','CRC32')])
+   elif l=='@flowbatch':b.flow('ΣΧΗΜΑ / ΣΥΝΑΛΛΑΓΗ',[('QUERY','Ticket'),('OPEN','Header'),('DATA','4 B/slot'),('COMMIT','RESULT')])
+   elif l=='@ds18':b.ds18()
+   elif l=='@photo1':b.photo('v08-dual-lcd-live.jpg','ΕΙΚΟΝΑ / Φυσικό πρωτότυπο δύο LCD')
+   elif l=='@photo2':b.photo('v08-pc-stats-live.jpg','ΕΙΚΟΝΑ / Περιβάλλον ελέγχου Windows')
    elif l=='@semanticflow':b.flow('ΣΧΗΜΑ / ΔΙΑΔΡΟΜΗ ΤΥΠΟΠΟΙΗΜΕΝΗΣ ΕΝΤΟΛΗΣ',[('AI host','Πρόθεση'),('Gateway','Kind 72'),('AVR','Opcode 11'),('Host','Αποτέλεσμα')])
-   elif l=='@dispatch':b.flow('ΣΧΗΜΑ / ΑΠΟΚΛΕΙΣΤΙΚΟΣ WORKER',[('Agent A','Scope A'),('Agent B','Scope B'),('Ουρά','Dispatcher'),('USB','Ένας worker')])
-   elif l=='@lcdchart':lcd_chart(b)
    else:raise ValueError(l)
    continue
   if l.startswith('**') and ':' in l:
@@ -158,5 +162,5 @@ def make(kind,filename,section):
  for i,img in enumerate(thumbs):sheet.paste(img,((i%3)*350,(i//3)*500))
  sheet.save(QA/f'{kind}_sheet.png');print('Rendered',len(pdf),'pages',filename)
 if __name__=='__main__':
- make('Manual','NLP_BUS_v045_Manual_GR.pdf','Εγχειρίδιο χρήσης')
- make('Protocol','NLP_BUS_v045_Protocol_Reference_GR.pdf','Τεχνική προδιαγραφή')
+ make('Manual','NLP_BUS_v049_Manual_GR.pdf','Εγχειρίδιο χρήσης')
+ make('Protocol','NLP_BUS_v049_Protocol_Reference_GR.pdf','Τεχνική προδιαγραφή')
