@@ -33,3 +33,9 @@
 | Jennings et al. (2018), [RFC 8428: Sensor Measurement Lists](https://www.rfc-editor.org/rfc/rfc8428.html) | Μικρές αναπαραστάσεις μετρήσεων και μεταδεδομένων χρόνου/μονάδας. Χρήσιμη αρχή για τοπικά συγκεντρωτικά δεδομένα αισθητηρίων. |
 
 Οι παραπάνω πηγές τεκμηριώνουν κατευθύνσεις της τρέχουσας έρευνας. Το NLP-BUS έχει δική του κωδικοποίηση και μηχανισμούς επικοινωνίας. Δεν ισχυρίζεται συμμόρφωση με τις προδιαγραφές ούτε πρωτοτυπία των γενικών εννοιών συμπίεσης, παρατήρησης πόρων ή εικονικής μηχανής. Οι νέες υποψήφιες λειτουργίες δεν αποτελούν ακόμη δοκιμασμένη δημόσια έκδοση.
+
+## Προδιαγραφές RTC και βιβλιοθήκη I²C
+
+- Analog Devices, [DS3231 datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/ds3231.pdf): περιεχόμενα registers, OSF, BCD, 12/24 h και ακεραιότητα ημερομηνίας. Η υποστήριξη κώδικα δεν ισοδυναμεί με πραγματικό δοκιμασμένο RTC.
+- Arduino, [ArduinoCore-avr, Wire source](https://github.com/arduino/ArduinoCore-avr/tree/1.8.8/libraries/Wire): αρχική υλοποίηση TWI controller και peripheral, LGPL όροι και copyright notices. Η ειδίκευση WireController διατηρεί τους αρχικούς όρους. Η MIT αφορά το πρωτότυπο έργο NLP-BUS του Georgios Kourtidis, όχι επαναδειοδότηση τρίτου κώδικα.
+- Microchip ATmega328P/PB datasheets ανωτέρω: προστατευμένη περιοχή root, SPM και lock bits. Η πρώτη εγκατάσταση του dual-root απαιτεί ISP, δεν ισχυριζόμαστε αυτοαντικατάσταση του προστατευμένου φυσικού root.

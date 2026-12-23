@@ -15,6 +15,7 @@ enum IoMode:uint8_t { FREE, IN, PULLUP, OUT, OD, PWM_MODE, ADC_MODE, I2C_MODE, S
 enum IoOp:uint8_t { IO_MAP=1, IO_MODE=2, IO_WRITE=3, IO_READ=4, IO_PORT=5, IO_PWM=6, IO_ADC=7, IO_RELEASE=8, IO_CONFIG=9, IO_BEGIN=10, IO_PUSH=11, IO_XFER=12, IO_FETCH=13, IO_END=14, IO_SCAN=15, IO_SEQ=16 };
 static uint8_t ioMode[20]={}, ioBuffer[32]={}, ioLen=0, ioCs=255, ioOw=255, ioRx=255, ioTx=255, ioSpiOpts=0;
 static bool ioSpi=false,ioI2c=false;
+extern uint8_t periodicMode,periodicPin;
 #if NLP_PEER && !NLP_COMPACT_USB
 static const bool ioUart=false;
 #else
@@ -37,7 +38,7 @@ static uint32_t ioMask(){uint32_t m=0;for(uint8_t p=20;p>2;)m=(m<<1)|(ioMode[--p
 static bool ioPin(uint8_t p){
  static_assert(IO_PINS==0xFDEFCUL,"IO pin limit changed");
 #if NLP_AGENT
- return p>=2&&p<20&&p!=8&&p!=13;
+ return p>=2&&p<20&&p!=8&&p!=13&&!(periodicMode==1&&p==periodicPin);
 #else
  return p<20&&(IO_PINS&(1UL<<p))&&!(ioNamedMask()&(1UL<<p));
 #endif
@@ -80,7 +81,7 @@ static bool ioConfigure(uint8_t bus,uint8_t a,uint8_t b){
  return false;
 }
 static bool ioRelease(uint8_t bus){
- if(bus==1&&ioI2c){Wire.end();ioReleaseMask(I2C_PINS);ioI2c=false;return true;}
+ if(bus==1&&ioI2c&&periodicMode<2){Wire.end();ioReleaseMask(I2C_PINS);ioI2c=false;return true;}
  if(bus==2&&ioSpi){SPI.end();ioReleaseMask(SPI_PINS|(1UL<<ioCs));pinMode(13,OUTPUT);digitalWrite(13,LOW);ioSpi=false;return true;}
  if(bus==3&&ioOw!=255){ioResetPin(ioOw);ioOw=255;return true;}
 #if !NLP_PEER || NLP_COMPACT_USB
@@ -88,18 +89,23 @@ static bool ioRelease(uint8_t bus){
 #endif
  return false;
 }
+// Shared bounded I2C transaction, no global stage buffer alias for a local service.
+static __attribute__((noinline)) int8_t ioI2cTransfer(uint8_t a,uint8_t*buffer,uint8_t&len,uint8_t b){
+ Wire.clearWireTimeoutFlag();
+ if(len||!b){Wire.beginTransmission(a);Wire.write(buffer,len);uint8_t e=Wire.endTransmission((uint8_t)(!b));if(e||Wire.getWireTimeoutFlag()){len=0;return -1-e;}}
+ len=0;if(b){uint8_t got=Wire.requestFrom(a,b,(uint8_t)true);while(len<got&&len<b&&Wire.available())buffer[len++]=Wire.read();if(got!=b||len!=b||Wire.getWireTimeoutFlag())return -8;}
+ return len;
+}
+#include "NLP_Periodic.h"
 static bool ioXfer(uint8_t bus,uint8_t a,uint8_t b,int32_t&v){
- if(bus==1&&ioI2c){ // a=7-bit address, b=read count; zero-byte write is a scan probe
-  if(a<8||a>119||b>32)return false;Wire.clearWireTimeoutFlag();
-  if(ioLen||!b){Wire.beginTransmission(a);Wire.write(ioBuffer,ioLen);uint8_t e=Wire.endTransmission((uint8_t)(!b));if(e||Wire.getWireTimeoutFlag()){v=-1-e;ioLen=0;return true;}}
-  ioLen=0;if(b){uint8_t got=Wire.requestFrom(a,b,(uint8_t)true);while(ioLen<got&&Wire.available())ioBuffer[ioLen++]=Wire.read();if(ioLen!=b||Wire.getWireTimeoutFlag()){v=-8;return true;}}
-  v=ioLen;return true;
+ if(bus==1&&ioI2c&&periodicMode<2){ // a=7-bit address, b=read count; zero-byte write is a scan probe
+  if(a<8||a>119||b>32)return false;v=ioI2cTransfer(a,ioBuffer,ioLen,b);return true;
  }
  if(bus==2&&ioSpi){uint8_t mode=(ioSpiOpts&3)*4;SPI.beginTransaction(SPISettings(ioSpiRate(ioSpiOpts>>2),MSBFIRST,mode));digitalWrite(ioCs,LOW);for(uint8_t i=0;i<ioLen;i++)ioBuffer[i]=SPI.transfer(ioBuffer[i]);digitalWrite(ioCs,HIGH);SPI.endTransaction();v=ioLen;return true;}
  if(bus==3&&ioOw!=255){if(b>16||ioLen>16)return false;if(a&&!ioOwReset(ioOw)){ioLen=0;v=-1;return true;}for(uint8_t i=0;i<ioLen;i++)ioOwWrite(ioOw,ioBuffer[i]);for(uint8_t i=0;i<b;i++)ioBuffer[i]=ioOwRead(ioOw);ioLen=b;v=b;return true;}
 #if !NLP_PEER || NLP_COMPACT_USB
  if(bus==4&&ioUart){ // write operation; receive window is bounded, software UART only
-  if(b>32||ioLen>16)return false;ioSerial->listen();for(uint8_t i=0;i<ioLen;i++)ioSerial->write(ioBuffer[i]);ioLen=0;uint32_t until=millis()+30;while(ioLen<b&&!due(millis(),until)){if(ioSerial->available())ioBuffer[ioLen++]=ioSerial->read();}ioSerial->stopListening();v=ioLen;return true;
+  if(b>32||ioLen>16)return false;ioSerial->listen();for(uint8_t i=0;i<ioLen;i++)ioSerial->SoftwareSerial::write(ioBuffer[i]);ioLen=0;uint32_t until=millis()+30;while(ioLen<b&&!due(millis(),until)){if(ioSerial->SoftwareSerial::available())ioBuffer[ioLen++]=ioSerial->SoftwareSerial::read();}ioSerial->stopListening();v=ioLen;return true;
  }
 #endif
  return false;
@@ -117,9 +123,9 @@ static bool ioGPIO(uint8_t op,uint8_t a,uint8_t b,uint8_t c,uint8_t&v,bool valid
 }
 #if NLP_AGENT
 static bool ioScan(uint8_t bus,int32_t&v){
- if(bus==1&&ioI2c){ // non-data address probe. 112 addresses, 14-byte bitmap.
+ if(bus==1&&ioI2c&&periodicMode<2){ // non-data address probe. 112 addresses, 14-byte bitmap.
   memset(ioBuffer,0,14);ioLen=14;Wire.clearWireTimeoutFlag();
-  for(uint8_t addr=8;addr<120;addr++){Wire.beginTransmission(addr);uint8_t e=Wire.endTransmission(true);if(Wire.getWireTimeoutFlag()||e==4){ioLen=0;v=-8;return true;}if(!e)ioBuffer[(addr-8)>>3]|=1<<((addr-8)&7);}
+  for(uint8_t addr=8;addr<120;addr++){uint8_t len=0;int8_t e=ioI2cTransfer(addr,ioBuffer,len,0);if(Wire.getWireTimeoutFlag()||e==-5){ioLen=0;v=-8;return true;}if(!e)ioBuffer[(addr-8)>>3]|=1<<((addr-8)&7);}
   v=14;return true;
  }
  if(bus==3&&ioOw!=255){ // one ROM search branch per call; 8 ROM bytes + last discrepancy
@@ -167,8 +173,9 @@ static bool ioExecute(uint32_t word,uint16_t owner,int32_t&v){
   if(a==3&&b<20){v=ioMode[b];return true;}
   if(a==4){v=0x0900;return true;}
   if(a==5){v=IO_PINS;return true;}
+  if(a==9&&!b&&!c){v=periodicMode|(uint32_t(periodicReason)<<2)|(uint32_t(periodicPin&31)<<5)|(uint32_t(periodicOwner)<<10);return true;}
   #if NLP_PEER
-  if(a==6){v=NLP_HELPER?0x1FFFFFUL:NLP_COMPACT_USB?0xFFFFFUL:0x7FF7FUL;return true;}
+  if(a==6){v=NLP_HELPER?0x5FFFFFUL:NLP_COMPACT_USB?0xEFFFFFUL:0x7FF7FUL;return true;}
   if(a==7||a==8)return !c&&peerMap(b,v,a==8);
 #else
   if(a==6){v=0x1FFFFUL;return true;}
@@ -209,3 +216,5 @@ static const Capability ioCapability={{'I','O',0},{'R','A','W',0},8,0};
 #if NLP_AGENT
 #include "NLP_IOBatch.h"
 #endif
+
+

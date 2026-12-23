@@ -55,7 +55,7 @@ def build(profile,avr,core,out=None,sketch=None,libraries=(),reserved_pins=(),bl
     if raw:libraries.update(("Wire","SPI"))
     if raw and (not peer or compact):libraries.add("SoftwareSerial")
     if i2c:libraries.add('Wire')
-    libs += [core/'libraries'/lib/'src' for lib in sorted(libraries)]
+    libs += [(ROOT/'WireController/src' if lib=='Wire' and os.environ.get('NLP_MASTER_ONLY')=='1' else core/'libraries'/lib/'src') for lib in sorted(libraries)]
     for lib in libs:
         if not lib.is_dir():raise ValueError('Library missing: '+str(lib))
     def exe(name):
@@ -69,6 +69,7 @@ def build(profile,avr,core,out=None,sketch=None,libraries=(),reserved_pins=(),bl
     with tempfile.TemporaryDirectory(prefix='nlp-build-') as name:
         work=pathlib.Path(name)
         flags=['-g','-Os','-mcall-prologues','-mrelax','-ffunction-sections','-fdata-sections','-flto',f'-mmcu={mcu}','-DF_CPU=16000000L','-DARDUINO=10819','-DARDUINO_AVR_UNO','-DARDUINO_ARCH_AVR',f'-DNLP_ENABLE_DS18B20={ds}',f'-DNLP_ENABLE_TMP102={i2c}',f'-DNLP_PHY_DIV={phy_div(profile)}',f'-DNLP_DEMO_BLINK_MS={blink_ms}',f'-DNLP_EDGE={int(is_edge(profile))}']+[f'-I{p}' for p in [core/'cores/arduino',core/'variants/standard',*libs]]
+        flags+=os.environ.get('NLP_SWEEP_FLAGS','').split()
         flags+=[f"-DNLP_RAW={int(raw)}",f"-DNLP_AGENT={int(agent)}",f"-DNLP_PEER={int(peer)}",f"-DNLP_COMPACT_USB={int(compact)}",f"-DNLP_SIZE_OPT={int('size_' in profile)}",f"-DNLP_HELPER={int('helper_compact' in profile)}",f"-DNLP_PEER_ID={peer_local_id}",f"-DNLP_PEER_MASK={peer_mask}",f"-DNLP_PEER_PIN={peer_pin}",f"-DNLP_PEER_INTERVAL_MS={peer_interval_ms}"]
         if mcu=='atmega328pb':
             # Arduino AVR standard Nano variant uses legacy TWI names, map only TWI0.
@@ -93,7 +94,7 @@ def build(profile,avr,core,out=None,sketch=None,libraries=(),reserved_pins=(),bl
             extra_objects.append(user)
         app=work/'app.o';elf=work/'application.elf';hx=work/'application.hex';mapfile=work/'application.map'
         run('avr-g++',*flags,'-std=gnu++11','-fno-exceptions','-fno-threadsafe-statics','-x','c++','-c',ROOT/'NLP_BUS_v041/NLP_BUS_v041.ino','-o',app)
-        run('avr-gcc','-Os','-g','-mcall-prologues','-mrelax','-flto','-fuse-linker-plugin','-Wl,--gc-sections',f'-Wl,-Map,{mapfile}',f'-mmcu={mcu}','-o',elf,app,*extra_objects,archive,'-lm')
+        run('avr-gcc','-Os',*os.environ.get('NLP_SWEEP_FLAGS','').split(),'-g','-mcall-prologues','-mrelax','-flto','-fuse-linker-plugin','-Wl,--gc-sections',f'-Wl,-Map,{mapfile}',f'-mmcu={mcu}','-o',elf,app,*extra_objects,archive,'-lm')
         size=run('avr-size',elf);text,data,bss=map(int,size.splitlines()[1].split()[:3])
         run('avr-objcopy','-O','ihex','-R','.eeprom',elf,hx)
         flash=text+data;ram=data+bss
@@ -101,7 +102,9 @@ def build(profile,avr,core,out=None,sketch=None,libraries=(),reserved_pins=(),bl
         image=to_image(hx)
         manifest={'profile':profile,'mcu':mcu,'clock_hz':16000000,'phy_bps':1000*phy_div(profile),'blink_ms':blink_ms,'edge':is_edge(profile),'libraries':sorted(libraries),'drivers':enabled(profile),'flash':flash,'flash_limit':FLASH_LIMIT,'flash_free':FLASH_LIMIT-flash,'static_sram':ram,'sram_total':2048,'sram_remaining':2048-ram,'static_sram_limit':RAM_LIMIT,'image_bytes':len(image),'hex_sha256':digest(hx),'elf_sha256':digest(elf)}
         if compact:manifest['usb_transport']='binary_v22'
+        manifest['controller_only_wire']=os.environ.get('NLP_MASTER_ONLY')=='1'
         if 'size_' in profile:manifest['size_optimization']='v27_exact_compact'
+        if compact and 'helper_' not in profile:manifest['experimental_periodic_service']='v31_one_slot_ttl_local_clock';manifest['feature_mask']=0xefffff;manifest['metadata_peer']=True;manifest['rtc_proof']=True;manifest['bench_only']=True
         if peer:manifest['peer_provision']={'local_id':'runtime_joined_1_to_3' if compact else peer_local_id,'allowed_mask':'other_cohort_IDs' if compact else peer_mask,'sample_pin':peer_pin,'policy_authorized_sources':'local_or_provisioned_peer','interval_ms':peer_interval_ms,'default_armed':False,'read_only':True}
         for p in [elf,hx,mapfile]:shutil.copy2(p,out/p.name)
         (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')

@@ -17,3 +17,7 @@ Copyright © 2026 Georgios Kourtidis.
 > Βασίζεται στο From Prompt to Silicon (NLP-BUS), έργο του Georgios Kourtidis, © 2026. https://github.com/DolceVii/From-Prompt-to-Silicon
 
 Η παραπάνω προτεινόμενη αναφορά είναι αίτημα αναγνώρισης του δημιουργού και δεν τροποποιεί ούτε προσθέτει όρους στην άδεια MIT. Για παραπομπή σε επιστημονική εργασία, βλ. [CITATION.cff](CITATION.cff).
+
+## Κώδικας τρίτων
+
+Η βιβλιοθήκη WireController προέρχεται από Arduino Wire και παραμένει GNU LGPL 2.1 ή μεταγενέστερη έκδοση. Βλ. [προέλευση και άδεια](WireController/README_GR.md) και τα αρχικά notices των πηγαίων αρχείων. Η MIT του NLP-BUS δεν επαναδειοδοτεί τον τρίτο κώδικα.

@@ -1,4 +1,4 @@
-# NLP-BUS v0.27 / Τεχνική προδιαγραφή
+# NLP-BUS v0.45 / Τεχνική προδιαγραφή
 
 **From Prompt to Silicon**
 
@@ -16,12 +16,14 @@
 - 11. GROUP_READ και νέα μετρημένη γλώσσα
 - 12. Ιστορικές μετρήσεις v0.17
 - 13. Compact USB v0.27
-- 14. Μνήμη και επαλήθευση v0.27
+- 14. Ιστορική μνήμη και επαλήθευση v0.27
+- 15. OP13 και metadata v0.45
+- 16. Root, μνήμη και όρια v0.45
 - 08. Host εργαλεία, scheduler και pipeline
 - 09. OTA, αυτόνομος προγραμματιστής και ανάκτηση
 - 10. Έλεγχοι, μνήμη και περιορισμοί
 
-v0.27: κοινή εφαρμογή και στους τρεις φυσικούς κόμβους.
+v0.45: κοινή εφαρμογή και στους τρεις φυσικούς κόμβους.
 
 Σχεδιασμός και εργαστηριακή δοκιμή: Georgios Kourtidis. 23 Δεκεμβρίου 2026. MIT. Πειραματική προδιαγραφή, όχι πιστοποιημένο προϊόν.
 
@@ -333,3 +335,44 @@ Feature mask 0xFFFFF, API 0x0900. Το HELLO δεν είναι κρυπτογρ�
 Ο τελικός validator έλεγξε μόνο μεταδεδομένα, API 0x0900, 0xFFFFF, 8k, FREE maps, peer DISARMED, helper απών. Πέντε GET μεταδεδομένων ανά κόμβο, διάμεσος/μέγιστος: Node1 5,50/20,23, Node2 72,68/98,42, Node3 75,25/91,64 ms. Δεν έγινε ενεργή GPIO πράξη, μετακίνηση USB ή φυσικό rollback. Ο bootloader δεν αλλάζει. Απαιτείται ανεξάρτητη δυνατότητα ISP.
 
 Η έρευνα host v0.30, εκτός firmware v0.27, ολοκλήρωσε ABBA 4/4, 8/8 DDRAM, 620 επιβεβαιωμένες εναλλαγές χωρίς αποδεδειγμένο κέρδος έναντι v0.20. Δεν δημοσιεύεται ως βελτίωση της έκδοσης. Βλ. docs/BENCH_GR.md και docs/REFERENCES_GR.md.
+
+--- PAGE ---
+# 15 / OP13, τοπικές υπηρεσίες v0.45
+
+API 0x0900, PHY 8 kbit/s, feature mask 0xEFFFFF. Generic IO παραμένει, bit20 helper/shared RAM απών. OP13 typed batch, ticket, CRC, canonical fragment και COMMIT. Μία υπηρεσία ανά κόμβο.
+
+| a | b | Payload |
+| --- | --- | --- |
+| 0 STOP | 0 | Κενό |
+| 1 LED | 0 | pin, u16 half-period ms, u16 TTL |
+| 2 LCD | 0 | 0x27, u24 seconds, u16 TTL |
+| 3 RTC | 0 | 0x27, 0x68, u16 TTL |
+
+Big endian. TTL 1 έως 65.535 s, LED 50 έως 30.000 ms. Reset, error, rejoin, expiry ή boot request σταματούν υπηρεσία. STOP owner ή τοπικός στόχος. LED LOW/input, LCD μπορεί να κρατήσει στατικό κείμενο.
+
+MAP9: mode | reason<<2 | (pin&31)<<5 | owner<<10. Reason 0 active/default,1 stop,2 TTL,3 peripheral error/invalid RTC,4 rejoin/boot. Peer metadata c=2 με explicit permission, sentinel255, MAP7 status counts, MAP8 identity/session hint, όχι κρυπτογραφική ταυτοποίηση. Host guard δεν επιτρέπει c1 ηλεκτρική δειγματοληψία.
+
+RTC DS3231: pointer 0x00, repeated START, 16B έως status0x0F, έλεγχος OSF, BCD, ημερομηνίας 2000 έως 2099. Δεν γίνεται εγγραφή ώρας/alarm/control. Δεν επιβεβαιώθηκε πραγματικός DS3231. Η I²C υπηρεσία είναι controller, όχι peripheral.
+
+--- PAGE ---
+# 16 / Προστατευμένη βαθμίδα και μνήμη v0.45
+
+@flash
+
+| MCU | Flash / διαθέσιμη | Στατική SRAM |
+| --- | --- | --- |
+| ATmega328P | 28.040 / 632 B | 974 B |
+| ATmega328PB | 28.388 / 284 B | 974 B |
+
+Διαθέσιμη SRAM 1.074 B πριν από stack/ISR. Συντηρητική κράτηση 512 B, υπόλοιπο 562 B. ELF εκτίμηση P250/PB254 B δεν είναι μετρημένο watermark.
+
+| Φυσικός ή offline έλεγχος | Αποτέλεσμα |
+| --- | --- |
+| Node2/3 OTA v0.45 | 68 αρχικοί, 329/329 endurance |
+| Peer metadata | 36 s αυτόνομη λειτουργία |
+| Έξι peer κατευθύνσεις | 60,0 s, 0 host TX, 46/46, 44/44, 42/42 |
+| Dual-root όλοι | ISP exact app/EEPROM, FF/D8/FD, EF/BLB11=0 |
+| Node1 UART v0.45 PB | 222/222, 51,11 s έως τελικό ACK, ίδια USB |
+| Host v0.46 | 11/11 offline, λιγότερα αιτήματα |
+
+Η v0.46 μειώνει offline 60% status και 63,3% metadata αιτήματα, όχι εγγυημένο χρόνο. Node1 UART: απαιτήθηκε χειροκίνητο RESET και απομόνωση D8 με pull-up, χωρίς αλλαγή USB ή ISP εγγραφή εφαρμογής. DTR/RTS δεν έδωσαν root ACK, η εφαρμογή επανεντάχθηκε. Ο ενεργός κοινός δίαυλος χωρίς RESET δεν επικυρώθηκε. Στο νέο peer πείραμα πέντε καταστάσεις ONLINE, μία PENDING λόγω επόμενου αιτήματος. Ο αυστηρός στιγμιαίος έλεγχος επέστρεψε μη μηδενικό αποτέλεσμα, αν και οι έξι μετρητές και fingerprint hints επαληθεύτηκαν. Όλοι DISARMED/FREE πριν από την τελική συνθήκη. Η φυσική προστατευμένη βαθμίδα απαιτεί αρχικό ISP. Δεν τεκμηριώθηκε αυτοαντικατάσταση root ή ανεξάρτητη ανάκτηση από οποιαδήποτε διακοπή. Η v0.45 δεν περιλαμβάνει full helper ούτε φυσικά επαληθευμένο RTC/GPS/gyro. 8 kbit/s παραμένει η φυσική αναφορά. WireController και upstream Arduino Wire διατηρούν LGPL, το πρωτότυπο έργο MIT. Βλ. docs/REFERENCES_GR.md.

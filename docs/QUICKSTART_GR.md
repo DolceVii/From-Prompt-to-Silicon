@@ -1,4 +1,7 @@
-# NLP-BUS v0.27 | Γρήγορη εκκίνηση
+# NLP-BUS v0.45 | Γρήγορη εκκίνηση
+
+**Υποστηριζόμενη κληρονομημένη διαδρομή.** Η ενιαία v0.45 προσθέτει τοπικές υπηρεσίες OP13, metadata και νέα dual-root βαθμίδα. Βλ. [νέες υπηρεσίες](PERIODIC_SERVICES_GR.md). Η v0.46 αφορά μόνο offline host proof. Η αρχική εγκατάσταση φυσικού root απαιτεί εξωτερικό ISP.
+
 
 **Οδηγός συμβατής legacy λειτουργίας v0.17.** Για το νέο compact firmware v0.27 απαιτείται ρητά επιλεγμένο compact transport και host v0.28. Βλ. [compact USB](COMPACT_USB_GR.md). Μη χρησιμοποιείτε τις παλιές ASCII εντολές προς compact firmware. Η έκδοση host v0.28 έχει περάσει 217 offline δοκιμές, δεν υποστηρίζεται αυτόματη επιλογή transport.
 
@@ -45,7 +48,7 @@ py -m unittest discover -s tests
 py -m unittest discover -s studio/tests
 ```
 
-Δείτε [πραγματικές μετρήσεις](BENCH_GR.md), [εγχειρίδιο PDF](NLP_BUS_v027_Manual_GR.pdf) και [τεχνική προδιαγραφή PDF](NLP_BUS_v027_Protocol_Reference_GR.pdf).
+Δείτε [πραγματικές μετρήσεις](BENCH_GR.md), [εγχειρίδιο PDF](NLP_BUS_v045_Manual_GR.pdf) και [τεχνική προδιαγραφή PDF](NLP_BUS_v045_Protocol_Reference_GR.pdf).
 
 ## Ενημέρωση εφαρμογής κόμβου USB
 

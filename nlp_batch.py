@@ -451,7 +451,7 @@ class BatchIO(IO):
         data = bytes(data)
         if not self.supports_batch():
             raise RuntimeError("Fast batch API is not supported on both bridge and target")
-        if not 1 <= operation <= 8 or len(data) > MAX_PAYLOAD or not 0 <= a <= 255 or not 0 <= b <= 255:
+        if operation not in (*range(1,9),13) or len(data) > MAX_PAYLOAD or not 0 <= a <= 255 or not 0 <= b <= 255:
             raise ValueError("Invalid batch header")
         if operation in (6, 8) and not data and not a and not b and self.semantic_mode != "batch":
             if self._semantic_supported:return self.semantic_read(operation)

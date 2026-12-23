@@ -20,7 +20,7 @@ cell=ParagraphStyle('cell',fontName='Cal',fontSize=10.5,leading=13.0,textColor=B
 head=ParagraphStyle('head',fontName='B',fontSize=10.5,leading=13.0,textColor=colors.white)
 class Book:
  def __init__(s,file,section,total):
-  s.c=canvas.Canvas(str(OUT/file),pagesize=A4,pageCompression=1);s.c.setTitle('NLP-BUS v0.27 | '+section);s.c.setAuthor('Georgios Kourtidis');s.c.setSubject('Ερευνητικό πρωτόκολλο AI και hardware');s.section=section;s.total=total;s.i=0
+  s.c=canvas.Canvas(str(OUT/file),pagesize=A4,pageCompression=1);s.c.setTitle('NLP-BUS v0.45 | '+section);s.c.setAuthor('Georgios Kourtidis');s.c.setSubject('Ερευνητικό πρωτόκολλο AI και hardware');s.section=section;s.total=total;s.i=0
  def t(s,x,y,t,n=11,f='Cal',col=BLACK,center=False):
   s.c.setFillColor(col);s.c.setFont(f,n);(s.c.drawCentredString if center else s.c.drawString)(x,y,t)
  def line(s,x,y,X,Y,col=LINE,w=.7):
@@ -28,7 +28,7 @@ class Book:
  def box(s,x,y,w,h,fill=PALE,stroke=LINE):
   s.c.setFillColor(fill);s.c.setStrokeColor(stroke);s.c.setLineWidth(.7);s.c.rect(x,y,w,h,fill=1,stroke=1)
  def page(s,k,t,lead=''):
-  s.i+=1;s.t(M,H-30,'NLP-BUS  /  FROM PROMPT TO SILICON',9.3,'B',GRAY);s.c.setFillColor(GRAY);s.c.setFont('B',9.3);s.c.drawRightString(W-M,H-30,'v0.27  /  ΤΕΚΜΗΡΙΩΣΗ')
+  s.i+=1;s.t(M,H-30,'NLP-BUS  /  FROM PROMPT TO SILICON',9.3,'B',GRAY);s.c.setFillColor(GRAY);s.c.setFont('B',9.3);s.c.drawRightString(W-M,H-30,'v0.45  /  ΤΕΚΜΗΡΙΩΣΗ')
   s.line(M,H-41,W-M,H-41,BLACK,1);s.t(M,H-67,k,10,'B',GRAY);s.t(M,H-103,t,21,'B');s.y=H-122
   if lead:s.p(lead)
  def p(s,t,style=body,gap=9):
@@ -86,7 +86,7 @@ class Book:
   s.y=y-157
  def end(s):
   if s.y<55:raise RuntimeError(f'Overflow {s.section} page {s.i}: {s.y:.1f}')
-  s.line(M,47,W-M,47,BLACK,.7);s.t(M,30,s.section+'  /  v0.27',9,'B',GRAY);s.c.setFillColor(GRAY);s.c.setFont('B',9);s.c.drawRightString(W-M,30,f'{s.i:02} / {s.total:02}');s.c.showPage()
+  s.line(M,47,W-M,47,BLACK,.7);s.t(M,30,s.section+'  /  v0.45',9,'B',GRAY);s.c.setFillColor(GRAY);s.c.setFont('B',9);s.c.drawRightString(W-M,30,f'{s.i:02} / {s.total:02}');s.c.showPage()
  def save(s):
   assert s.i==s.total;s.c.save();print(s.section,s.i,'pages')
 
@@ -158,5 +158,5 @@ def make(kind,filename,section):
  for i,img in enumerate(thumbs):sheet.paste(img,((i%3)*350,(i//3)*500))
  sheet.save(QA/f'{kind}_sheet.png');print('Rendered',len(pdf),'pages',filename)
 if __name__=='__main__':
- make('Manual','NLP_BUS_v027_Manual_GR.pdf','Εγχειρίδιο χρήσης')
- make('Protocol','NLP_BUS_v027_Protocol_Reference_GR.pdf','Τεχνική προδιαγραφή')
+ make('Manual','NLP_BUS_v045_Manual_GR.pdf','Εγχειρίδιο χρήσης')
+ make('Protocol','NLP_BUS_v045_Protocol_Reference_GR.pdf','Τεχνική προδιαγραφή')

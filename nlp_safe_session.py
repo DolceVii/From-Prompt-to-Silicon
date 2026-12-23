@@ -7,12 +7,12 @@ from nlp_io import Op
 from nlp_batch import QUERY,READ
 
 class GuardedSession:
-    def __init__(self,link,bridge,*,allowed_nodes,allow_write=False,verified_wiring=False,allow_ota=False):
+    def __init__(self,link,bridge,*,allowed_nodes,allow_write=False,verified_wiring=False,allow_ota=False,allow_metadata=False):
         if type(bridge) is not int or not 1<=bridge<=65533:raise ValueError('Verified gateway ID required')
         self.link=link;self.bridge=bridge;self.allowed=frozenset(allowed_nodes)
         if not self.allowed or any(type(n) is not int or not 1<=n<=65533 for n in self.allowed):raise ValueError('Explicit node scope required')
         if allow_write is True and verified_wiring is not True:raise PermissionError('Active IO requires verified wiring')
-        self.active=allow_write is True and verified_wiring is True;self.ota=allow_ota is True;self.closed=False;self.read_tickets={}
+        self.active=allow_write is True and verified_wiring is True;self.ota=allow_ota is True;self.metadata=allow_metadata is True;self.closed=False;self.read_tickets={}
     def _node(self,n):
         if n!=self.bridge and n not in self.allowed:raise PermissionError('Node outside explicit session scope')
     def write(self,data):
@@ -29,9 +29,10 @@ class GuardedSession:
             if not 0<=word<=0x7fffffff:raise ValueError('Invalid packed IO word')
             op,a,b,c=word.to_bytes(4,'big')
             if op==Op.MAP:
-                if a>8 or c or (a in (0,1,2,4,5,6) and b) or (a==3 and b>=20) or (a in (7,8) and not 1<=b<=3):raise ValueError('Malformed resource query')
+                if a>9 or c or (a in (0,1,2,4,5,6,9) and b) or (a==3 and b>=20) or (a in (7,8) and not 1<=b<=3):raise ValueError('Malformed resource query')
+            elif op==17:
+                if not self.metadata or target not in self.allowed or a or b or c not in (0,2):raise PermissionError('Only explicitly authorized metadata-only policy or disarm allowed; no sample mode')
             elif not self.active or target not in self.allowed:raise PermissionError('Active pin operations require explicit target scope and verified wiring')
-            elif op==17:raise PermissionError('Peer policy changes require separate operator control, not this session')
             elif op not in range(2,17):raise ValueError('Unknown active IO opcode')
         elif len(t)==3 and t[1]=='RAW' and t[0] in ('IO','FW'):
             if not re.fullmatch(r'[0-9A-Fa-f]{34}',t[2]):raise ValueError('Exact 17-byte frame required')
@@ -55,8 +56,8 @@ class GuardedSession:
     def close(self):
         if not self.closed:self.closed=True;self.link.close()
 
-def open_guarded(raw,*,transport,expected_gateway,expected_uid=None,allowed_nodes,allow_write=False,verified_wiring=False,allow_ota=False):
+def open_guarded(raw,*,transport,expected_gateway,expected_uid=None,allowed_nodes,allow_write=False,verified_wiring=False,allow_ota=False,allow_metadata=False):
     if transport not in ('legacy','compact'):raise ValueError('Specify legacy or compact; mode is never inferred')
-    if (allow_write or allow_ota) and (type(expected_uid) is not str or not re.fullmatch(r'[0-9A-Fa-f]{16}',expected_uid)):raise PermissionError('Active session requires explicit expected USB UID')
+    if (allow_write or allow_ota or allow_metadata) and (type(expected_uid) is not str or not re.fullmatch(r'[0-9A-Fa-f]{16}',expected_uid)):raise PermissionError('Active session requires explicit expected USB UID')
     link,bridge=select_transport(raw,transport,expected_gateway=expected_gateway,expected_uid=expected_uid)
-    return GuardedSession(link,bridge,allowed_nodes=allowed_nodes,allow_write=allow_write,verified_wiring=verified_wiring,allow_ota=allow_ota)
+    return GuardedSession(link,bridge,allowed_nodes=allowed_nodes,allow_write=allow_write,verified_wiring=verified_wiring,allow_ota=allow_ota,allow_metadata=allow_metadata)

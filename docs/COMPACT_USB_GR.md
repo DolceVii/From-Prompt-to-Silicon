@@ -1,4 +1,7 @@
-# NLP-BUS v0.27 | Συμπαγής δυαδική σύνδεση USB
+# NLP-BUS v0.45 | Συμπαγής δυαδική σύνδεση USB
+
+**Υποστηριζόμενη κληρονομημένη διαδρομή.** Η ενιαία v0.45 προσθέτει τοπικές υπηρεσίες OP13, metadata και νέα dual-root βαθμίδα. Βλ. [νέες υπηρεσίες](PERIODIC_SERVICES_GR.md). Η v0.46 αφορά μόνο offline host proof. Η αρχική εγκατάσταση φυσικού root απαιτεί εξωτερικό ISP.
+
 
 Η v0.27 διατηρεί τον φυσικό δίαυλο NLP-BUS v2 στα 8 kbit/s, χωρίς νέο wire format. Η γλώσσα του chip είναι αριθμητική. Το μοντέλο AI, η σημασιολογία υψηλού επιπέδου και το rendering κειμένου εκτελούνται στον host. Δεν εκτελείται LLM στον ATmega. Το compact profile διαθέτει generic IO, δεν δέχεται την ονομαστική ASCII διαμόρφωση capabilities. Οι γενικοί οδηγοί GPIO, ADC, PWM, SPI, I²C, 1-Wire, SoftwareSerial UART παραμένουν.
 

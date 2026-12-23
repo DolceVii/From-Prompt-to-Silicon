@@ -247,7 +247,13 @@ static uint32_t joinJitter() {
 static void peerReset();
 static void peerObserveIdentity(uint16_t id,const uint8_t* uid);
 #endif
+#if NLP_RAW && NLP_AGENT
+static void periodicStop(uint8_t reason);
+#endif
 static void startJoin(uint16_t candidate) {
+#if NLP_RAW && NLP_AGENT
+  periodicStop(4);
+#endif
 #if NLP_COMPACT_USB
   usbSession=false;
 #endif
@@ -391,7 +397,11 @@ static void popFrame() {
     --queueCount; memmove(queue,queue+1,queueCount*sizeof(Frame));
   }
   if(reset) {
-    rebootAfterAck=false; EEPROM.update(BOOT_REQUEST_ADDR,BOOT_REQUEST);
+    rebootAfterAck=false;
+#if NLP_RAW && NLP_AGENT
+    periodicStop(4);
+#endif
+    EEPROM.update(BOOT_REQUEST_ADDR,BOOT_REQUEST);
 #if (defined(__AVR_ATmega328P__) || defined(__AVR_ATmega328PB__))
     Serial.flush(); busRelease(); wdt_enable(WDTO_15MS); while(true) {}
 #else
@@ -779,6 +789,9 @@ void setup() {
   startJoin(config.id?config.id:1);
 }
 void loop() {
+#if NLP_RAW && NLP_AGENT
+  if(periodicMode&&due(millis(),periodicUntil))periodicStop(2);
+#endif
 #if NLP_HELPER
  helperTick(millis());
 #endif
@@ -793,6 +806,9 @@ void loop() {
   if(joined&&busHigh()&&!queueCount&&!pending)nlp_user_loop();
 #endif
   uint32_t now=millis();
+#if NLP_RAW && NLP_AGENT
+  periodicTick(now,busHigh()&&!pending&&!queueCount);
+#endif
   serviceAutonomousBlink(now);
 #if NLP_PEER
   peerTick(now);

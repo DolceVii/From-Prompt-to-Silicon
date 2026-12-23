@@ -15,3 +15,5 @@ static uint8_t digitalRead(uint8_t p){assert(p==NLP_PEER_PIN);samples++;return l
 static void receive(const Frame&f){if(valid(f))peerDispatch(f);}
 static void reset(uint32_t seed){joined=true;config.id=NLP_PEER_ID;pending=false;rebootAfterAck=false;challengeSource=ioOwner=0;challengeDeadline=ioUntil=0;ibPhase=0;nextSeq=0;memset(ioMode,0,sizeof(ioMode));ioMode[NLP_PEER_PIN]=IN;samples=0;frames.clear();queueCount=0;peerSeed(seed);assert(!peerArmed);int32_t v=-1;assert(peerPolicy(armGateway,0,0,1,v)&&v==1&&peerArmed);}
 static Frame pop(){assert(queueCount&&frames.size());Frame f=frames.front();frames.erase(frames.begin());queueCount--;return f;}
+
+

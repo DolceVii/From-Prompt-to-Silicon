@@ -3,7 +3,7 @@ import hashlib,json,pathlib,collections
 from nlp_agent import profile_bundle
 from nlp_upload import to_image,load_hex
 ROOT=pathlib.Path(__file__).resolve().parent
-EXPECTED={"size_compact_peer_agent_8k":("atmega328p",26314,997,"fae07b8a45a9a42fafc5a4a512b96ffd6202451b96493de3a22826747ae716f6"),"pb_size_compact_peer_agent_8k":("atmega328pb",26648,997,"bee29e1c9a47aee3645693c6ba66e97090edf51c230d5953b6068f8c139bf998")}
+EXPECTED={'size_compact_peer_agent_8k': ('atmega328p', 28040, 974, 'f064450ee77ee7eadb7ab0e5df5f3e0fb2fa4447a6272f583518404e046fbef9'), 'pb_size_compact_peer_agent_8k': ('atmega328pb', 28388, 974, 'af67545d97e8d7998d0e926d312059a355c978e17d988ad808bf6f80e3acb574')}
 def verify():
     out={}
     for profile,(mcu,flash,ram,digest) in EXPECTED.items():

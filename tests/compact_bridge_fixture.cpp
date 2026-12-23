@@ -43,7 +43,7 @@ static void ibDispatch(const Frame&f,bool local){assert(local);events.push_back(
 static bool executeLocal(const Frame&f,bool local){assert(local);if(read32(f.b+7)!=0x61e8fcb1)return false;events.push_back({f,3});return true;}
 static void startJoin(uint16_t n){config.id=n;joined=false;usbSession=false;}
 static void renewUID(){joined=false;usbSession=false;}
-#include "../NLP_BUS_v041/NLP_CompactUSB.h"
+#include "fixtures/v027/NLP_CompactUSB.h"
 extern "C" {
 __declspec(dllexport) void fixture_reset(uint16_t id,uint8_t mcu){config.id=id;fixtureMcu=mcu;nodeUid=id;nowMs=0;usbSession=false;joined=true;pending=false;ownMatched=false;pendingEmitted=false;queueCount=0;events.clear();Serial.in.clear();Serial.out.clear();Serial.warnings.clear();usbCount=0;usbWarned=false;}
 __declspec(dllexport) void fixture_feed(const uint8_t *p,uint16_t n){for(uint16_t i=0;i<n;i++)Serial.in.push_back(p[i]);while(Serial.available())serialService();if(pending&&!pendingEmitted){events.push_back({pendingFrame,4});pendingEmitted=true;}}

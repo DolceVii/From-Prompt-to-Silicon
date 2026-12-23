@@ -2,3 +2,8 @@
 *.hex -text
 *.pdf binary
 *.png binary
+# Preserve exact validated source and upstream license bytes.
+bootloader/dual_root.c -text
+bootloader/nlp_mac.h -text
+WireController/** -text
+NLP_BUS_v041/** -text

@@ -13,7 +13,10 @@ const uint8_t QUEUE_SIZE=8;
 uint8_t queueCount=0;
 uint16_t ioOwner=0;
 uint32_t ioUntil=0, fakeTime=0;
-uint8_t ioBuffer[32]={},ioLen=0;
+struct GuardedBuffer {uint32_t pre;uint8_t bytes[32];uint32_t post;} guarded={0x13579bdf,{0},0x2468ace0};
+#define ioBuffer (guarded.bytes)
+uint8_t ioLen=0;
+static void canary(){assert(guarded.pre==0x13579bdf&&guarded.post==0x2468ace0&&ioLen<=32);}
 uint8_t ioOw=4;
 bool ioI2c=true,ioSpi=true,ioUart=true;
 uint8_t values[20]={};
@@ -66,7 +69,13 @@ static bool ioScan(uint8_t,int32_t& v){scanCount++;v=nextScan;memcpy(ioBuffer,sc
 #ifdef _MSC_VER
 #define __attribute__(x)
 #endif
-#include "../NLP_BUS_v041/NLP_IOBatch.h"
+static uint16_t crc16Update(uint16_t crc,const uint8_t*p,uint8_t n){while(n--){crc^=uint16_t(*p++)<<8;for(int j=0;j<8;j++)crc=(crc&0x8000)?uint16_t((crc<<1)^0x1021):uint16_t(crc<<1);}return crc;}
+static unsigned periodicStarts=0;
+static bool periodicCommand(uint8_t op,uint16_t owner,int32_t& result){assert(owner>=1&&owner<=3);assert(op<=3);periodicStarts++;result=0;return true;}
+#ifndef BATCH_HEADER
+#define BATCH_HEADER "../NLP_BUS_v041/NLP_IOBatch.h"
+#endif
+#include BATCH_HEADER
 static void printBatchFrame(const Frame& f){replies.push_back(f);}
 
 static void reset(){
@@ -77,7 +86,7 @@ static Frame request(uint8_t kind,uint32_t ticket,uint8_t seq=1,uint16_t owner=1
 }
 static void receive(Frame f,bool local=true){
  replies.clear();queueCount=0;write16(f.b+15,crc16(f.b,15));ibDispatch(f,local);
- for(auto &r:replies)assert(read16(r.b+15)==crc16(r.b,15));
+ for(auto &r:replies)assert(read16(r.b+15)==crc16(r.b,15));canary();
 }
 static uint8_t status(){assert(!replies.empty());assert(replies[0].b[3]==IB_RESULT);return replies[0].b[11];}
 static void open(uint32_t ticket,uint8_t n,uint8_t op=1,uint8_t a=0,uint8_t b=0,uint16_t owner=1){
@@ -300,4 +309,49 @@ static void groupChecks(){
  reset();strictPort=true;ioMode[2]=1;open(100,0,12,0,4);assert(status()==IB_INVALID&&ibNext==100&&scalarReads==0);
  f=groupSample(100,0,4);write16(f.b+4,10);receive(f);assert(replies.empty()&&ibNext==100&&scalarReads==0);
 }
-int main(){groupChecks();scalarChecks();compactResourceChecks();checks();semanticChecks();sparseChecks();strobeChecks();legacyGatewayChecks();puts("Native firmware batch state machine: ALL MOCKED CHECKS PASSED");}
+static void strictEnvelopeChecks(){
+ const uint8_t seq[]={0x23};uint16_t crc=digest(1,1,0,0,seq);
+ // Exhaust all nonzero reserved 16-bit values: never commit a side effect.
+ for(unsigned v=1;v<65536;v++){
+  reset();open(100,1);data(100,0,seq,1);uint32_t t=ioUntil;fakeTime=100;
+  Frame f=request(IB_COMMIT,100,10);write16(f.b+11,crc);write16(f.b+13,v);receive(f);
+  assert(status()==IB_INVALID&&effects==0&&ioUntil==t&&ibPhase==1);
+  commit(100,crc);assert(status()==IB_DONE&&effects==1);
+ }
+ // CRC-valid malformed READ cannot refresh cached output or retrieve data.
+ reset();nextXfer=4;open(100,0,2,0x27,4);commit(100,digest(0,2,0x27,4,nullptr));uint32_t t=ioUntil;fakeTime=100;
+ for(unsigned i=0;i<32;i++){
+  Frame f=request(IB_READ,100,0);write32(f.b+11,uint32_t(1)<<i);receive(f);
+  assert(status()==IB_INVALID&&replies.size()==1&&ioUntil==t&&xferCount==1);
+ }
+ for(unsigned slot=1;slot<256;slot++){receive(request(IB_READ,100,slot));assert(status()==IB_INVALID&&ioUntil==t&&xferCount==1);}
+ receive(request(IB_READ,100,0));assert(replies[0].b[3]==IB_BYTES&&xferCount==1&&ioUntil==15100);
+ // Bad DATA slot and final padding never stage valid data or renew active deadline.
+ for(unsigned v=1;v<256;v++){
+  reset();open(100,1);t=ioUntil;fakeTime=100;
+  Frame f=request(IB_DATA,100,v);f.b[11]=seq[0];receive(f);assert(replies.empty()&&ioUntil==t&&!ibBitmap);
+  for(unsigned i=12;i<=14;i++){f=request(IB_DATA,100,0);f.b[11]=seq[0];f.b[i]=v;receive(f);assert(replies.empty()&&ioUntil==t&&!ibBitmap);}
+  data(100,0,seq,1);assert(ibBitmap==1&&ioUntil==15100);commit(100,crc);assert(status()==IB_DONE&&effects==1);
+ }
+ reset();open(100,1);fakeTime=14999;Frame f=request(IB_DATA,100,7);receive(f);assert(ioUntil==15000);fakeTime=15001;commit(100,crc);assert(status()==IB_UNKNOWN&&effects==0);
+ puts("Strict envelope: 65535 malformed COMMIT suffixes, 32 READ bits, 255 invalid READ slots, 1020 invalid DATA cases rejected; canonical replay and lease preserved");
+}
+static void periodicBatchChecks(){
+ reset();periodicStarts=0;const uint8_t spec[]={4,0,50,0,2};open(100,5,13,1);assert(status()==IB_OPENED);data(100,0,spec,4);data(100,1,spec+4,1);uint16_t crc=digest(5,13,1,0,spec);commit(100,crc);assert(status()==IB_DONE&&periodicStarts==1);commit(100,crc);assert(status()==IB_DONE&&periodicStarts==1);
+ open(101,6,13,2);assert(status()==IB_OPENED);reset();const uint8_t rtc[]={0x27,0x68,0,60};open(100,4,13,3);assert(status()==IB_OPENED);data(100,0,rtc,4);commit(100,digest(4,13,3,0,rtc));assert(status()==IB_DONE&&periodicStarts==2);reset();open(100,3,13,3);assert(status()==IB_INVALID);open(100,4,13,3,1);assert(status()==IB_INVALID);reset();open(100,4,13,1);assert(status()==IB_INVALID);open(100,5,13,1,1);assert(status()==IB_INVALID);Frame f=request(IB_SEMANTIC,100);f.b[12]=13;receive(f);assert(status()==IB_INVALID&&periodicStarts==2);
+}
+static uint32_t randomState=0xb3a54c61UL;
+static uint32_t rng(){randomState^=randomState<<13;randomState^=randomState>>17;randomState^=randomState<<5;return randomState;}
+static void fuzzCanary(){
+ for(unsigned trial=0;trial<50000;trial++){
+  reset();uint8_t n=1+rng()%32;uint8_t dataBytes[32];for(unsigned i=0;i<n;i++)dataBytes[i]=rng();
+  open(100,n);for(unsigned i=0;i<(n+3)/4;i++)data(100,i,dataBytes+i*4,n-i*4<4?n-i*4:4);
+  commit(100,digest(n,1,0,0,dataBytes));assert(status()==IB_DONE||status()==IB_INVALID);if(status()==IB_INVALID)assert(!effects&&!delayCount);canary();
+  for(unsigned j=0;j<4;j++){
+   Frame f=request(uint8_t(69+rng()%8),rng(),rng(),1+rng()%3);for(unsigned k=11;k<=14;k++)f.b[k]=rng();receive(f);canary();
+  }
+ }
+ puts("50,000 arbitrary compact command streams and 200,000 malformed frames; guard canaries intact");
+}
+int main(){fuzzCanary();periodicBatchChecks();strictEnvelopeChecks();groupChecks();scalarChecks();compactResourceChecks();checks();semanticChecks();sparseChecks();strobeChecks();legacyGatewayChecks();puts("Native firmware batch state machine: ALL MOCKED CHECKS PASSED");}
+

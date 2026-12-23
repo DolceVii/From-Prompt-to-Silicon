@@ -19,7 +19,7 @@ static void usbAck(const Frame&f,uint8_t result){
 static void usbHello(uint8_t seq){
  usbSession=true;
  Frame f=frameHeader(USB_IDENTITY,0,seq);write64(f.b+7,nodeUid);seal(f);usbWrite(f);
- f=frameHeader(USB_INFO,0,seq);write32(f.b+7,NLP_HELPER?0x1FFFFFUL:0xFFFFFUL);write16(f.b+11,0x0900);
+ f=frameHeader(USB_INFO,0,seq);write32(f.b+7,NLP_HELPER?0x5FFFFFUL:0xEFFFFFUL);write16(f.b+11,0x0900);
  f.b[13]=NLP_MCU;f.b[14]=NLP_PHY_DIV;seal(f);usbWrite(f);
 }
 static void usbControl(const Frame&f){

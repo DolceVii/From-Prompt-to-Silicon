@@ -51,6 +51,7 @@ static bool ibHeaderValid(uint8_t n,uint8_t op,uint8_t a,uint8_t b){
  case 7:return ioOw!=255&&(n==0||n==9)&&!a&&!b;
  case 8:case 10:return !n&&!a&&!b; // compact resource snapshot
  case 11:return !n&&ioPin(a)&&(b==0?(ioMode[a]&&ioMode[a]<=OD):(a>=14&&ioMode[a]==ADC_MODE));
+ case 13:return !b&&((a==0&&!n)||(a==1&&n==5)||(a==2&&n==6)||(a==3&&n==4));
  case 12:{uint8_t dummy=0;return !n&&a<=2&&b&&ioGPIO(IO_PORT,a|128,b,0,dummy,true);} // already-claimed scalar read
  default:return false;
  }
@@ -125,6 +126,9 @@ static void ibDispatch(const Frame& f,bool local){
   if(n==1){kind=IB_SEMANTIC;n=0;}
   else if(read32(f.b+11)){ibPlainReply(f,ticket,IB_INVALID,local);return;}
  }
+ // COMMIT has a 16-bit digest and two reserved zero bytes. READ reserves
+ // its entire suffix. A CRC-valid but non-canonical request is not activity.
+ if((kind==IB_COMMIT&&read16(f.b+13))||(kind==IB_READ&&read32(f.b+11))){ibPlainReply(f,ticket,IB_INVALID,local);return;}
  ibExpire();
  // Release a legacy stage after its usual timeout; never steal an active one.
  if(!ibPhase&&ioOwner&&due(millis(),ioUntil)){ioOwner=0;ioLen=0;}
@@ -135,7 +139,7 @@ static void ibDispatch(const Frame& f,bool local){
  }
  if(kind==IB_OPEN||kind==IB_SEMANTIC){
   uint8_t op=f.b[12],a=f.b[13],b=f.b[14];
-  if((kind==IB_OPEN&&op>=9)||(kind==IB_SEMANTIC&&(n||(op==12?(a>2||!b):op==11?(a>=20||b>1):(a||b||(op!=6&&(op<8||op>10))))))){ibPlainReply(f,ticket,IB_INVALID,local);return;}
+  if((kind==IB_OPEN&&op>=9&&op!=13)||(kind==IB_SEMANTIC&&(n||(op==12?(a>2||!b):op==11?(a>=20||b>1):(a||b||(op!=6&&(op<8||op>10))))))){ibPlainReply(f,ticket,IB_INVALID,local);return;}
   if(ibPhase&&ticket==ibTicket&&owner==ioOwner){
    if(n!=ibSize||op!=ibOp||a!=ibA||b!=ibB)ibPlainReply(f,ticket,IB_INVALID,local);
    else ibResult(f,local);
@@ -152,21 +156,24 @@ static void ibDispatch(const Frame& f,bool local){
  if(!ibPhase||owner!=ioOwner||ticket!=ibTicket){
   if(kind!=IB_DATA)ibPlainReply(f,ticket,IB_UNKNOWN,local);return;
  }
- ioUntil=millis()+15000;
  if(kind==IB_DATA){
   if(ibPhase!=1)return;
   uint8_t slot=f.b[6];if(slot>=8||slot*4>=ibSize)return;
   uint8_t off=slot*4,n=ibSize-off;if(n>4)n=4;
+  // Final fragment padding is zero; malformed slots/padding do not extend lease.
+  for(uint8_t i=n;i<4;i++)if(f.b[11+i])return;
+  ioUntil=millis()+15000;
   if(ibBitmap&(1<<slot)){
    if(memcmp(ioBuffer+off,f.b+11,n)){ibPhase=2;ibStatus=IB_INVALID;ioLen=0;}
   }else{memcpy(ioBuffer+off,f.b+11,n);ibBitmap|=1<<slot;}
   return; // target does not ACK individual fragments
  }
- if(kind==IB_QUERY){ibResult(f,local);return;}
  if(kind==IB_READ){
-  if(ibPhase==2&&ibStatus==IB_DONE&&f.b[6]<8&&f.b[6]*4<ioLen)ibBytes(f,f.b[6],local);
+  if(ibPhase==2&&ibStatus==IB_DONE&&f.b[6]<8&&f.b[6]*4<ioLen){ioUntil=millis()+15000;ibBytes(f,f.b[6],local);}
   else ibPlainReply(f,ticket,IB_INVALID,local);return;
  }
+ ioUntil=millis()+15000;
+ if(kind==IB_QUERY){ibResult(f,local);return;}
  if(kind!=IB_COMMIT&&kind!=IB_SEMANTIC)return;
  uint16_t digest=kind==IB_COMMIT?read16(f.b+11):ibDigest();
  if(ibPhase==2){
@@ -200,7 +207,8 @@ static void ibDispatch(const Frame& f,bool local){
    result=off+10;
   }
   ok=true;
- }else if(ibOp>=11){
+ }else if(ibOp==13)ok=periodicCommand(ibA,owner,result);
+ else if(ibOp>=11){
   if(ibOp==12){uint8_t sample=0;if(!ioGPIO(IO_PORT,ibA|128,ibB,0,sample)){ibResult(f,local);return;}ioBuffer[0]=ibA;ioBuffer[1]=ibB;ioBuffer[2]=sample;}
   else{uint16_t sample=ibB?analogRead(ibA):digitalRead(ibA);ioBuffer[0]=ibA|(ibB<<5);write16(ioBuffer+1,sample);}
   ioLen=3;ibStatus=IB_SPARSE;ibResult(f,local);return;
@@ -221,3 +229,4 @@ static void ibDispatch(const Frame& f,bool local){
   if(!local&&queueCount>=QUEUE_SIZE-2)break;ibBytes(f,slot,local);
  }
 }
+

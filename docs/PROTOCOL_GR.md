@@ -1,4 +1,4 @@
-# NLP-BUS v0.27 | Τεχνική προδιαγραφή
+# NLP-BUS v0.45 | Τεχνική προδιαγραφή
 
 ## 1. Αρχιτεκτονική
 
@@ -230,3 +230,55 @@ python nlp_compact_cli.py --port COMx --transport compact --gateway 2 --gateway-
 Node2 OTA 206/206 σελίδες, 280 αιτήματα και 2/2 γραμμές DDRAM. Node3 OTA 209/209 σελίδες, 200 GPIO checks. Node1 209/209 σελίδες μέσω της ίδιας USB χωρίς ISP, βοηθητικά στάδια 202/202 και 207/207, αποκατάσταση Node2/3 σε 206/206 και 209/209 (2 αμετάβλητες στον Node3). Τελικός compact validator v0.28: 3/3 ταυτότητες/MCU/API/features/PHY, χάρτες διαθέσιμων πόρων, peer DISARMED και helper απών. 67 ελεγμένα USB TX frames, 0 σφάλματα. Δεν εκτελέστηκαν ηλεκτρικές αναγνώσεις GPIO ή ενεργές πράξεις pin. Η USB δεν μετακινήθηκε στους άλλους κόμβους. Η emergency εφεδρική εικόνα δεν ενεργοποιήθηκε φυσικά. Η v0.28 host έχει 217/217 αρχικά offline Python tests. Δημόσιος κώδικας: 226/226 Python, 18/18 Studio, 9/9 native tests. Η v0.30 host είναι ξεχωριστή έρευνα: φυσική ABBA 4/4, 8/8 γραμμές DDRAM, 620 επιβεβαιωμένες εναλλαγές, χωρίς τεκμηριωμένο κέρδος έναντι v0.20. Δεν συμπεριλαμβάνεται στο firmware v0.27.
 
 Βλ. [πραγματικές μετρήσεις](BENCH_GR.md), [τεχνική προδιαγραφή](PROTOCOL_GR.md) και [πηγές](REFERENCES_GR.md).
+
+## Νέα τοπική υπηρεσία και metadata v0.45
+
+, μία περιοδική υπηρεσία ανά κόμβο
+
+Typed batch, IB_OPEN, ticket, canonical fragment/CRC/COMMIT και replay protection. b=0, όλα big endian. TTL 1..65.535 s.
+
+| a | Πράξη | Payload |
+| --- | --- | --- |
+| 0 | STOP | Κενό |
+| 1 | LED | pin, u16 half-period ms, u16 TTL s |
+| 2 | LCD clock | 0x27, u24 s από τα μεσάνυχτα, u16 TTL |
+| 3 | RTC clock | 0x27, 0x68, u16 TTL |
+
+LED half-period 50..30.000 ms. Μία αποκλειστική υπηρεσία ανά κόμβο, GPIO ή A4/A5 δεσμευμένα έως stop/expiry/error/reset. STOP από owner ή τοπικό στόχο. Reset/rejoin/ID conflict/boot request σταματά υπηρεσία. Δεν υπάρχει αυτόματη επανεκκίνηση της υπηρεσίας ούτε αποθήκευση σε EEPROM. LED καθαρίζει LOW/input. LCD μπορεί να κρατήσει τελευταίο στατικό κείμενο. MAP9 αποδεικνύει τη volatile κατάσταση, όχι οπτική εμφάνιση. Το LCD 16x2 με γνωστό backpack 0x27 και mapping P0 RS, P1 RW=0, P2 E, P3 backlight εμφανίζει HH:MM:SS στην πρώτη γραμμή, δεύτερη κενή. Χωρίς RTC, millis() δεν διατηρεί wall-clock μετά reset.
+
+Ο RTC DS3231 0x68 υποστηρίζεται από τον κώδικα, αλλά δεν έχει δοκιμαστεί πραγματικός αισθητήρας. Απαιτείται επιβεβαιωμένο μοντέλο, όχι απλό I²C ACK. Pointer-only write 0x00, repeated START, read 16 bytes έως status 0x0F, έλεγχος OSF, 12/24h BCD και ημερομηνίας 2000..2099. Δεν αλλάζει ώρα, alarm, control ή OSF. Άκυρο status/timeout/NACK σταματά υπηρεσία. Οι τοπικές συναλλαγές εξυπηρετούνται σε idle loop με προτεραιότητα της επικοινωνίας, όχι εγγυημένο πραγματικό χρόνο.
+
+## Metadata peer
+
+MAP9: mode | (reason<<2) | ((pin&31)<<5) | (owner<<10). Reason 0 active/default, 1 stop, 2 TTL, 3 peripheral error/invalid RTC, 4 rejoin/boot. MAP7 read-only peer status counts, MAP8 identity/session hint (όχι crypto). Metadata policy c=2 με χωριστή ρητή εξουσιοδότηση, sentinel255. Host guard επιτρέπει c=0/2 όταν allow_metadata=True, όχι c1 ηλεκτρική δειγματοληψία. Δεν απαιτείται peer arm για γενικό GPIO ή LCD.
+
+## WireController
+
+Η ειδικευμένη έκδοση Arduino WireController διατηρεί controller transfers, scan, repeated START, NACK, timeout και arbitration. Το παλαιότερο NLP-BUS δεν εξέθετε I²C peripheral/slave λειτουργίες· αυτές αφαιρέθηκαν από το ειδικό profile. Διατηρούνται upstream copyright και LGPL όροι· δεν επαναδειοδοτείται ως MIT. Χωρίς NLP_MASTER_ONLY=1 χρησιμοποιείται upstream πλήρης Wire, αλλά το μέγεθος ενιαίας v0.45 δεν τεκμηριώνεται ισοδύναμο. Δεν μοιράζονται ενεργά stage buffers.
+
+## v0.46 host (offline)
+
+Monitor επαναχρησιμοποιεί μόνο MAP4/API και MAP6/features έως 10 s, ανά verified session/node/identity epoch. Κάθε MAP9/MAP7 μένει νέο πραγματικό αίτημα. Δεν cache-άρει GPIO, sensor ή owner, δεν αποδεικνύει χρόνο τελευταίας remote πράξης, δεν επιτρέπει start/stop/OTA/active I/O. Αλλαγή identity, reopen/OTA/reset ambiguity απαιτεί invalidate. Timeout, malformed ή αλλαγή feature οδηγούν quarantine. 11/11 δοκιμές offline, -60% status requests, -63,3% metadata requests. Δεν μετρήθηκε φυσική επιτάχυνση.
+
+## Φυσική επικύρωση και όρια
+
+Node2/3 v0.45 OTA verified, 68 αρχικοί έλεγχοι, 329/329 endurance, 36 s αυτόνομης peer υπηρεσίας μεταδεδομένων. Dual-root ISP exact readback εφαρμογής/EEPROM και lock 0xEF/BLB11=0 στους τρεις κόμβους, αμετάβλητα fuses FF/D8/FD, έλεγχος ταυτοτήτων, μασκών και διαθέσιμων πόρων. Node1: απευθείας UART v0.45 PB μέσω ίδιας USB, 222/222 σελίδες, 51,11 s από upload start έως final image ACK, ακριβής επανένταξη. Χρειάστηκε χειροκίνητο RESET και απομόνωση D8 με pull-up, χωρίς αλλαγή USB ή ISP εγγραφή εφαρμογής. Δεν αποδείχθηκε αναβάθμιση ενεργού κοινού διαύλου χωρίς RESET. Η φυσική αντικατάσταση root απαιτεί ISP. Δεν ισχυριζόμαστε πραγματικό RTC/GPS/gyro, 12k, full helper ή αυτοαντικατάσταση προστατευμένου root. Βλ. [μετρήσεις](BENCH_GR.md) και [πηγές](REFERENCES_GR.md).
+
+
+**Πρόσθετος φυσικός έλεγχος εισόδου root:** Τα πειράματα DTR/RTS δεν επέστρεψαν root ACK και η εφαρμογή επανεντάχθηκε. Μόνο το χειροκίνητο RESET επικύρωσε την πρώτη UART ενημέρωση. Δεν περιλαμβάνεται αυτόματη είσοδος root μέσω τοπικού UART ή μη επιβεβαιωμένη βελτίωση v0.48.
+
+
+### Φυσική αυτόνομη ανταλλαγή μεταδεδομένων έξι κατευθύνσεων
+
+Σε χωριστή φυσική δοκιμή ο host δεν έστειλε κανένα TX για 60,0 s. Οι μετρητές αντιστοιχισμένων αποκρίσεων του κάθε peer αυξήθηκαν και στις έξι κατευθύνσεις, ως εξής.
+
+| Κατεύθυνση | Αντιστοιχισμένες αποκρίσεις | Κατάσταση κατά την τελική ανάγνωση |
+| --- | ---: | --- |
+| Node1 προς Node2 | 46 | PENDING (νεότερο αίτημα σε ουρά) |
+| Node1 προς Node3 | 46 | ONLINE |
+| Node2 προς Node1 | 44 | ONLINE |
+| Node2 προς Node3 | 44 | ONLINE |
+| Node3 προς Node1 | 42 | ONLINE |
+| Node3 προς Node2 | 42 | ONLINE |
+
+Οι ιδιωτικά επαληθευμένες ενδείξεις direct fingerprint ταυτίστηκαν και στις έξι περιπτώσεις (δεν δημοσιεύονται τιμές). Ο κώδικας NLP_Peer.h αυξάνει τον ανά peer μετρητή όταν υπάρχει αντιστοιχισμένη απόκριση, ενώ PENDING σηματοδοτεί νέο αίτημα σε ουρά. Επομένως αποδείχθηκαν ανταλλαγές μεταδεδομένων και στις έξι κατευθύνσεις χωρίς συνεχή host TX, όχι ότι και οι έξι καταστάσεις ήταν ταυτόχρονα ONLINE. Ο αυστηρός τελικός έλεγχος που απαιτούσε όλες ONLINE σε μία στιγμιαία ανάγνωση επέστρεψε μη μηδενικό αποτέλεσμα λόγω της μίας PENDING, παρά τις επιβεβαιωμένες ανταλλαγές. Πριν από αυτή την τελική συνθήκη είχε ολοκληρωθεί ο έλεγχος αποδέσμευσης πόρων και επιστροφής όλων των peer σε DISARMED/FREE. Δεν ισοδυναμεί με ηλεκτρική δειγματοληψία GPIO, απόδειξη πραγματικού χρόνου ή φυσική επικύρωση εναλλακτικών USB πυλών.
