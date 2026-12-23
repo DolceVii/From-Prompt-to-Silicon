@@ -29,10 +29,11 @@ TOOLS=[
 # existing text-to-wire gateway; the client negotiates legacy fallback.
 BRIDGE=prop('integer','Verified USB-connected gateway node ID',minimum=1,maximum=65533)
 TOOLS.extend([
- spec('batch_resources','Read all pin ownership/modes in a compact snapshot; fallback to legacy maps if unavailable. Pin modes describe firmware claims, not attached electrical hardware.',{'bridge':BRIDGE},['bridge'],False),
- spec('batch_i2c_scan','Probe addresses on already configured electrically verified 100/400 kHz I2C bus. ACK locates address only; verify model/controller from datasheet and readback.',{'bridge':BRIDGE},['bridge']),
+ spec('batch_resources','Read all pin ownership/modes in a compact semantic snapshot on v0.10 (v0.9 batch/v0.8 maps fallback); fallback to legacy maps if unavailable. Pin modes describe firmware claims, not attached electrical hardware.',{'bridge':BRIDGE},['bridge'],False),
+ spec('batch_i2c_scan','Semantic fast path on v0.10; probe addresses on already configured electrically verified 100/400 kHz I2C bus. ACK locates address only; verify model/controller from datasheet and readback.',{'bridge':BRIDGE},['bridge']),
  spec('batch_onewire_search','Find ROM IDs on an already configured known safe 1-Wire pin; verify CRC. Never probe arbitrary unknown pins.',{'bridge':BRIDGE},['bridge']),
  spec('batch_transfer','Execute bounded I2C/SPI/1-Wire/UART transaction, verified by negotiated batch or legacy reply.',{'bridge':BRIDGE,'bus':prop('integer','Bus code',enum=[1,2,3,4]),'data':DATA,'arg':BYTE,'read':prop('integer','Read length',minimum=0,maximum=32)},['bridge','bus','data','arg','read']),
+ spec('batch_strobe_stream','Generic bounded port-mask stream with high/low strobe; all output pins must already be claimed, no reserved pins, strobe distinct. Requires negotiated v0.10 support. Values outside mask are invalid.',{'bridge':BRIDGE,'port':prop('integer','Arduino pin group 0 D0-D7, 1 D8-D15, 2 D16-D19',minimum=0,maximum=2),'mask':prop('integer','Claimed output bit mask',minimum=1,maximum=255),'strobe':PIN,'width_us':prop('integer','High pulse microseconds',minimum=1,maximum=255),'gap_us':BYTE,'values':prop('array','Port values masked to declared outputs',items=BYTE,minItems=1,maxItems=25)},['bridge','port','mask','strobe','width_us','gap_us','values']),
  spec('batch_gpio_sequence','Local validated compact GPIO sequence, 32 encoded bytes maximum. Four bytes per typed step: 3 write, 4 read, 5 port, 32 delay up to 2000 us, 33 high pulse on verified output (pin,0,1..255 us). No arbitrary code, total delay <=8000 us. Legacy fallback supports only old <=8 steps.',{'bridge':BRIDGE,'steps':prop('array','Four-byte steps',items=prop('array','Step',items=BYTE,minItems=4,maxItems=4),minItems=1,maxItems=32)},['bridge','steps']),
 ])
 
@@ -55,7 +56,8 @@ def execute(serial,tool,args,allow_write=False):
         dispatch={'batch_resources':io.resources,'batch_i2c_scan':io.scan_i2c_fast,
                   'batch_onewire_search':lambda:[x.hex() for x in io.search_onewire()],
                   'batch_transfer':lambda bus,data,arg,read:list(io.xfer(bus,bytes(data),arg,read)),
-                  'batch_gpio_sequence':lambda steps:list(io.sequence(steps))}
+                  'batch_gpio_sequence':lambda steps:list(io.sequence(steps)),
+                  'batch_strobe_stream':lambda **block:list(io.strobe_sequence([block]))}
         return {'node':node,'tool':tool,'result':dispatch[tool](**a)}
     io=IO(serial,node)
     dispatch={'resources':io.resources,'gpio_mode':lambda pin,mode,initial:io.mode(pin,mode,initial),'gpio_write':lambda pin,value:io.write(pin,value),'gpio_read':lambda pin:io.read(pin),'adc':lambda pin:io.adc(pin),'pwm':lambda pin,value:io.pwm(pin,value),'release_pin':lambda pin:io.release_pin(pin),'bus_config':lambda bus,a,b:io.configure(bus,a,b),'bus_release':lambda bus:io.release_bus(bus),'i2c_scan':io.scan_i2c_fast,'onewire_search':lambda:[x.hex() for x in io.search_onewire()],'transfer':lambda bus,data,arg,read:list(io.xfer(bus,bytes(data),arg,read)),'gpio_sequence':lambda steps:list(io.sequence(steps))}

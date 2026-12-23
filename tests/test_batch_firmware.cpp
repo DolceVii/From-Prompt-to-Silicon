@@ -8,7 +8,7 @@
 // No Arduino, Windows COM or hardware calls.
 struct Frame {uint8_t b[17];};
 struct {uint16_t id=9;} config;
-enum {IO_WRITE=3,IO_READ=4,IO_PORT=5};
+enum {IO_WRITE=3,IO_READ=4,IO_PORT=5,OUT=3,OD=4,ADC_MODE=6};
 const uint8_t QUEUE_SIZE=8;
 uint8_t queueCount=0;
 uint16_t ioOwner=0;
@@ -17,10 +17,15 @@ uint8_t ioBuffer[32]={},ioLen=0;
 uint8_t ioOw=4;
 bool ioI2c=true,ioSpi=true,ioUart=true;
 uint8_t values[20]={};
+uint16_t analogValues[20]={};unsigned scalarReads=0;
+static uint8_t digitalRead(uint8_t p){scalarReads++;return values[p];}
+static int analogRead(uint8_t p){scalarReads++;return analogValues[p];}
 const uint32_t IO_PINS=0xFDEFC;uint8_t ioMode[20]={};
-static uint32_t ioNamedMask(){return 0;}
-unsigned effects=0,xferCount=0,delayCount=0;
-int32_t nextXfer=0;
+static uint32_t namedMask=0;
+static uint32_t ioNamedMask(){return namedMask;}
+static uint32_t ioMask(){uint32_t m=0;for(uint8_t p=2;p<20;p++)if(ioMode[p])m|=1UL<<p;return m;}
+unsigned effects=0,xferCount=0,delayCount=0,scanCount=0;
+int32_t nextXfer=0,nextScan=14;uint8_t scanBits[14];
 std::vector<Frame> replies;
 static uint32_t millis(){return fakeTime;}
 static bool due(uint32_t n,uint32_t t){return (int32_t)(n-t)>=0;}
@@ -38,6 +43,7 @@ static Frame makeFrame(uint8_t kind,uint16_t dst,uint8_t seq,uint8_t,uint8_t,uin
 static bool queueFrame(const Frame& f){if(queueCount>=QUEUE_SIZE)return false;queueCount++;replies.push_back(f);return true;}
 static void delayMicroseconds(uint16_t){delayCount++;}
 static bool validPin(uint8_t p){return p>=2&&p<20&&p!=8&&p!=13;}
+static bool ioPin(uint8_t p){return validPin(p);}
 static bool ioGPIO(uint8_t op,uint8_t a,uint8_t b,uint8_t c,int32_t& v,bool validate=false){
  if(op==IO_WRITE||op==IO_READ){
   if(!validPin(a)||c>1)return false;
@@ -53,13 +59,16 @@ static bool ioGPIO(uint8_t op,uint8_t a,uint8_t b,uint8_t c,int32_t& v,bool vali
  return true;
 }
 static bool ioXfer(uint8_t,uint8_t,uint8_t,int32_t& v){xferCount++;v=nextXfer;if(v>0)memset(ioBuffer,0x55,(unsigned)v);return true;}
-static bool ioScan(uint8_t,int32_t& v){v=14;memset(ioBuffer,0x22,14);return true;}
+static bool ioScan(uint8_t,int32_t& v){scanCount++;v=nextScan;memcpy(ioBuffer,scanBits,14);return true;}
 
+#ifdef _MSC_VER
+#define __attribute__(x)
+#endif
 #include "../NLP_BUS_v041/NLP_IOBatch.h"
 static void printBatchFrame(const Frame& f){replies.push_back(f);}
 
 static void reset(){
- ibClear();ibSeed(100);fakeTime=0;effects=xferCount=delayCount=0;nextXfer=0;memset(values,0,sizeof(values));replies.clear();queueCount=0;
+ ibClear();ibSeed(100);scalarReads=0;memset(analogValues,0,sizeof(analogValues));namedMask=0;memset(ioMode,0,sizeof(ioMode));fakeTime=0;effects=xferCount=delayCount=scanCount=0;ioI2c=true;nextXfer=0;nextScan=14;memset(scanBits,0x22,14);memset(values,0,sizeof(values));replies.clear();queueCount=0;
 }
 static Frame request(uint8_t kind,uint32_t ticket,uint8_t seq=1,uint16_t owner=1){
  Frame f={};write16(f.b,owner);f.b[2]=2;f.b[3]=kind;write16(f.b+4,config.id);f.b[6]=seq;write32(f.b+7,ticket);return f;
@@ -139,4 +148,128 @@ static void checks(){
  reset();receive(request(IB_QUERY,0));assert(status()==IB_READY&&read32(replies[0].b+7)==100);
  Frame wrong=request(IB_OPEN,100);write16(wrong.b+4,10);receive(wrong);assert(replies.empty()&&ibPhase==0);
 }
-int main(){checks();puts("Native firmware batch state machine: ALL MOCKED CHECKS PASSED");}
+static void semanticChecks(){
+ reset();Frame f=request(IB_SEMANTIC,100);f.b[12]=6;receive(f);
+ assert(status()==IB_DONE&&scanCount==1&&ioLen==14&&replies.size()==5&&ibNext==101);
+ receive(f);assert(status()==IB_DONE&&scanCount==1&&replies.size()==1);
+ Frame r=request(IB_READ,100,2);receive(r);assert(replies.size()==1&&replies[0].b[3]==IB_BYTES&&replies[0].b[11]==0x22);
+ f.b[12]=8;receive(f);assert(status()==IB_INVALID&&scanCount==1);
+ f=request(IB_SEMANTIC,101);f.b[12]=8;receive(f);assert(status()==IB_DONE&&ioLen==18&&read32(ioBuffer)==IO_PINS);
+ reset();f=request(IB_SEMANTIC,100);f.b[12]=2;receive(f);assert(status()==IB_INVALID&&xferCount==0&&ibNext==100);
+ f.b[12]=6;f.b[11]=33;receive(f);assert(status()==IB_INVALID&&scanCount==0);
+ f.b[11]=0;f.b[13]=1;receive(f);assert(status()==IB_INVALID&&scanCount==0);
+ f.b[13]=0;ioI2c=false;receive(f);assert(status()==IB_INVALID&&scanCount==0);
+ ioI2c=true;open(100,2);f=request(IB_SEMANTIC,101,1,2);f.b[12]=6;receive(f);assert(status()==IB_BUSY&&scanCount==0);
+ reset();f=request(IB_SEMANTIC,100);f.b[12]=6;write16(f.b+4,10);receive(f);assert(replies.empty()&&scanCount==0);
+ f=request(IB_SEMANTIC,100);f.b[12]=6;receive(f);fakeTime=15001;receive(f);assert(status()==IB_STALE&&scanCount==1);
+ reset();ibSeed(900);receive(f);assert(status()==IB_STALE&&scanCount==0);
+ reset();ioOwner=22;ioUntil=15000;receive(f);assert(status()==IB_BUSY&&scanCount==0);
+}
+static void sparseChecks(){
+ reset();memset(scanBits,0,14);Frame f=request(IB_SEMANTIC,100);f.b[12]=9;receive(f);
+ assert(status()==IB_SPARSE&&scanCount==1&&replies.size()==1&&replies[0].b[12]==0&&replies[0].b[13]==0&&replies[0].b[14]==0);
+ receive(f);assert(status()==IB_SPARSE&&scanCount==1&&replies.size()==1);
+ f=request(IB_QUERY,100);receive(f);assert(status()==IB_SPARSE&&scanCount==1);
+ f=request(IB_READ,100);receive(f);assert(status()==IB_INVALID&&scanCount==1);
+ reset();memset(scanBits,0,14);scanBits[0]=1;scanBits[3]=0x80;scanBits[13]=0x80;
+ f=request(IB_SEMANTIC,100);f.b[12]=9;receive(f);
+ assert(status()==IB_SPARSE&&replies[0].b[12]==8&&replies[0].b[13]==39&&replies[0].b[14]==119);
+ reset();memset(scanBits,0,14);scanBits[0]=15;receive(f);assert(status()==IB_DONE&&replies.size()==5&&ioLen==14);
+ reset();memset(scanBits,0xFF,14);receive(f);assert(status()==IB_DONE&&ioLen==14&&replies.size()==5);
+ reset();nextScan=-8;receive(f);assert(status()==IB_IO_ERROR&&replies[0].b[14]==248&&scanCount==1);
+ receive(f);assert(status()==IB_IO_ERROR&&scanCount==1);
+ reset();open(100,0,9);assert(status()==IB_INVALID&&scanCount==0);
+ reset();ioI2c=false;receive(f);assert(status()==IB_INVALID&&scanCount==0);
+}
+static void strobeChecks(){
+ reset();ioMode[11]=OUT;uint8_t seq[]={0x72,0,0x68,11,2,50,2,0x20,0x48};
+ open(100,sizeof(seq));for(uint8_t i=0;i<3;i++)data(100,i,seq+4*i,i==2?1:4);
+ uint16_t crc=digest(sizeof(seq),1,0,0,seq);commit(100,crc);assert(status()==IB_DONE&&effects==10&&delayCount==4&&values[11]==0&&values[3]==1&&values[6]==1);
+ commit(100,crc);assert(status()==IB_DONE&&effects==10);
+ // No side effects when a later sample is malformed: validate all before executing.
+ reset();ioMode[11]=OUT;seq[8]=0x80;open(100,sizeof(seq));for(uint8_t i=0;i<3;i++)data(100,i,seq+4*i,i==2?1:4);
+ commit(100,digest(sizeof(seq),1,0,0,seq));assert(status()==IB_INVALID&&effects==0&&delayCount==0);
+ seq[8]=0x48;
+ // Mask overlap / reserved strobe / missing output mode and malformed count.
+ for(uint8_t i=0;i<4;i++){reset();ioMode[11]=OUT;uint8_t q[9];memcpy(q,seq,9);
+  if(i==0){q[3]=3;ioMode[3]=OUT;}if(i==1){q[3]=8;ioMode[8]=OUT;}if(i==2){ioMode[11]=0;}if(i==3)q[6]=3;
+  open(100,9);for(uint8_t j=0;j<3;j++)data(100,j,q+4*j,j==2?1:4);
+  commit(100,digest(9,1,0,0,q));assert(status()==IB_INVALID&&effects==0&&delayCount==0);
+ }
+ // Aggregate bound (additional conventional delay then large stream).
+ reset();ioMode[11]=OUT;uint8_t large[28]={0x70,7,208,0x72,0,0x68,11,255,255,18};
+ open(100,28);for(uint8_t j=0;j<7;j++)data(100,j,large+4*j,4);
+ commit(100,digest(28,1,0,0,large));assert(status()==IB_INVALID&&effects==0&&delayCount==0);
+}
+static Frame querySemantic(uint32_t ticket,uint8_t op,uint16_t owner=1){
+ Frame f=request(IB_QUERY,ticket,4,owner);f.b[11]=1;f.b[12]=op;return f;
+}
+static void legacyGatewayChecks(){
+ // Ordinary QUERY all-zero suffix remains a ticket-read, not a semantic operation.
+ reset();receive(request(IB_QUERY,0));assert(status()==IB_READY&&scanCount==0&&ibNext==100);
+ reset();Frame f=querySemantic(100,9);memset(scanBits,0,14);scanBits[3]=0x80;
+ receive(f);assert(status()==IB_SPARSE&&scanCount==1&&ibNext==101&&replies[0].b[12]==39);
+ Frame cached=replies[0];receive(f);assert(scanCount==1&&replies.size()==1&&!memcmp(cached.b,replies[0].b,17));
+ // Native kind76 and encoded kind72 are equivalent for the same owner, ticket and header.
+ Frame old=request(IB_SEMANTIC,100,4);old.b[12]=9;receive(old);
+ assert(scanCount==1&&replies.size()==1&&!memcmp(cached.b,replies[0].b,17));
+ reset();memset(scanBits,0,14);scanBits[3]=0x80;receive(old);
+ assert(!memcmp(cached.b,replies[0].b,17));receive(f);assert(scanCount==1);
+ // Ordinary zero-suffix query is a cached outcome read, not execute.
+ receive(request(IB_QUERY,100));assert(status()==IB_SPARSE&&scanCount==1);
+ // Reject malformed extension before consuming ticket or doing anything.
+ reset();f=querySemantic(100,2);receive(f);assert(status()==IB_INVALID&&ibNext==100&&xferCount==0);
+ f=querySemantic(100,9);f.b[13]=1;receive(f);assert(status()==IB_INVALID&&ibNext==100&&scanCount==0);
+ f=querySemantic(100,9);f.b[14]=1;receive(f);assert(status()==IB_INVALID&&ibNext==100&&scanCount==0);
+ f=querySemantic(100,9);f.b[11]=0;receive(f);assert(status()==IB_INVALID&&ibNext==100);
+ f.b[11]=2;receive(f);assert(status()==IB_INVALID&&ibNext==100);
+ f=querySemantic(0,9);receive(f);assert(status()==IB_STALE&&ibNext==100&&scanCount==0);
+ // Malformed query does not refresh an in-progress transaction or leak/replay cached result.
+ reset();open(100,2);uint32_t t=ioUntil;fakeTime=100;
+ f=request(IB_QUERY,100);f.b[14]=1;receive(f);assert(status()==IB_INVALID&&ioUntil==t&&ibPhase==1);
+ f=querySemantic(101,6,2);receive(f);assert(status()==IB_BUSY&&ibNext==101&&scanCount==0);
+ f=querySemantic(100,6);receive(f);assert(status()==IB_INVALID&&scanCount==0&&ibPhase==1);
+ reset();f=querySemantic(100,8);receive(f);assert(status()==IB_DONE&&ioLen==18&&ibNext==101);
+ f.b[13]=1;receive(f);assert(status()==IB_INVALID&&ibNext==101);
+ f.b[13]=0;f.b[12]=6;receive(f);assert(status()==IB_INVALID&&scanCount==0);
+ f=querySemantic(100,8,2);receive(f);assert(status()==IB_STALE&&ibNext==101);
+ f=querySemantic(100,8);fakeTime=15001;receive(f);assert(status()==IB_STALE&&ibNext==101);
+ // Wrong destination/owner must not consume ticket.
+ reset();f=querySemantic(100,9);write16(f.b+4,10);receive(f);assert(replies.empty()&&ibNext==100);
+ f=querySemantic(100,9,0);receive(f);assert(replies.empty()&&ibNext==100);
+}
+static void compactResourceChecks(){
+ reset();Frame f=querySemantic(100,10);receive(f);
+ assert(status()==IB_SPARSE&&ioLen==3&&replies.size()==1&&replies[0].b[12]==0&&replies[0].b[13]==0&&replies[0].b[14]==0);
+ Frame cached=replies[0];ioMode[6]=3;receive(f);assert(!memcmp(cached.b,replies[0].b,17));
+ reset();ioMode[18]=7;ioMode[19]=7;receive(f);assert(status()==IB_SPARSE&&replies[0].b[14]==0x7C);
+ reset();for(uint8_t p: {3,5,6,7,11,12})ioMode[p]=3;receive(f);assert(status()==IB_SPARSE&&replies[0].b[12]==0xE8&&replies[0].b[13]==0x18&&replies[0].b[14]==0x30);
+ reset();ioMode[2]=1;ioMode[3]=3;receive(f);assert(status()==IB_DONE&&ioLen==10&&ioBuffer[1]==0x31&&replies.size()==4);
+ reset();namedMask=4;receive(f);assert(status()==IB_DONE&&ioLen==18&&read32(ioBuffer+4)==4);
+ reset();open(100,0,10);assert(status()==IB_INVALID&&ibNext==100);
+ for(unsigned i=1;i<256;i++)for(unsigned j=0;j<2;j++){reset();f=querySemantic(100,10);f.b[13+j]=i;receive(f);assert(status()==IB_INVALID&&ibNext==100&&effects==0);}
+ reset();f=querySemantic(100,10);receive(f);f.b[13]=1;receive(f);assert(status()==IB_INVALID&&ibNext==101&&effects==0);
+}
+static Frame scalar(uint32_t ticket,uint8_t pin,uint8_t type,uint16_t owner=1){Frame f=querySemantic(ticket,11,owner);f.b[13]=pin;f.b[14]=type;return f;}
+static void scalarChecks(){
+ reset();ioMode[4]=1;values[4]=1;Frame f=scalar(100,4,0);receive(f);
+ assert(status()==IB_SPARSE&&scalarReads==1&&ioLen==3&&ibNext==101&&replies.size()==1&&replies[0].b[12]==4&&replies[0].b[13]==0&&replies[0].b[14]==1&&effects==0);
+ Frame cached=replies[0];values[4]=0;ioMode[4]=0;receive(f);assert(!memcmp(cached.b,replies[0].b,17)&&scalarReads==1);
+ Frame native=request(IB_SEMANTIC,100,4);native.b[12]=11;native.b[13]=4;receive(native);assert(!memcmp(cached.b,replies[0].b,17)&&scalarReads==1);
+ receive(request(IB_QUERY,100));assert(status()==IB_SPARSE&&scalarReads==1);
+ f.b[13]=5;receive(f);assert(status()==IB_INVALID&&scalarReads==1);f.b[13]=4;f.b[14]=255;receive(f);assert(status()==IB_INVALID&&scalarReads==1);
+ f=scalar(100,4,0,2);receive(f);assert(status()==IB_STALE&&scalarReads==1);
+ fakeTime=15001;receive(scalar(100,4,0));assert(status()==IB_STALE&&scalarReads==1);
+ reset();ioMode[18]=ADC_MODE;analogValues[18]=1023;f=scalar(100,18,1);receive(f);
+ assert(status()==IB_SPARSE&&scalarReads==1&&replies[0].b[12]==(18|32)&&replies[0].b[13]==3&&replies[0].b[14]==255&&effects==0);
+ analogValues[18]=18;receive(f);assert(scalarReads==1&&replies[0].b[14]==255);receive(scalar(101,18,1));assert(scalarReads==2&&replies[0].b[14]==18);
+ // Validate all pin IDs and all type tags. No pin claims or side effects.
+ for(unsigned p=0;p<256;p++){reset();if(p<20)ioMode[p]=1;receive(scalar(100,p,0));if(p<20&&validPin(p))assert(status()==IB_SPARSE&&scalarReads==1);else assert(status()==IB_INVALID&&scalarReads==0&&ibNext==100);}
+ for(unsigned type=0;type<256;type++){reset();ioMode[14]=ADC_MODE;receive(scalar(100,14,type));if(type==1)assert(status()==IB_SPARSE&&scalarReads==1);else assert(status()==IB_INVALID&&scalarReads==0&&ibNext==100);}
+ for(unsigned mode=0;mode<=10;mode++){reset();ioMode[5]=mode;receive(scalar(100,5,0));if(mode>=1&&mode<=4)assert(status()==IB_SPARSE&&scalarReads==1);else assert(status()==IB_INVALID&&scalarReads==0);}
+ reset();ioMode[4]=ADC_MODE;receive(scalar(100,4,1));assert(status()==IB_INVALID&&scalarReads==0&&ibNext==100);
+ reset();ioMode[4]=OUT;open(100,0,11,4,0);assert(status()==IB_INVALID&&scalarReads==0&&ibNext==100);
+ reset();ioMode[4]=OUT;open(100,2);receive(scalar(101,4,0,2));assert(status()==IB_BUSY&&scalarReads==0);
+ reset();f=scalar(100,4,0);write16(f.b+4,10);receive(f);assert(replies.empty()&&scalarReads==0&&ibNext==100);
+}
+int main(){scalarChecks();compactResourceChecks();checks();semanticChecks();sparseChecks();strobeChecks();legacyGatewayChecks();puts("Native firmware batch state machine: ALL MOCKED CHECKS PASSED");}

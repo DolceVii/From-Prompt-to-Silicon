@@ -1,6 +1,6 @@
-# NLP-BUS v0.9 | Γρήγορη εκκίνηση
+# NLP-BUS v0.15 | Γρήγορη εκκίνηση
 
-1. Χρησιμοποιήστε ATmega328P ή ATmega328PB με την αντίστοιχη εφαρμογή Agent IO v0.9 και τον συμβατό, τοπικά προγραμματισμένο bootloader στα 8 kbit/s. Ο πλήρης [οδηγός εγκατάστασης](BUILD_GR.md) εξηγεί το κλειδί, το ISP και το OTA. Ο πειραματικός bootloader οκτώ bytes δεν είναι μέρος αυτής της εγκατάστασης.
+1. Χρησιμοποιήστε ATmega328P ή ATmega328PB με την αντίστοιχη εφαρμογή Agent IO v0.15 και τον συμβατό, τοπικά προγραμματισμένο bootloader στα 8 kbit/s. Ο πλήρης [οδηγός εγκατάστασης](BUILD_GR.md) εξηγεί το κλειδί, το ISP και το OTA. Ο φυσικός bootloader παραμένει συμβατός και αμετάβλητος.
 2. Συνδέστε το γνωστό, κατάλληλα τροφοδοτούμενο hardware στον κοινό δίαυλο D8/GND με συμβατές ηλεκτρικές στάθμες και κατάλληλο pull-up. Ένας κόμβος λειτουργεί ως USB gateway στα 115200 baud.
 3. Εγκαταστήστε τις εξαρτήσεις Python και ανακαλύψτε τους κόμβους:
 
@@ -10,7 +10,7 @@ py nlp_agent.py --port COMx discover
 py nlp_io.py --port COMx --node 2 resources
 ```
 
-Αντικαταστήστε τα ενδεικτικά ID και την COM. Ελέγξτε την πραγματική API και τις αναφερόμενες δυνατότητες· ο χάρτης ελεύθερων ακροδεκτών δεν πιστοποιεί τη φυσική καλωδίωση. Απαιτείται v0.9 στον gateway και στόχο για τις νέες batch συναλλαγές, αλλιώς παρέχεται η συμβατή παλαιά διαδρομή.
+Αντικαταστήστε τα ενδεικτικά ID και την COM. Ελέγξτε την πραγματική API και τις αναφερόμενες δυνατότητες, ο χάρτης ελεύθερων ακροδεκτών δεν πιστοποιεί τη φυσική καλωδίωση. Για τις νέες πράξεις διαπραγματεύονται API 0x0900 και οι αναγκαίες σημαίες χαρακτηριστικών του στόχου και της πύλης.
 
 ## Πραγματικές δοκιμές
 
@@ -18,13 +18,13 @@ py nlp_io.py --port COMx --node 2 resources
 
 ```powershell
 py examples/i2c_discovery.py --port COMx --nodes 1 2 3 --allow-write
-py examples/batch_benchmark.py --port COMx --bridge 3 --node 2 --i2c-node 2 --mode both --allow-write
+py examples/batch_benchmark.py --port COMx --bridge 1 --node 2 --i2c-node 2 --mode both --allow-write
 ```
 
-Το ACK δεν αναγνωρίζει από μόνο του μοντέλο περιφερειακού. Για επιβεβαιωμένες LCD 16×2 όπως στον [οδηγό Agent IO](AGENT_IO_v09.md):
+Το ACK δεν αναγνωρίζει από μόνο του μοντέλο περιφερειακού. Για επιβεβαιωμένες LCD 16×2 όπως στον [οδηγό Agent IO](PROTOCOL_GR.md):
 
 ```powershell
-py examples/batch_lcd_clock.py --port COMx --bridge 3 --i2c-node 2 --parallel-node 3 --address 0x27 --allow-write
+py examples/batch_lcd_clock.py --port COMx --bridge 1 --i2c-node 2 --parallel-node 3 --address 0x27 --allow-write
 ```
 
 Η επιλογή άδειας εγγραφής ισχύει μόνο σε ελεγμένη καλωδίωση. Μην οδηγείτε τυχαίους ακροδέκτες. Μόνο ένας client χρησιμοποιεί τη σειριακή σύνδεση κάθε φορά.
@@ -42,4 +42,8 @@ py -m unittest discover -s tests
 py -m unittest discover -s studio/tests
 ```
 
-Δείτε [πραγματικές μετρήσεις](BENCH_V09_GR.md), [εγχειρίδιο PDF](NLP_BUS_v09_Manual_GR.pdf) και [τεχνική προδιαγραφή PDF](NLP_BUS_v09_Protocol_Reference_GR.pdf).
+Δείτε [πραγματικές μετρήσεις](BENCH_GR.md), [εγχειρίδιο PDF](NLP_BUS_v015_Manual_GR.pdf) και [τεχνική προδιαγραφή PDF](NLP_BUS_v015_Protocol_Reference_GR.pdf).
+
+## Ενημέρωση εφαρμογής κόμβου USB
+
+Η ειδική διαδρομή μέσω δύο βοηθητικών κόμβων και μόνιμου ημερολογίου ανάκτησης επιβεβαιώθηκε στον Node1. Δεν είναι απευθείας εγγραφή του ίδιου ATmega από UART του bootloader. Δείτε την ενότητα αναβάθμισης στον [τεχνικό οδηγό](PROTOCOL_GR.md) και τις οδηγίες εγκατάστασης. Μην εκκινείτε διαδικασία χωρίς επαληθευμένες εικόνες, σωστά UID/MCU και διαθέσιμη ανεξάρτητη ανάκτηση.

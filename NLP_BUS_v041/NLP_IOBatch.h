@@ -3,11 +3,11 @@
 // Outer frame remains 17 bytes/version 2. A target-issued ticket is consumed
 // at OPEN, so old OPEN/COMMIT cannot recreate a completed transaction.
 enum IoBatchKind:uint8_t {
- IB_OPEN=69, IB_DATA=70, IB_COMMIT=71, IB_QUERY=72, IB_RESULT=73, IB_READ=74, IB_BYTES=75
+ IB_OPEN=69, IB_DATA=70, IB_COMMIT=71, IB_QUERY=72, IB_RESULT=73, IB_READ=74, IB_BYTES=75, IB_SEMANTIC=76
 };
 enum IoBatchStatus:uint8_t {
  IB_READY=0, IB_OPENED=1, IB_MISSING=2, IB_DONE=3, IB_INVALID=4,
- IB_BUSY=5, IB_STALE=6, IB_IO_ERROR=7, IB_UNKNOWN=8
+ IB_BUSY=5, IB_STALE=6, IB_IO_ERROR=7, IB_UNKNOWN=8, IB_SPARSE=9
 };
 static uint32_t ibNext=0, ibTicket=0;
 static uint16_t ibCRC=0;
@@ -26,7 +26,7 @@ static bool ibBlockOld(){
  if(ibPhase==2)ibClear();
  return false;
 }
-static bool ibRequest(uint8_t kind){return kind==IB_OPEN||kind==IB_DATA||kind==IB_COMMIT||kind==IB_QUERY||kind==IB_READ;}
+static bool ibRequest(uint8_t kind){return kind==IB_OPEN||kind==IB_DATA||kind==IB_COMMIT||kind==IB_QUERY||kind==IB_READ||kind==IB_SEMANTIC;}
 static uint8_t ibMask(){return (uint8_t)((1U<<((ibSize+3)/4))-1);}
 static uint16_t ibDigest(){
  uint8_t buf[36]={ibSize,ibOp,ibA,ibB};
@@ -41,9 +41,10 @@ static bool ibHeaderValid(uint8_t n,uint8_t op,uint8_t a,uint8_t b){
  case 3:return ioSpi&&!a&&!b;
  case 4:return ioOw!=255&&a<=1&&b<=16&&n<=16;
  case 5:return ioUart&&!a&&n<=16&&b<=32;
- case 6:return ioI2c&&!n&&!a&&!b;
+ case 6:case 9:return ioI2c&&!n&&!a&&!b;
  case 7:return ioOw!=255&&(n==0||n==9)&&!a&&!b;
- case 8:return !n&&!a&&!b; // compact resource snapshot
+ case 8:case 10:return !n&&!a&&!b; // compact resource snapshot
+ case 11:return !n&&ioPin(a)&&(b==0?(ioMode[a]&&ioMode[a]<=OD):(a>=14&&ioMode[a]==ADC_MODE)); // already-claimed scalar read
  default:return false;
  }
 }
@@ -59,6 +60,13 @@ static bool ibCompact(bool validate,int32_t& result){
    if(ioLen-pos<2)return false;op=IO_PORT;a=cmd-0x60;b=ioBuffer[pos++];c=ioBuffer[pos++];
   }else if(cmd<=0x65){
    if(ioLen-pos<1)return false;op=IO_PORT;a=128|(cmd-0x63);b=ioBuffer[pos++];
+  }else if(cmd==0x72){
+   if(ioLen-pos<7)return false;
+   a=ioBuffer[pos++];b=ioBuffer[pos++];uint8_t pin=ioBuffer[pos++],width=ioBuffer[pos++],gap=ioBuffer[pos++],n=ioBuffer[pos++];
+   if(!b||a>2||!width||!n||n>ioLen-pos||pin>=20||ioMode[pin]!=OUT||((pin>>3)==a&&(b&(1<<(pin&7))))||!ioGPIO(IO_PORT,a,b,0,v,true)||!ioPin(pin))return false;
+   uint16_t total=(uint16_t)n*((uint16_t)width+gap);if(total>8000-delays)return false;delays+=total;
+   while(n--){c=ioBuffer[pos++];if(c&~b)return false;if(!validate){ioGPIO(IO_PORT,a,b,c,v,false);ioGPIO(IO_WRITE,pin,0,1,v,false);delayMicroseconds(width);ioGPIO(IO_WRITE,pin,0,0,v,false);delayMicroseconds(gap);}}
+   continue;
   }else if(cmd==0x70||cmd==0x71){
    if(ioLen-pos<2)return false;
    uint16_t us;
@@ -88,8 +96,9 @@ static void ibReply(const Frame& request,uint32_t ticket,uint8_t status,uint8_t 
  Frame f=makeFrame(IB_RESULT,read16(request.b),request.b[6],0,0,0,0,0);
  write32(f.b+7,ticket);f.b[11]=status;f.b[12]=n;f.b[13]=bitmap;f.b[14]=(uint8_t)error;ibSend(f,local);
 }
+static __attribute__((noinline)) void ibPlainReply(const Frame& f,uint32_t ticket,uint8_t status,bool local){ibReply(f,ticket,status,0,0,0,local);}
 static void ibResult(const Frame& request,bool local){
- ibReply(request,ibTicket,ibStatus,ioLen,ibBitmap,ibError,local);
+ if(ibStatus==IB_SPARSE)ibReply(request,ibTicket,ibStatus,ioBuffer[0],ioBuffer[1],ioBuffer[2],local); else ibReply(request,ibTicket,ibStatus,ioLen,ibBitmap,ibError,local);
 }
 static void ibBytes(const Frame& request,uint8_t slot,bool local){
  uint8_t offset=slot*4;
@@ -102,31 +111,39 @@ static void ibBytes(const Frame& request,uint8_t slot,bool local){
 static void ibDispatch(const Frame& f,bool local){
  uint16_t owner=read16(f.b);uint8_t kind=f.b[3];uint32_t ticket=read32(f.b+7);
  if(read16(f.b+4)!=config.id||!permanentId(owner))return;
+ // v0.11: QUERY suffix 01 op 00 00 carries the same read-only semantic header
+ // through the v0.9 gateway. Ordinary QUERY reserves all four suffix bytes.
+ uint8_t n=f.b[11];
+ if(kind==IB_QUERY){
+  if(n==1){kind=IB_SEMANTIC;n=0;}
+  else if(read32(f.b+11)){ibPlainReply(f,ticket,IB_INVALID,local);return;}
+ }
  ibExpire();
  // Release a legacy stage after its usual timeout; never steal an active one.
  if(!ibPhase&&ioOwner&&due(millis(),ioUntil)){ioOwner=0;ioLen=0;}
  if(kind==IB_QUERY&&!ticket){
-  if(ibPhase==1||(!ibPhase&&ioOwner))ibReply(f,0,IB_BUSY,0,0,0,local);
-  else ibReply(f,ibNext,IB_READY,0,0,0,local);
+  if(ibPhase==1||(!ibPhase&&ioOwner))ibPlainReply(f,0,IB_BUSY,local);
+  else ibPlainReply(f,ibNext,IB_READY,local);
   return;
  }
- if(kind==IB_OPEN){
-  uint8_t n=f.b[11],op=f.b[12],a=f.b[13],b=f.b[14];
+ if(kind==IB_OPEN||kind==IB_SEMANTIC){
+  uint8_t op=f.b[12],a=f.b[13],b=f.b[14];
+  if((kind==IB_OPEN&&op>=9)||(kind==IB_SEMANTIC&&(n||(op==11?(a>=20||b>1):(a||b||(op!=6&&(op<8||op>10))))))){ibPlainReply(f,ticket,IB_INVALID,local);return;}
   if(ibPhase&&ticket==ibTicket&&owner==ioOwner){
-   if(n!=ibSize||op!=ibOp||a!=ibA||b!=ibB)ibReply(f,ticket,IB_INVALID,0,0,0,local);
+   if(n!=ibSize||op!=ibOp||a!=ibA||b!=ibB)ibPlainReply(f,ticket,IB_INVALID,local);
    else ibResult(f,local);
    return;
   }
-  if(ibPhase==1||(!ibPhase&&ioOwner)){ibReply(f,ticket,IB_BUSY,0,0,0,local);return;}
-  if(!ticket||ticket!=ibNext){ibReply(f,ticket,IB_STALE,0,0,0,local);return;}
-  if(!ibHeaderValid(n,op,a,b)){ibReply(f,ticket,IB_INVALID,0,0,0,local);return;}
+  if(ibPhase==1||(!ibPhase&&ioOwner)){ibPlainReply(f,ticket,IB_BUSY,local);return;}
+  if(!ticket||ticket!=ibNext){ibPlainReply(f,ticket,IB_STALE,local);return;}
+  if(!ibHeaderValid(n,op,a,b)){ibPlainReply(f,ticket,IB_INVALID,local);return;}
   if(++ibNext==0)++ibNext;
   ibTicket=ticket;ibPhase=1;ioOwner=owner;ioUntil=millis()+15000;
   ibSize=n;ibOp=op;ibA=a;ibB=b;ibBitmap=0;ibCRC=0;ibError=0;ioLen=0;ibStatus=IB_OPENED;
-  ibResult(f,local);return;
+  if(kind==IB_OPEN){ibResult(f,local);return;}
  }
  if(!ibPhase||owner!=ioOwner||ticket!=ibTicket){
-  if(kind!=IB_DATA)ibReply(f,ticket,IB_UNKNOWN,0,0,0,local);return;
+  if(kind!=IB_DATA)ibPlainReply(f,ticket,IB_UNKNOWN,local);return;
  }
  ioUntil=millis()+15000;
  if(kind==IB_DATA){
@@ -141,13 +158,13 @@ static void ibDispatch(const Frame& f,bool local){
  if(kind==IB_QUERY){ibResult(f,local);return;}
  if(kind==IB_READ){
   if(ibPhase==2&&ibStatus==IB_DONE&&f.b[6]<8&&f.b[6]*4<ioLen)ibBytes(f,f.b[6],local);
-  else ibReply(f,ticket,IB_INVALID,0,0,0,local);return;
+  else ibPlainReply(f,ticket,IB_INVALID,local);return;
  }
- if(kind!=IB_COMMIT)return;
- uint16_t digest=read16(f.b+11);
+ if(kind!=IB_COMMIT&&kind!=IB_SEMANTIC)return;
+ uint16_t digest=kind==IB_COMMIT?read16(f.b+11):ibDigest();
  if(ibPhase==2){
   if(ibStatus==IB_DONE||ibStatus==IB_IO_ERROR){
-   if(digest!=ibCRC){ibReply(f,ticket,IB_INVALID,0,0,0,local);return;}
+   if(digest!=ibCRC){ibPlainReply(f,ticket,IB_INVALID,local);return;}
   }
   ibResult(f,local);return; // replay result, NEVER repeat the side effect
  }
@@ -161,14 +178,34 @@ static void ibDispatch(const Frame& f,bool local){
  bool ok=false;
  if(ibOp==1){ok=ibCompact(true,result);if(ok)ok=ibCompact(false,result);}
  else if(ibOp<=5)ok=ioXfer(ibOp-1,ibA,ibB,result);
- else if(ibOp==8){
-  write32(ioBuffer,IO_PINS);write32(ioBuffer+4,ioNamedMask());
-  for(uint8_t p=0;p<20;p+=2)ioBuffer[8+p/2]=(ioMode[p]&15)|(ioMode[p+1]<<4);
-  result=18;ok=true;
- }else ok=ioScan(ibOp-5,result);
+ else if(ibOp==8||ibOp==10){
+  uint8_t off=8;
+  if(ibOp==10&&!ioNamedMask()){
+   static_assert(IO_PINS==0xFDEFCUL,"Compact snapshot pin mask changed");
+   uint8_t mode=0;
+   off=0;
+   for(uint8_t p=0;p<20;p++)if(ioMode[p]&&mode!=ioMode[p]){if(mode){mode=255;break;}mode=ioMode[p];}
+   if(mode<16){uint32_t m=ioMask();ioBuffer[0]=m;ioBuffer[1]=m>>8;ioBuffer[2]=(m>>16)|(mode<<4);result=3;}
+  }
+  if(!result){
+   if(off){write32(ioBuffer,IO_PINS);write32(ioBuffer+4,ioNamedMask());}
+   for(uint8_t p=0;p<20;p+=2)ioBuffer[off+p/2]=(ioMode[p]&15)|(ioMode[p+1]<<4);
+   result=off+10;
+  }
+  ok=true;
+ }else if(ibOp==11){
+  uint16_t sample=ibB?analogRead(ibA):digitalRead(ibA);
+  ioBuffer[0]=ibA|(ibB<<5);write16(ioBuffer+1,sample);ioLen=3;ibStatus=IB_SPARSE;ibResult(f,local);return;
+ }else ok=ioScan(ibOp==9?1:ibOp-5,result);
  if(!ok){ioLen=0;ibStatus=IB_INVALID;}
  else if(result<0){ioLen=0;ibStatus=IB_IO_ERROR;ibError=(int8_t)result;}
  else{ioLen=(uint8_t)result;ibStatus=IB_DONE;}
+ if(ibOp==10&&ibStatus==IB_DONE&&result==3)ibStatus=IB_SPARSE;
+ if(ibOp==9&&ibStatus==IB_DONE){
+  uint8_t addrs[3]={};uint8_t count=0;
+  for(uint8_t i=0;i<112;i++)if(ioBuffer[i>>3]&(1<<(i&7))){if(count==3){count=4;break;}addrs[count++]=i+8;}
+  if(count<=3){ibStatus=IB_SPARSE;ioLen=3;memcpy(ioBuffer,addrs,3);}
+ }
  ibResult(f,local);
  // Piggyback returned data as a bounded burst. Reserve queue room: host
  // requests missing fragments individually if contention or queue space prevented sending.

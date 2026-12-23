@@ -87,9 +87,10 @@ def build(profile,avr,core,out=None,sketch=None,libraries=(),reserved_pins=(),bl
         run('avr-g++',*flags,'-std=gnu++11','-fno-exceptions','-fno-threadsafe-statics','-x','c++','-c',ROOT/'NLP_BUS_v041/NLP_BUS_v041.ino','-o',app)
         run('avr-gcc','-Os','-g','-mcall-prologues','-mrelax','-flto','-fuse-linker-plugin','-Wl,--gc-sections',f'-mmcu={mcu}','-o',elf,app,*extra_objects,archive,'-lm')
         size=run('avr-size',elf);text,data,bss=map(int,size.splitlines()[1].split()[:3])
-        run('avr-objcopy','-O','ihex','-R','.eeprom',elf,hx);image=to_image(hx)
+        run('avr-objcopy','-O','ihex','-R','.eeprom',elf,hx)
         flash=text+data;ram=data+bss
         if flash>FLASH_LIMIT or ram>RAM_LIMIT:raise RuntimeError(f'Profile exceeds bounds: flash={flash}, static SRAM={ram}')
+        image=to_image(hx)
         manifest={'profile':profile,'mcu':mcu,'clock_hz':16000000,'phy_bps':1000*phy_div(profile),'blink_ms':blink_ms,'edge':is_edge(profile),'libraries':sorted(libraries),'drivers':enabled(profile),'flash':flash,'flash_limit':FLASH_LIMIT,'flash_free':FLASH_LIMIT-flash,'static_sram':ram,'sram_total':2048,'sram_remaining':2048-ram,'static_sram_limit':RAM_LIMIT,'image_bytes':len(image),'hex_sha256':digest(hx),'elf_sha256':digest(elf)}
         for p in [elf,hx]:shutil.copy2(p,out/p.name)
         (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')

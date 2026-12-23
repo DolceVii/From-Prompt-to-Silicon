@@ -39,3 +39,11 @@ weights/
 *.safetensors
 .env
 .env.*
+
+# Ιδιωτικές υπογεγραμμένες εικόνες relay (εκτός repo κατά προτίμηση)
+**/generic_stage.h
+**/writer.application.hex
+**/storage.application.hex
+**/emergency.application.hex
+**/metadata.json
+**/stop.request

@@ -431,7 +431,7 @@
   },
   {
     "name": "batch_resources",
-    "description": "Read all pin ownership/modes in a compact snapshot; fallback to legacy maps if unavailable. Pin modes describe firmware claims, not attached electrical hardware.",
+    "description": "Read all pin ownership/modes in a compact semantic snapshot on v0.10 (v0.9 batch/v0.8 maps fallback); fallback to legacy maps if unavailable. Pin modes describe firmware claims, not attached electrical hardware.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -458,7 +458,7 @@
   },
   {
     "name": "batch_i2c_scan",
-    "description": "Probe addresses on already configured electrically verified 100/400 kHz I2C bus. ACK locates address only; verify model/controller from datasheet and readback.",
+    "description": "Semantic fast path on v0.10; probe addresses on already configured electrically verified 100/400 kHz I2C bus. ACK locates address only; verify model/controller from datasheet and readback.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -569,6 +569,81 @@
         "data",
         "arg",
         "read"
+      ],
+      "additionalProperties": false
+    },
+    "physical_write": true
+  },
+  {
+    "name": "batch_strobe_stream",
+    "description": "Generic bounded port-mask stream with high/low strobe; all output pins must already be claimed, no reserved pins, strobe distinct. Requires negotiated v0.10 support. Values outside mask are invalid.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "node": {
+          "type": "integer",
+          "description": "Verified NLP node id",
+          "minimum": 1,
+          "maximum": 65533
+        },
+        "bridge": {
+          "type": "integer",
+          "description": "Verified USB-connected gateway node ID",
+          "minimum": 1,
+          "maximum": 65533
+        },
+        "port": {
+          "type": "integer",
+          "description": "Arduino pin group 0 D0-D7, 1 D8-D15, 2 D16-D19",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "mask": {
+          "type": "integer",
+          "description": "Claimed output bit mask",
+          "minimum": 1,
+          "maximum": 255
+        },
+        "strobe": {
+          "type": "integer",
+          "description": "Arduino pin number; A0..A5 are 14..19",
+          "minimum": 2,
+          "maximum": 19
+        },
+        "width_us": {
+          "type": "integer",
+          "description": "High pulse microseconds",
+          "minimum": 1,
+          "maximum": 255
+        },
+        "gap_us": {
+          "type": "integer",
+          "description": "Byte",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "values": {
+          "type": "array",
+          "description": "Port values masked to declared outputs",
+          "items": {
+            "type": "integer",
+            "description": "Byte",
+            "minimum": 0,
+            "maximum": 255
+          },
+          "minItems": 1,
+          "maxItems": 25
+        }
+      },
+      "required": [
+        "node",
+        "bridge",
+        "port",
+        "mask",
+        "strobe",
+        "width_us",
+        "gap_us",
+        "values"
       ],
       "additionalProperties": false
     },

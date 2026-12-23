@@ -14,7 +14,7 @@ from studio_core import (Agent, Cancelled, MCPClient, Provider, ScopeConfig, Stu
                          compact,parse_decimal_list,parse_pairs,validate_endpoint,sanitize)
 
 APP="NLP Agent Studio"
-VERSION="v0.9 experimental"
+VERSION="v0.15"
 HERE=pathlib.Path(sys.executable if getattr(sys,"frozen",False) else __file__).resolve().parent
 
 def default_python():
@@ -28,9 +28,7 @@ def default_python():
 def default_server():
     options=[]
     for base in (HERE,HERE.parent,HERE.parent.parent):
-        options.extend([base/"nlp_mcp_inventory.py",base/"v09_experimental"/"nlp_mcp_inventory.py",
-          base/"firmware"/"v09_experimental"/"nlp_mcp_inventory.py",base/"NLP_BUS_v09_Agent_Experimental"/"nlp_mcp_inventory.py",
-          base/"Firmware_v09"/"nlp_mcp_inventory.py"])
+        options.append(base/"nlp_mcp_inventory.py")
     for f in options:
         if f.is_file():return str(f)
     return ""

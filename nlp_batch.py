@@ -8,6 +8,18 @@ from nlp_io import IO, Op, Bus, crc8
 from nlp_upload import crc16
 
 OPEN, DATA, COMMIT, QUERY, RESULT, READ, BYTES = range(69, 76)
+SEMANTIC = 76
+FEATURE_SPARSE_SCAN = 0x800
+FEATURE_STROBE = 0x1000
+FEATURE_SEMANTIC = 0x400
+FEATURE_SEMANTIC_QUERY = 0x2000
+FEATURE_COMPACT_RESOURCES = 0x4000
+FEATURE_TYPED_SCALAR = 0x8000
+SCALAR_GPIO = 0
+SCALAR_ADC10 = 1
+SCALAR_OPERATION = 11
+COMPACT_SUPPORTED_PINS = 0xFDEFC
+SEMANTIC_QUERY_MARKER = 1
 FEATURE_BATCH = 0x200
 API_BATCH = 0x0900
 MAX_PAYLOAD = 32
@@ -23,6 +35,7 @@ class Status(IntEnum):
     STALE = 6
     IO_ERROR = 7
     UNKNOWN = 8
+    SPARSE = 9
 
 
 class BatchUncertain(RuntimeError):
@@ -82,6 +95,40 @@ def compact(steps):
     return bytes(out)
 
 
+def compact_stream(steps):
+    """Typed stream dictionaries interleaved with normal four-byte GPIO steps."""
+    out=bytearray()
+    for step in steps:
+        if not isinstance(step,dict):
+            out.extend(compact([step]));continue
+        fields={"port","mask","strobe","width_us","gap_us","values"}
+        if set(step)!=fields:raise ValueError("Invalid strobe fields")
+        a,b,p,w,g=(step[k] for k in ("port","mask","strobe","width_us","gap_us"))
+        values=step["values"]
+        if (any(type(x)!=int for x in (a,b,p,w,g)) or not 0<=a<=2 or not 1<=b<=255
+                or not 2<=p<20 or p==8 or not 1<=w<=255 or not 0<=g<=255
+                or ((p>>3)==a and b & (1<<(p&7))) or not isinstance(values,(list,tuple))
+                or not 1<=len(values)<=25 or any(type(v)!=int or not 0<=v<=255 or v&~b for v in values)
+                or len(values)*(w+g)>8000):raise ValueError("Invalid strobe operation")
+        out.extend((0x72,a,b,p,w,g,len(values),*values))
+    if not 1<=len(out)<=32:raise ValueError("Compact stream requires 1..32 bytes")
+    return bytes(out)
+
+def scalar_header(pin, scalar_type):
+    """Canonical on-chip typed read intent. No implicit pin claims."""
+    if type(pin) is not int or not 2 <= pin <= 19 or pin in (8,13):
+        raise ValueError("Invalid scalar pin")
+    if type(scalar_type) is not int or scalar_type not in (SCALAR_GPIO,SCALAR_ADC10) or (scalar_type==SCALAR_ADC10 and pin<14):
+        raise ValueError("Invalid scalar type/pin")
+    return bytes((SEMANTIC_QUERY_MARKER,SCALAR_OPERATION,pin,scalar_type))
+
+def decode_scalar(reply,pin,scalar_type):
+    scalar_header(pin,scalar_type)
+    value=(reply.bitmap<<8)|(reply.error&255)
+    if reply.status!=Status.SPARSE or reply.size!=(pin|(scalar_type<<5)) or value>(1 if scalar_type==SCALAR_GPIO else 1023):
+        raise BatchUncertain("Malformed typed scalar result; no physical value established")
+    return value
+
 class BatchIO(IO):
     """Fast client for a verified bridge and target. One serial client at a time."""
     def __init__(self, serial, node, bridge):
@@ -90,6 +137,14 @@ class BatchIO(IO):
             raise ValueError("Verified bridge ID required")
         self.bridge = bridge
         self._batch_supported = None
+        self._semantic_supported = False
+        self._semantic_query_supported = False
+        self._compact_resources_supported = False
+        self._scalar_supported = False
+        self._scalar_poisoned = False
+        self._sparse_supported = False
+        self._strobe_supported = False
+        self.semantic_mode = "auto"
         self._next_ticket = None
         self._seq = 0
         self._inbox = collections.deque(maxlen=32)
@@ -97,8 +152,17 @@ class BatchIO(IO):
     def supports_batch(self):
         if self._batch_supported is None:
             gateway = self if self.node == self.bridge else IO(self.ser, self.bridge)
-            self._batch_supported = all(io.version() == API_BATCH and io.call(Op.MAP, 6) & FEATURE_BATCH
-                                        for io in (gateway, self))
+            features = [io.call(Op.MAP, 6) if io.version() == API_BATCH else 0
+                        for io in ((self,) if gateway is self else (gateway, self))]
+            self._batch_supported = all(f & FEATURE_BATCH for f in features)
+            target_features = features[-1]
+            self._semantic_query_supported = self._batch_supported and (target_features & (FEATURE_SEMANTIC|FEATURE_SEMANTIC_QUERY)) == (FEATURE_SEMANTIC|FEATURE_SEMANTIC_QUERY)
+            native_semantic = all(f & FEATURE_SEMANTIC for f in features)
+            self._semantic_supported = self._batch_supported and (self._semantic_query_supported or native_semantic)
+            self._sparse_supported = self._semantic_supported and bool(target_features & FEATURE_SPARSE_SCAN)
+            self._compact_resources_supported = self._semantic_query_supported and bool(target_features & FEATURE_COMPACT_RESOURCES)
+            self._scalar_supported = self._semantic_query_supported and bool(target_features & FEATURE_TYPED_SCALAR)
+            self._strobe_supported = self._batch_supported and bool(target_features & FEATURE_STROBE)
         return self._batch_supported
 
     def _new_seq(self):
@@ -221,12 +285,140 @@ class BatchIO(IO):
             result.extend(data[4][4:])
         return bytes(result[:size])
 
+    def supports_scalar(self):
+        return self.supports_batch() and self._scalar_supported
+
+    def _scalar_exchange(self, raw, ticket):
+        # Never resend into an unconfirmed gateway queue. A lost result may
+        # retry only the exact frame after the prior TX acknowledgement.
+        for attempt in range(2):
+            try:
+                self._transmit(raw)
+            except (TimeoutError,RuntimeError,OSError) as exc:
+                self._scalar_poisoned=True
+                raise BatchUncertain("Typed scalar TX uncertain; inspect/recover gateway, no retry") from exc
+            try:
+                return self._result(raw,ticket)
+            except ValueError as exc:
+                self._scalar_poisoned=True
+                raise BatchUncertain("Malformed typed scalar response") from exc
+            except TimeoutError as exc:
+                if attempt:
+                    self._scalar_poisoned=True
+                    raise BatchUncertain("Typed scalar outcome unavailable after exact retry") from exc
+        raise AssertionError("Unreachable scalar exchange")
+
+    def scalar_read(self,pin,scalar_type=SCALAR_GPIO):
+        """Typed chip operation 11: read existing claim, never configure or write.
+        Caller must have operator-confirmed ownership, firmware validates mode.
+        ADC10 is intentionally NOT an implicit claim; existing scope's adc_sample
+        remains legacy claim/read/release.
+        """
+        suffix=scalar_header(pin,scalar_type)
+        if self._scalar_poisoned:raise BatchUncertain("Prior scalar uncertainty; operator recovery required")
+        if not self.supports_scalar():raise ValueError("Target does not advertise typed scalar capability")
+        for attempt in range(2):
+            if self._next_ticket is None:
+                ready=self._scalar_exchange(self._frame(QUERY,0),0)
+                if ready.status!=Status.READY or not ready.ticket or ready.size or ready.bitmap or ready.error:
+                    raise RuntimeError("Invalid scalar ticket readiness")
+                self._next_ticket=ready.ticket
+            ticket=self._next_ticket;self._next_ticket=None
+            reply=self._scalar_exchange(self._frame(QUERY,ticket,suffix),ticket)
+            if reply.status==Status.STALE and not (reply.size or reply.bitmap or reply.error) and attempt==0:
+                # Explicit rejection. Refresh the actual feature profile before
+                # issuing any new typed op after a possible target reset.
+                self._batch_supported=None
+                if not self.supports_scalar():raise ValueError("Target scalar feature disappeared after STALE")
+                continue
+            if reply.status!=Status.SPARSE:
+                if reply.status not in (Status.INVALID,Status.BUSY,Status.STALE):self._scalar_poisoned=True
+                raise BatchUncertain(f"Typed scalar rejected/unavailable: {reply.status.name}")
+            try:value=decode_scalar(reply,pin,scalar_type)
+            except BatchUncertain:
+                self._scalar_poisoned=True;raise
+            self._next_ticket=(ticket+1)&0xffffffff or 1
+            return value
+        raise BatchUncertain("Typed scalar ticket rejected")
+
+    def read(self,pin):
+        if self._scalar_poisoned:raise BatchUncertain("Prior scalar uncertainty; operator recovery required")
+        if self.supports_scalar():return self.scalar_read(pin,SCALAR_GPIO)
+        return super().read(pin)
+
+    def semantic_read(self, operation):
+        """One typed read-only request; no OPEN or separate COMMIT. Ticket remains unique."""
+        if operation not in (6, 8) or not self.supports_batch() or not self._semantic_supported:
+            raise ValueError("Semantic operation unsupported by bridge/target")
+        compact_scan = operation == 6 and self._sparse_supported and self.semantic_mode != "basic"
+        if self.semantic_mode == "compact" and operation == 6 and not compact_scan:
+            raise ValueError("Compact scan unavailable")
+        compact_resources = operation == 8 and self._compact_resources_supported and self.semantic_mode != "basic"
+        header = bytes((0, 9 if compact_scan else 10 if compact_resources else operation, 0, 0))
+        for attempt in range(2):
+            if self._next_ticket is None:
+                self._ready()
+            ticket = self._next_ticket
+            raw = (self._frame(QUERY, ticket, bytes((SEMANTIC_QUERY_MARKER,)) + header[1:])
+                   if self._semantic_query_supported else self._frame(SEMANTIC, ticket, header))
+            try:
+                reply = self._exchange(raw, ticket)
+            except (TimeoutError, RuntimeError) as exc:
+                try:
+                    reply = self._exchange(self._frame(QUERY, ticket), ticket)
+                except (TimeoutError, RuntimeError):
+                    raise BatchUncertain("Semantic outcome unavailable; no automatic replay under new ticket") from exc
+            self._next_ticket = None
+            if reply.status == Status.SPARSE:
+                if compact_resources:
+                    packed = reply.size | (reply.bitmap << 8) | ((reply.error & 255) << 16)
+                    mode, mask = packed >> 20, packed & 0xFFFFF
+                    if mode > 10 or bool(mode) != bool(mask) or mask & ~(COMPACT_SUPPORTED_PINS | (1 << 13)) or (mask & (1 << 13) and mode != 8):
+                        raise BatchUncertain("Malformed compact resource bitmap")
+                    modes = [mode if mask & (1 << pin) else 0 for pin in range(20)]
+                    self._next_ticket = (ticket + 1) & 0xFFFFFFFF or 1
+                    return COMPACT_SUPPORTED_PINS.to_bytes(4,"big") + bytes(4) + bytes(modes[p] | (modes[p+1] << 4) for p in range(0,20,2))
+                if not compact_scan:
+                    raise BatchUncertain("Unexpected compact scan reply")
+                slots = [reply.size, reply.bitmap, reply.error]
+                addresses = [a for a in slots if a]
+                if (slots != addresses + [0]*(3-len(addresses)) or addresses != sorted(set(addresses))
+                        or any(not 8 <= a <= 119 for a in addresses)):
+                    raise BatchUncertain("Malformed compact address list")
+                bits = bytearray(14)
+                for a in addresses: bits[(a-8)//8] |= 1 << ((a-8)%8)
+                self._next_ticket = (ticket + 1) & 0xFFFFFFFF or 1
+                return bytes(bits)
+            if reply.status == Status.DONE:
+                expected = 14 if operation == 6 else 18
+                if reply.size not in ((10, expected) if compact_resources else (expected,)) or reply.bitmap:
+                    raise BatchUncertain("Malformed semantic result")
+                self._next_ticket = (ticket + 1) & 0xFFFFFFFF or 1
+                data = self._output(ticket, reply.size)
+                if compact_resources and reply.size == 10:
+                    modes = [(data[p//2] >> (4*(p&1))) & 15 for p in range(20)]
+                    if any(mode > 10 or (mode and not COMPACT_SUPPORTED_PINS & (1 << pin) and not (pin == 13 and mode == 8)) for pin,mode in enumerate(modes)):
+                        self._next_ticket = None
+                        raise BatchUncertain("Malformed compact resource modes")
+                    data = COMPACT_SUPPORTED_PINS.to_bytes(4,"big") + bytes(4) + data
+                return data
+            if reply.status == Status.STALE and attempt == 0:
+                # Explicit stale result; only these side-effect-free reads may be reissued.
+                continue
+            if reply.status == Status.IO_ERROR:
+                raise OSError(f"Peripheral status {reply.error}")
+            raise BatchUncertain(f"Semantic read rejected or unavailable: {reply.status.name}")
+        raise BatchUncertain("Semantic ticket rejected")
+
     def batch(self, operation, data=b"", a=0, b=0):
         data = bytes(data)
         if not self.supports_batch():
             raise RuntimeError("Fast batch API is not supported on both bridge and target")
         if not 1 <= operation <= 8 or len(data) > MAX_PAYLOAD or not 0 <= a <= 255 or not 0 <= b <= 255:
             raise ValueError("Invalid batch header")
+        if operation in (6, 8) and not data and not a and not b and self.semantic_mode != "batch":
+            if self._semantic_supported:return self.semantic_read(operation)
+            if self.semantic_mode in ("basic", "compact"):raise ValueError("Requested semantic mode unavailable")
         header = bytes((len(data), operation, a, b))
         ticket = self._open(header)
         bitmap = (1 << ((len(data) + 3)//4)) - 1
@@ -289,7 +481,8 @@ class BatchIO(IO):
                      status="CLAIMED" if mode or named&(1<<p) else "RESERVED" if not supported&(1<<p) else "FREE",
                      mode=labels.get(mode,"UNKNOWN"), adc=p>=14, pwm=p in (3,5,6,9,10,11))
                 for p,mode in enumerate(modes)]
-        return dict(node=self.node, api_version=API_BATCH, features=0x3FF, fast_batch=True,
+        return dict(node=self.node, api_version=API_BATCH, features=(0x3FF | (FEATURE_SEMANTIC if self._semantic_supported else 0) | (FEATURE_SPARSE_SCAN if self._sparse_supported else 0) | (FEATURE_STROBE if self._strobe_supported else 0) | (FEATURE_SEMANTIC_QUERY if self._semantic_query_supported else 0) | (FEATURE_COMPACT_RESOURCES if self._compact_resources_supported else 0) | (FEATURE_TYPED_SCALAR if self._scalar_supported else 0)), fast_batch=True,
+                    semantic_fast=self._semantic_supported,
                     pins=pins, maps=dict(free=supported&~(named|claimed), raw_claimed=claimed, named_claimed=named),
                     i2c_pins=[18,19], spi_pins=[10,11,12,13], usb_uart=[0,1], nlp_bus=8)
 
@@ -313,6 +506,21 @@ class BatchIO(IO):
                 return seen
             previous=data
         raise RuntimeError("1-Wire discovery limit reached")
+
+    def set_semantic_mode(self, mode):
+        """Explicit benchmark override for read-only mode; cannot invent features."""
+        if mode not in ("auto", "batch", "basic", "compact"):
+            raise ValueError("Invalid semantic mode")
+        self.semantic_mode = mode
+
+    def supports_strobe(self):
+        return self.supports_batch() and self._strobe_supported
+
+    def strobe_sequence(self, steps):
+        """Atomically validated stream with ordinary GPIO steps and bounded strobe blocks."""
+        if not self.supports_strobe():
+            raise ValueError("Strobed stream not supported on bridge and target")
+        return self.batch(1, compact_stream(steps))
 
     def sequence(self, steps):
         steps = list(steps)

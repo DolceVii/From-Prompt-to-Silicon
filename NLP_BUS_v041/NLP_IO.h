@@ -131,7 +131,7 @@ static bool ioExecute(uint32_t word,uint16_t owner,int32_t&v){
   if(a==3&&b<20){v=ioMode[b];return true;}
   if(a==4){v=0x0900;return true;}
   if(a==5){v=IO_PINS;return true;}
-  if(a==6){v=0x3FF;return true;}
+  if(a==6){v=0xFFFFUL;return true;}
 #endif
   return false;
  }

@@ -100,11 +100,11 @@ uint16_t challengeSource=0;
 uint8_t challengeSeq=0, challengeFlags=0, challengeTag[8];
 uint32_t challengeNonce=0, challengeDeadline=0;
 static uint16_t wireId() { return joined ? config.id : candidateId; }
-static bool permanentId(uint32_t id) { return id>0 && id<TEMP_CONSOLE_ID; }
-static uint64_t read64(const uint8_t *p) {
+static __attribute__((noinline)) bool permanentId(uint32_t id) { return id>0 && id<TEMP_CONSOLE_ID; }
+static __attribute__((noinline)) uint64_t read64(const uint8_t *p) {
   uint64_t v=0; for(uint8_t i=0;i<8;i++) v=(v<<8)|p[i]; return v;
 }
-static void write64(uint8_t *p,uint64_t v) {
+static __attribute__((noinline)) void write64(uint8_t *p,uint64_t v) {
   for(int8_t i=7;i>=0;i--) { p[i]=(uint8_t)v; v>>=8; }
 }
 struct Identity { uint32_t magic; uint8_t uid[8]; };
@@ -220,7 +220,7 @@ static void renewUID() {
   if(!nodeUid || nodeUid==UINT64_MAX) nodeUid=1;
   write64(i.uid,nodeUid); EEPROM.put(UID_ADDRESS,i); startJoin(1);
 }
-static void handleIdentity(const Frame &f) {
+static __attribute__((noinline)) void handleIdentity(const Frame &f) {
   uint16_t other=read16(f.b); uint64_t uid=read64(f.b+7);
   if(!permanentId(other) || !uid || uid==UINT64_MAX) return;
   if(f.b[3]==JOIN_CLAIM && f.b[6]) printIdentity(other,uid);
@@ -357,7 +357,7 @@ static void printFirmwareFrame(const Frame &f){printRawFrame(f,false);}
 #if NLP_AGENT
 static void printBatchFrame(const Frame &f){printRawFrame(f,true);}
 #endif
-static void firmwareEnter(const Frame &f) {
+static __attribute__((noinline)) void firmwareEnter(const Frame &f) {
   uint16_t from=read16(f.b); uint8_t kind=f.b[3],seq=f.b[6];
   if(EEPROM.read(BOOT_PRESENT_ADDR)!=BOOT_PRESENT) {
     queueFrame(makeFrame(FW_ERROR,from,seq,kind,11,NONE,NO_UNIT,0)); return;
@@ -497,6 +497,9 @@ static void status() {
   printHardware(wireId(),NLP_MCU,NLP_PHY_DIV);
 }
 static void help(){
+#if NLP_AGENT
+ Serial.println(F("IO RAW"));
+#else
 #if defined(__AVR_ATmega328PB__)
   Serial.println(F("DISCOVER | DESCRIBE id | IDENTIFY id | CONFIG id ADD name driver pin [unit]"));
 #else
@@ -510,40 +513,43 @@ static void help(){
   Serial.println(F("IO_BATCH: IO RAW frame"));
   #endif
 #endif
+#endif
 }
 static int8_t hexNibble(char c) {
   if(c>='0' && c<='9') return c-'0';
   if(c>='A' && c<='F') return c-'A'+10;
   return -1;
 }
+#include "NLP_CommandCode.h"
 static void parse(char *line) {
   char *tokens[8]; uint8_t n=0;
   for(char *p=strtok(line," \t");p;p=strtok(NULL," \t")){if(n==8){Serial.println(F("TOO MANY TOKENS"));return;}tokens[n++]=p;}
   if(!n)return;
-  if(NLP_STREQ(tokens[0],"HELP")){help();return;}
-  if(NLP_STREQ(tokens[0],"STATUS")){status();return;}
-  if(n==2&&NLP_STREQ(tokens[0],"REGEN")&&NLP_STREQ(tokens[1],"UID")){if(!pending)renewUID();return;}
+  const CommandCode command=commandCode(tokens[0]);
+  if((command==CMD_HELP)){help();return;}
+  if((command==CMD_STATUS)){status();return;}
+  if(n==2&&(command==CMD_REGEN)&&NLP_STREQ(tokens[1],"UID")){if(!pending)renewUID();return;}
   if(!joined){Serial.println(F("JOIN IN PROGRESS"));return;}
-  if(NLP_STREQ(tokens[0],"CONFIG")){
+  if((command==CMD_CONFIG)){
 #if NLP_AGENT
     Serial.println(F("USE IO_RAW"));
 #else
     parseConfig(tokens,n);
 #endif
     return;}
-  if(n==2&&NLP_STREQ(tokens[0],"NODE")){uint16_t id;if(!pending&&number(tokens[1],id)&&permanentId(id))startJoin(id);else Serial.println(F("INVALID ID"));return;}
-  if(n==1&&NLP_STREQ(tokens[0],"CLEAR")){if(pending)return;
+  if(n==2&&(command==CMD_NODE)){uint16_t id;if(!pending&&number(tokens[1],id)&&permanentId(id))startJoin(id);else Serial.println(F("INVALID ID"));return;}
+  if(n==1&&(command==CMD_CLEAR)){if(pending)return;
 #if NLP_AGENT
     Serial.println(F("USE IO_RAW"));
 #else
     releasePins();config.count=0;saveConfig();status();
 #endif
     return;}
-  if(n==1&&NLP_STREQ(tokens[0],"DISCOVER")){status();queueFrame(makeFrame(DISCOVER,0,++nextSeq,0,0,0,0,0));return;}
-  if(n==2&&NLP_STREQ(tokens[0],"DESCRIBE")){uint16_t id;if(number(tokens[1],id)&&permanentId(id)){if(id==config.id)status();else queueFrame(makeFrame(DESCRIBE,id,++nextSeq,0,0,0,0,0));}return;}
-  bool rawFW=NLP_STREQ(tokens[0],"FW");
+  if(n==1&&(command==CMD_DISCOVER)){status();queueFrame(makeFrame(DISCOVER,0,++nextSeq,0,0,0,0,0));return;}
+  if(n==2&&(command==CMD_DESCRIBE)){uint16_t id;if(number(tokens[1],id)&&permanentId(id)){if(id==config.id)status();else queueFrame(makeFrame(DESCRIBE,id,++nextSeq,0,0,0,0,0));}return;}
+  bool rawFW=(command==CMD_FW);
   #if NLP_AGENT
-  bool rawIO=NLP_STREQ(tokens[0],"IO");
+  bool rawIO=(command==CMD_IO);
   #else
   bool rawIO=false;
   #endif
@@ -555,24 +561,24 @@ static void parse(char *line) {
       if(hi<0 || lo<0) { Serial.println(rawIO?F("IO INVALID"):F("FW INVALID")); return; }
       f.b[i]=(hi<<4)|lo;
     }
+    bool valid=validFrame(f)&&read16(f.b)==config.id&&permanentId(read16(f.b+4));
     #if NLP_AGENT
     if(rawIO){
-      if(!validFrame(f)||read16(f.b)!=config.id||!permanentId(read16(f.b+4))||!ibRequest(f.b[3])){Serial.println(F("IO INVALID"));return;}
+      if(!valid||!ibRequest(f.b[3])){Serial.println(F("IO INVALID"));return;}
       if(read16(f.b+4)==config.id){ibDispatch(f,true);Serial.print(F("IO TX OK "));Serial.println(f.b[6]);return;}
       if(queueFrame(f))Serial.println(F("IO QUEUED"));return;
     }
     #endif
-    if(!validFrame(f) || read16(f.b)!=config.id || !permanentId(read16(f.b+4)) ||
-       read16(f.b+4)==config.id || !((f.b[3]>=FW_ENTER && f.b[3]<=FW_FINISH) || f.b[3]==FW_ENTER_LO || f.b[3]==FW_ENTER_HI || f.b[3]==FW_BURST || f.b[3]==FW_QUERY)) {
+    if(!valid || read16(f.b+4)==config.id || !((f.b[3]>=FW_ENTER && f.b[3]<=FW_FINISH) || f.b[3]==FW_ENTER_LO || f.b[3]==FW_ENTER_HI || f.b[3]==FW_BURST || f.b[3]==FW_QUERY)) {
       Serial.println(F("FW INVALID TARGET OR FRAME")); return;
     }
     if(queueFrame(f)) Serial.println(F("FW QUEUED"));
     return;
   }
-  if(NLP_STREQ(tokens[0],"FIRMWARE") && n==2 && NLP_STREQ(tokens[1],"INFO")) {
+  if((command==CMD_FIRMWARE) && n==2 && NLP_STREQ(tokens[1],"INFO")) {
     Serial.print(F("BOOTLOADER ")); Serial.println(EEPROM.read(BOOT_PRESENT_ADDR)==BOOT_PRESENT?F("PRESENT"):F("NOT INSTALLED")); return;
   }
-  if(NLP_STREQ(tokens[0],"IDENTIFY") && n==2) {
+  if((command==CMD_IDENTIFY) && n==2) {
     uint16_t id; if(!number(tokens[1],id) || !permanentId(id)) { Serial.println(F("INVALID ID")); return; }
     if(id==config.id) {
       identifying=true; identifyState=false; identifyNext=millis(); identifyUntil=millis()+4000;
@@ -580,17 +586,23 @@ static void parse(char *line) {
     } else queueFrame(makeFrame(IDENTIFY,config.id,++nextSeq,ANY,0,INTEGER,NO_UNIT,id));
     return;
   }
-  if((n==3||n==4)&&NLP_STREQ(tokens[0],"TURN")&&(NLP_STREQ(tokens[1],"ON")||NLP_STREQ(tokens[1],"OFF"))){
+#if !NLP_AGENT
+  if((n==3||n==4)&&(command==CMD_TURN)&&(NLP_STREQ(tokens[1],"ON")||NLP_STREQ(tokens[1],"OFF"))){
     startRequest(S_SET,0,tokens[2],NLP_STREQ(tokens[1],"ON"));return;}
-  if((n==2||n==3)&&NLP_STREQ(tokens[0],"GET")){
+#endif
+  if((n==2||n==3)&&(command==CMD_GET)){
     uint16_t target=0;const char*name=tokens[1];
-    if(n==3){if(number(tokens[1],target)&&permanentId(target))name=tokens[2];else if(!NLP_STREQ(tokens[2],"LED")){Serial.println(F("INVALID TARGET"));return;}}
+    if(n==3){if(number(tokens[1],target)&&permanentId(target))name=tokens[2];else if(NLP_AGENT||!NLP_STREQ(tokens[2],"LED")){Serial.println(F("INVALID TARGET"));return;}}
     startRequest(S_GET,target,name,0);return;
   }
-  if((n==3||n==4)&&NLP_STREQ(tokens[0],"SET")){
+  if((n==3||n==4)&&(command==CMD_SET)){
     uint16_t target=0;const char*name=tokens[1];const char*val=tokens[n-1];
     if(n==4){if(!number(tokens[1],target)||!permanentId(target)){Serial.println(F("INVALID TARGET"));return;}name=tokens[2];}
-    int32_t v;if(NLP_STREQ(val,"ON"))v=1;else if(NLP_STREQ(val,"OFF"))v=0;else if(!signedDecimal(val,v)){Serial.println(F("INVALID VALUE"));return;}
+    int32_t v;
+#if !NLP_AGENT
+    if(NLP_STREQ(val,"ON"))v=1;else if(NLP_STREQ(val,"OFF"))v=0;else
+#endif
+    if(!signedDecimal(val,v)){Serial.println(F("INVALID VALUE"));return;}
     startRequest(S_SET,target,name,v);return;
   }
   Serial.println(F("UNKNOWN COMMAND — HELP"));
