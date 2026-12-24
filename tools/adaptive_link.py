@@ -91,6 +91,26 @@ def peer_request(link,uid,payload):
                 return {'uid':uid.hex(),'status':status,'active':active,'waiting':waiting,'rate_kbit':rate,'period_ms':period,'sent':sent,'completed':completed,'failed':failed,'probability_permille':prob,'worker_cycles':cycles,'roundtrip_ms':rtt,'served':served,'worker_uid':data[20:31].hex(),'retries':int.from_bytes(data[31:33],'little') if len(data)==35 else None,'worker_executions':int.from_bytes(data[33:35],'little') if len(data)==35 else None}
     raise TimeoutError('No valid peer status')
 
+def describe_request(link,uid):
+    def request(op,payload=b''):
+        for _ in range(3):
+            send(link.serial,op,uid,payload)
+            for kind,src,data in link.listen(time.monotonic()+.5):
+                if kind==(op|0x80) and src==uid:return data
+        raise TimeoutError('No valid descriptor response')
+    raw=request(0x50)
+    if len(raw)!=18:raise ValueError('Invalid capability summary')
+    status,schema,mcu,count,major,minor,flags,reserved,app_flash,sram,static,stack,ticks=struct.unpack('<8B5H',raw)
+    if status or schema!=1 or count>16 or not ticks:raise ValueError('Unsupported capability schema')
+    node={'uid':uid.hex(),'status':0,'schema':schema,'mcu':{1:'ATmega328P',2:'ATmega328PB'}.get(mcu,str(mcu)),'firmware_protocol':f'{major}.{minor}','bus_active':bool(flags&1),'usb_active':bool(flags&2),'app_flash_limit':app_flash,'sram_total':sram,'static_ram':static,'stack_gap_snapshot':stack,'bus_baud':round(16000000/ticks),'resources':[]}
+    for i in range(count):
+        raw=request(0x51,bytes([i]));
+        if len(raw)<12:raise ValueError('Invalid resource descriptor')
+        status,index,rid,kind,rf,opcode,actions,a,b,n=struct.unpack('<7BHHB',raw[:12])
+        if status or index!=i or len(raw)!=12+n:raise ValueError('Invalid resource page')
+        node['resources'].append({'id':rid,'kind':kind,'name':raw[12:].decode('ascii'),'available':bool(rf&1),'ready':bool(rf&2),'active':bool(rf&4),'opcode':opcode,'actions':actions,'parameter0':a,'parameter1':b})
+    return node
+
 def service_requests(link,allowed):
     folder=ROOT/'build'/'requests';out=ROOT/'build'/'responses'
     folder.mkdir(exist_ok=True);out.mkdir(exist_ok=True)
@@ -99,7 +119,9 @@ def service_requests(link,allowed):
         try:
             req=json.loads(p.read_text(encoding='utf-8'));uid=bytes.fromhex(req['uid'])
             if uid not in allowed:raise ValueError('Unknown UID')
-            if req.get('type')=='peer':
+            if req.get('type')=='describe':
+                result=describe_request(link,uid)
+            elif req.get('type')=='peer':
                 payload=bytes.fromhex(req['payload']);action=payload[0] if payload else -1
                 if (action,len(payload)) not in ((0,1),(1,15),(2,1)):raise ValueError('Invalid peer request')
                 if action==1 and (payload[1:12] not in allowed or payload[1:12]==uid):raise ValueError('Invalid worker UID')
@@ -119,13 +141,30 @@ def service_requests(link,allowed):
         except Exception as e:result={'error':str(e)}
         dest=out/p.name;temp=dest.with_suffix('.tmp');temp.write_text(json.dumps(result),encoding='utf-8');os.replace(temp,dest);p.unlink()
 
+def auto_nodes(s,l,gateway,remote):
+    found=l.discover(4);apps=[bytes.fromhex(k) for k,v in found.items() if v=='application']
+    if gateway is None:
+        for candidate in apps:
+            # Same-rate USB command is accepted only by the node physically connected to USB.
+            payload=bytes([7]);send(s,USB_RATE,candidate,payload);ack=False
+            for op,src,p in l.listen(time.monotonic()+.2):
+                if op==USB_RATE|0x80 and src==candidate and p==payload:ack=True;break
+            if ack:
+                gateway=candidate;time.sleep(.15);send(s,RELEASE);time.sleep(.6);l.decoder.buf.clear();s.reset_input_buffer();break
+        if gateway is None:raise RuntimeError('No local USB gateway identified')
+    if gateway not in apps:raise RuntimeError('Gateway application not discovered')
+    if remote is None:remote=[u for u in apps if u!=gateway]
+    if gateway in remote or len(set(remote))!=len(remote):raise ValueError('Invalid remote list')
+    return gateway,remote
+
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--port',required=True);p.add_argument('--gateway',required=True);p.add_argument('--remote',required=True,nargs='+');p.add_argument('--duration',type=int,default=0);p.add_argument('--start-bus',type=int,choices=BUS_RATES,default=48000);p.add_argument('--start-usb',type=int,choices=USB_RATES,default=500000);args=p.parse_args()
-    gateway=bytes.fromhex(args.gateway);remote=[bytes.fromhex(x) for x in args.remote];bi=BUS_RATES.index(args.start_bus);ui=USB_RATES.index(args.start_usb);started=time.monotonic();rng=random.Random(0x4e4c50)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--port',required=True);p.add_argument('--gateway');p.add_argument('--remote',nargs='*');p.add_argument('--duration',type=int,default=0);p.add_argument('--start-bus',type=int,choices=BUS_RATES,default=48000);p.add_argument('--start-usb',type=int,choices=USB_RATES,default=500000);args=p.parse_args()
+    gateway=bytes.fromhex(args.gateway) if args.gateway else None;remote=[bytes.fromhex(x) for x in args.remote] if args.remote is not None else None;bi=BUS_RATES.index(args.start_bus);ui=USB_RATES.index(args.start_usb);started=time.monotonic();rng=random.Random(0x4e4c50)
     state(status='starting',port=args.port);STOP.unlink(missing_ok=True)
     with serial.Serial(args.port,250000,timeout=.015,write_timeout=1) as s:
         time.sleep(2);l=Link(s);qualified=False;ml_advice=[]
         try:
+            gateway,remote=auto_nodes(s,l,gateway,remote);print('Auto-discovered gateway:',gateway.hex(),'remote:',[u.hex() for u in remote],flush=True)
             # Each node runs its own inference; use the most conservative advice only.
             # A missing model never disables the measured-link qualification.
             found=l.discover(3)
@@ -160,7 +199,7 @@ def main():
                                 time.sleep(rng.uniform(.005,.025));ok=echo(l,u,payload,.25)
                                 if ok:recovered[k]+=1;break
                         rolling[k].append(not ok);good[k]+=ok;bad[k]+=not ok
-                    state(status='active',port=args.port,usb_baud=usb,bus_baud=bus,received=dict(good),lost=dict(bad),raw_losses=dict(raw_losses),recovered=dict(recovered),ml_advice=ml_advice)
+                    state(status='active',port=args.port,usb_baud=usb,bus_baud=bus,received=dict(good),lost=dict(bad),raw_losses=dict(raw_losses),recovered=dict(recovered),ml_advice=ml_advice,nodes=[u.hex() for u in [gateway]+remote])
                     def degraded(k):return sum(rolling[k])>=2 or (len(raw_rolling[k])>=20 and sum(raw_rolling[k])>=3 and sum(raw_rolling[k])*10>=len(raw_rolling[k]))
                     if degraded('usb') or degraded('bus'):
                         state(status='downgrading',port=args.port,usb_baud=usb,bus_baud=bus,received=dict(good),lost=dict(bad),raw_losses=dict(raw_losses),recovered=dict(recovered));print('Loss threshold reached',dict(bad),'raw',dict(raw_losses),'recovered',dict(recovered),flush=True)

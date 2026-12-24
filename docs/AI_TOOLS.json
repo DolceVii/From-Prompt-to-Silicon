@@ -1,0 +1,101 @@
+{
+  "tools": [
+    {
+      "type": "function",
+      "name": "nlp_inventory",
+      "description": "Discover actual node resources and readiness",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "nlp_call",
+      "description": "Invoke a typed action on a discovered resource. Query inventory first; supply UID when ambiguous. Never assume a peripheral is connected.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "uid": {
+            "type": "string"
+          },
+          "parameter0": {
+            "type": "integer"
+          },
+          "resource": {
+            "type": "string",
+            "enum": [
+              "gpio.d4",
+              "lcd.16x2",
+              "ml.link",
+              "peer.task"
+            ]
+          },
+          "action": {
+            "type": "string"
+          },
+          "value": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "interval_ms": {
+            "type": "integer"
+          },
+          "rate_kbit": {
+            "type": "integer"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "parallel",
+              "i2c"
+            ]
+          },
+          "address": {
+            "type": "integer"
+          },
+          "line1": {
+            "type": "string"
+          },
+          "line2": {
+            "type": "string"
+          },
+          "worker": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "resource",
+          "action"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "actions": {
+    "gpio.d4": [
+      "status",
+      "set",
+      "blink",
+      "stop"
+    ],
+    "lcd.16x2": [
+      "status",
+      "configure",
+      "text",
+      "clock"
+    ],
+    "ml.link": [
+      "predict"
+    ],
+    "peer.task": [
+      "status",
+      "start",
+      "stop"
+    ]
+  }
+}

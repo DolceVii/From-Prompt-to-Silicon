@@ -113,3 +113,5 @@ uint8_t phy_set_ticks(uint16_t ticks){
     }
     return ok;
 }
+
+uint16_t phy_get_ticks(void){uint16_t t; ATOMIC_BLOCK(ATOMIC_RESTORESTATE){t=bit_ticks;} return t;}

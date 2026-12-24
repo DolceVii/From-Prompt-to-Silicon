@@ -1,5 +1,6 @@
 /* Ελάχιστη εφαρμογή/USB gateway πρώτης έκδοσης. Μόνο μεταφορά και UID discovery. */
 #include <avr/io.h>
+#include <avr/pgmspace.h>
 #include <avr/boot.h>
 #include <avr/eeprom.h>
 #include <avr/wdt.h>
@@ -15,7 +16,7 @@
 #endif
 #define SYNC 0xd5
 #define MAX_BODY 158
-enum {INFO=1,BEGIN=2,PAGE=3,FINISH=4,RUN=5,PROBE=0x20,BUS_RATE=0x21,USB_RATE=0x22,LEASE_RENEW=0x23,LEASE_RELEASE=0x24,GPIO=0x30,LCD=0x31,ML=0x40,PEER_JOB=0x41,PEER_RESULT=0x42,PEER_CTL=0x43};
+enum {INFO=1,BEGIN=2,PAGE=3,FINISH=4,RUN=5,PROBE=0x20,BUS_RATE=0x21,USB_RATE=0x22,LEASE_RENEW=0x23,LEASE_RELEASE=0x24,GPIO=0x30,LCD=0x31,ML=0x40,PEER_JOB=0x41,PEER_RESULT=0x42,PEER_CTL=0x43,CAPS=0x50,RESOURCE=0x51};
 typedef struct {uint8_t bytes[PHY_MAX_FRAME],used,need;uint16_t last;} decoder;
 static decoder usb,bus;
 /* UART ring decouples incoming USB bytes from peer/LCD work in main. */
@@ -34,6 +35,12 @@ ISR(USART_RX_vect)
 static uint8_t uid[NLP_UID_LEN],q[PHY_MAX_FRAME],queued,sending,attempts;
 static uint16_t last_hello,last_ota,next_delay;
 static uint16_t rng=0x9e37;
+extern uint8_t __bss_end;
+static const char name_gpio[] PROGMEM="gpio.d4";
+static const char name_lcd[] PROGMEM="lcd.16x2";
+static const char name_ml[] PROGMEM="ml.link";
+static const char name_peer[] PROGMEM="peer.task";
+
 /* One autonomous peer job per node, with ticket matching and bounded timeout. */
 static uint8_t peer_worker[NLP_UID_LEN],peer_active,peer_waiting,peer_rate,peer_attempt;
 static uint8_t peer_cache_uid[NLP_UID_LEN],peer_cache_rate,peer_cache_valid;
@@ -105,6 +112,29 @@ static void handle(decoder*d,uint8_t from_usb){
  uint8_t local=!memcmp(dst,uid,NLP_UID_LEN);
  if(op==INFO&&d->bytes[1]==12&&(local||(from_usb&&zero_uid(dst)))){
   uint8_t b[19];make_info(b);if(from_usb){uart_send(b,sizeof(b));if(zero_uid(dst))enqueue(d->bytes,d->need);}else enqueue(b,sizeof(b));return;
+ }
+ if(op==CAPS&&local&&d->bytes[1]==12){
+  uint8_t p[18],b[34];p[0]=0;p[1]=1;
+#ifdef __AVR_ATmega328PB__
+  p[2]=2;
+#else
+  p[2]=1;
+#endif
+  p[3]=4;p[4]=2;p[5]=5;p[6]=(bus_active?1:0)|(usb_active?2:0);p[7]=0;
+  write16(p+8,26496);write16(p+10,RAMEND-RAMSTART+1);write16(p+12,(uint16_t)(uintptr_t)&__bss_end-RAMSTART);
+  write16(p+14,SP-(uint16_t)(uintptr_t)&__bss_end);write16(p+16,phy_get_ticks());
+  uint8_t len=app_frame(b,CAPS|0x80,uid,p,sizeof(p));if(from_usb)uart_send(b,len);else enqueue(b,len);return;
+ }
+ if(op==RESOURCE&&local&&d->bytes[1]==13){
+  uint8_t index=d->bytes[14],p[24],b[40],n=0;uint16_t a=0,c=0;const char*name=0;
+  p[0]=0;p[1]=index;p[2]=index+1;p[3]=index+1;p[4]=1;
+  if(index==0){p[4]|=2|(led_mode?4:0);p[5]=GPIO;p[6]=0x0f;a=4;c=led_interval;name=name_gpio;n=7;}
+  else if(index==1){uint8_t ls[15];lcd_status(ls);p[4]|=(ls[1]?2:0)|(ls[4]?4:0);p[5]=LCD;p[6]=0x0f;a=ls[0];c=ls[2];name=name_lcd;n=8;}
+  else if(index==2){p[4]|=2;p[5]=ML;p[6]=1;a=1;c=link_ml_recommend();name=name_ml;n=7;}
+  else if(index==3){p[4]|=2|(peer_active?4:0);p[5]=PEER_CTL;p[6]=7;a=peer_period;c=peer_rate;name=name_peer;n=9;}
+  else{p[0]=1;p[2]=p[3]=p[4]=p[5]=p[6]=0;}
+  write16(p+7,a);write16(p+9,c);p[11]=n;if(n)memcpy_P(p+12,name,n);
+  uint8_t len=app_frame(b,RESOURCE|0x80,uid,p,12+n);if(from_usb)uart_send(b,len);else enqueue(b,len);return;
  }
  if(op==PEER_JOB&&local&&!from_usb&&d->bytes[1]==26){
   const uint8_t*p=d->bytes+14;uint8_t rate=p[13];if(rate<12||rate>100)return;

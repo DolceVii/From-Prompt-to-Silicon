@@ -2,9 +2,11 @@
 import argparse,json,os,pathlib,time,uuid,datetime,struct
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--uid',required=True);p.add_argument('command',choices=['status','on','off','blink','stop','lcd-status','lcd-config','lcd-text','lcd-clock','predict','peer-start','peer-status','peer-stop']);p.add_argument('--interval-ms',type=int,default=500);p.add_argument('--lcd-kind',choices=['parallel','i2c'],default='i2c');p.add_argument('--address',type=lambda x:int(x,0),default=0);p.add_argument('--line1',default='');p.add_argument('--line2',default='');p.add_argument('--rate-kbit',type=int,default=48);p.add_argument('--worker');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--uid',required=True);p.add_argument('command',choices=['status','on','off','blink','stop','lcd-status','lcd-config','lcd-text','lcd-clock','predict','peer-start','peer-status','peer-stop','describe']);p.add_argument('--interval-ms',type=int,default=500);p.add_argument('--lcd-kind',choices=['parallel','i2c'],default='i2c');p.add_argument('--address',type=lambda x:int(x,0),default=0);p.add_argument('--line1',default='');p.add_argument('--line2',default='');p.add_argument('--rate-kbit',type=int,default=48);p.add_argument('--worker');a=p.parse_args()
     uid=bytes.fromhex(a.uid);assert len(uid)==11,'UID length must be 11 bytes'
-    if a.command.startswith('peer-'):
+    if a.command=='describe':
+        request={'uid':a.uid,'type':'describe'}
+    elif a.command.startswith('peer-'):
         if a.command=='peer-status':payload=bytes([0])
         elif a.command=='peer-stop':payload=bytes([2])
         else:
