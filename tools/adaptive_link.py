@@ -38,6 +38,44 @@ def configure(s,l,gateway,remote,bus_baud,usb_baud):
     print('Qualification',usb_baud,bus_baud,local,remote_checks,flush=True)
     return local['ok']==local['sent'],all(x['ok']==x['sent'] for x in remote_checks)
 
+def gpio_request(link,uid,action,arg):
+    payload=struct.pack('<BBH',action,4,arg)
+    for _ in range(3):
+        send(link.serial,0x30,uid,payload)
+        for op,src,data in link.listen(time.monotonic()+.5):
+            if op==0xb0 and src==uid and len(data)==8:
+                status,pin,mode,value,period,edges=struct.unpack('<BBBBHH',data)
+                return {'uid':uid.hex(),'status':status,'pin':pin,'mode':mode,'value':value,'interval_ms':period,'edges':edges}
+    raise TimeoutError('No valid GPIO response')
+
+def lcd_request(link,uid,payload):
+    for _ in range(3):
+        send(link.serial,0x31,uid,payload)
+        for op,src,data in link.listen(time.monotonic()+.5):
+            if op==0xb1 and src==uid and len(data) in (14,16):
+                status,kind,ready,address,error,clock,updates,day,month,year,hour,minute,second=struct.unpack('<BBBBBBHBBBBBB',data[:14])
+                return {'uid':uid.hex(),'status':status,'kind':kind,'ready':ready,'address':address,'error':error,'clock':clock,'updates':updates,'date':[day,month,2000+year],'time':[hour,minute,second],'twi_status':data[14] if len(data)==16 else None,'retries':data[15] if len(data)==16 else None}
+    raise TimeoutError('No valid LCD response')
+
+def service_requests(link,allowed):
+    folder=ROOT/'build'/'requests';out=ROOT/'build'/'responses'
+    folder.mkdir(exist_ok=True);out.mkdir(exist_ok=True)
+    for p in list(folder.glob('*.json'))[:3]:
+        result={}
+        try:
+            req=json.loads(p.read_text(encoding='utf-8'));uid=bytes.fromhex(req['uid'])
+            if uid not in allowed:raise ValueError('Unknown UID')
+            if req.get('type')=='lcd':
+                payload=bytes.fromhex(req['payload']);action=payload[0] if payload else -1
+                if (action,len(payload)) not in ((0,1),(1,3),(2,33),(3,7)):raise ValueError('Invalid LCD request')
+                result=lcd_request(link,uid,payload)
+            else:
+                action=int(req['action']);arg=int(req['arg'])
+                if action not in (0,1,2,3) or not 0<=arg<=10000:raise ValueError('Invalid GPIO request')
+                result=gpio_request(link,uid,action,arg)
+        except Exception as e:result={'error':str(e)}
+        dest=out/p.name;temp=dest.with_suffix('.tmp');temp.write_text(json.dumps(result),encoding='utf-8');os.replace(temp,dest);p.unlink()
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--port',required=True);p.add_argument('--gateway',required=True);p.add_argument('--remote',required=True,nargs='+');p.add_argument('--duration',type=int,default=0);p.add_argument('--start-bus',type=int,choices=BUS_RATES,default=48000);p.add_argument('--start-usb',type=int,choices=USB_RATES,default=500000);args=p.parse_args()
     gateway=bytes.fromhex(args.gateway);remote=[bytes.fromhex(x) for x in args.remote];bi=BUS_RATES.index(args.start_bus);ui=USB_RATES.index(args.start_usb);started=time.monotonic();rng=random.Random(0x4e4c50)
@@ -58,6 +96,7 @@ def main():
                 qualified=True;good=collections.Counter();bad=collections.Counter();rolling={'usb':collections.deque(maxlen=50),'bus':collections.deque(maxlen=50)}
                 while not STOP.exists() and (not args.duration or time.monotonic()-started<args.duration):
                     send(s,RENEW);time.sleep(.025)
+                    service_requests(l,[gateway]+remote)
                     for k,u in [('usb',gateway)]+[('bus',u) for u in remote]:
                         ok=echo(l,u,rng.randbytes(48),.25);rolling[k].append(not ok);good[k]+=ok;bad[k]+=not ok
                         if not ok:

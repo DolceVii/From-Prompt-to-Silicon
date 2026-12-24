@@ -6,18 +6,30 @@
 #include <avr/interrupt.h>
 #include <string.h>
 #include "../phy.h"
+#include "lcd.h"
 #include "../boot/update.h"
 #ifndef NLP_UART_BAUD
 #define NLP_UART_BAUD 250000UL
 #endif
 #define SYNC 0xd5
 #define MAX_BODY 158
-enum {INFO=1,BEGIN=2,PAGE=3,FINISH=4,RUN=5,PROBE=0x20,BUS_RATE=0x21,USB_RATE=0x22,LEASE_RENEW=0x23,LEASE_RELEASE=0x24};
+enum {INFO=1,BEGIN=2,PAGE=3,FINISH=4,RUN=5,PROBE=0x20,BUS_RATE=0x21,USB_RATE=0x22,LEASE_RENEW=0x23,LEASE_RELEASE=0x24,GPIO=0x30,LCD=0x31};
 typedef struct {uint8_t bytes[PHY_MAX_FRAME],used,need;uint16_t last;} decoder;
 static decoder usb,bus;
 static uint8_t uid[NLP_UID_LEN],q[PHY_MAX_FRAME],queued,sending,attempts;
 static uint16_t last_hello,last_ota,next_delay;
 static uint16_t rng=0x9e37;
+/* D4 / PD4: first explicitly supported output, independent timer task. */
+static uint8_t led_mode,led_value;
+static uint16_t led_interval,led_next,led_edges;
+static void led_write(uint8_t v){
+ v=!!v;if(v!=led_value)led_edges++;led_value=v;
+ if(v)PORTD|=_BV(PD4);else PORTD&=~_BV(PD4);DDRD|=_BV(DDD4);
+}
+static void led_tick(uint16_t now){
+ if(led_mode==2&&(int16_t)(now-led_next)>=0){led_write(!led_value);led_next=now+led_interval;}
+}
+
 /* Temporary rates only. Physical reset restores the recovery defaults. */
 static uint16_t bus_ticks_pending,bus_switch,bus_expire,usb_switch,usb_expire;
 static uint8_t bus_active,usb_active,usb_pending,usb_div_pending,bus_pending;
@@ -54,6 +66,31 @@ static void handle(decoder*d,uint8_t from_usb){
  if(op==INFO&&d->bytes[1]==12&&(local||(from_usb&&zero_uid(dst)))){
   uint8_t b[19];make_info(b);if(from_usb){uart_send(b,sizeof(b));if(zero_uid(dst))enqueue(d->bytes,d->need);}else enqueue(b,sizeof(b));return;
  }
+ if(op==LCD&&local&&d->bytes[1]>=13){
+  uint8_t action=d->bytes[14],status=2,n=d->bytes[1];
+  if(action==0&&n==13)status=0;
+  else if(action==1&&n==15)status=lcd_configure(d->bytes[15],d->bytes[16],phy_ms());
+  else if(action==2&&n==45)status=lcd_set_text(d->bytes+15);
+  else if(action==3&&n==19)status=lcd_set_clock(d->bytes+15,phy_ms());
+  uint8_t b[32];b[0]=SYNC;b[1]=28;b[2]=LCD|0x80;memcpy(b+3,uid,NLP_UID_LEN);b[14]=status;lcd_status(b+15);
+  uint16_t c=0xffff;for(uint8_t i=1;i<30;i++)c=crc(c,b[i]);b[30]=(uint8_t)c;b[31]=c>>8;
+  if(from_usb)uart_send(b,sizeof(b));else enqueue(b,sizeof(b));return;
+ }
+ if(op==GPIO&&local&&d->bytes[1]==16){
+  uint8_t action=d->bytes[14],pin=d->bytes[15],status=0;
+  uint16_t arg=(uint16_t)d->bytes[16]|((uint16_t)d->bytes[17]<<8);
+  if(pin!=4)status=1;
+  else if(action==0){}
+  else if(action==1&&arg<=1){led_mode=1;led_interval=0;led_write((uint8_t)arg);}
+  else if(action==2&&arg>=20&&arg<=10000){led_mode=2;led_interval=arg;led_write(1);led_next=phy_ms()+arg;}
+  else if(action==3){led_mode=0;led_interval=0;led_write(0);}
+  else status=2;
+  uint8_t b[24];b[0]=SYNC;b[1]=20;b[2]=GPIO|0x80;memcpy(b+3,uid,NLP_UID_LEN);
+  b[14]=status;b[15]=pin;b[16]=led_mode;b[17]=!!(PIND&_BV(PD4));
+  b[18]=(uint8_t)led_interval;b[19]=led_interval>>8;b[20]=(uint8_t)led_edges;b[21]=led_edges>>8;
+  uint16_t c=0xffff;for(uint8_t i=1;i<22;i++)c=crc(c,b[i]);b[22]=(uint8_t)c;b[23]=c>>8;
+  if(from_usb)uart_send(b,sizeof(b));else enqueue(b,sizeof(b));return;
+ }
  if(op==PROBE&&local){
   d->bytes[2]|=0x80;uint16_t c=0xffff;
   for(uint8_t i=1;i<d->need-2;i++)c=crc(c,d->bytes[i]);
@@ -89,7 +126,7 @@ static void handle(decoder*d,uint8_t from_usb){
  if(from_usb&&!local)enqueue(d->bytes,d->need);
 }
 int main(void){
- cli();MCUSR=0;wdt_disable();uart_init();phy_init();
+ cli();MCUSR=0;wdt_disable();uart_init();phy_init();led_write(0);
 #ifdef __AVR_ATmega328PB__
  uid[0]=1;for(uint8_t i=0;i<10;i++)uid[i+1]=boot_signature_byte_get(0x0e + i);
 #else
@@ -102,7 +139,7 @@ int main(void){
   if(UCSR0A&_BV(RXC0)){uint8_t st=UCSR0A,b=UDR0;if(st&(_BV(FE0)|_BV(DOR0)))usb.used=0;else if(feed(&usb,b))handle(&usb,1);}
   uint8_t b;while(phy_receive(&b)){if(feed(&bus,b))handle(&bus,0);}
   uint8_t r=phy_result();if(sending&&r){sending=0;if(r==1||++attempts>=5)queued=0;else next_delay=2+(jitter()%12);}
-  uint16_t now=phy_ms();
+  uint16_t now=phy_ms();led_tick(now);lcd_tick(now);
   if(bus_pending&&due(now,bus_switch)&&!queued&&!sending&&phy_set_ticks(bus_ticks_pending)){bus_pending=0;bus_active=1;bus_expire=now+12000;bus.used=0;}
   if(bus_active&&due(now,bus_expire)&&!queued&&!sending&&phy_set_ticks(1333)){bus_active=0;bus.used=0;last_hello=now;}
   if(usb_pending&&due(now,usb_switch)){uart_div(usb_div_pending);usb_pending=0;usb_active=1;usb_expire=now+12000;}
