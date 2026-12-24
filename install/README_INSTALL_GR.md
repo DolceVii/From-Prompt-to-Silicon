@@ -34,4 +34,4 @@ python install\prepare_node.py --mcu atmega328p --node 1 --avr-bin $avr --key-fi
 
 ## Άδειες
 
-[MIT License](LICENSE), Copyright © 2026 Georgios Kourtidis, και [GNU LGPL 2.1 ή μεταγενέστερη](WireController/COPYING.LESSER) για WireController. Βλ. [NOTICE.md](NOTICE.md). Πλήρης αντίστοιχος πηγαίος κώδικας εφαρμογής και βιβλιοθήκης: [From Prompt to Silicon](https://github.com/DolceVii/From-Prompt-to-Silicon).
+[MIT License](https://github.com/DolceVii/From-Prompt-to-Silicon/blob/main/LICENSE), Copyright © 2026 Georgios Kourtidis, και [GNU LGPL 2.1 ή μεταγενέστερη](https://github.com/DolceVii/From-Prompt-to-Silicon/blob/main/WireController/COPYING.LESSER) για WireController. Βλ. [NOTICE.md](https://github.com/DolceVii/From-Prompt-to-Silicon/blob/main/NOTICE.md). Πλήρης αντίστοιχος πηγαίος κώδικας εφαρμογής και βιβλιοθήκης: [From Prompt to Silicon](https://github.com/DolceVii/From-Prompt-to-Silicon).
