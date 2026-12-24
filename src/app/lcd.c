@@ -1,5 +1,6 @@
 #include <avr/io.h>
 #include <util/delay.h>
+#include <util/atomic.h>
 #include <string.h>
 #include "lcd.h"
 /* 1: parallel HD44780, 2: PCF8574 I2C backpack. No pins activated until configured. */
@@ -22,14 +23,27 @@ static uint8_t kind,address,stage,ready,error,scan_index,dirty,pos,cursor_set,cl
 static uint8_t display[32],date[6];
 static uint16_t due_at,clock_at,updates;
 static uint8_t due(uint16_t now,uint16_t t){return (int16_t)(now-t)>=0;}
-static uint8_t wait_twi(void){uint16_t t=TCNT1;while(!(REG_CR&TW_INT)){if((uint16_t)(TCNT1-t)>32000)return 0;}return 1;}
-static void twi_stop(void){REG_CR=TW_INT|TW_STOP|TW_ENABLE;uint16_t t=TCNT1;while(REG_CR&TW_STOP){if((uint16_t)(TCNT1-t)>32000){REG_CR=0;break;}}}
+/* Timer1 shares the AVR temporary high-byte latch with capture/compare ISRs. */
+static uint16_t timer1_read(void){uint16_t t;ATOMIC_BLOCK(ATOMIC_RESTORESTATE){t=TCNT1;}return t;}
+static uint8_t wait_twi(void){uint16_t t=timer1_read();while(!(REG_CR&TW_INT)){if((uint16_t)(timer1_read()-t)>32000)return 0;}return 1;}
+static uint8_t twi_stop(void){REG_CR=TW_INT|TW_STOP|TW_ENABLE;uint16_t t=timer1_read();while(REG_CR&TW_STOP){if((uint16_t)(timer1_read()-t)>32000){REG_CR=0;return 0;}}return 1;}
+/* Release only: never drive SDA/SCL high. Clear a stuck slave, when SCL is free. */
+static void twi_recover(void){
+ const uint8_t sda=_BV(PC4),scl=_BV(PC5);
+ REG_CR=0;PORTC&=~(sda|scl);DDRC&=~(sda|scl);_delay_us(5);
+ if((PINC&scl)&&!(PINC&sda)){
+  for(uint8_t i=0;i<9&&!(PINC&sda);i++){
+   DDRC|=scl;_delay_us(5);DDRC&=~scl;_delay_us(5);if(!(PINC&scl))break;
+  }
+  if(PINC&scl){DDRC|=sda;_delay_us(5);DDRC&=~sda;_delay_us(5);}
+ }
+ REG_SR=0;REG_BR=152;REG_CR=TW_ENABLE;
+}
 static uint8_t twi_send(uint8_t a,const uint8_t*b,uint8_t n){
- last_twi=0;
- REG_CR=TW_INT|TW_START|TW_ENABLE;if(!wait_twi()||((REG_SR&0xf8)!=0x08&&(REG_SR&0xf8)!=0x10)){last_twi=REG_SR&0xf8;twi_stop();return 0;}
- REG_DR=a<<1;REG_CR=TW_INT|TW_ENABLE;if(!wait_twi()||(REG_SR&0xf8)!=0x18){last_twi=REG_SR&0xf8;twi_stop();return 0;}
- while(n--){REG_DR=*b++;REG_CR=TW_INT|TW_ENABLE;if(!wait_twi()||(REG_SR&0xf8)!=0x28){last_twi=REG_SR&0xf8;twi_stop();return 0;}}
- twi_stop();return 1;
+ REG_CR=TW_INT|TW_START|TW_ENABLE;if(!wait_twi()||((REG_SR&0xf8)!=0x08&&(REG_SR&0xf8)!=0x10)){last_twi=REG_SR&0xf8;(void)twi_stop();return 0;}
+ REG_DR=a<<1;REG_CR=TW_INT|TW_ENABLE;if(!wait_twi()||(REG_SR&0xf8)!=0x18){last_twi=REG_SR&0xf8;(void)twi_stop();return 0;}
+ while(n--){REG_DR=*b++;REG_CR=TW_INT|TW_ENABLE;if(!wait_twi()||(REG_SR&0xf8)!=0x28){last_twi=REG_SR&0xf8;(void)twi_stop();return 0;}}
+ if(!twi_stop()){last_twi=0xf8;return 0;}return 1;
 }
 static void parallel_nibble(uint8_t n,uint8_t rs){
  if(rs)PORTB|=_BV(PB4);else PORTB&=~_BV(PB4);
@@ -55,7 +69,7 @@ uint8_t lcd_configure(uint8_t k,uint8_t a,uint16_t now){
  if(k==2&&a&&!valid_addr(a))return 2;
  kind=k;address=a;stage=1;ready=0;error=0;scan_index=0;dirty=1;pos=0;cursor_set=0;clock_on=0;updates=0;retries=0;last_twi=0;due_at=now+20;memset(display,' ',32);
  if(k==1){PORTB&=~(_BV(PB3)|_BV(PB4));DDRB|=_BV(DDB3)|_BV(DDB4);PORTD&=~(_BV(PD2)|_BV(PD3)|_BV(PD5)|_BV(PD6)|_BV(PD7));DDRD|=_BV(DDD2)|_BV(DDD3)|_BV(DDD5)|_BV(DDD6)|_BV(DDD7);}
- else{REG_SR=0;REG_BR=152;REG_CR=TW_ENABLE;}return 0;
+ else{twi_recover();}return 0;
 }
 static uint8_t monthdays(uint8_t y,uint8_t m){if(m==2)return (y%4==0)?29:28;return (m==4||m==6||m==9||m==11)?30:31;}
 static void digits(uint8_t*p,uint8_t n){p[0]='0'+n/10;p[1]='0'+n%10;}
@@ -69,21 +83,23 @@ uint8_t lcd_set_text(const uint8_t*t){if(!kind)return 1;clock_on=0;for(uint8_t i
 void lcd_status(uint8_t*out){out[0]=kind;out[1]=ready;out[2]=address;out[3]=error;out[4]=clock_on;out[5]=(uint8_t)updates;out[6]=updates>>8;memcpy(out+7,date,6);out[13]=last_twi;out[14]=retries;}
 static void clock_increment(void){if(++date[5]==60){date[5]=0;if(++date[4]==60){date[4]=0;if(++date[3]==24){date[3]=0;if(++date[0]>monthdays(date[2],date[1])){date[0]=1;if(++date[1]==13){date[1]=1;date[2]=(date[2]+1)%100;}}}}}}
 static void lcd_fail(uint8_t code,uint16_t now){
- ready=0;if(kind==2&&retries<4){retries++;stage=1;dirty=1;pos=0;cursor_set=0;due_at=now+30;REG_CR=0;REG_CR=TW_ENABLE;}else error=code;
+ ready=0;error=code;
+ if(kind==2){if(retries<255)retries++;stage=1;dirty=1;pos=0;cursor_set=0;
+ uint8_t shift=retries>5?5:retries;due_at=now+(uint16_t)(50u<<shift);twi_recover();}
 }
 void lcd_tick(uint16_t now){
- if(!kind||error)return;
+ if(!kind)return;
  if(clock_on&&due(now,clock_at)){clock_at+=1000;clock_increment();clock_format();}
  if(!due(now,due_at))return;
  due_at=now+1;
  if(!ready){
   uint8_t ok=1;
-  if(stage==1){if(kind==2){if(!address){uint8_t i=scan_index++;uint8_t a=i==0?0x27:i==1?0x3f:i<9?0x20+i-2:0x38+i-9;if(i>=16){error=1;return;}if(!twi_send(a,0,0))return;address=a;}else if(!twi_send(address,0,0)){lcd_fail(1,now);return;}}stage++;return;}
+  if(stage==1){if(kind==2){if(!address){uint8_t i=scan_index++;uint8_t a=i==0?0x27:i==1?0x3f:i<9?0x20+i-2:0x38+i-9;if(i>=16){scan_index=0;lcd_fail(1,now);return;}if(!twi_send(a,0,0))return;address=a;}else if(!twi_send(address,0,0)){lcd_fail(1,now);return;}}stage++;return;}
   if(stage==2||stage==3||stage==4){ok=nibble(3,0);if(stage==2)due_at=now+5;}
-  else if(stage==5)ok=nibble(2,0);else if(stage==6)ok=send_byte(0x28,0);else if(stage==7)ok=send_byte(0x0c,0);else if(stage==8)ok=send_byte(0x06,0);else if(stage==9){ok=send_byte(1,0);due_at=now+3;}else{ready=1;return;}
+  else if(stage==5)ok=nibble(2,0);else if(stage==6)ok=send_byte(0x28,0);else if(stage==7)ok=send_byte(0x0c,0);else if(stage==8)ok=send_byte(0x06,0);else if(stage==9){ok=send_byte(1,0);due_at=now+3;}else{ready=1;error=0;return;}
   if(!ok){lcd_fail(2,now);return;}stage++;return;
  }
  if(!dirty)return;
  if((pos==0||pos==16)&&!cursor_set){if(!send_byte(pos==0?0x80:0xc0,0)){lcd_fail(3,now);return;}cursor_set=1;return;}
- if(!send_byte(display[pos],1)){lcd_fail(3,now);return;}pos++;cursor_set=0;if(pos==32){dirty=0;updates++;retries=0;}
+ if(!send_byte(display[pos],1)){lcd_fail(3,now);return;}pos++;cursor_set=0;if(pos==32){dirty=0;updates++;retries=0;error=0;last_twi=0;}
 }
