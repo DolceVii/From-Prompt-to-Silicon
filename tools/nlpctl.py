@@ -1,10 +1,19 @@
 """Local command client using the adaptive controller mailbox."""
-import argparse,json,os,pathlib,time,uuid,datetime
+import argparse,json,os,pathlib,time,uuid,datetime,struct
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--uid',required=True);p.add_argument('command',choices=['status','on','off','blink','stop','lcd-status','lcd-config','lcd-text','lcd-clock','predict']);p.add_argument('--interval-ms',type=int,default=500);p.add_argument('--lcd-kind',choices=['parallel','i2c'],default='i2c');p.add_argument('--address',type=lambda x:int(x,0),default=0);p.add_argument('--line1',default='');p.add_argument('--line2',default='');p.add_argument('--rate-kbit',type=int,default=48);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--uid',required=True);p.add_argument('command',choices=['status','on','off','blink','stop','lcd-status','lcd-config','lcd-text','lcd-clock','predict','peer-start','peer-status','peer-stop']);p.add_argument('--interval-ms',type=int,default=500);p.add_argument('--lcd-kind',choices=['parallel','i2c'],default='i2c');p.add_argument('--address',type=lambda x:int(x,0),default=0);p.add_argument('--line1',default='');p.add_argument('--line2',default='');p.add_argument('--rate-kbit',type=int,default=48);p.add_argument('--worker');a=p.parse_args()
     uid=bytes.fromhex(a.uid);assert len(uid)==11,'UID length must be 11 bytes'
-    if a.command=='predict':
+    if a.command.startswith('peer-'):
+        if a.command=='peer-status':payload=bytes([0])
+        elif a.command=='peer-stop':payload=bytes([2])
+        else:
+            if not a.worker:raise ValueError('Provide worker UID')
+            worker=bytes.fromhex(a.worker)
+            if len(worker)!=11 or worker==uid or not 12<=a.rate_kbit<=100 or not 500<=a.interval_ms<=10000:raise ValueError('Invalid peer task parameters')
+            payload=bytes([1])+worker+bytes([a.rate_kbit])+struct.pack('<H',a.interval_ms)
+        request={'uid':a.uid,'type':'peer','payload':payload.hex()}
+    elif a.command=='predict':
         if not 12<=a.rate_kbit<=100:raise ValueError('Rate must be 12-100 kbit/s')
         request={'uid':a.uid,'type':'ml','rate':a.rate_kbit}
     elif a.command.startswith('lcd-'):
@@ -18,8 +27,12 @@ def main():
         action,arg={'status':(0,0),'on':(1,1),'off':(1,0),'blink':(2,a.interval_ms),'stop':(3,0)}[a.command]
         if action==2 and not 20<=arg<=10000:raise ValueError('Interval must be 20–10000 ms')
         request={'uid':a.uid,'action':action,'arg':arg}
-    state=ROOT/'build/adaptive_state.json';active=json.loads(state.read_text(encoding='utf-8'))
-    if active.get('status')!='active' or time.time()-state.stat().st_mtime>10:raise RuntimeError('Adaptive controller is not active')
+    state=ROOT/'build/adaptive_state.json';deadline=time.monotonic()+35
+    while True:
+        active=json.loads(state.read_text(encoding='utf-8'));age=time.time()-state.stat().st_mtime
+        if active.get('status')=='active' and age<=10:break
+        if active.get('status') not in ('starting','qualifying','downgrading') or age>30 or time.monotonic()>=deadline:raise RuntimeError('Adaptive controller is not active')
+        time.sleep(.25)
     req=ROOT/'build/requests';res=ROOT/'build/responses';req.mkdir(exist_ok=True);res.mkdir(exist_ok=True)
     name=uuid.uuid4().hex;temp=req/(name+'.tmp');dest=req/(name+'.json');reply=res/(name+'.json')
     temp.write_text(json.dumps(request),encoding='utf-8');os.replace(temp,dest)

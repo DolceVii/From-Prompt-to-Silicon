@@ -4,6 +4,7 @@
 #include <avr/eeprom.h>
 #include <avr/wdt.h>
 #include <avr/interrupt.h>
+#include <util/atomic.h>
 #include <string.h>
 #include "../phy.h"
 #include "lcd.h"
@@ -14,12 +15,34 @@
 #endif
 #define SYNC 0xd5
 #define MAX_BODY 158
-enum {INFO=1,BEGIN=2,PAGE=3,FINISH=4,RUN=5,PROBE=0x20,BUS_RATE=0x21,USB_RATE=0x22,LEASE_RENEW=0x23,LEASE_RELEASE=0x24,GPIO=0x30,LCD=0x31,ML=0x40};
+enum {INFO=1,BEGIN=2,PAGE=3,FINISH=4,RUN=5,PROBE=0x20,BUS_RATE=0x21,USB_RATE=0x22,LEASE_RENEW=0x23,LEASE_RELEASE=0x24,GPIO=0x30,LCD=0x31,ML=0x40,PEER_JOB=0x41,PEER_RESULT=0x42,PEER_CTL=0x43};
 typedef struct {uint8_t bytes[PHY_MAX_FRAME],used,need;uint16_t last;} decoder;
 static decoder usb,bus;
+/* UART ring decouples incoming USB bytes from peer/LCD work in main. */
+static volatile uint8_t uart_ring[256],uart_head,uart_tail,uart_fault;
+#ifdef __AVR_ATmega328PB__
+ISR(USART0_RX_vect)
+#else
+ISR(USART_RX_vect)
+#endif
+{
+ uint8_t flags=UCSR0A,b=UDR0,n=uart_head+1;
+ if((flags&(_BV(FE0)|_BV(DOR0)))||n==uart_tail){uart_fault=1;return;}
+ uart_ring[uart_head]=b;uart_head=n;
+}
+
 static uint8_t uid[NLP_UID_LEN],q[PHY_MAX_FRAME],queued,sending,attempts;
 static uint16_t last_hello,last_ota,next_delay;
 static uint16_t rng=0x9e37;
+/* One autonomous peer job per node, with ticket matching and bounded timeout. */
+static uint8_t peer_worker[NLP_UID_LEN],peer_active,peer_waiting,peer_rate,peer_attempt;
+static uint8_t peer_cache_uid[NLP_UID_LEN],peer_cache_rate,peer_cache_valid;
+static uint16_t peer_cache_ticket,peer_cache_prob,peer_cache_cycles,peer_retries,peer_worker_exec;
+static uint16_t peer_period,peer_next,peer_deadline,peer_started,peer_ticket;
+static uint16_t peer_sent,peer_completed,peer_failed,peer_last_prob,peer_last_cycles,peer_last_rtt,peer_served;
+static uint16_t read16(const uint8_t*p){return (uint16_t)p[0]|((uint16_t)p[1]<<8);}
+static void write16(uint8_t*p,uint16_t x){p[0]=(uint8_t)x;p[1]=x>>8;}
+
 /* D4 / PD4: first explicitly supported output, independent timer task. */
 static uint8_t led_mode,led_value;
 static uint16_t led_interval,led_next,led_edges;
@@ -45,14 +68,30 @@ static uint8_t feed(decoder*d,uint8_t b){
  uint8_t valid=(d->bytes[d->need-2]==(uint8_t)c&&d->bytes[d->need-1]==(uint8_t)(c>>8));
  d->used=0;return valid;
 }
-static void uart_init(void){UCSR0A=_BV(U2X0);UBRR0=(F_CPU+4UL*NLP_UART_BAUD)/(8UL*NLP_UART_BAUD)-1;UCSR0B=_BV(RXEN0)|_BV(TXEN0);UCSR0C=_BV(UCSZ01)|_BV(UCSZ00);}
+static void uart_init(void){UCSR0A=_BV(U2X0);UBRR0=(F_CPU+4UL*NLP_UART_BAUD)/(8UL*NLP_UART_BAUD)-1;UCSR0B=_BV(RXEN0)|_BV(TXEN0)|_BV(RXCIE0);UCSR0C=_BV(UCSZ01)|_BV(UCSZ00);}
 static void uart_send(const uint8_t*b,uint8_t n){while(n--){while(!(UCSR0A&_BV(UDRE0))){}UDR0=*b++;}}
 static void uart_div(uint8_t div){
- UCSR0B=0;UBRR0=div;UCSR0A=_BV(U2X0);UCSR0B=_BV(RXEN0)|_BV(TXEN0);usb.used=0;
+ UCSR0B=0;uart_head=uart_tail=uart_fault=0;UBRR0=div;UCSR0A=_BV(U2X0);UCSR0B=_BV(RXEN0)|_BV(TXEN0)|_BV(RXCIE0);usb.used=0;
 }
 static uint8_t enqueue(const uint8_t*b,uint8_t n){
  if(queued){return 0;}
  memcpy(q,b,n);queued=n;attempts=0;return 1;
+}
+static uint8_t app_frame(uint8_t*out,uint8_t op,const uint8_t*dest,const uint8_t*payload,uint8_t len){
+ out[0]=SYNC;out[1]=12+len;out[2]=op;memcpy(out+3,dest,NLP_UID_LEN);memcpy(out+14,payload,len);
+ uint16_t c=0xffff;for(uint8_t i=1;i<14+len;i++)c=crc(c,out[i]);out[14+len]=(uint8_t)c;out[15+len]=c>>8;return 16+len;
+}
+static void peer_tick(uint16_t now){
+ if(!peer_active)return;
+ if(peer_waiting&&due(now,peer_deadline)){
+  peer_waiting=0;if(peer_attempt<3){peer_next=now+30+((uint8_t)(peer_ticket^uid[10]^now)%100);}
+  else{peer_failed++;peer_attempt=0;peer_next=now+peer_period;}
+ }
+ if(peer_waiting||!due(now,peer_next)||queued)return;
+ uint8_t payload[14],b[30];memcpy(payload,uid,NLP_UID_LEN);write16(payload+11,peer_attempt?peer_ticket:peer_ticket+1);payload[13]=peer_rate;
+ if(enqueue(b,app_frame(b,PEER_JOB,peer_worker,payload,sizeof(payload)))){
+  if(!peer_attempt){peer_ticket++;peer_sent++;peer_started=now;}else peer_retries++;peer_attempt++;peer_waiting=1;peer_deadline=now+500;
+ }
 }
 static void make_info(uint8_t*out){
  out[0]=SYNC;out[1]=15;out[2]=INFO|0x80;memcpy(out+3,uid,NLP_UID_LEN);out[14]=0x10;out[15]=out[16]=0xff;
@@ -66,6 +105,33 @@ static void handle(decoder*d,uint8_t from_usb){
  uint8_t local=!memcmp(dst,uid,NLP_UID_LEN);
  if(op==INFO&&d->bytes[1]==12&&(local||(from_usb&&zero_uid(dst)))){
   uint8_t b[19];make_info(b);if(from_usb){uart_send(b,sizeof(b));if(zero_uid(dst))enqueue(d->bytes,d->need);}else enqueue(b,sizeof(b));return;
+ }
+ if(op==PEER_JOB&&local&&!from_usb&&d->bytes[1]==26){
+  const uint8_t*p=d->bytes+14;uint8_t rate=p[13];if(rate<12||rate>100)return;
+  uint16_t ticket=read16(p+11);
+  if(!peer_cache_valid||peer_cache_ticket!=ticket||peer_cache_rate!=rate||memcmp(peer_cache_uid,p,NLP_UID_LEN)){
+   uint16_t start=TCNT1;peer_cache_prob=link_ml_predict(rate);peer_cache_cycles=TCNT1-start;peer_cache_ticket=ticket;peer_cache_rate=rate;memcpy(peer_cache_uid,p,NLP_UID_LEN);peer_cache_valid=1;peer_worker_exec++;
+  }
+  uint8_t payload[19],b[35];memcpy(payload,uid,NLP_UID_LEN);write16(payload+11,ticket);payload[13]=0;payload[14]=rate;write16(payload+15,peer_cache_prob);write16(payload+17,peer_cache_cycles);
+  if(enqueue(b,app_frame(b,PEER_RESULT,p,payload,sizeof(payload)))){peer_served++;} return;
+ }
+ if(op==PEER_RESULT&&local&&!from_usb&&d->bytes[1]==31){
+  const uint8_t*p=d->bytes+14;
+  if(peer_active&&peer_attempt&&!memcmp(p,peer_worker,NLP_UID_LEN)&&read16(p+11)==peer_ticket&&p[13]==0&&p[14]==peer_rate){
+   uint16_t now=phy_ms();peer_last_prob=read16(p+15);peer_last_cycles=read16(p+17);peer_last_rtt=now-peer_started;peer_completed++;peer_waiting=0;peer_attempt=0;peer_next=now+peer_period;
+  }return;
+ }
+ if(op==PEER_CTL&&local&&d->bytes[1]>=13){
+  uint8_t action=d->bytes[14],status=1,n=d->bytes[1];
+  if(action==0&&n==13)status=0;
+  else if(action==2&&n==13){peer_active=0;peer_waiting=0;peer_attempt=0;status=0;}
+  else if(action==1&&n==27){const uint8_t*p=d->bytes+15;uint16_t period=read16(p+12);uint8_t rate=p[11];
+   if(!zero_uid(p)&&memcmp(p,uid,NLP_UID_LEN)&&period>=500&&period<=10000&&rate>=12&&rate<=100){
+    memcpy(peer_worker,p,NLP_UID_LEN);peer_rate=rate;peer_period=period;peer_active=1;peer_waiting=0;peer_attempt=0;peer_retries=0;peer_sent=peer_completed=peer_failed=peer_last_prob=peer_last_cycles=peer_last_rtt=0;peer_next=phy_ms()+period;status=0;
+   }
+  }
+  uint8_t payload[35],b[51];payload[0]=status;payload[1]=peer_active;payload[2]=peer_waiting;payload[3]=peer_rate;write16(payload+4,peer_period);write16(payload+6,peer_sent);write16(payload+8,peer_completed);write16(payload+10,peer_failed);write16(payload+12,peer_last_prob);write16(payload+14,peer_last_cycles);write16(payload+16,peer_last_rtt);write16(payload+18,peer_served);memcpy(payload+20,peer_worker,NLP_UID_LEN);write16(payload+31,peer_retries);write16(payload+33,peer_worker_exec);
+  uint8_t len=app_frame(b,PEER_CTL|0x80,uid,payload,sizeof(payload));if(from_usb)uart_send(b,len);else enqueue(b,len);return;
  }
  if(op==ML&&local&&d->bytes[1]==13){
   uint8_t rate=d->bytes[14],status=(rate<12||rate>100)?1:0;
@@ -145,10 +211,11 @@ int main(void){
  if(!rng)rng=1;
  sei();last_hello=phy_ms();last_ota=phy_ms()-5000;
  for(;;){
-  if(UCSR0A&_BV(RXC0)){uint8_t st=UCSR0A,b=UDR0;if(st&(_BV(FE0)|_BV(DOR0)))usb.used=0;else if(feed(&usb,b))handle(&usb,1);}
+  if(uart_fault){ATOMIC_BLOCK(ATOMIC_RESTORESTATE){uart_tail=uart_head;uart_fault=0;}usb.used=0;}
+  for(uint8_t i=0;i<24&&uart_tail!=uart_head;i++){uint8_t b=uart_ring[uart_tail++];if(feed(&usb,b))handle(&usb,1);}
   uint8_t b;while(phy_receive(&b)){if(feed(&bus,b))handle(&bus,0);}
   uint8_t r=phy_result();if(sending&&r){sending=0;if(r==1||++attempts>=5)queued=0;else next_delay=2+(jitter()%12);}
-  uint16_t now=phy_ms();led_tick(now);lcd_tick(now);
+  uint16_t now=phy_ms();led_tick(now);lcd_tick(now);peer_tick(now);
   if(bus_pending&&due(now,bus_switch)&&!queued&&!sending&&phy_set_ticks(bus_ticks_pending)){bus_pending=0;bus_active=1;bus_expire=now+12000;bus.used=0;}
   if(bus_active&&due(now,bus_expire)&&!queued&&!sending&&phy_set_ticks(1333)){bus_active=0;bus.used=0;last_hello=now;}
   if(usb_pending&&due(now,usb_switch)){uart_div(usb_div_pending);usb_pending=0;usb_active=1;usb_expire=now+12000;}
