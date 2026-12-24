@@ -40,7 +40,7 @@ foreach($m in $targets){
  Check-Size $out 1920 $false
  & "$avr\avr-objcopy.exe" -O ihex -R .eeprom $out (Join-Path $OutputDir "stage1_$m.hex")
  $out=Join-Path $OutputDir "app_$m.elf"
- & "$avr\avr-gcc.exe" @base "-DNLP_BAUD=${BusBaud}UL" "-DNLP_UART_BAUD=${UartBaud}UL" '-Wl,--gc-sections' src/app/main.c src/app/lcd.c src/phy.c src/protocol.c -o $out
+ & "$avr\avr-gcc.exe" @base "-DNLP_BAUD=${BusBaud}UL" "-DNLP_UART_BAUD=${UartBaud}UL" '-Wl,--gc-sections' src/app/main.c src/app/lcd.c src/app/link_ml.c src/phy.c src/protocol.c -o $out
  if($LASTEXITCODE){throw "App compilation failed"}
  Check-Size $out 26496 $false
  & "$avr\avr-objcopy.exe" -O ihex -R .eeprom $out (Join-Path $OutputDir "app_$m.hex")

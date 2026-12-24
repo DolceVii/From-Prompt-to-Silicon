@@ -57,6 +57,15 @@ def lcd_request(link,uid,payload):
                 return {'uid':uid.hex(),'status':status,'kind':kind,'ready':ready,'address':address,'error':error,'clock':clock,'updates':updates,'date':[day,month,2000+year],'time':[hour,minute,second],'twi_status':data[14] if len(data)==16 else None,'retries':data[15] if len(data)==16 else None}
     raise TimeoutError('No valid LCD response')
 
+def ml_request(link,uid,rate):
+    for _ in range(3):
+        send(link.serial,0x40,uid,bytes([rate]))
+        for op,src,data in link.listen(time.monotonic()+.5):
+            if op==0xc0 and src==uid and len(data)==8:
+                status,r,permille,recommend,model,cycles=struct.unpack('<BBHBBH',data)
+                if r==rate:return {'uid':uid.hex(),'status':status,'rate_kbit':r,'probability_permille':permille,'recommended_kbit':recommend,'model':model,'cycles':cycles,'elapsed_us':cycles/16}
+    raise TimeoutError('No valid TinyML response')
+
 def service_requests(link,allowed):
     folder=ROOT/'build'/'requests';out=ROOT/'build'/'responses'
     folder.mkdir(exist_ok=True);out.mkdir(exist_ok=True)
@@ -65,7 +74,11 @@ def service_requests(link,allowed):
         try:
             req=json.loads(p.read_text(encoding='utf-8'));uid=bytes.fromhex(req['uid'])
             if uid not in allowed:raise ValueError('Unknown UID')
-            if req.get('type')=='lcd':
+            if req.get('type')=='ml':
+                rate=int(req['rate']);
+                if not 12<=rate<=100:raise ValueError('Rate must be 12-100 kbit/s')
+                result=ml_request(link,uid,rate)
+            elif req.get('type')=='lcd':
                 payload=bytes.fromhex(req['payload']);action=payload[0] if payload else -1
                 if (action,len(payload)) not in ((0,1),(1,3),(2,33),(3,7)):raise ValueError('Invalid LCD request')
                 result=lcd_request(link,uid,payload)
@@ -81,8 +94,21 @@ def main():
     gateway=bytes.fromhex(args.gateway);remote=[bytes.fromhex(x) for x in args.remote];bi=BUS_RATES.index(args.start_bus);ui=USB_RATES.index(args.start_usb);started=time.monotonic();rng=random.Random(0x4e4c50)
     state(status='starting',port=args.port);STOP.unlink(missing_ok=True)
     with serial.Serial(args.port,250000,timeout=.015,write_timeout=1) as s:
-        time.sleep(2);l=Link(s);qualified=False
+        time.sleep(2);l=Link(s);qualified=False;ml_advice=[]
         try:
+            # Each node runs its own inference; use the most conservative advice only.
+            # A missing model never disables the measured-link qualification.
+            found=l.discover(3)
+            for u in [gateway]+remote:
+                if found.get(u.hex())=='application':
+                    try:
+                        vote=ml_request(l,u,48)
+                        if vote['status']==0:ml_advice.append(vote)
+                    except TimeoutError:pass
+            if ml_advice and args.start_bus<=48000:
+                limit=min(v['recommended_kbit'] for v in ml_advice)*1000
+                while bi+1<len(BUS_RATES) and BUS_RATES[bi]>limit:bi+=1
+            print('On-device TinyML advice',ml_advice,flush=True)
             while not STOP.exists() and (not args.duration or time.monotonic()-started<args.duration):
                 usb=USB_RATES[ui];bus=BUS_RATES[bi];state(status='qualifying',port=args.port,usb_baud=usb,bus_baud=bus)
                 uok,bok=configure(s,l,gateway,remote,bus,usb)
@@ -101,7 +127,7 @@ def main():
                         ok=echo(l,u,rng.randbytes(48),.25);rolling[k].append(not ok);good[k]+=ok;bad[k]+=not ok
                         if not ok:
                             ok2=echo(l,u,rng.randbytes(48),.25);rolling[k].append(not ok2);good[k]+=ok2;bad[k]+=not ok2
-                    state(status='active',port=args.port,usb_baud=usb,bus_baud=bus,received=dict(good),lost=dict(bad))
+                    state(status='active',port=args.port,usb_baud=usb,bus_baud=bus,received=dict(good),lost=dict(bad),ml_advice=ml_advice)
                     if sum(rolling['usb'])>=2 or sum(rolling['bus'])>=2:
                         state(status='downgrading',port=args.port,usb_baud=usb,bus_baud=bus,received=dict(good),lost=dict(bad));print('Loss threshold reached',dict(bad),flush=True)
                         baseline(s,l)

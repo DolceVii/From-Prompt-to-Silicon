@@ -7,13 +7,14 @@
 #include <string.h>
 #include "../phy.h"
 #include "lcd.h"
+#include "link_ml.h"
 #include "../boot/update.h"
 #ifndef NLP_UART_BAUD
 #define NLP_UART_BAUD 250000UL
 #endif
 #define SYNC 0xd5
 #define MAX_BODY 158
-enum {INFO=1,BEGIN=2,PAGE=3,FINISH=4,RUN=5,PROBE=0x20,BUS_RATE=0x21,USB_RATE=0x22,LEASE_RENEW=0x23,LEASE_RELEASE=0x24,GPIO=0x30,LCD=0x31};
+enum {INFO=1,BEGIN=2,PAGE=3,FINISH=4,RUN=5,PROBE=0x20,BUS_RATE=0x21,USB_RATE=0x22,LEASE_RENEW=0x23,LEASE_RELEASE=0x24,GPIO=0x30,LCD=0x31,ML=0x40};
 typedef struct {uint8_t bytes[PHY_MAX_FRAME],used,need;uint16_t last;} decoder;
 static decoder usb,bus;
 static uint8_t uid[NLP_UID_LEN],q[PHY_MAX_FRAME],queued,sending,attempts;
@@ -65,6 +66,14 @@ static void handle(decoder*d,uint8_t from_usb){
  uint8_t local=!memcmp(dst,uid,NLP_UID_LEN);
  if(op==INFO&&d->bytes[1]==12&&(local||(from_usb&&zero_uid(dst)))){
   uint8_t b[19];make_info(b);if(from_usb){uart_send(b,sizeof(b));if(zero_uid(dst))enqueue(d->bytes,d->need);}else enqueue(b,sizeof(b));return;
+ }
+ if(op==ML&&local&&d->bytes[1]==13){
+  uint8_t rate=d->bytes[14],status=(rate<12||rate>100)?1:0;
+  uint16_t start=TCNT1,prob=status?0:link_ml_predict(rate),elapsed=TCNT1-start;
+  uint8_t b[24];b[0]=SYNC;b[1]=20;b[2]=ML|0x80;memcpy(b+3,uid,NLP_UID_LEN);
+  b[14]=status;b[15]=rate;b[16]=(uint8_t)prob;b[17]=prob>>8;b[18]=link_ml_recommend();b[19]=1;b[20]=(uint8_t)elapsed;b[21]=elapsed>>8;
+  uint16_t c=0xffff;for(uint8_t i=1;i<22;i++)c=crc(c,b[i]);b[22]=(uint8_t)c;b[23]=c>>8;
+  if(from_usb)uart_send(b,sizeof(b));else enqueue(b,sizeof(b));return;
  }
  if(op==LCD&&local&&d->bytes[1]>=13){
   uint8_t action=d->bytes[14],status=2,n=d->bytes[1];

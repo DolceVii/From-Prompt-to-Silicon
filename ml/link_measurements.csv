@@ -1,0 +1,14 @@
+rate_kbit,ok,total,split
+12,24,24,train
+24,24,24,train
+36,24,24,train
+48,224,224,train
+50,40,40,train
+52,39,40,train
+54,33,40,train
+56,14,40,train
+60,1,40,train
+64,0,24,train
+80,0,24,train
+100,0,24,train
+48,600,600,validation
