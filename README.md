@@ -8,7 +8,7 @@
 
 Μία λήψη με τα δύο firmware, PACK8 root, host/GUI και εργαλεία προετοιμασίας νέου κόμβου. Για πρώτη εγκατάσταση απαιτείται φυσικός ISP· για ήδη προετοιμασμένους κόμβους αρκεί η σύνδεση του host.
 
-**Πειραματική εξέλιξη:** [v0.49 Expert, TinyML στους μικροελεγκτές (πηγαίος κώδικας και δοκιμές)](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/v0.49-expert-experimental/EXPERIMENTAL). Δεν αντικαθιστά τη σταθερή εγκατάσταση.
+> **Πειραματική εξέλιξη Expert:** [Πηγαίος κώδικας Expert](EXPERIMENTAL/source/) · [Πλήρες ZIP](EXPERIMENTAL/NLP_V049_Expert_Experimental_Full_Source.zip?raw=true) · [Δοκιμές](EXPERIMENTAL/README.md). Και οι τρεις ATmega εκτελούν on-chip TinyML inference, με 785 αριθμητικές συμφωνίες και ένα προηγούμενο timeout. Δεν αποτελεί πλήρες LLM στο chip ούτε αντικαθιστά τη σταθερή εγκατάσταση.
 
 ## Τι είναι το NLP-BUS
 
