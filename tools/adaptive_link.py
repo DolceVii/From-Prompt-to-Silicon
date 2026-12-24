@@ -1,0 +1,77 @@
+"""Adaptive host session: verified fast rates, health checks, and safe rollback.
+The controller holds the USB port while running; stop it before firmware updates.
+"""
+import argparse,collections,json,os,pathlib,random,struct,time,serial
+from updater import Link,make_frame
+from speed_probe import BUS_RATE,USB_RATE,echo,check
+RENEW=0x23
+RELEASE=0x24
+BUS_RATES=(56000,48000,36000,24000,12000)
+USB_RATES=(1000000,500000,250000)
+ROOT=pathlib.Path(__file__).resolve().parents[1]
+STATE=ROOT/'build'/'adaptive_state.json'
+STOP=ROOT/'build'/'adaptive_stop'
+
+def state(**values):
+    STATE.parent.mkdir(exist_ok=True);data={'pid':os.getpid(),'updated_at':time.strftime('%Y-%m-%dT%H:%M:%S%z'),**values}
+    temp=STATE.with_suffix('.tmp');temp.write_text(json.dumps(data,indent=2),encoding='utf-8');os.replace(temp,STATE)
+
+def send(s,op,uid=bytes(11),payload=b''):
+    s.write(make_frame(op,uid,payload));s.flush()
+
+def baseline(s,l,wait=True):
+    try:send(s,RELEASE)
+    except serial.SerialException:pass
+    if wait:time.sleep(12.6)
+    s.baudrate=250000;l.decoder.buf.clear();s.reset_input_buffer()
+
+def configure(s,l,gateway,remote,bus_baud,usb_baud):
+    found=l.discover(3)
+    if not all(found.get(u.hex())=='application' for u in [gateway]+remote):raise RuntimeError('Baseline discovery failed: '+str(found))
+    send(s,BUS_RATE,payload=struct.pack('<H',round(16000000/bus_baud)));time.sleep(.35)
+    div=16000000//(8*usb_baud)-1;send(s,USB_RATE,gateway,bytes([div]));ack=False
+    for op,src,p in l.listen(time.monotonic()+.06):
+        if op==USB_RATE|0x80 and src==gateway and p==bytes([div]):ack=True;break
+    time.sleep(.15);s.baudrate=usb_baud;l.decoder.buf.clear();s.reset_input_buffer()
+    if not ack:return False,False
+    local=check(l,gateway,20,64,.1,501);remote_checks=[check(l,u,12,48,.25,510+n) for n,u in enumerate(remote)]
+    print('Qualification',usb_baud,bus_baud,local,remote_checks,flush=True)
+    return local['ok']==local['sent'],all(x['ok']==x['sent'] for x in remote_checks)
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--port',required=True);p.add_argument('--gateway',required=True);p.add_argument('--remote',required=True,nargs='+');p.add_argument('--duration',type=int,default=0);p.add_argument('--start-bus',type=int,choices=BUS_RATES,default=48000);p.add_argument('--start-usb',type=int,choices=USB_RATES,default=500000);args=p.parse_args()
+    gateway=bytes.fromhex(args.gateway);remote=[bytes.fromhex(x) for x in args.remote];bi=BUS_RATES.index(args.start_bus);ui=USB_RATES.index(args.start_usb);started=time.monotonic();rng=random.Random(0x4e4c50)
+    state(status='starting',port=args.port);STOP.unlink(missing_ok=True)
+    with serial.Serial(args.port,250000,timeout=.015,write_timeout=1) as s:
+        time.sleep(2);l=Link(s);qualified=False
+        try:
+            while not STOP.exists() and (not args.duration or time.monotonic()-started<args.duration):
+                usb=USB_RATES[ui];bus=BUS_RATES[bi];state(status='qualifying',port=args.port,usb_baud=usb,bus_baud=bus)
+                uok,bok=configure(s,l,gateway,remote,bus,usb)
+                if not uok or not bok:
+                    state(status='downgrading',port=args.port,usb_baud=usb,bus_baud=bus,usb_ok=uok,bus_ok=bok)
+                    baseline(s,l)
+                    if not uok and ui+1<len(USB_RATES):ui+=1
+                    elif not bok and bi+1<len(BUS_RATES):bi+=1
+                    else:raise RuntimeError('Recovery rate failed qualification')
+                    continue
+                qualified=True;good=collections.Counter();bad=collections.Counter();rolling={'usb':collections.deque(maxlen=50),'bus':collections.deque(maxlen=50)}
+                while not STOP.exists() and (not args.duration or time.monotonic()-started<args.duration):
+                    send(s,RENEW);time.sleep(.025)
+                    for k,u in [('usb',gateway)]+[('bus',u) for u in remote]:
+                        ok=echo(l,u,rng.randbytes(48),.25);rolling[k].append(not ok);good[k]+=ok;bad[k]+=not ok
+                        if not ok:
+                            ok2=echo(l,u,rng.randbytes(48),.25);rolling[k].append(not ok2);good[k]+=ok2;bad[k]+=not ok2
+                    state(status='active',port=args.port,usb_baud=usb,bus_baud=bus,received=dict(good),lost=dict(bad))
+                    if sum(rolling['usb'])>=2 or sum(rolling['bus'])>=2:
+                        state(status='downgrading',port=args.port,usb_baud=usb,bus_baud=bus,received=dict(good),lost=dict(bad));print('Loss threshold reached',dict(bad),flush=True)
+                        baseline(s,l)
+                        if sum(rolling['usb'])>=2 and ui+1<len(USB_RATES):ui+=1
+                        elif sum(rolling['bus'])>=2 and bi+1<len(BUS_RATES):bi+=1
+                        else:raise RuntimeError('Persistent errors at lowest speed')
+                        qualified=False;break
+                    time.sleep(1.0)
+                if qualified:break
+        finally:
+            state(status='stopping',port=args.port);baseline(s,l);found=l.discover(3);state(status='stopped',port=args.port,usb_baud=250000,bus_baud=12000,nodes=found);STOP.unlink(missing_ok=True)
+if __name__=='__main__':main()

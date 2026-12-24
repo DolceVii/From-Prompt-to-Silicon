@@ -1,3 +1,0 @@
-# MCP εργαλεία v0.49
-
-Το `nlp_mcp_inventory.py` παρέχει οριοθετημένα εργαλεία stdio μέσω compact USB. Ο agent λαμβάνει περιγραφή πόρων και χρησιμοποιεί μόνο τις εγκεκριμένες διαθέσιμες λειτουργίες. Παράδειγμα read-only: `python nlp_mcp_inventory.py --port COMx --nodes 1 2 3 --gateway 1 --transport compact`. Για ενεργά εργαλεία δηλώστε UID πύλης, ακριβείς κόμβους/pin/διευθύνσεις, `--allow-write --verified-wiring`. Χρησιμοποιήστε `--list-tools-only` για τοπική περιγραφή χωρίς άνοιγμα serial. Το [Studio](../studio/README_STUDIO_GR.md) χρησιμοποιεί τον ίδιο MCP server. Η αυθεντικοποιημένη παραχώρηση κοινόχρηστης CPU/RAM δεν αποτελεί διαθέσιμη δυνατότητα v0.49.

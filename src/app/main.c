@@ -1,0 +1,115 @@
+/* Ελάχιστη εφαρμογή/USB gateway πρώτης έκδοσης. Μόνο μεταφορά και UID discovery. */
+#include <avr/io.h>
+#include <avr/boot.h>
+#include <avr/eeprom.h>
+#include <avr/wdt.h>
+#include <avr/interrupt.h>
+#include <string.h>
+#include "../phy.h"
+#include "../boot/update.h"
+#ifndef NLP_UART_BAUD
+#define NLP_UART_BAUD 250000UL
+#endif
+#define SYNC 0xd5
+#define MAX_BODY 158
+enum {INFO=1,BEGIN=2,PAGE=3,FINISH=4,RUN=5,PROBE=0x20,BUS_RATE=0x21,USB_RATE=0x22,LEASE_RENEW=0x23,LEASE_RELEASE=0x24};
+typedef struct {uint8_t bytes[PHY_MAX_FRAME],used,need;uint16_t last;} decoder;
+static decoder usb,bus;
+static uint8_t uid[NLP_UID_LEN],q[PHY_MAX_FRAME],queued,sending,attempts;
+static uint16_t last_hello,last_ota,next_delay;
+static uint16_t rng=0x9e37;
+/* Temporary rates only. Physical reset restores the recovery defaults. */
+static uint16_t bus_ticks_pending,bus_switch,bus_expire,usb_switch,usb_expire;
+static uint8_t bus_active,usb_active,usb_pending,usb_div_pending,bus_pending;
+static uint8_t due(uint16_t now,uint16_t target){return (int16_t)(now-target)>=0;}
+static uint16_t crc(uint16_t c,uint8_t b){c^=(uint16_t)b<<8;for(uint8_t i=0;i<8;i++)c=c&0x8000?(c<<1)^0x1021:c<<1;return c;}
+static uint8_t feed(decoder*d,uint8_t b){
+ uint16_t now=phy_ms();if((uint16_t)(now-d->last)>10)d->used=0;d->last=now;
+ if(!d->used){if(b==SYNC){d->bytes[d->used++]=b;}return 0;}
+ if(d->used==1){if(b<12||b>MAX_BODY){d->used=0;return 0;}d->need=b+4;}
+ d->bytes[d->used++]=b;if(d->used!=d->need)return 0;
+ uint16_t c=0xffff;for(uint8_t i=1;i<d->need-2;i++)c=crc(c,d->bytes[i]);
+ uint8_t valid=(d->bytes[d->need-2]==(uint8_t)c&&d->bytes[d->need-1]==(uint8_t)(c>>8));
+ d->used=0;return valid;
+}
+static void uart_init(void){UCSR0A=_BV(U2X0);UBRR0=(F_CPU+4UL*NLP_UART_BAUD)/(8UL*NLP_UART_BAUD)-1;UCSR0B=_BV(RXEN0)|_BV(TXEN0);UCSR0C=_BV(UCSZ01)|_BV(UCSZ00);}
+static void uart_send(const uint8_t*b,uint8_t n){while(n--){while(!(UCSR0A&_BV(UDRE0))){}UDR0=*b++;}}
+static void uart_div(uint8_t div){
+ UCSR0B=0;UBRR0=div;UCSR0A=_BV(U2X0);UCSR0B=_BV(RXEN0)|_BV(TXEN0);usb.used=0;
+}
+static uint8_t enqueue(const uint8_t*b,uint8_t n){
+ if(queued){return 0;}
+ memcpy(q,b,n);queued=n;attempts=0;return 1;
+}
+static void make_info(uint8_t*out){
+ out[0]=SYNC;out[1]=15;out[2]=INFO|0x80;memcpy(out+3,uid,NLP_UID_LEN);out[14]=0x10;out[15]=out[16]=0xff;
+ uint16_t c=0xffff;for(uint8_t i=1;i<17;i++)c=crc(c,out[i]);out[17]=(uint8_t)c;out[18]=c>>8;
+}
+static uint8_t zero_uid(const uint8_t*a){uint8_t z=0;for(uint8_t i=0;i<NLP_UID_LEN;i++)z|=a[i];return !z;}
+static uint8_t jitter(void){rng^=rng<<7;rng^=rng>>9;rng^=rng<<8;return (uint8_t)rng;}
+static void handle(decoder*d,uint8_t from_usb){
+ uint8_t op=d->bytes[2];uint8_t *dst=d->bytes+3;
+ if(op&0x80){if(!from_usb)uart_send(d->bytes,d->need);return;}
+ uint8_t local=!memcmp(dst,uid,NLP_UID_LEN);
+ if(op==INFO&&d->bytes[1]==12&&(local||(from_usb&&zero_uid(dst)))){
+  uint8_t b[19];make_info(b);if(from_usb){uart_send(b,sizeof(b));if(zero_uid(dst))enqueue(d->bytes,d->need);}else enqueue(b,sizeof(b));return;
+ }
+ if(op==PROBE&&local){
+  d->bytes[2]|=0x80;uint16_t c=0xffff;
+  for(uint8_t i=1;i<d->need-2;i++)c=crc(c,d->bytes[i]);
+  d->bytes[d->need-2]=(uint8_t)c;d->bytes[d->need-1]=c>>8;
+  if(from_usb)uart_send(d->bytes,d->need);else enqueue(d->bytes,d->need);return;
+ }
+ if((op==LEASE_RENEW||op==LEASE_RELEASE)&&zero_uid(dst)&&d->bytes[1]==12){
+  uint16_t now=phy_ms();
+  if(from_usb&&bus_active&&!enqueue(d->bytes,d->need))return;
+  if(bus_active)bus_expire=now+(op==LEASE_RENEW?12000:300);
+  if(from_usb&&usb_active)usb_expire=now+(op==LEASE_RENEW?12000:350);
+  last_ota=now;return;
+ }
+ if(op==BUS_RATE&&zero_uid(dst)&&d->bytes[1]==14){
+  uint16_t ticks=(uint16_t)d->bytes[14]|((uint16_t)d->bytes[15]<<8);
+  if(ticks<160||ticks>2000||bus_active||bus_pending)return;
+  if(from_usb&&!enqueue(d->bytes,d->need))return;
+  bus_ticks_pending=ticks;bus_pending=1;bus_switch=phy_ms()+(from_usb?120:60);
+  last_ota=phy_ms();return;
+ }
+ if(op==USB_RATE&&local&&from_usb&&d->bytes[1]==13&&!usb_active&&!usb_pending){
+  uint8_t div=d->bytes[14];if(div!=7&&div!=3&&div!=1&&div!=0)return;
+  d->bytes[2]|=0x80;uint16_t c=0xffff;for(uint8_t i=1;i<d->need-2;i++)c=crc(c,d->bytes[i]);
+  d->bytes[d->need-2]=(uint8_t)c;d->bytes[d->need-1]=c>>8;uart_send(d->bytes,d->need);
+  usb_div_pending=div;usb_pending=1;usb_switch=phy_ms()+70;last_ota=phy_ms();return;
+ }
+ if(op>=BEGIN&&op<=RUN)last_ota=phy_ms();
+ if(local&&op==BEGIN&&d->bytes[1]==12+sizeof(nlp_manifest)){
+  /* Boot-only entry request. Η αυθεντικοποίηση και η εγγραφή γίνονται στον immutable root.
+     Δεν επιβεβαιώνεται η λήψη πριν απαντήσει ο Stage 0. */
+  cli();wdt_enable(WDTO_15MS);for(;;){}
+ }
+ if(from_usb&&!local)enqueue(d->bytes,d->need);
+}
+int main(void){
+ cli();MCUSR=0;wdt_disable();uart_init();phy_init();
+#ifdef __AVR_ATmega328PB__
+ uid[0]=1;for(uint8_t i=0;i<10;i++)uid[i+1]=boot_signature_byte_get(0x0e + i);
+#else
+ uid[0]=2;eeprom_read_block(uid+1,(void*)0,10);
+#endif
+ for(uint8_t i=1;i<NLP_UID_LEN;i++){rng=(rng*33)^uid[i];}
+ if(!rng)rng=1;
+ sei();last_hello=phy_ms();last_ota=phy_ms()-5000;
+ for(;;){
+  if(UCSR0A&_BV(RXC0)){uint8_t st=UCSR0A,b=UDR0;if(st&(_BV(FE0)|_BV(DOR0)))usb.used=0;else if(feed(&usb,b))handle(&usb,1);}
+  uint8_t b;while(phy_receive(&b)){if(feed(&bus,b))handle(&bus,0);}
+  uint8_t r=phy_result();if(sending&&r){sending=0;if(r==1||++attempts>=5)queued=0;else next_delay=2+(jitter()%12);}
+  uint16_t now=phy_ms();
+  if(bus_pending&&due(now,bus_switch)&&!queued&&!sending&&phy_set_ticks(bus_ticks_pending)){bus_pending=0;bus_active=1;bus_expire=now+12000;bus.used=0;}
+  if(bus_active&&due(now,bus_expire)&&!queued&&!sending&&phy_set_ticks(1333)){bus_active=0;bus.used=0;last_hello=now;}
+  if(usb_pending&&due(now,usb_switch)){uart_div(usb_div_pending);usb_pending=0;usb_active=1;usb_expire=now+12000;}
+  if(usb_active&&due(now,usb_expire)){uart_div(7);usb_active=0;last_hello=now;}
+  if(!bus_pending&&!bus_active&&!usb_pending&&!usb_active&&!queued&&(uint16_t)(now-last_ota)>4000&&(uint16_t)(now-last_hello)>1200+(rng%400)){
+   uint8_t x[19];make_info(x);enqueue(x,sizeof(x));uart_send(x,sizeof(x));last_hello=now;next_delay=3+(jitter()%9);
+  }
+  if(queued&&!sending)sending=phy_send_bytes(q,queued,next_delay?next_delay:3);
+ }
+}
