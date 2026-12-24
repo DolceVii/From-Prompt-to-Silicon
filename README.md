@@ -2,6 +2,16 @@
 
 **AI talks to hardware**
 
+**Δημιουργός: Georgios Kourtidis (Γεώργιος Κουρτίδης)**
+
+### Αναφορά δημιουργού και έργου
+
+Σε κάθε χρήση, παρουσίαση, αναδημοσίευση ή παράγωγο έργο, να αναφέρετε σαφώς το όνομα του δημιουργού και τον σύνδεσμο του πρωτότυπου repository:
+
+> Georgios Kourtidis – From Prompt to Silicon / NLP-BUS — https://github.com/DolceVii/From-Prompt-to-Silicon
+
+Η άδεια MIT απαιτεί τη διατήρηση του copyright και του κειμένου της άδειας στα αντίγραφα ή ουσιώδη τμήματα του λογισμικού. Η εμφανής αναφορά στον δημιουργό και το αρχικό repository ζητείται ώστε να αναγνωρίζεται σωστά η προέλευση του έργου. Βλέπε [NOTICE.md](NOTICE.md) και [CITATION.cff](CITATION.cff).
+
 [Λήψη πλήρους πακέτου Windows (ZIP)](install/NLP_BUS_2.0.0-alpha.1.zip?raw=true) · [Ελληνικό tutorial εγκατάστασης](docs/TUTORIAL_GR.md) · [Πρωτόκολλο](docs/BOOT_PROTOCOL_DRAFT_GR.md) · [Πραγματικές δοκιμές](docs/BOOT_BUILD_TEST_GR.md)
 
 ## Τι είναι το NLP-BUS;
