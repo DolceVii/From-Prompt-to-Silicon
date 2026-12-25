@@ -105,6 +105,7 @@
 
 ![Δύο οθόνες LCD στο φυσικό πρωτότυπο NLP-BUS](docs/media/v08-dual-lcd-live.jpg)
 ![Πειραματική εμφάνιση δεδομένων υπολογιστή σε LCD](docs/media/v08-pc-stats-live.jpg)
+![Σύγχρονη ένδειξη ώρας και θερμοκρασίας στις δύο LCD του πρωτοτύπου NLP-BUS (26/12/2026)](docs/media/rtc-dual-lcd-live-20261226.jpg)
 
 ## Γρήγορη εκκίνηση
 
