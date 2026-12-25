@@ -6,7 +6,15 @@ class TestAdaptive(unittest.TestCase):
         zeros={"usb":[0]*20,"bus":[0]*20}
         raw={"usb":[0]*20,"bus":[1]*3+[0]*17}
         self.assertEqual(link_action(zeros,raw,1,len(BUS_RATES)-1),"continue")
-        self.assertEqual(link_action(zeros,raw,1,len(BUS_RATES)-2),"bus")
+        for bi in range(len(BUS_RATES)):
+            self.assertEqual(link_action(zeros,raw,1,bi),"continue")
+    def test_bus_final_loss_triggers_fallback(self):
+        failures={"usb":[0]*20,"bus":[1,1]+[0]*18}
+        self.assertEqual(link_action(failures,failures,1,1),"bus")
+    def test_usb_raw_loss_still_triggers_fallback(self):
+        zeros={"usb":[0]*20,"bus":[0]*20}
+        raw={"usb":[1]*3+[0]*17,"bus":[0]*20}
+        self.assertEqual(link_action(zeros,raw,1,1),"usb")
     def test_final_at_minimum(self):
         failures={"usb":[0]*20,"bus":[1,1]+[0]*18}
         self.assertEqual(link_action(failures,failures,1,len(BUS_RATES)-1),"requalify")

@@ -44,11 +44,14 @@ def quality_ok(result,allow_raw=False):
     return result['ok']==result['sent'] and (allow_raw or result['raw_losses']<=max(2,result['sent']//5))
 
 def link_action(rolling,raw_rolling,ui,bi):
-    # Recovered collisions justify slowing down, never stopping at minimum speed.
+    # Recovered BUS first-attempt losses alone are not evidence that a slower
+    # rate is better: controlled measurements under peer load showed the reverse.
+    # Preserve the measured raw-loss counter, but only failed delivery triggers
+    # a BUS rate change. USB policy is unchanged.
     final={k:sum(rolling[k])>=2 for k in ('usb','bus')}
     raw={k:len(raw_rolling[k])>=20 and sum(raw_rolling[k])>=3 and sum(raw_rolling[k])*10>=len(raw_rolling[k]) for k in ('usb','bus')}
     if (final['usb'] or raw['usb']) and ui+1<len(USB_RATES):return 'usb'
-    if (final['bus'] or raw['bus']) and bi+1<len(BUS_RATES):return 'bus'
+    if final['bus'] and bi+1<len(BUS_RATES):return 'bus'
     if any(final.values()):return 'requalify'
     return 'continue'
 
@@ -61,9 +64,9 @@ def configure(s,l,gateway,remote,bus_baud,usb_baud):
         if op==USB_RATE|0x80 and src==gateway and p==bytes([div]):ack=True;break
     time.sleep(.15);s.baudrate=usb_baud;l.decoder.buf.clear();s.reset_input_buffer()
     if not ack:return False,False
-    local=check_with_retries(l,gateway,20,64,.1,501,usb_baud==USB_RATES[-1]);remote_checks=[check_with_retries(l,u,12,48,.25,510+n,bus_baud==BUS_RATES[-1]) for n,u in enumerate(remote)]
+    local=check_with_retries(l,gateway,20,64,.1,501,usb_baud==USB_RATES[-1]);remote_checks=[check_with_retries(l,u,12,48,.25,510+n,True) for n,u in enumerate(remote)]
     print('Qualification',usb_baud,bus_baud,local,remote_checks,flush=True)
-    return quality_ok(local,usb_baud==USB_RATES[-1]),all(quality_ok(x,bus_baud==BUS_RATES[-1]) for x in remote_checks)
+    return quality_ok(local,usb_baud==USB_RATES[-1]),all(quality_ok(x,True) for x in remote_checks)
 
 def gpio_request(link,uid,action,arg):
     payload=struct.pack('<BBH',action,4,arg)

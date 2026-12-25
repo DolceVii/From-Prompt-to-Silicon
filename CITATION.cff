@@ -5,7 +5,7 @@ title: "From Prompt to Silicon (NLP-BUS)"
 authors:
   - family-names: Kourtidis
     given-names: Georgios
-version: "2.0.0-alpha.8"
+version: "2.0.0-alpha.9"
 date-released: "2026-12-25"
 license: MIT
 repository-code: "https://github.com/DolceVii/From-Prompt-to-Silicon"

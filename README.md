@@ -1,4 +1,4 @@
-# From Prompt to Silicon | NLP-BUS 2.0.0-alpha.8
+# From Prompt to Silicon | NLP-BUS 2.0.0-alpha.9
 
 **AI talks to hardware**
 
@@ -12,7 +12,7 @@
 
 Η άδεια MIT απαιτεί τη διατήρηση του copyright και του κειμένου της άδειας στα αντίγραφα ή ουσιώδη τμήματα του λογισμικού. Η εμφανής αναφορά στον δημιουργό και το αρχικό repository ζητείται ώστε να αναγνωρίζεται σωστά η προέλευση του έργου. Βλέπε [NOTICE.md](NOTICE.md) και [CITATION.cff](CITATION.cff).
 
-[Λήψη πλήρους πακέτου Windows (ZIP)](install/NLP_BUS_2.0.0-alpha.8.zip?raw=true) · [Ελληνικό tutorial εγκατάστασης](docs/TUTORIAL_GR.md) · [Πρωτόκολλο](docs/BOOT_PROTOCOL_DRAFT_GR.md) · [Πραγματικές δοκιμές](docs/BOOT_BUILD_TEST_GR.md)
+[Λήψη πλήρους πακέτου Windows (ZIP)](install/NLP_BUS_2.0.0-alpha.9.zip?raw=true) · [Ελληνικό tutorial εγκατάστασης](docs/TUTORIAL_GR.md) · [Πρωτόκολλο](docs/BOOT_PROTOCOL_DRAFT_GR.md) · [Πραγματικές δοκιμές](docs/BOOT_BUILD_TEST_GR.md)
 
 ## Τι είναι το NLP-BUS;
 
@@ -63,6 +63,8 @@
 | Αυτόματη επιλογή ρυθμού | 1 Mbaud / 56 kbit/s απέτυχαν, υποβάθμιση σε 500 kbaud / 48 kbit/s επιτυχής |
 | Συνεχής δοκιμή alpha.7 (60 min) | 6.769/6.769 εργασίες peer, 139 επαναλήψεις, 0 τελικές απώλειες, 0 ανιχνευμένα reset |
 | Δοκιμή host alpha.8 | 22/22 unit tests και επιτυχής δοκιμή ανάκτησης από κλείδωμα αρχείου Windows |
+| Ελεγχόμενη σύγκριση 12/24/36/48 kbit/s | 480 πακέτα, 0 τελικές απώλειες· στα 48 kbit/s μόνο 1/120 πρώτη απώλεια |
+| Συνεχής δοκιμή alpha.9 (150 min) | 16.885/16.885 εργασίες peer, 529 επαναλήψεις, 0 τελικές απώλειες, 0 ανιχνευμένα reset, σταθερά 48 kbit/s και 500 kbaud USB |
 
 [Αναλυτικά πειραματικά αποτελέσματα σταθερότητας](docs/STABILITY_GR.md).
 
