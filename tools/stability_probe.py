@@ -1,8 +1,9 @@
 """Read-only health sampling through the live controller. Never opens serial itself."""
 import argparse,json,os,pathlib,subprocess,sys,time
+from mailbox_io import read_json
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 
-def state():return json.loads((ROOT/'build/adaptive_state.json').read_text(encoding='utf-8'))
+def state():return read_json(ROOT/'build/adaptive_state.json')
 def cmd(uid,action):return json.loads(subprocess.check_output([sys.executable,str(ROOT/'tools/nlpctl.py'),'--uid',uid,action],text=True,timeout=45))
 def sample():
     s=state();row={'time':time.time(),'controller':s,'nodes':{}}

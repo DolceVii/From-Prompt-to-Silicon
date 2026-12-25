@@ -3,6 +3,7 @@ The controller holds the USB port while running; stop it before firmware updates
 """
 import argparse,collections,json,os,pathlib,random,struct,time,serial
 from updater import Link,make_frame
+from mailbox_io import read_json,write_json,unlink,retry_io
 from speed_probe import BUS_RATE,USB_RATE,echo,check
 RENEW=0x23
 RELEASE=0x24
@@ -14,7 +15,8 @@ STOP=ROOT/'build'/'adaptive_stop'
 
 def state(**values):
     STATE.parent.mkdir(exist_ok=True);data={'pid':os.getpid(),'updated_at':time.strftime('%Y-%m-%dT%H:%M:%S%z'),**values}
-    temp=STATE.with_suffix('.tmp');temp.write_text(json.dumps(data,indent=2),encoding='utf-8');os.replace(temp,STATE)
+    try:write_json(STATE,data)
+    except PermissionError as e:print('State temporarily unavailable:',e,flush=True)
 
 def send(s,op,uid=bytes(11),payload=b''):
     s.write(make_frame(op,uid,payload));s.flush()
@@ -124,9 +126,11 @@ def service_requests(link,allowed):
     folder=ROOT/'build'/'requests';out=ROOT/'build'/'responses'
     folder.mkdir(exist_ok=True);out.mkdir(exist_ok=True)
     for p in list(folder.glob('*.json'))[:3]:
-        result={}
+        result={}; claimed=p.with_suffix('.work')
+        try:retry_io(lambda:os.replace(p,claimed))
+        except (FileNotFoundError,PermissionError):continue
         try:
-            req=json.loads(p.read_text(encoding='utf-8'));uid=bytes.fromhex(req['uid'])
+            req=read_json(claimed);uid=bytes.fromhex(req['uid'])
             if uid not in allowed:raise ValueError('Unknown UID')
             if req.get('type')=='describe':
                 result=describe_request(link,uid)
@@ -148,7 +152,13 @@ def service_requests(link,allowed):
                 if action not in (0,1,2,3) or not 0<=arg<=10000:raise ValueError('Invalid GPIO request')
                 result=gpio_request(link,uid,action,arg)
         except Exception as e:result={'error':str(e)}
-        dest=out/p.name;temp=dest.with_suffix('.tmp');temp.write_text(json.dumps(result),encoding='utf-8');os.replace(temp,dest);p.unlink(missing_ok=True)
+        dest=out/p.name
+        # Claimed requests cannot be picked up twice even if cleanup or reply fails.
+        try:write_json(dest,result)
+        except PermissionError as e:print('Mailbox reply temporarily unavailable:',e,flush=True)
+        finally:
+            try:unlink(claimed)
+            except PermissionError as e:print('Mailbox cleanup temporarily unavailable:',e,flush=True)
 
 def auto_nodes(s,l,gateway,remote):
     found=l.discover(4);apps=[bytes.fromhex(k) for k,v in found.items() if v=='application']

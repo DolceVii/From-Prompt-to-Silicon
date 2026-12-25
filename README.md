@@ -1,4 +1,4 @@
-# From Prompt to Silicon | NLP-BUS 2.0.0-alpha.7
+# From Prompt to Silicon | NLP-BUS 2.0.0-alpha.8
 
 **AI talks to hardware**
 
@@ -12,7 +12,7 @@
 
 Η άδεια MIT απαιτεί τη διατήρηση του copyright και του κειμένου της άδειας στα αντίγραφα ή ουσιώδη τμήματα του λογισμικού. Η εμφανής αναφορά στον δημιουργό και το αρχικό repository ζητείται ώστε να αναγνωρίζεται σωστά η προέλευση του έργου. Βλέπε [NOTICE.md](NOTICE.md) και [CITATION.cff](CITATION.cff).
 
-[Λήψη πλήρους πακέτου Windows (ZIP)](install/NLP_BUS_2.0.0-alpha.7.zip?raw=true) · [Ελληνικό tutorial εγκατάστασης](docs/TUTORIAL_GR.md) · [Πρωτόκολλο](docs/BOOT_PROTOCOL_DRAFT_GR.md) · [Πραγματικές δοκιμές](docs/BOOT_BUILD_TEST_GR.md)
+[Λήψη πλήρους πακέτου Windows (ZIP)](install/NLP_BUS_2.0.0-alpha.8.zip?raw=true) · [Ελληνικό tutorial εγκατάστασης](docs/TUTORIAL_GR.md) · [Πρωτόκολλο](docs/BOOT_PROTOCOL_DRAFT_GR.md) · [Πραγματικές δοκιμές](docs/BOOT_BUILD_TEST_GR.md)
 
 ## Τι είναι το NLP-BUS;
 
