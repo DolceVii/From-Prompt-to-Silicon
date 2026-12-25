@@ -1,8 +1,10 @@
 #include <avr/io.h>
+#include <avr/pgmspace.h>
 #include <util/delay.h>
 #include <util/atomic.h>
 #include <string.h>
 #include "lcd.h"
+#include "lcd_rtc.h"
 /* 1: parallel HD44780, 2: PCF8574 I2C backpack. No pins activated until configured. */
 #ifdef __AVR_ATmega328PB__
 #define REG_BR TWBR0
@@ -20,7 +22,8 @@
 #define TW_STOP 0x10
 #define TW_ENABLE 0x04
 static uint8_t kind,address,stage,ready,error,scan_index,dirty,pos,cursor_set,clock_on,last_twi,retries;
-static uint8_t display[32],date[6];
+static uint8_t display[32],date[6],rtc_screen,rtc_quality_display,rtc_temp_valid,rtc_dst;
+static int16_t rtc_temp_q;
 static uint16_t due_at,clock_at,updates;
 static uint8_t due(uint16_t now,uint16_t t){return (int16_t)(now-t)>=0;}
 /* Timer1 shares the AVR temporary high-byte latch with capture/compare ISRs. */
@@ -67,7 +70,7 @@ static uint8_t valid_addr(uint8_t a){return (a>=0x20&&a<=0x27)||(a>=0x38&&a<=0x3
 uint8_t lcd_configure(uint8_t k,uint8_t a,uint16_t now){
  if(k!=1&&k!=2)return 1;
  if(k==2&&a&&!valid_addr(a))return 2;
- kind=k;address=a;stage=1;ready=0;error=0;scan_index=0;dirty=1;pos=0;cursor_set=0;clock_on=0;updates=0;retries=0;last_twi=0;due_at=now+20;memset(display,' ',32);
+ kind=k;address=a;stage=1;ready=0;error=0;scan_index=0;dirty=1;pos=0;cursor_set=0;clock_on=0;rtc_screen=0;updates=0;retries=0;last_twi=0;due_at=now+20;memset(display,' ',32);
  if(k==1){PORTB&=~(_BV(PB3)|_BV(PB4));DDRB|=_BV(DDB3)|_BV(DDB4);PORTD&=~(_BV(PD2)|_BV(PD3)|_BV(PD5)|_BV(PD6)|_BV(PD7));DDRD|=_BV(DDD2)|_BV(DDD3)|_BV(DDD5)|_BV(DDD6)|_BV(DDD7);}
  else{twi_recover();}return 0;
 }
@@ -77,9 +80,9 @@ static void clock_format(void){memset(display,' ',32);digits(display,date[0]);di
 uint8_t lcd_set_clock(const uint8_t*f,uint16_t now){
  if(!kind)return 1;
  if(f[1]<1||f[1]>12||f[2]>99||f[0]<1||f[0]>monthdays(f[2],f[1])||f[3]>23||f[4]>59||f[5]>59)return 2;
- memcpy(date,f,6);clock_on=1;clock_at=now+1000;clock_format();return 0;
+ memcpy(date,f,6);clock_on=1;rtc_screen=0;clock_at=now+1000;clock_format();return 0;
 }
-uint8_t lcd_set_text(const uint8_t*t){if(!kind)return 1;clock_on=0;for(uint8_t i=0;i<32;i++)display[i]=(t[i]>=32&&t[i]<=126)?t[i]:'?';dirty=1;pos=0;cursor_set=0;return 0;}
+uint8_t lcd_set_text(const uint8_t*t){if(!kind)return 1;clock_on=0;rtc_screen=0;for(uint8_t i=0;i<32;i++)display[i]=(t[i]>=32&&t[i]<=126)?t[i]:'?';dirty=1;pos=0;cursor_set=0;return 0;}
 void lcd_status(uint8_t*out){out[0]=kind;out[1]=ready;out[2]=address;out[3]=error;out[4]=clock_on;out[5]=(uint8_t)updates;out[6]=updates>>8;memcpy(out+7,date,6);out[13]=last_twi;out[14]=retries;}
 static void clock_increment(void){if(++date[5]==60){date[5]=0;if(++date[4]==60){date[4]=0;if(++date[3]==24){date[3]=0;if(++date[0]>monthdays(date[2],date[1])){date[0]=1;if(++date[1]==13){date[1]=1;date[2]=(date[2]+1)%100;}}}}}}
 static void lcd_fail(uint8_t code,uint16_t now){
@@ -89,7 +92,7 @@ static void lcd_fail(uint8_t code,uint16_t now){
 }
 void lcd_tick(uint16_t now){
  if(!kind)return;
- if(clock_on&&due(now,clock_at)){clock_at+=1000;clock_increment();clock_format();}
+ if(clock_on&&!rtc_screen&&due(now,clock_at)){clock_at+=1000;clock_increment();clock_format();}
  if(!due(now,due_at))return;
  due_at=now+1;
  if(!ready){
@@ -103,3 +106,20 @@ void lcd_tick(uint16_t now){
  if((pos==0||pos==16)&&!cursor_set){if(!send_byte(pos==0?0x80:0xc0,0)){lcd_fail(3,now);return;}cursor_set=1;return;}
  if(!send_byte(display[pos],1)){lcd_fail(3,now);return;}pos++;cursor_set=0;if(pos==32){dirty=0;updates++;retries=0;error=0;last_twi=0;}
 }
+
+uint8_t lcd_rtc_enabled(void){return kind&&clock_on;}
+void lcd_rtc_display(const uint8_t*f,uint8_t q,int16_t t,uint8_t valid,uint8_t dst){
+ if(!kind||!clock_on)return;
+ if(rtc_screen&&rtc_quality_display==q&&rtc_temp_valid==valid&&rtc_temp_q==t&&rtc_dst==dst&&!memcmp(date,f,6))return;
+ rtc_screen=1;rtc_quality_display=q;rtc_temp_valid=valid;rtc_temp_q=t;rtc_dst=dst;memcpy(date,f,6);
+ memset(display,' ',32);
+ if(q){digits(display,date[0]);display[2]='/';digits(display+3,date[1]);display[5]='/';display[6]='2';display[7]='0';digits(display+8,date[2]);digits(display+16,date[3]);display[18]=':';digits(display+19,date[4]);display[21]=':';digits(display+22,date[5]);}
+ else{memcpy_P(display,PSTR("--/--/----"),10);memcpy_P(display+16,PSTR("--:--:--"),8);}
+ if(!q){memcpy_P(display+11,PSTR("LT"),2);}else if(dst){memcpy_P(display+11,PSTR("EEST"),4);}else{memcpy_P(display+11,PSTR("EET"),3);}display[15]=q==3?'H':q==4?'R':q==0?'!':' ';
+ uint8_t i=26;if(!valid){memcpy_P(display+i,PSTR("--.-C"),5);}else{
+  if(t<0){display[i++]='-';t=-t;}uint8_t whole=(uint8_t)(t/4),fraction=(uint8_t)((t%4*10+2)/4);
+  if(whole>=10){display[i++]='0'+whole/10;}display[i++]='0'+whole%10;display[i++]='.';display[i++]='0'+fraction;display[i]='C';
+ }
+ dirty=1;pos=0;cursor_set=0;
+}
+void lcd_rtc_buffer(uint8_t*p){p[0]=rtc_screen;p[1]=rtc_quality_display;p[2]=rtc_temp_valid;p[3]=(uint8_t)rtc_temp_q;p[4]=rtc_temp_q>>8;p[5]=rtc_dst;memcpy(p+6,display,32);}

@@ -29,7 +29,8 @@
               "gpio.d4",
               "lcd.16x2",
               "ml.link",
-              "peer.task"
+              "peer.task",
+              "rtc.time"
             ]
           },
           "action": {
@@ -96,6 +97,9 @@
       "status",
       "start",
       "stop"
+    ],
+    "rtc.time": [
+      "status"
     ]
   }
 }

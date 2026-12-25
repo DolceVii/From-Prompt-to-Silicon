@@ -152,7 +152,20 @@ def main():
     up.add_argument('--component',choices=['app','stage1'],required=True)
     up.add_argument('--version',type=int,required=True);up.add_argument('--hex',required=True)
     up.add_argument('--run',action='store_true')
+    up.add_argument('--legacy-quiet',action='store_true',help='Explicit recovery/older firmware mode; user must ensure shared bus is quiet')
+    up.add_argument('--expected-node',action='append',default=[],help='Known node UID; repeat for each required member')
     args=a.parse_args()
+    expected=[]
+    if args.command=='upload':
+        expected=[bytes.fromhex(s) for s in args.expected_node]
+        if any(len(s)!=UID_LEN for s in expected):raise ValueError('bad expected UID')
+        if not expected:
+            path=pathlib.Path(__file__).resolve().parents[1]/'build'/'adaptive_state.json'
+            try:
+                d=json.loads(path.read_text(encoding='utf-8'))
+                if d.get('port','').upper()==args.port.upper() and time.time()-path.stat().st_mtime<300:
+                    expected=[bytes.fromhex(s) for s in d.get('nodes',[]) if isinstance(s,str)]
+            except (OSError,ValueError,TypeError):pass
     stop_adaptive_session(args.port)
     import serial
     with serial.Serial(args.port,args.baud,timeout=.05,write_timeout=2) as port:
@@ -164,6 +177,15 @@ def main():
         image,length=parse_ihex(args.hex,region)
         m=make_manifest(key,uid,region,args.version,length,image)
         start=time.monotonic()
+        if not args.legacy_quiet:
+            if args.baud!=UART_BAUD:raise ValueError('Automatic maintenance requires recovery UART rate')
+            try:from .maintenance import run_coordinated_upload
+            except ImportError:from maintenance import run_coordinated_upload
+            result=run_coordinated_upload(link,uid,m,image,key,args.run,expected,progress=lambda line:print(line,flush=True))
+            print('Maintenance:',result,flush=True)
+            print(f'VERIFIED {args.component} in {time.monotonic()-start:.2f} s',flush=True)
+            return
+        print('Explicit legacy-quiet mode: no automatic lease',flush=True)
         # First BEGIN may cause the application to enter Stage 0. Retry until Stage 0 ACK.
         link.require(BEGIN,uid,m,timeout=.35,retries=100)
         total=len(image)//128

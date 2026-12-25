@@ -63,3 +63,13 @@ Node2 ATmega328P: I²C LCD backpack 0x27, 50 kHz TWI, επανεκκίνηση d
 Νέο firmware: 8588 B Flash στον 328P / 8650 στον 328PB, 1162 B στατική RAM. Node1 app v11, Node2 v12, Node3 v11. Η εκκίνηση του adaptive controller έγινε μόνο με COM8, χωρίς UID ή λίστα κόμβων, και ταυτοποιήθηκε ο φυσικός USB gateway και οι δύο απομακρυσμένοι. Και οι τρεις επέστρεψαν capability summary, 4 resources, σωστό MCU, 2048 B SRAM, 1162 B static RAM και 737 B στιγμιαίο stack gap. Η I²C LCD δηλώθηκε ready με kind 2/address 0x27, η παράλληλη ready kind 1, ο Node1 χωρίς configured LCD. Ο agent επέλεξε από ζωντανή αυτοπεριγραφή την I²C LCD χωρίς UID και έγραψε κείμενο AI AGENT / AUTO DISCOVERY, μετά επανέφερε το ρολόι. Αμφίσημη επιλογή LCD και στόχος με μη διαμορφωμένη LCD απορρίφθηκαν πριν οποιαδήποτε εντολή. Semantic TinyML στο Node3, rate 56 kbit/s, 385‰ επιτυχώς. 13/13 host tests. Προηγούμενη συνεχή peer δοκιμή: 934/936 συνολικά ολοκληρώθηκαν, 33 retries.
 
 [Πειραματικά αποτελέσματα σταθερότητας](STABILITY_GR.md).
+
+## Επαληθευμένη εφαρμογή 2.1.0
+
+| MCU | Flash bytes | Static SRAM | SHA-256 HEX |
+|---|---:|---:|---|
+| ATmega328P | 18648 | 1376 | `8706A87B01B3C02F4F5DAAA5A21C5485A745915E8BE91A564CD2CDBEAF452AF2` |
+| ATmega328PB | 18706 | 1376 | `3BAFC165E0D32F5F21139F96D3CBCFDD674D84D6A876491FC0DAEE02A9FFE5C8` |
+| ATmega328PB trace | 19560 | 1597 | `0D8F176447816B96F5FD41B40947ABA1B30E896B8A3EE401D899C36B4D2F1631` |
+
+Stage 0/1 αμετάβλητα. Τρία authenticated OTA με αυτόματη συντήρηση και 621/621 επαληθευμένες σελίδες· τελική συνεχής δοκιμή 150 min με 17.033 peer εργασίες, 23.308 αιτήματα, 0 τελικές απώλειες. Η προαιρετική P trace εικόνα είναι μόνο μεταγλωττισμένη εφόσον περιλαμβάνεται, όχι δοκιμασμένη φυσικά.

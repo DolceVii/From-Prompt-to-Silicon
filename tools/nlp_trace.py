@@ -2,6 +2,7 @@ import argparse, bisect, binascii, json, pathlib, struct, subprocess, sys, time
 from mailbox_io import read_json, write_json
 from updater import Link, make_frame, stop_adaptive_session
 from adaptive_link import configure, baseline, send, peer_request, RENEW
+from rtc_time import rtc_state_request,rtc_mode,rtc_event_request
 import serial
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 def trace_request(s,l,observer,payload,retries=3):
@@ -52,7 +53,7 @@ def main():
     nodes=[bytes.fromhex(u) for u in state['nodes']];gateway=nodes[0];remote=nodes[1:]
     if len(nodes)<2:raise RuntimeError('At least two nodes required')
     observations={'status':'running','captures':[],'note':'Peer tasks paused; counters restarted when restored. Trace uses 16MHz Timer1 ticks; no analog voltage measured.'}
-    saved={};stopped=False;s=None
+    saved={};stopped=False;s=None;rtc_paused=False;rtc_gateway=False
     def save():write_json(pathlib.Path(a.output),observations)
     try:
         # Capture the peer configuration before changing anything.
@@ -62,6 +63,18 @@ def main():
             saved[u]=data
         stop_adaptive_session(a.port);stopped=True
         s=serial.Serial(a.port,250000,timeout=.025,write_timeout=2);l=Link(s);time.sleep(2)
+        # Suppress the local RTC SYNC broadcasts for a quiet capture; never alter calendar.
+        try:rs=rtc_state_request(l,gateway)
+        except (TimeoutError,ValueError):rs=None
+        if rs and rs['source']:
+            rtc_gateway=True
+            if rs['broadcast']:rtc_mode(l,gateway,2);rtc_paused=True
+        elif rs:
+            for u in remote:
+                try:other=rtc_state_request(l,u)
+                except (TimeoutError,ValueError):continue
+                if other['source'] and other['broadcast']:raise RuntimeError('Active RTC source is remote; use its USB gateway for controlled quiet-bus capture')
+        observations['rtc_broadcast_paused']=rtc_paused
         for u,past in saved.items():
             if past['active']:
                 if peer_request(l,u,b'\x02')['status']!=0:raise RuntimeError('Could not pause peer')
@@ -80,7 +93,12 @@ def main():
             observer=found[0]
         for word in (b'NLP BUS',b'HELLO',b'AI NODE'):
             send(s,RENEW);time.sleep(.05)
-            try:observations['captures'].append(capture(s,l,observer,word))
+            try:
+                result=capture(s,l,observer,word)
+                if rtc_gateway and result.get('exact_match'):
+                    crc=int.from_bytes(bytes.fromhex(result['frame_hex'])[-2:],'little');event=rtc_event_request(l,gateway)
+                    result.update(source_frame_crc16=crc,source_rtc_event=event,trace_time_link_verified=event['token']==crc and event['kind']=='trace_tx_completion' and event['quality']==1)
+                observations['captures'].append(result)
             except Exception as e:observations['captures'].append({'word':word.decode(),'error':str(e)})
             save()
         observations['status']='complete' if all(x.get('exact_match') for x in observations['captures']) else 'incomplete'
@@ -88,6 +106,9 @@ def main():
     finally:
         if stopped:
             if s:
+                if rtc_paused:
+                    try:rtc_mode(l,gateway,3);observations['rtc_broadcast_restored']=True
+                    except Exception as e:observations['rtc_restore_error']=str(e)
                 try:baseline(s,l,wait=True)
                 finally:s.close()
             try:
@@ -115,5 +136,5 @@ def main():
         save()
     print(json.dumps({k:v for k,v in observations.items() if k!='captures'},indent=2))
     print('Exact captures:',sum(x.get('exact_match',False) for x in observations['captures']), '/',len(observations['captures']))
-    if observations['status']!='complete' or not observations.get('reconnected') or not observations.get('restored_peers'):raise SystemExit(1)
+    if observations['status']!='complete' or not observations.get('reconnected') or not observations.get('restored_peers') or observations.get('rtc_restore_error'):raise SystemExit(1)
 if __name__=='__main__':main()

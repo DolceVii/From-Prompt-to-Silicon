@@ -18,7 +18,7 @@ def inventory():
     s=state();return {'schema':1,'port':s['port'],'usb_baud':s['usb_baud'],'bus_baud':s['bus_baud'],'nodes':[invoke(uid,'describe') for uid in s['nodes']]}
 
 # Action ordering is defined by the resource's protocol action bitmask.
-ACTIONS={'gpio.d4':['status','set','blink','stop'],'lcd.16x2':['status','configure','text','clock'],'ml.link':['predict'],'peer.task':['status','start','stop']}
+ACTIONS={'gpio.d4':['status','set','blink','stop'],'lcd.16x2':['status','configure','text','clock'],'ml.link':['predict'],'peer.task':['status','start','stop'],'rtc.time':['status']}
 
 def resolve(inv,req):
     name=req['resource'];action=req['action'];choices=ACTIONS.get(name,[])
@@ -31,6 +31,9 @@ def resolve(inv,req):
             if req.get('parameter0') is not None and resource['parameter0']!=req['parameter0']:continue
             if action not in ('status','configure') and not resource['ready']:continue
             matches.append((node,resource))
+    if name=='rtc.time' and action=='status' and not req.get('uid') and req.get('parameter0') is None:
+        physical=[x for x in matches if x[1].get('parameter1')==1]
+        if len(physical)==1:return physical[0]
     if len(matches)!=1:raise ValueError('Select exactly one compatible resource; candidates: '+str([x[0]['uid'] for x in matches]))
     return matches[0]
 
@@ -49,6 +52,7 @@ def call(req):
             return invoke(uid,'lcd-config','--lcd-kind',req['kind'],'--address',int(req.get('address',0)))
         return invoke(uid,'lcd-'+action)
     if name=='ml.link':return invoke(uid,'predict','--rate-kbit',int(req['rate_kbit']))
+    if name=='rtc.time':return invoke(uid,'rtc-status')
     if name=='peer.task':
         if action=='start':return invoke(uid,'peer-start','--worker',req['worker'],'--rate-kbit',int(req['rate_kbit']),'--interval-ms',int(req['interval_ms']))
         return invoke(uid,'peer-'+action)

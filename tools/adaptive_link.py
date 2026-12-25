@@ -5,6 +5,7 @@ import argparse,collections,json,os,pathlib,random,struct,time,serial
 from updater import Link,make_frame
 from mailbox_io import read_json,write_json,unlink,retry_io
 from speed_probe import BUS_RATE,USB_RATE,echo,check
+from rtc_time import rtc_state_request,rtc_buffer_request,rtc_stack_request,rtc_init_now
 RENEW=0x23
 RELEASE=0x24
 BUS_RATES=(56000,48000,36000,24000,12000)
@@ -137,6 +138,15 @@ def service_requests(link,allowed):
             if uid not in allowed:raise ValueError('Unknown UID')
             if req.get('type')=='describe':
                 result=describe_request(link,uid)
+            elif req.get('type')=='rtc-status':
+                result=rtc_state_request(link,uid)
+            elif req.get('type')=='rtc-buffer':
+                result=rtc_buffer_request(link,uid)
+            elif req.get('type')=='rtc-stack':
+                result=rtc_stack_request(link,uid)
+            elif req.get('type')=='rtc-init':
+                if uid!=allowed[0] or req.get('confirm') is not True:raise ValueError('RTC initialization requires explicit confirmation and a local USB RTC gateway')
+                result=rtc_init_now(link,uid)
             elif req.get('type')=='peer':
                 payload=bytes.fromhex(req['payload']);action=payload[0] if payload else -1
                 if (action,len(payload)) not in ((0,1),(1,15),(2,1)):raise ValueError('Invalid peer request')

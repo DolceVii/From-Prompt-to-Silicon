@@ -1,6 +1,6 @@
-# From Prompt to Silicon | NLP-BUS 2.0.0
+# From Prompt to Silicon | NLP-BUS 2.1.0
 
-**Σταθερή έκδοση για την επαληθευμένη εγκατάσταση τριών ATmega328P/PB στα 48 kbit/s NLP και 500 kbaud USB.** Η κανονική εφαρμογή είναι δυαδικά ίδια με την επαληθευμένη alpha.9. Η προαιρετική λειτουργία ψηφιακής καταγραφής είναι πειραματική και επαληθεύτηκε σε έναν PB. Δεν διεκδικείται καθολική παραγωγική σταθερότητα ή πιστοποίηση.
+**Σταθερή έκδοση για την επαληθευμένη εγκατάσταση τριών ATmega328P/PB στα 48 kbit/s NLP και 500 kbaud USB.** Η 2.1.0 ενσωματώνει κοινό χρόνο RTC, συμπαγή ουρά έως τριών πλαισίων, αποθήκευση εκκρεμούς peer απάντησης και αυτόματη συντήρηση για αναβαθμίσεις OTA. Οι μετρήσεις περιλαμβάνουν πραγματική συνεχόμενη δοκιμή 150 λεπτών. Η προαιρετική λειτουργία ψηφιακής καταγραφής είναι πειραματική και επαληθεύτηκε σε έναν PB. Δεν διεκδικείται καθολική παραγωγική σταθερότητα ή πιστοποίηση.
 
 **AI talks to hardware**
 
@@ -14,7 +14,7 @@
 
 Η άδεια MIT απαιτεί τη διατήρηση του copyright και του κειμένου της άδειας στα αντίγραφα ή ουσιώδη τμήματα του λογισμικού. Η εμφανής αναφορά στον δημιουργό και το αρχικό repository ζητείται ώστε να αναγνωρίζεται σωστά η προέλευση του έργου. Βλέπε [NOTICE.md](NOTICE.md) και [CITATION.cff](CITATION.cff).
 
-[Λήψη πλήρους πακέτου Windows (ZIP)](install/NLP_BUS_2.0.0.zip?raw=true) · [Ελληνικό tutorial εγκατάστασης](docs/TUTORIAL_GR.md) · [Πρωτόκολλο](docs/BOOT_PROTOCOL_DRAFT_GR.md) · [Πραγματικές δοκιμές](docs/BOOT_BUILD_TEST_GR.md)
+[Λήψη πλήρους πακέτου Windows (ZIP)](install/NLP_BUS_2.1.0.zip?raw=true) · [Ελληνικό tutorial εγκατάστασης](docs/TUTORIAL_GR.md) · [Πρωτόκολλο](docs/BOOT_PROTOCOL_DRAFT_GR.md) · [Πραγματικές δοκιμές](docs/BOOT_BUILD_TEST_GR.md)
 
 ## Τι είναι το NLP-BUS;
 
@@ -33,6 +33,8 @@
 - D4 GPIO: ON/OFF, ανάγνωση στάθμης, αυτόνομο blink με μετρητή μεταβάσεων. LCD 16×2: παράλληλη HD44780 και I²C PCF8574, κείμενο και αυτόνομο ημερολόγιο.
 - TinyML: εκπαιδευμένη λογιστική παλινδρόμηση με 568 πραγματικά πακέτα. Κάθε κόμβος εκτελεί inference (περίπου 9,3 μs) και δίνει συντηρητική σύσταση, την οποία ο host επαληθεύει με πραγματικά πακέτα. [Εξήγηση και δεδομένα](docs/TINYML_GR.md).
 - Αυτόνομη συνεργασία: απευθείας ανάθεση TinyML σε άλλο chip, ticket, έως δύο επαναλήψεις, cache αποτελέσματος, timeout και μετρητές. [Οδηγός peer-to-peer](docs/PEER_GR.md).
+- Κοινή ώρα από προαιρετικό DS3231 (Node1), UTC εσωτερικά, αυτόματη αναγνώριση της υπηρεσίας και τοπική ώρα Ελλάδας / θερμοκρασία στις δύο LCD. [RTC και συγχρονισμός](docs/RTC_GR.md).
+- Συμπαγής ουρά έως τριών πλαισίων και cache εκκρεμούς peer απάντησης. Διαγνωστικοί μετρητές CRC, συγκρούσεων, overflow, απορρίψεων και αναμονής. Αυτόματη συντήρηση OTA με επαληθευμένα leases, χρονική λήξη και επαναφορά λειτουργιών. Δεν μεταβάλλεται ο προστατευμένος Stage 0. [OTA και διάγνωση](docs/MAINTENANCE_GR.md).
 - Αυτοπεριγραφή κόμβων και AI tool adapter: αναγνώριση gateway/UID χωρίς χειροκίνητη αντιστοίχιση, ζωντανή περιγραφή MCU/μνήμης/ενεργών resources και σημασιολογική επιλογή στόχου. [Οδηγός agent](docs/AGENT_GR.md) · [AI tool schema](docs/AI_TOOLS.json).
 - Κανονική γρήγορη συνεδρία: 500.000 baud USB και 48 kbit/s D8. Ο host ελέγχει τα πακέτα, ανακτά παροδικές απώλειες με retry και μειώνει ρυθμό αν ανιχνεύσει τελικές ή συστηματικές απώλειες και διατηρεί ασφαλή ανάκτηση 250.000 baud / 12 kbit/s. Αν σταματήσει ο host, όλοι επιστρέφουν στην ασφαλή επικοινωνία.
 
@@ -76,6 +78,22 @@
 - Έλεγχος μετά την πειραματική καταγραφή και την ανάκτηση Stage 1: 120 s, 9/9 δείγματα, 225/225 peer εργασίες, 6 επαναλήψεις, μηδέν τελικές απώλειες και ανιχνευμένα reset.
 
 - Πραγματική φυσική αποσύνδεση του κοινού USB και ψυχρή εκκίνηση: 3/3 εφαρμογές αναγνωρίστηκαν με μηδενικούς μετρητές. Στον Node3, δεύτερη διακοπή μετά ACK της πρώτης σελίδας Stage 1: boot ανάκτησης, 15/15 σελίδες σε 3,82 s, FINISH/RUN χωρίς ISP. Τελικός έλεγχος 120 s: 227/227 peer, 8 επαναλήψεις, 0 τελικές απώλειες και 0 ανιχνευμένα reset. Δεν έγινε ανεξάρτητη μέτρηση τάσης ούτε διακοπή στο εσωτερικό της φυσικής εγγραφής σελίδας. Οι τρεις διαδρομές USB Node2 δεν επαληθεύτηκαν λόγω φυσικής μη πρόσβασης.
+
+### Επαληθευμένες δοκιμές έκδοσης 2.1.0
+
+| Δοκιμή | Αποτέλεσμα |
+|---|---|
+| Ενδιάμεση RTC λειτουργική δοκιμή | 260 αιτήματα, 16 ανακτημένες πρώτες αποτυχίες, 205/205 peer εργασίες, 1.332/1.332 αναγνώσεις RTC |
+| Ενδιάμεση RTC συνεχής δοκιμή 107,5 min | 16.080 αιτήματα, 679 πρώτες αποτυχίες, 1 τελική απώλεια· η έκδοση δεν έγινε stable |
+| Διπλή ουρά, 20 min | 3.111/3.111 αιτήματα, 30 πρώτες αποτυχίες ανακτημένες, 2.264/2.264 peer εργασίες, 312 αναμονές δεύτερης ουράς |
+| Ενδιάμεση δοκιμή 11 min | 1.794/1.794 αιτήματα, 3 προσωρινές απορρίψεις απάντησης, 0 τελικές· διορθώθηκε η χωρητικότητα ουράς |
+| Αυτόματη συντήρηση OTA από USB Node1 | Node2 38,36 s, Node3 38,39 s, gateway 6,19 s· 207/207 σελίδες ανά στόχο, ανάκτηση λειτουργιών |
+| Τελική δοκιμή 150 min | 23.308/23.308 ολοκληρωμένα αιτήματα, 264 πρώτες αποτυχίες, 266 επαναλήψεις, 0 τελικές απώλειες |
+| Κατανεμημένη εργασία | 17.033 ολοκληρωμένες, 0 αποτυχίες, 0 ανιχνευμένες επανεκκινήσεις |
+| Πραγματικές μετρήσεις RTC | 143/144 συγχρονισμένες τριάδες, διάμεσος 4 ms, P95 12 ms |
+| Περιθώριο stack | 449 / 449 / 228 bytes (watermark, Node1/2/3) |
+
+Στην τελική δοκιμή το ποσοστό επιτυχίας πρώτης προσπάθειας ήταν 98,867%, και των ολοκληρωμένων αιτημάτων μετά από επαναλήψεις 100% για το συγκεκριμένο παράθυρο. Η cache συγκράτησε 0 έτοιμες απαντήσεις και η συμπαγής ουρά 2.482 μεταδόσεις (19 στην τρίτη λογική θέση) στις μετρημένες περιόδους. Οι διαγνωστικοί μετρητές φυσικού επιπέδου και οι περιορισμοί παρατίθενται στο report. Δεν ισχυριζόμαστε μηδενική πιθανότητα σφάλματος για κάθε τοπολογία.
 
 [Αναλυτικά πειραματικά αποτελέσματα σταθερότητας](docs/STABILITY_GR.md). [Τεχνική αναφορά αρχιτεκτονικής, πρωτοκόλλου και πειραμάτων (PDF)](docs/NLP_BUS_Experimental_Report_20261225.pdf).
 
@@ -151,6 +169,17 @@
 27. Microchip, [Timer1 Input Capture Interrupt](https://onlinedocs.microchip.com/oxy/GUID-93DE33AC-A8E1-4DD9-BDA3-C76C7CB80969-en-US-2/GUID-02F9F4F0-0467-4D39-8374-F896EB1E6C87.html), [ATmega328PB Using the Input Capture Unit](https://onlinedocs.microchip.com/oxy/GUID-0EC909F9-8FB7-46B2-BF4B-05290662B5C3-en-US-12.1.1/GUID-A55E12E2-5F05-4C0F-A588-BF0347326DEE.html).
 28. [sigrok-pico](https://github.com/pico-coder/sigrok-pico), συναφές έργο λογικής καταγραφής.
 29. [ReportLab](https://www.reportlab.com/docs/reportlab-userguide.pdf), [PyMuPDF](https://pymupdf.readthedocs.io/), εργαλεία παραγωγής και ελέγχου PDF.
+
+30. Analog Devices, [DS3231 Datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/ds3231.pdf).
+31. M. Maróti et al., [The Flooding Time Synchronization Protocol](https://graphics.stanford.edu/courses/cs321/Private/Readings/Maroti_M_11_3_2004_The_Floodi.pdf), SenSys 2004.
+32. J. Elson et al., [Fine-Grained Network Time Synchronization using Reference Broadcasts](https://www.usenix.org/conference/osdi-02/fine-grained-network-time-synchronization-using-reference-broadcasts), OSDI 2002.
+33. AUTOSAR, [Time Synchronization over CAN](https://www.autosar.org/fileadmin/standards/R21-11/CP/AUTOSAR_SWS_TimeSyncOverCAN.pdf), R21-11.
+34. M. Gergeleit, H. Streich, [Distributed High-Resolution Real-Time Clock using CAN](https://can-cia.org/fileadmin/cia/documents/proceedings/1994_gergeleit.pdf), 1994.
+35. K. Srinivasan et al., [The β-factor](https://sing.stanford.edu/site/assets/publications/sensys08srinivasan.pdf), SenSys 2008.
+36. J. Wen et al., [Link Quality Estimation Model](https://www.rn.inf.tu-dresden.de/uploads/Publikationen/ICC2014final.pdf), ICC 2014.
+37. [P²IT: Predicting Packet Interarrival Time](https://tns.thss.tsinghua.edu.cn/sun/publications/2013.15.pdf), IEEE MASS 2013.
+38. J. Gama et al., [On evaluating stream learning algorithms](https://doi.org/10.1007/s10994-012-5320-9), 2013.
+39. [Matplotlib](https://matplotlib.org/stable/), διαγράμματα, και [Microsoft C/C++ Build Tools](https://learn.microsoft.com/en-us/cpp/build/building-on-the-command-line?view=msvc-170), τοπικοί έλεγχοι C.
 
 ## Άδεια
 

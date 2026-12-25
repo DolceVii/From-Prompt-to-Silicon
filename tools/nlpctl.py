@@ -3,10 +3,14 @@ import argparse,json,os,pathlib,time,uuid,datetime,struct
 from mailbox_io import read_json,write_json,unlink
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--uid',required=True);p.add_argument('command',choices=['status','on','off','blink','stop','lcd-status','lcd-config','lcd-text','lcd-clock','predict','peer-start','peer-status','peer-stop','describe']);p.add_argument('--interval-ms',type=int,default=500);p.add_argument('--lcd-kind',choices=['parallel','i2c'],default='i2c');p.add_argument('--address',type=lambda x:int(x,0),default=0);p.add_argument('--line1',default='');p.add_argument('--line2',default='');p.add_argument('--rate-kbit',type=int,default=48);p.add_argument('--worker');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--uid',required=True);p.add_argument('command',choices=['status','on','off','blink','stop','lcd-status','lcd-config','lcd-text','lcd-clock','predict','peer-start','peer-status','peer-stop','describe','rtc-status','rtc-buffer','rtc-stack','rtc-init']);p.add_argument('--interval-ms',type=int,default=500);p.add_argument('--lcd-kind',choices=['parallel','i2c'],default='i2c');p.add_argument('--address',type=lambda x:int(x,0),default=0);p.add_argument('--line1',default='');p.add_argument('--line2',default='');p.add_argument('--rate-kbit',type=int,default=48);p.add_argument('--worker');p.add_argument('--confirm-rtc-set',action='store_true',help='Explicit one-shot RTC UTC calendar initialization');a=p.parse_args()
     uid=bytes.fromhex(a.uid);assert len(uid)==11,'UID length must be 11 bytes'
     if a.command=='describe':
         request={'uid':a.uid,'type':'describe'}
+    elif a.command.startswith('rtc-'):
+        if a.command=='rtc-init' and not a.confirm_rtc_set:raise ValueError('rtc-init requires --confirm-rtc-set')
+        request={'uid':a.uid,'type':a.command}
+        if a.command=='rtc-init':request['confirm']=True
     elif a.command.startswith('peer-'):
         if a.command=='peer-status':payload=bytes([0])
         elif a.command=='peer-stop':payload=bytes([2])
@@ -28,7 +32,7 @@ def main():
         request={'uid':a.uid,'type':'lcd','payload':payload.hex()}
     else:
         action,arg={'status':(0,0),'on':(1,1),'off':(1,0),'blink':(2,a.interval_ms),'stop':(3,0)}[a.command]
-        if action==2 and not 20<=arg<=10000:raise ValueError('Interval must be 20–10000 ms')
+        if action==2 and not 20<=arg<=10000:raise ValueError('Interval must be 20β€“10000 ms')
         request={'uid':a.uid,'action':action,'arg':arg}
     state=ROOT/'build/adaptive_state.json';deadline=time.monotonic()+35
     while True:

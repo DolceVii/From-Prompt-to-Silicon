@@ -1,4 +1,4 @@
-# Οδηγός εγκατάστασης NLP-BUS 2.0.0 (Windows)
+# Οδηγός εγκατάστασης NLP-BUS 2.1.0 (Windows)
 
 Ο οδηγός καλύπτει το τρέχον πειραματικό λογισμικό, όχι προηγούμενα firmware. Όλες οι εντολές εκτελούνται από τον αποσυμπιεσμένο φάκελο του έργου. Εάν έχεις ήδη την έκδοση Stage 0 αυτής της σειράς, **μην ξαναχρησιμοποιήσεις ISP**: πήγαινε στο Βήμα 4.
 
@@ -75,16 +75,18 @@ python tools/updater.py --port COM8 --baud 250000 discover
 Αντιγράφεις το πραγματικό UID 22 δεκαεξαδικών χαρακτήρων από το αποτέλεσμα. Στη συνέχεια, για παράδειγμα Node1/328PB, αντικαθιστάς το `UID` με το πραγματικό UID:
 
 ```powershell
-python tools/updater.py --port COM8 --baud 250000 upload --uid UID --key-file private/node1/key.bin --component stage1 --version 1 --hex firmware/stage1_atmega328pb.hex
-python tools/updater.py --port COM8 --baud 250000 upload --uid UID --key-file private/node1/key.bin --component app --version 1 --hex firmware/app_atmega328pb.hex --run
+python tools/updater.py --port COM8 --baud 250000 upload --legacy-quiet --uid UID --key-file private/node1/key.bin --component stage1 --version 1 --hex firmware/stage1_atmega328pb.hex
+python tools/updater.py --port COM8 --baud 250000 upload --legacy-quiet --uid UID --key-file private/node1/key.bin --component app --version 1 --hex firmware/app_atmega328pb.hex --run
 python tools/updater.py --port COM8 --baud 250000 discover
 ```
+
+Η παράμετρος `--legacy-quiet` απαιτείται στην αρχική εγκατάσταση από Stage 0 χωρίς εφαρμογή ή στην ανάκτηση παλαιού firmware που δεν υποστηρίζει leases. Πριν τη χρησιμοποιήσεις σε κοινό bus, διασφάλισε προσωρινά ήρεμη επικοινωνία. Για επόμενες αναβαθμίσεις συμβατής εφαρμογής 2.1.0 δεν τη χρησιμοποιείς: η αυτόματη συντήρηση ενεργοποιείται από προεπιλογή.
 
 Για 328P χρησιμοποίησε τα αντίστοιχα `*_atmega328p.hex`. Πρέπει να ολοκληρωθούν 15 σελίδες Stage1, 207 σελίδες εφαρμογής και να εμφανιστεί `VERIFIED`. Η τελευταία αναγνώριση πρέπει να γράφει `application`. Οι επόμενες εκδόσεις αυξάνονται (π.χ. `--version 2`), ξεχωριστά για κάθε component, ώστε να μην επιχειρείται υποβάθμιση.
 
 ## 5. Αναβάθμιση άλλου κόμβου μέσω NLP-BUS
 
-Με τουλάχιστον έναν κόμβο σε `application`, **δεν χρειάζεται μετακίνηση USB** για να ενημερώσεις τον άλλο. Πρόσθεσε τον άλλο κόμβο με τον Stage 0 ήδη εγκατεστημένο. Εκτέλεσε discovery μέσω της USB του gateway. Χρησιμοποίησε το UID, το ιδιωτικό κλειδί και το σωστό HEX του **στόχου** και όχι του gateway. Οι ίδιες εντολές upload λειτουργούν μέσω D8. Κάνε μία αναβάθμιση κάθε φορά. Το RUN επαναφέρει την εφαρμογή. Στις δοκιμές χρησιμοποιήθηκαν δύο διαφορετικοί USB gateway και έξι διαδρομές προς τους τρεις κόμβους.
+Με τουλάχιστον έναν κόμβο σε `application`, **δεν χρειάζεται μετακίνηση USB** για να ενημερώσεις τον άλλο. Πρόσθεσε τον άλλο κόμβο με τον Stage 0 ήδη εγκατεστημένο. Εκτέλεσε discovery μέσω της USB του gateway. Χρησιμοποίησε το UID, το ιδιωτικό κλειδί και το σωστό HEX του **στόχου** και όχι του gateway. Οι ίδιες εντολές upload λειτουργούν μέσω D8. Για ήδη ενημερωμένους κόμβους, χρησιμοποίησε την κανονική upload χωρίς `--legacy-quiet`. Ο updater αναγνωρίζει τον gateway, επιβεβαιώνει τους γνωστούς κόμβους, αποκτά lease συντήρησης και επαναφέρει τις ρυθμίσεις στόχου όταν χρησιμοποιείται `--run`. Περισσότερα στον [οδηγό συντήρησης](MAINTENANCE_GR.md). Κάνε μία αναβάθμιση κάθε φορά. Το RUN επαναφέρει την εφαρμογή. Στις δοκιμές χρησιμοποιήθηκαν δύο διαφορετικοί USB gateway και έξι διαδρομές προς τους τρεις κόμβους.
 
 ## 6. Γρήγορη προσαρμοστική λειτουργία
 
@@ -107,7 +109,7 @@ Get-Content build/adaptive_state.json
 
 ## 7. GPIO, LED και LCD
 
-Δες τον [οδηγό hardware και τις εντολές](HARDWARE_GR.md).
+Δες τον [οδηγό hardware και τις εντολές](HARDWARE_GR.md) και τον [οδηγό κοινής ώρας RTC](RTC_GR.md).
 
 ## 8. TinyML
 
