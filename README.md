@@ -101,6 +101,7 @@
 5. MCUboot, [Design documentation](https://docs.mcuboot.com/design) και [serial recovery](https://docs.mcuboot.com/serial_recovery.html), ως σχεδιαστική αναφορά, όχι ως εξάρτηση.
 6. Microchip, [CAN fundamentals](https://developerhelp.microchip.com/xwiki/bin/view/applications/can/overview/fundamentals/) και [LIN responder overview](https://onlinedocs.microchip.com/oxy/GUID-B7666D4F-36FA-49F5-A6B9-6E459341A91F-en-US-2/index.html?contextId=LIN-RESPONDER-GETTING-STARTED), ως αναφορές για κοινό μέσο και ανάκτηση επικοινωνίας.
 7. WCH, [CH340 USB-UART](https://www.wch.cn/products/CH340.html).
+8. FTDI, [FT232R USB-UART Datasheet](https://www.ftdichip.com/Support/Documents/DataSheets/ICs/DS_FT232R_V212.pdf) · [Virtual COM Port (VCP) drivers](https://ftdichip.com/drivers/vcp-drivers/).
 
 Περισσότερα: [Έρευνα bootloader και πρωτοκόλλων](docs/BOOTLOADER_RESEARCH_GR.md).
 
