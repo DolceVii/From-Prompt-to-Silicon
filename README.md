@@ -103,6 +103,34 @@
 7. WCH, [CH340 USB-UART](https://www.wch.cn/products/CH340.html).
 8. FTDI, [FT232R USB-UART Datasheet](https://www.ftdichip.com/Support/Documents/DataSheets/ICs/DS_FT232R_V212.pdf) · [Virtual COM Port (VCP) drivers](https://ftdichip.com/drivers/vcp-drivers/).
 
+
+9. Hitachi, [HD44780U (LCD-II) datasheet](https://cdn.sparkfun.com/assets/9/5/f/7/b/HD44780.pdf), τεκμηρίωση του κατασκευαστή.
+10. Texas Instruments, [PCF8574 I²C I/O expander datasheet](https://www.ti.com/lit/ds/symlink/pcf8574.pdf).
+11. NXP, [UM10204 I²C-bus specification and user manual](https://www.nxp.com/docs/en/user-guide/UM10204.pdf).
+12. N. Mouha et al., [Chaskey: An Efficient MAC Algorithm for 32-bit Microcontrollers](https://lirias.kuleuven.be/71599), 2014· N. Mouha, [Chaskey-12, status update](https://eprint.iacr.org/2015/1182.pdf), 2015.
+13. NIST, [FIPS 197 AES](https://csrc.nist.gov/pubs/fips/197/final), [SP 800-38B CMAC](https://csrc.nist.gov/pubs/sp/800/38/b/upd1/final), για τη σύγκριση και τις δοκιμές AES-CMAC.
+14. CRC RevEng, [Catalogue of CRC algorithms: CRC-16/IBM-3740 (CCITT-FALSE)](https://reveng.sourceforge.io/crc-catalogue/16.htm), παράμετροι CRC-16.
+15. D. R. Cox, [The Regression Analysis of Binary Sequences](https://doi.org/10.1111/j.2517-6161.1958.tb00292.x), 1958, στατιστική αναφορά για το μοντέλο πρόβλεψης.
+
+### Εξαρτήσεις και εργαλεία
+
+16. [GNU AVR-GCC](https://gcc.gnu.org/) και [AVR-LibC 2.0.0](https://github.com/avrdudes/avr-libc/tree/avr-libc-2_0_0-release), μεταγλώττιση και runtime AVR.
+17. [AVRDUDE](https://github.com/avrdudes/avrdude) και [Arduino as ISP](https://docs.arduino.cc/built-in-examples/arduino-isp/ArduinoISP), αρχική εγκατάσταση.
+18. [Python](https://docs.python.org/3/) και C. Liechti, [pySerial](https://github.com/pyserial/pyserial), επικοινωνία και εργαλεία host.
+19. Microchip, [MPLAB X Simulator](https://developerhelp.microchip.com/xwiki/bin/view/software-tools/ides/x/debugging/simulator/), εξομοίωση AVR.
+
+Οι άδειες των βιβλιοθηκών και των εργαλείων διατηρούνται. Βλέπε [NOTICE.md](NOTICE.md).
+
+### Συναφείς εργασίες (αναφορές σύγκρισης, όχι εξαρτήσεις)
+
+20. T. Ball et al., [Jacdac: Service-Based Prototyping of Embedded Systems](https://www.microsoft.com/en-us/research/publication/jacdac-pldi2024/), PLDI 2024.
+21. [PJON](https://github.com/gioblu/PJON), λογισμικό multi-master single-wire δικτύων.
+22. [Firmata protocol](https://github.com/firmata/protocol), επικοινωνία host–MCU και αναγνώριση δυνατοτήτων.
+23. W3C, [Web of Things Thing Description 1.1](https://www.w3.org/TR/wot-thing-description/), περιγραφή συσκευών.
+24. H. Ren, D. Anicic, T. A. Runkler, [TinyOL: TinyML with Online-Learning on Microcontrollers](https://arxiv.org/abs/2103.08295), 2021.
+25. [TDMiL: Tiny Distributed Machine Learning for Microcontroller-Based Interconnected Devices](https://ieeexplore.ieee.org/document/10745482/), και [Decentralized Distributed Sequential Neural Networks Inference on Low-Power Microcontrollers](https://www.mdpi.com/1424-8220/25/15/4595).
+26. [Grace: Low-cost time-synchronized GPIO tracing for IoT testbeds](https://research.chalmers.se/en/publication/535417), αναφορά σχετικά με την καταγραφή σημάτων.
+
 Περισσότερα: [Έρευνα bootloader και πρωτοκόλλων](docs/BOOTLOADER_RESEARCH_GR.md).
 
 ## Άδεια

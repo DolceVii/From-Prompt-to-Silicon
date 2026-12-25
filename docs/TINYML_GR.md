@@ -51,8 +51,8 @@ python tools/nlpctl.py --uid UID_NODE3 predict --rate-kbit 60
 
 Το application opcode `0x40` δέχεται ένα byte ρυθμού 12–100 kbit/s. Η απάντηση `0xC0` περιέχει status, rate, probability_permille uint16 LE, recommended_kbit, model ID και elapsed cycle count uint16 LE. Ο host λαμβάνει τη σύσταση από κάθε κόμβο και εφαρμόζει τη χαμηλότερη. Η πολιτική περιορίζει τη σύσταση σε ήδη επαληθευμένες τιμές 48/36/24/12, με όριο πρόβλεψης 99,5%. Ο ελεγκτής συνεχίζει να κάνει πραγματικό qualification και μετρά απώλειες, ώστε ακόμη και αν η πρόβλεψη είναι λανθασμένη, να υποβαθμίζει την ταχύτητα. Ο κώδικας Stage 0 και οι σταθερές ανάκτησης δεν αλλάζουν.
 
-## Περιορισμοί και επόμενα βήματα
+## Περιορισμοί
 
-Το μοντέλο έχει μία μόνο είσοδο και δεν εκπαιδεύεται online. Επόμενο βήμα είναι η συλλογή δεδομένων ανά κόμβο, μήκος καλωδίου, θερμοκρασία, latency και CRC errors, ώστε η πρόβλεψη να γίνεται ειδική ανά σύνδεση. Το TinyML δεν υποκαθιστά τον μετρημένο έλεγχο ούτε τους κανόνες ηλεκτρικής ασφάλειας. Αρχική βιβλιογραφική αναφορά: D. R. Cox (1958), [The Regression Analysis of Binary Sequences](https://doi.org/10.1111/j.2517-6161.1958.tb00292.x).
+Το μοντέλο έχει μία μόνο είσοδο και δεν εκπαιδεύεται online. Το TinyML δεν υποκαθιστά τον μετρημένο έλεγχο ούτε τους κανόνες ηλεκτρικής ασφάλειας. Αρχική βιβλιογραφική αναφορά: D. R. Cox (1958), [The Regression Analysis of Binary Sequences](https://doi.org/10.1111/j.2517-6161.1958.tb00292.x).
 
 Δημιουργός: Georgios Kourtidis – From Prompt to Silicon / NLP-BUS, https://github.com/DolceVii/From-Prompt-to-Silicon.
