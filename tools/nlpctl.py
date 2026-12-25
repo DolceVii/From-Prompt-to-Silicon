@@ -33,7 +33,7 @@ def main():
     while True:
         active=json.loads(state.read_text(encoding='utf-8'));age=time.time()-state.stat().st_mtime
         if active.get('status')=='active' and age<=10:break
-        if active.get('status') not in ('starting','qualifying','downgrading') or age>30 or time.monotonic()>=deadline:raise RuntimeError('Adaptive controller is not active')
+        if active.get('status') not in ('starting','qualifying','downgrading','recovering') or age>30 or time.monotonic()>=deadline:raise RuntimeError('Adaptive controller is not active')
         time.sleep(.25)
     req=ROOT/'build/requests';res=ROOT/'build/responses';req.mkdir(exist_ok=True);res.mkdir(exist_ok=True)
     name=uuid.uuid4().hex;temp=req/(name+'.tmp');dest=req/(name+'.json');reply=res/(name+'.json')

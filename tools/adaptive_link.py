@@ -25,7 +25,7 @@ def baseline(s,l,wait=True):
     if wait:time.sleep(12.6)
     s.baudrate=250000;l.decoder.buf.clear();s.reset_input_buffer()
 
-def check_with_retries(link,uid,count,size,timeout,seed):
+def check_with_retries(link,uid,count,size,timeout,seed,allow_raw=False):
     rng=random.Random(seed);passed=raw=recovered=0;started=time.monotonic()
     for _ in range(count):
         payload=rng.randbytes(size);ok=echo(link,uid,payload,timeout)
@@ -35,11 +35,20 @@ def check_with_retries(link,uid,count,size,timeout,seed):
                 time.sleep(rng.uniform(.005,.025));ok=echo(link,uid,payload,timeout)
                 if ok:recovered+=1;break
         passed+=ok
-        if raw>max(3,count//3):break
+        if not allow_raw and raw>max(3,count//3):break
     return {'ok':passed,'sent':count,'raw_losses':raw,'recovered':recovered,'seconds':round(time.monotonic()-started,3),'payload_bytes':size}
 
-def quality_ok(result):
-    return result['ok']==result['sent'] and result['raw_losses']<=max(2,result['sent']//5)
+def quality_ok(result,allow_raw=False):
+    return result['ok']==result['sent'] and (allow_raw or result['raw_losses']<=max(2,result['sent']//5))
+
+def link_action(rolling,raw_rolling,ui,bi):
+    # Recovered collisions justify slowing down, never stopping at minimum speed.
+    final={k:sum(rolling[k])>=2 for k in ('usb','bus')}
+    raw={k:len(raw_rolling[k])>=20 and sum(raw_rolling[k])>=3 and sum(raw_rolling[k])*10>=len(raw_rolling[k]) for k in ('usb','bus')}
+    if (final['usb'] or raw['usb']) and ui+1<len(USB_RATES):return 'usb'
+    if (final['bus'] or raw['bus']) and bi+1<len(BUS_RATES):return 'bus'
+    if any(final.values()):return 'requalify'
+    return 'continue'
 
 def configure(s,l,gateway,remote,bus_baud,usb_baud):
     found=l.discover(3)
@@ -50,9 +59,9 @@ def configure(s,l,gateway,remote,bus_baud,usb_baud):
         if op==USB_RATE|0x80 and src==gateway and p==bytes([div]):ack=True;break
     time.sleep(.15);s.baudrate=usb_baud;l.decoder.buf.clear();s.reset_input_buffer()
     if not ack:return False,False
-    local=check_with_retries(l,gateway,20,64,.1,501);remote_checks=[check_with_retries(l,u,12,48,.25,510+n) for n,u in enumerate(remote)]
+    local=check_with_retries(l,gateway,20,64,.1,501,usb_baud==USB_RATES[-1]);remote_checks=[check_with_retries(l,u,12,48,.25,510+n,bus_baud==BUS_RATES[-1]) for n,u in enumerate(remote)]
     print('Qualification',usb_baud,bus_baud,local,remote_checks,flush=True)
-    return quality_ok(local),all(quality_ok(x) for x in remote_checks)
+    return quality_ok(local,usb_baud==USB_RATES[-1]),all(quality_ok(x,bus_baud==BUS_RATES[-1]) for x in remote_checks)
 
 def gpio_request(link,uid,action,arg):
     payload=struct.pack('<BBH',action,4,arg)
@@ -139,7 +148,7 @@ def service_requests(link,allowed):
                 if action not in (0,1,2,3) or not 0<=arg<=10000:raise ValueError('Invalid GPIO request')
                 result=gpio_request(link,uid,action,arg)
         except Exception as e:result={'error':str(e)}
-        dest=out/p.name;temp=dest.with_suffix('.tmp');temp.write_text(json.dumps(result),encoding='utf-8');os.replace(temp,dest);p.unlink()
+        dest=out/p.name;temp=dest.with_suffix('.tmp');temp.write_text(json.dumps(result),encoding='utf-8');os.replace(temp,dest);p.unlink(missing_ok=True)
 
 def auto_nodes(s,l,gateway,remote):
     found=l.discover(4);apps=[bytes.fromhex(k) for k,v in found.items() if v=='application']
@@ -162,7 +171,7 @@ def main():
     gateway=bytes.fromhex(args.gateway) if args.gateway else None;remote=[bytes.fromhex(x) for x in args.remote] if args.remote is not None else None;bi=BUS_RATES.index(args.start_bus);ui=USB_RATES.index(args.start_usb);started=time.monotonic();rng=random.Random(0x4e4c50)
     state(status='starting',port=args.port);STOP.unlink(missing_ok=True)
     with serial.Serial(args.port,250000,timeout=.015,write_timeout=1) as s:
-        time.sleep(2);l=Link(s);qualified=False;ml_advice=[]
+        time.sleep(2);l=Link(s);qualified=False;ml_advice=[];requalification_failures=0;recoveries=0
         try:
             gateway,remote=auto_nodes(s,l,gateway,remote);print('Auto-discovered gateway:',gateway.hex(),'remote:',[u.hex() for u in remote],flush=True)
             # Each node runs its own inference; use the most conservative advice only.
@@ -180,15 +189,22 @@ def main():
             print('On-device TinyML advice',ml_advice,flush=True)
             while not STOP.exists() and (not args.duration or time.monotonic()-started<args.duration):
                 usb=USB_RATES[ui];bus=BUS_RATES[bi];state(status='qualifying',port=args.port,usb_baud=usb,bus_baud=bus)
-                uok,bok=configure(s,l,gateway,remote,bus,usb)
+                try:uok,bok=configure(s,l,gateway,remote,bus,usb)
+                except (RuntimeError,TimeoutError) as e:
+                    print('Qualification error',str(e),flush=True);uok=bok=False
                 if not uok or not bok:
                     state(status='downgrading',port=args.port,usb_baud=usb,bus_baud=bus,usb_ok=uok,bus_ok=bok)
                     baseline(s,l)
                     if not uok and ui+1<len(USB_RATES):ui+=1
                     elif not bok and bi+1<len(BUS_RATES):bi+=1
-                    else:raise RuntimeError('Recovery rate failed qualification')
+                    else:
+                        requalification_failures+=1
+                        state(status='recovering',port=args.port,usb_baud=250000,bus_baud=12000,attempt=requalification_failures)
+                        delay=min(10,2**min(requalification_failures,3))
+                        until=time.monotonic()+delay
+                        while not STOP.exists() and time.monotonic()<until:time.sleep(.25)
                     continue
-                qualified=True;good=collections.Counter();bad=collections.Counter();raw_losses=collections.Counter();recovered=collections.Counter();rolling={'usb':collections.deque(maxlen=50),'bus':collections.deque(maxlen=50)};raw_rolling={'usb':collections.deque(maxlen=50),'bus':collections.deque(maxlen=50)}
+                qualified=True;requalification_failures=0;good=collections.Counter();bad=collections.Counter();raw_losses=collections.Counter();recovered=collections.Counter();rolling={'usb':collections.deque(maxlen=50),'bus':collections.deque(maxlen=50)};raw_rolling={'usb':collections.deque(maxlen=50),'bus':collections.deque(maxlen=50)}
                 while not STOP.exists() and (not args.duration or time.monotonic()-started<args.duration):
                     send(s,RENEW);time.sleep(.025)
                     service_requests(l,[gateway]+remote)
@@ -199,14 +215,15 @@ def main():
                                 time.sleep(rng.uniform(.005,.025));ok=echo(l,u,payload,.25)
                                 if ok:recovered[k]+=1;break
                         rolling[k].append(not ok);good[k]+=ok;bad[k]+=not ok
-                    state(status='active',port=args.port,usb_baud=usb,bus_baud=bus,received=dict(good),lost=dict(bad),raw_losses=dict(raw_losses),recovered=dict(recovered),ml_advice=ml_advice,nodes=[u.hex() for u in [gateway]+remote])
-                    def degraded(k):return sum(rolling[k])>=2 or (len(raw_rolling[k])>=20 and sum(raw_rolling[k])>=3 and sum(raw_rolling[k])*10>=len(raw_rolling[k]))
-                    if degraded('usb') or degraded('bus'):
-                        state(status='downgrading',port=args.port,usb_baud=usb,bus_baud=bus,received=dict(good),lost=dict(bad),raw_losses=dict(raw_losses),recovered=dict(recovered));print('Loss threshold reached',dict(bad),'raw',dict(raw_losses),'recovered',dict(recovered),flush=True)
+                    state(status='active',port=args.port,usb_baud=usb,bus_baud=bus,received=dict(good),lost=dict(bad),raw_losses=dict(raw_losses),recovered=dict(recovered),ml_advice=ml_advice,requalifications=recoveries,nodes=[u.hex() for u in [gateway]+remote])
+                    action=link_action(rolling,raw_rolling,ui,bi)
+                    if action!='continue':
+                        state(status='downgrading',port=args.port,usb_baud=usb,bus_baud=bus,received=dict(good),lost=dict(bad),raw_losses=dict(raw_losses),recovered=dict(recovered),action=action)
+                        print('Link action',action,dict(bad),'raw',dict(raw_losses),'recovered',dict(recovered),flush=True)
                         baseline(s,l)
-                        if degraded('usb') and ui+1<len(USB_RATES):ui+=1
-                        elif degraded('bus') and bi+1<len(BUS_RATES):bi+=1
-                        else:raise RuntimeError('Persistent errors at lowest speed')
+                        if action=='usb':ui+=1
+                        elif action=='bus':bi+=1
+                        else:recoveries+=1
                         qualified=False;break
                     time.sleep(1.0)
                 if qualified:break
