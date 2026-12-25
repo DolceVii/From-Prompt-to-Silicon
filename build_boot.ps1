@@ -1,7 +1,7 @@
 # Build και έλεγχος περιοχών. Δεν προγραμματίζει φυσικά chip.
 param([ValidateSet("atmega328p","atmega328pb","all")][string]$Mcu="all",
       [int]$BusBaud=12000,[int]$UartBaud=250000,[string]$PrivateKeyHeader="",
-      [string]$OutputDir="build\candidate")
+      [string]$OutputDir="build\candidate",[switch]$Trace)
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
 $avr=Join-Path $env:LOCALAPPDATA 'Arduino15\packages\arduino\tools\avr-gcc\7.3.0-atmel3.6.1-arduino7\bin'
@@ -44,4 +44,13 @@ foreach($m in $targets){
  if($LASTEXITCODE){throw "App compilation failed"}
  Check-Size $out 26496 $false
  & "$avr\avr-objcopy.exe" -O ihex -R .eeprom $out (Join-Path $OutputDir "app_$m.hex")
+ if($LASTEXITCODE){throw "App HEX failed"}
+ if($Trace){
+  $out=Join-Path $OutputDir "app_trace_$m.elf"
+  & "$avr\avr-gcc.exe" @base "-DNLP_BAUD=${BusBaud}UL" "-DNLP_UART_BAUD=${UartBaud}UL" '-DNLP_TRACE' '-Wl,--gc-sections' src/app/main.c src/app/lcd.c src/app/link_ml.c src/phy.c src/protocol.c -o $out
+  if($LASTEXITCODE){throw "Trace app compilation failed"}
+  Check-Size $out 26496 $false
+  & "$avr\avr-objcopy.exe" -O ihex -R .eeprom $out (Join-Path $OutputDir "app_trace_$m.hex")
+  if($LASTEXITCODE){throw "Trace app HEX failed"}
+ }
 }

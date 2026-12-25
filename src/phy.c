@@ -10,7 +10,18 @@ static volatile uint16_t bit_ticks=DEFAULT_TICKS;
 #define BIT_TICKS bit_ticks
 #define HALF (BIT_TICKS/2)
 #define RING_MASK 63
-enum { IDLE, RX, TX };
+enum { IDLE, RX, TX
+#ifdef NLP_TRACE
+, TRACE
+#endif
+};
+#ifdef NLP_TRACE
+/* One bounded passive capture: Timer1 hardware timestamps, 16 MHz.
+   First falling edge is t=0; following edges alternate.
+   Delta values are modulo 65536; stop after 2 ms silence (< 4.096 ms wrap). */
+static volatile uint16_t trace_deltas[PHY_TRACE_MAX],trace_last,trace_seen,trace_started;
+static volatile uint8_t trace_n,trace_state;
+#endif
 static volatile uint8_t mode, rx_head,rx_tail,rx_ring[64],rx_byte,rx_bit;
 static volatile uint8_t tx_data[PHY_MAX_FRAME],tx_len,tx_index,tx_bit,tx_center,tx_high,tx_result,tx_shift;
 static volatile uint16_t ms,last_activity,collisions;
@@ -28,6 +39,20 @@ static inline __attribute__((always_inline)) void listen(void) {
 ISR(TIMER0_COMPA_vect) { ++ms; }
 ISR(TIMER1_CAPT_vect) {
     uint16_t t=ICR1;
+#ifdef NLP_TRACE
+    if(mode==TRACE){
+        uint8_t n=trace_n;
+        if(n<PHY_TRACE_MAX){
+            trace_deltas[n]=n?(uint16_t)(t-trace_last):0;
+            trace_last=t;trace_seen=ms;trace_n=n+1;
+            TCCR1B^=_BV(ICES1);TIFR1=_BV(ICF1);
+        }
+        if(trace_n==PHY_TRACE_MAX){
+            trace_state=3;TIMSK1&=~_BV(ICIE1);
+        }
+        return;
+    }
+#endif
     last_activity=ms;
     if(mode!=IDLE) return;
     mode=RX; rx_byte=0; rx_bit=0;
@@ -115,3 +140,35 @@ uint8_t phy_set_ticks(uint16_t ticks){
 }
 
 uint16_t phy_get_ticks(void){uint16_t t; ATOMIC_BLOCK(ATOMIC_RESTORESTATE){t=bit_ticks;} return t;}
+
+#ifdef NLP_TRACE
+uint8_t phy_trace_start(void){
+    uint8_t ok=0;
+    ATOMIC_BLOCK(ATOMIC_RESTORESTATE){
+        if(mode==IDLE&&high()&&!(TIFR1&_BV(ICF1))){
+            mode=TRACE;trace_n=0;trace_state=1;trace_started=ms;trace_seen=ms;
+            drive(1);TCCR1B=_BV(CS10);TIFR1=_BV(ICF1)|_BV(OCF1A);
+            TIMSK1=_BV(ICIE1);ok=1;
+        }
+    }
+    return ok;
+}
+void phy_trace_tick(void){
+    ATOMIC_BLOCK(ATOMIC_RESTORESTATE){
+        if(mode==TRACE){
+            uint16_t now=ms;
+            if(trace_state==3||(trace_n&&(uint16_t)(now-trace_seen)>=2)||
+                (uint16_t)(now-trace_started)>=100){
+                if(trace_state!=3)trace_state=trace_n?2:4;
+                TCCR1B=_BV(CS10);rx_head=rx_tail=0;listen();
+            }
+        }
+    }
+}
+uint8_t phy_trace_state(void){return trace_state;}
+uint8_t phy_trace_count(void){return trace_n;}
+uint16_t phy_trace_delta(uint8_t index){
+    uint16_t v=0;ATOMIC_BLOCK(ATOMIC_RESTORESTATE){if(index<trace_n)v=trace_deltas[index];}
+    return v;
+}
+#endif

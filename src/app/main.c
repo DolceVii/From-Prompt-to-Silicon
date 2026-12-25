@@ -16,7 +16,7 @@
 #endif
 #define SYNC 0xd5
 #define MAX_BODY 158
-enum {INFO=1,BEGIN=2,PAGE=3,FINISH=4,RUN=5,PROBE=0x20,BUS_RATE=0x21,USB_RATE=0x22,LEASE_RENEW=0x23,LEASE_RELEASE=0x24,GPIO=0x30,LCD=0x31,ML=0x40,PEER_JOB=0x41,PEER_RESULT=0x42,PEER_CTL=0x43,CAPS=0x50,RESOURCE=0x51};
+enum {INFO=1,BEGIN=2,PAGE=3,FINISH=4,RUN=5,PROBE=0x20,BUS_RATE=0x21,USB_RATE=0x22,LEASE_RENEW=0x23,LEASE_RELEASE=0x24,GPIO=0x30,LCD=0x31,ML=0x40,PEER_JOB=0x41,PEER_RESULT=0x42,PEER_CTL=0x43,CAPS=0x50,RESOURCE=0x51,TRACE_CTL=0x60};
 typedef struct {uint8_t bytes[PHY_MAX_FRAME],used,need;uint16_t last;} decoder;
 static decoder usb,bus;
 /* UART ring decouples incoming USB bytes from peer/LCD work in main. */
@@ -33,6 +33,10 @@ ISR(USART_RX_vect)
 }
 
 static uint8_t uid[NLP_UID_LEN],q[PHY_MAX_FRAME],queued,sending,attempts;
+#ifdef NLP_TRACE
+static uint8_t trace_armed;
+static uint16_t trace_at,trace_arm_deadline;
+#endif
 static uint16_t last_hello,last_ota,next_delay;
 static uint16_t rng=0x9e37;
 extern uint8_t __bss_end;
@@ -113,6 +117,24 @@ static void handle(decoder*d,uint8_t from_usb){
  if(op==INFO&&d->bytes[1]==12&&(local||(from_usb&&zero_uid(dst)))){
   uint8_t b[19];make_info(b);if(from_usb){uart_send(b,sizeof(b));if(zero_uid(dst))enqueue(d->bytes,d->need);}else enqueue(b,sizeof(b));return;
  }
+#ifdef NLP_TRACE
+ if(op==TRACE_CTL&&local&&d->bytes[1]>=13){
+  uint8_t action=d->bytes[14],p[38],b[54],n=6;
+  p[0]=0;p[1]=phy_trace_state();p[2]=phy_trace_count();p[3]=0;write16(p+4,phy_get_ticks());
+  /* ARM replies before capture; READ pages only after capture ended. */
+  if(action==1&&d->bytes[1]==13&&!trace_armed&&phy_trace_state()!=1&&!queued&&!sending){
+    trace_armed=1;trace_at=phy_ms()+10;trace_arm_deadline=phy_ms()+150;p[1]=5;p[2]=0;
+  }else if(action==0&&d->bytes[1]==13){if(trace_armed)p[1]=5;}
+  else if(action==2&&d->bytes[1]==14&&!trace_armed&&p[1]>=2){
+    uint8_t start=d->bytes[15],count=p[2];
+    p[3]=start;if(start>=count)p[0]=1;
+    else{uint8_t end=count-start;if(end>16)end=16;for(uint8_t i=0;i<end;i++)write16(p+6+2*i,phy_trace_delta(start+i));n+=2*end;}
+  }else p[0]=1;
+  uint8_t len=app_frame(b,TRACE_CTL|0x80,uid,p,n);
+  if(from_usb)uart_send(b,len);else enqueue(b,len);
+  return;
+ }
+#endif
  if(op==CAPS&&local&&d->bytes[1]==12){
   uint8_t p[18],b[34];p[0]=0;p[1]=1;
 #ifdef __AVR_ATmega328PB__
@@ -245,7 +267,17 @@ int main(void){
   for(uint8_t i=0;i<24&&uart_tail!=uart_head;i++){uint8_t b=uart_ring[uart_tail++];if(feed(&usb,b))handle(&usb,1);}
   uint8_t b;while(phy_receive(&b)){if(feed(&bus,b))handle(&bus,0);}
   uint8_t r=phy_result();if(sending&&r){sending=0;if(r==1||++attempts>=5)queued=0;else next_delay=2+(jitter()%12);}
-  uint16_t now=phy_ms();led_tick(now);lcd_tick(now);peer_tick(now);
+  uint16_t now=phy_ms();led_tick(now);lcd_tick(now);
+#ifdef NLP_TRACE
+  phy_trace_tick();
+  if(trace_armed&&!queued&&!sending&&due(now,trace_at)){
+    if(phy_trace_start()){trace_armed=0;bus.used=0;}
+    else if(due(now,trace_arm_deadline))trace_armed=0;
+  }
+  if(!trace_armed&&phy_trace_state()!=1)peer_tick(now);
+#else
+  peer_tick(now);
+#endif
   if(bus_pending&&due(now,bus_switch)&&!queued&&!sending&&phy_set_ticks(bus_ticks_pending)){bus_pending=0;bus_active=1;bus_expire=now+12000;bus.used=0;}
   if(bus_active&&due(now,bus_expire)&&!queued&&!sending&&phy_set_ticks(1333)){bus_active=0;bus.used=0;last_hello=now;}
   if(usb_pending&&due(now,usb_switch)){uart_div(usb_div_pending);usb_pending=0;usb_active=1;usb_expire=now+12000;}

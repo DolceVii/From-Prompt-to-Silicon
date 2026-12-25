@@ -12,4 +12,13 @@ uint8_t phy_send(const nlp_frame *frame,uint16_t idle_ms);
 uint8_t phy_send_bytes(const uint8_t *bytes,uint8_t length,uint16_t idle_ms);
 uint8_t phy_result(void); /* 0: none/busy, 1: done, 2: collision */
 uint16_t phy_collisions(void);
+#ifdef NLP_TRACE
+#define PHY_TRACE_MAX 104
+uint8_t phy_trace_start(void);
+void phy_trace_tick(void);
+uint8_t phy_trace_state(void);
+uint8_t phy_trace_count(void);
+uint16_t phy_trace_delta(uint8_t index);
 #endif
+#endif
+
