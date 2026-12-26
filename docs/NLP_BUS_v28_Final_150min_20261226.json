@@ -1,0 +1,6505 @@
+{
+  "test_id": "v28-final-150min-20261226",
+  "app_revision": "app-v28",
+  "baseline_commit": "572b368a1f69aaacb7621c47021580c1c958ddf2",
+  "started_utc": "2026-12-26T09:15:04.340240+00:00",
+  "ended_sample_utc": "2026-12-26T11:45:04.234007+00:00",
+  "method": "60 s health samples; read-only four 32-byte blocks about every 300 s including baseline and final. No new waveforms acquired; previous actual D8 captures are distinct experiments. No memory writes or firmware changes. Host counters include USB and bus successes; not unique user jobs.",
+  "summary": {
+    "duration_s": 9000.0,
+    "samples": 151,
+    "valid": 151,
+    "resets_detected": 0,
+    "min_stack_gap": 286,
+    "bus_rates": [
+      48000
+    ],
+    "usb_rates": [
+      500000
+    ],
+    "host_loss_counters_continuous": true,
+    "host_final_losses_delta": 0,
+    "total_received_delta": {
+      "bus": 15768,
+      "usb": 7884
+    },
+    "total_raw_losses_delta": {
+      "bus": 280,
+      "usb": 0
+    },
+    "total_recovered_delta": {
+      "bus": 280
+    },
+    "acceptance_limits": {
+      "max_host_final_losses": 0,
+      "min_stack_gap": 200,
+      "require_rtc": true
+    },
+    "peer_fail_ratio": 0.0,
+    "screened_pass": true,
+    "host_received": 23652,
+    "host_recovered": 280,
+    "peer_completed": 16962,
+    "peer_failed": 0,
+    "memory_checks": 124,
+    "nodes": {
+      "Node1": {
+        "sent_delta": 3848,
+        "completed_delta": 3848,
+        "failed_delta": 0,
+        "retry_delta": 66,
+        "reset_detected": false,
+        "uptime_continuous": true,
+        "stack_watermark_complete": true,
+        "min_stack_gap": 333,
+        "rtc_qualified_all": true,
+        "peer_active_all": true,
+        "gpio_active_all": true
+      },
+      "Node3": {
+        "sent_delta": 5150,
+        "completed_delta": 5150,
+        "failed_delta": 0,
+        "retry_delta": 113,
+        "reset_detected": false,
+        "uptime_continuous": true,
+        "stack_watermark_complete": true,
+        "min_stack_gap": 286,
+        "rtc_qualified_all": true,
+        "peer_active_all": true,
+        "gpio_active_all": true,
+        "lcd_ready_all": true,
+        "lcd_failed_samples": 0,
+        "lcd_updates_delta": 10348
+      },
+      "Node2": {
+        "sent_delta": 7964,
+        "completed_delta": 7964,
+        "failed_delta": 0,
+        "retry_delta": 11,
+        "reset_detected": false,
+        "uptime_continuous": true,
+        "stack_watermark_complete": true,
+        "min_stack_gap": 339,
+        "rtc_qualified_all": true,
+        "peer_active_all": true,
+        "gpio_active_all": true,
+        "lcd_ready_all": true,
+        "lcd_failed_samples": 0,
+        "lcd_updates_delta": 10347
+      }
+    }
+  },
+  "samples": [
+    {
+      "elapsed_s": 0.0,
+      "host_received": {
+        "usb": 0,
+        "bus": 0
+      },
+      "host_recovered": 0,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 0,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 0,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 0,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 60.001,
+      "host_received": {
+        "usb": 53,
+        "bus": 106
+      },
+      "host_recovered": 2,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 26,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 33,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 52,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 120.001,
+      "host_received": {
+        "usb": 107,
+        "bus": 214
+      },
+      "host_recovered": 2,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 52,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 68,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 106,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 180.002,
+      "host_received": {
+        "usb": 160,
+        "bus": 320
+      },
+      "host_recovered": 3,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 77,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 103,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 159,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 240.002,
+      "host_received": {
+        "usb": 213,
+        "bus": 426
+      },
+      "host_recovered": 5,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 103,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 137,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 212,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 300.002,
+      "host_received": {
+        "usb": 265,
+        "bus": 530
+      },
+      "host_recovered": 8,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 129,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 172,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 266,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 360.003,
+      "host_received": {
+        "usb": 318,
+        "bus": 636
+      },
+      "host_recovered": 10,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 155,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 206,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 318,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 420.003,
+      "host_received": {
+        "usb": 370,
+        "bus": 740
+      },
+      "host_recovered": 10,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 181,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 241,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 372,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 480.004,
+      "host_received": {
+        "usb": 424,
+        "bus": 848
+      },
+      "host_recovered": 11,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 206,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 275,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 425,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 540.004,
+      "host_received": {
+        "usb": 476,
+        "bus": 952
+      },
+      "host_recovered": 14,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 231,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 310,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 478,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 600.005,
+      "host_received": {
+        "usb": 529,
+        "bus": 1058
+      },
+      "host_recovered": 15,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 257,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 344,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 531,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 660.005,
+      "host_received": {
+        "usb": 582,
+        "bus": 1164
+      },
+      "host_recovered": 15,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 283,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 379,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 585,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 720.006,
+      "host_received": {
+        "usb": 636,
+        "bus": 1272
+      },
+      "host_recovered": 16,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 308,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 413,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 638,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 780.006,
+      "host_received": {
+        "usb": 688,
+        "bus": 1376
+      },
+      "host_recovered": 18,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 334,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 447,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 691,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 840.006,
+      "host_received": {
+        "usb": 741,
+        "bus": 1482
+      },
+      "host_recovered": 19,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 360,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 482,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 744,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 900.007,
+      "host_received": {
+        "usb": 795,
+        "bus": 1590
+      },
+      "host_recovered": 19,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 385,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 516,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 797,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 960.007,
+      "host_received": {
+        "usb": 848,
+        "bus": 1696
+      },
+      "host_recovered": 21,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 410,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 550,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 850,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 1020.008,
+      "host_received": {
+        "usb": 901,
+        "bus": 1802
+      },
+      "host_recovered": 21,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 436,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 585,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 904,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 1080.008,
+      "host_received": {
+        "usb": 953,
+        "bus": 1906
+      },
+      "host_recovered": 25,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 462,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 619,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 957,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 1140.009,
+      "host_received": {
+        "usb": 1006,
+        "bus": 2012
+      },
+      "host_recovered": 27,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 487,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 653,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 1009,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 1200.008,
+      "host_received": {
+        "usb": 1059,
+        "bus": 2118
+      },
+      "host_recovered": 28,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 512,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 689,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 1063,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 1260.009,
+      "host_received": {
+        "usb": 1112,
+        "bus": 2224
+      },
+      "host_recovered": 28,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 538,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 723,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 1116,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 1320.01,
+      "host_received": {
+        "usb": 1165,
+        "bus": 2330
+      },
+      "host_recovered": 30,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 564,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 758,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 1169,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 1380.01,
+      "host_received": {
+        "usb": 1218,
+        "bus": 2436
+      },
+      "host_recovered": 32,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 589,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 792,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 1222,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 1440.01,
+      "host_received": {
+        "usb": 1271,
+        "bus": 2542
+      },
+      "host_recovered": 32,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 616,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 827,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 1276,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 1500.011,
+      "host_received": {
+        "usb": 1325,
+        "bus": 2650
+      },
+      "host_recovered": 32,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 641,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 861,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 1330,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 1560.011,
+      "host_received": {
+        "usb": 1377,
+        "bus": 2754
+      },
+      "host_recovered": 32,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 666,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 896,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 1382,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 1620.012,
+      "host_received": {
+        "usb": 1430,
+        "bus": 2860
+      },
+      "host_recovered": 33,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 692,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 930,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 1435,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 1680.012,
+      "host_received": {
+        "usb": 1483,
+        "bus": 2966
+      },
+      "host_recovered": 35,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 718,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 964,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 1488,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 1740.013,
+      "host_received": {
+        "usb": 1537,
+        "bus": 3074
+      },
+      "host_recovered": 35,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 744,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 998,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 1542,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 1800.013,
+      "host_received": {
+        "usb": 1590,
+        "bus": 3180
+      },
+      "host_recovered": 37,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 770,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 1032,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 1595,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 1860.014,
+      "host_received": {
+        "usb": 1642,
+        "bus": 3284
+      },
+      "host_recovered": 39,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 795,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 1066,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 1648,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 1920.015,
+      "host_received": {
+        "usb": 1695,
+        "bus": 3390
+      },
+      "host_recovered": 41,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 821,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 1100,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 1701,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 1980.015,
+      "host_received": {
+        "usb": 1748,
+        "bus": 3496
+      },
+      "host_recovered": 42,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 846,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 1135,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 1754,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 2040.015,
+      "host_received": {
+        "usb": 1802,
+        "bus": 3604
+      },
+      "host_recovered": 42,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 872,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 1170,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 1808,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 2100.016,
+      "host_received": {
+        "usb": 1855,
+        "bus": 3710
+      },
+      "host_recovered": 42,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 898,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 1204,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 1861,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 2160.016,
+      "host_received": {
+        "usb": 1908,
+        "bus": 3816
+      },
+      "host_recovered": 44,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 924,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 1238,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 1914,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 2220.017,
+      "host_received": {
+        "usb": 1961,
+        "bus": 3922
+      },
+      "host_recovered": 44,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 949,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 1272,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 1967,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 2280.018,
+      "host_received": {
+        "usb": 2014,
+        "bus": 4028
+      },
+      "host_recovered": 45,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 975,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 1307,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 2021,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 2340.018,
+      "host_received": {
+        "usb": 2067,
+        "bus": 4134
+      },
+      "host_recovered": 48,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1001,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 1342,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 2074,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 2400.018,
+      "host_received": {
+        "usb": 2119,
+        "bus": 4238
+      },
+      "host_recovered": 50,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1026,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 1376,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 2128,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 2460.019,
+      "host_received": {
+        "usb": 2173,
+        "bus": 4346
+      },
+      "host_recovered": 50,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1052,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 1411,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 2181,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 2520.019,
+      "host_received": {
+        "usb": 2226,
+        "bus": 4452
+      },
+      "host_recovered": 51,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1078,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 1445,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 2234,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 2580.02,
+      "host_received": {
+        "usb": 2278,
+        "bus": 4556
+      },
+      "host_recovered": 54,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1103,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 1479,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 2287,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 2640.019,
+      "host_received": {
+        "usb": 2331,
+        "bus": 4662
+      },
+      "host_recovered": 55,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1129,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 1514,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 2340,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 2700.02,
+      "host_received": {
+        "usb": 2384,
+        "bus": 4768
+      },
+      "host_recovered": 58,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1155,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 1549,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 2393,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 2760.02,
+      "host_received": {
+        "usb": 2437,
+        "bus": 4874
+      },
+      "host_recovered": 59,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1181,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 1583,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 2446,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 2820.021,
+      "host_received": {
+        "usb": 2490,
+        "bus": 4980
+      },
+      "host_recovered": 60,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1206,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 1618,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 2499,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 2880.021,
+      "host_received": {
+        "usb": 2543,
+        "bus": 5086
+      },
+      "host_recovered": 62,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1232,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 1652,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 2553,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 2940.021,
+      "host_received": {
+        "usb": 2595,
+        "bus": 5190
+      },
+      "host_recovered": 64,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1257,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 1687,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 2606,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 3000.022,
+      "host_received": {
+        "usb": 2646,
+        "bus": 5292
+      },
+      "host_recovered": 66,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1283,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 1720,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 2658,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 3060.022,
+      "host_received": {
+        "usb": 2699,
+        "bus": 5398
+      },
+      "host_recovered": 68,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1309,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 1755,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 2711,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 3120.022,
+      "host_received": {
+        "usb": 2752,
+        "bus": 5504
+      },
+      "host_recovered": 69,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1334,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 1790,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 2765,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 3180.023,
+      "host_received": {
+        "usb": 2804,
+        "bus": 5608
+      },
+      "host_recovered": 74,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1360,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 1824,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 2817,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 3240.023,
+      "host_received": {
+        "usb": 2857,
+        "bus": 5714
+      },
+      "host_recovered": 74,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1386,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 1859,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 2870,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 3300.024,
+      "host_received": {
+        "usb": 2909,
+        "bus": 5818
+      },
+      "host_recovered": 77,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1411,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 1893,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 2924,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 3360.024,
+      "host_received": {
+        "usb": 2962,
+        "bus": 5924
+      },
+      "host_recovered": 78,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1437,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 1927,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 2977,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 3420.025,
+      "host_received": {
+        "usb": 3014,
+        "bus": 6028
+      },
+      "host_recovered": 80,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1463,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 1962,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 3030,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 3480.025,
+      "host_received": {
+        "usb": 3067,
+        "bus": 6134
+      },
+      "host_recovered": 82,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1488,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 1996,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 3083,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 3540.025,
+      "host_received": {
+        "usb": 3119,
+        "bus": 6238
+      },
+      "host_recovered": 83,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1513,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 2030,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 3135,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 3600.026,
+      "host_received": {
+        "usb": 3172,
+        "bus": 6344
+      },
+      "host_recovered": 85,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1539,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 2065,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 3189,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 3660.027,
+      "host_received": {
+        "usb": 3224,
+        "bus": 6448
+      },
+      "host_recovered": 88,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1565,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 2099,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 3242,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 3720.028,
+      "host_received": {
+        "usb": 3277,
+        "bus": 6554
+      },
+      "host_recovered": 89,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1591,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 2133,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 3295,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 3780.028,
+      "host_received": {
+        "usb": 3330,
+        "bus": 6660
+      },
+      "host_recovered": 91,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1617,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 2168,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 3349,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 3840.028,
+      "host_received": {
+        "usb": 3382,
+        "bus": 6764
+      },
+      "host_recovered": 95,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1642,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 2202,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 3402,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 3900.029,
+      "host_received": {
+        "usb": 3434,
+        "bus": 6868
+      },
+      "host_recovered": 99,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1668,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 2236,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 3454,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 3960.029,
+      "host_received": {
+        "usb": 3487,
+        "bus": 6974
+      },
+      "host_recovered": 101,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1693,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 2271,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 3508,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 4020.03,
+      "host_received": {
+        "usb": 3539,
+        "bus": 7078
+      },
+      "host_recovered": 102,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1719,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 2305,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 3560,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 4080.03,
+      "host_received": {
+        "usb": 3591,
+        "bus": 7182
+      },
+      "host_recovered": 103,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1744,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 2338,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 3613,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 4140.03,
+      "host_received": {
+        "usb": 3644,
+        "bus": 7288
+      },
+      "host_recovered": 106,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1770,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 2372,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 3666,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 4200.032,
+      "host_received": {
+        "usb": 3697,
+        "bus": 7394
+      },
+      "host_recovered": 107,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1796,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 2407,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 3719,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 4260.031,
+      "host_received": {
+        "usb": 3749,
+        "bus": 7498
+      },
+      "host_recovered": 108,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1822,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 2442,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 3773,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 4320.032,
+      "host_received": {
+        "usb": 3802,
+        "bus": 7604
+      },
+      "host_recovered": 111,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1847,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 2476,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 3826,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 4380.032,
+      "host_received": {
+        "usb": 3854,
+        "bus": 7708
+      },
+      "host_recovered": 114,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1873,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 2510,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 3879,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 4440.033,
+      "host_received": {
+        "usb": 3906,
+        "bus": 7812
+      },
+      "host_recovered": 117,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1898,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 2543,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 3932,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 4500.033,
+      "host_received": {
+        "usb": 3959,
+        "bus": 7918
+      },
+      "host_recovered": 118,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1924,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 2578,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 3985,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 4560.034,
+      "host_received": {
+        "usb": 4011,
+        "bus": 8022
+      },
+      "host_recovered": 120,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1950,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 2612,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 4039,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 4620.035,
+      "host_received": {
+        "usb": 4064,
+        "bus": 8128
+      },
+      "host_recovered": 122,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 1975,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 2645,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 4092,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 4680.035,
+      "host_received": {
+        "usb": 4116,
+        "bus": 8232
+      },
+      "host_recovered": 124,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2002,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 2681,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 4146,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 4740.035,
+      "host_received": {
+        "usb": 4169,
+        "bus": 8338
+      },
+      "host_recovered": 126,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2027,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 2715,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 4198,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 4800.035,
+      "host_received": {
+        "usb": 4221,
+        "bus": 8442
+      },
+      "host_recovered": 126,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2053,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 2749,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 4250,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 4860.036,
+      "host_received": {
+        "usb": 4274,
+        "bus": 8548
+      },
+      "host_recovered": 127,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2078,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 2784,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 4303,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 4920.037,
+      "host_received": {
+        "usb": 4326,
+        "bus": 8652
+      },
+      "host_recovered": 129,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2104,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 2818,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 4356,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 4980.037,
+      "host_received": {
+        "usb": 4378,
+        "bus": 8756
+      },
+      "host_recovered": 130,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2129,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 2852,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 4409,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 5040.037,
+      "host_received": {
+        "usb": 4431,
+        "bus": 8862
+      },
+      "host_recovered": 131,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2155,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 2887,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 4462,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 5100.038,
+      "host_received": {
+        "usb": 4483,
+        "bus": 8966
+      },
+      "host_recovered": 134,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2181,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 2921,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 4516,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 5160.039,
+      "host_received": {
+        "usb": 4535,
+        "bus": 9070
+      },
+      "host_recovered": 138,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2207,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 2956,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 4569,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 5220.039,
+      "host_received": {
+        "usb": 4587,
+        "bus": 9174
+      },
+      "host_recovered": 140,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2232,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 2990,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 4622,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 5280.04,
+      "host_received": {
+        "usb": 4640,
+        "bus": 9280
+      },
+      "host_recovered": 143,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2258,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 3024,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 4676,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 5340.04,
+      "host_received": {
+        "usb": 4692,
+        "bus": 9384
+      },
+      "host_recovered": 146,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2284,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 3059,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 4728,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 5400.041,
+      "host_received": {
+        "usb": 4744,
+        "bus": 9488
+      },
+      "host_recovered": 149,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2309,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 3093,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 4782,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 5460.041,
+      "host_received": {
+        "usb": 4797,
+        "bus": 9594
+      },
+      "host_recovered": 150,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2335,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 3127,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 4834,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 5520.041,
+      "host_received": {
+        "usb": 4850,
+        "bus": 9700
+      },
+      "host_recovered": 152,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2360,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 3162,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 4888,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 5580.042,
+      "host_received": {
+        "usb": 4903,
+        "bus": 9806
+      },
+      "host_recovered": 154,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2386,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 3197,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 4941,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 5640.042,
+      "host_received": {
+        "usb": 4955,
+        "bus": 9910
+      },
+      "host_recovered": 156,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2412,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 3231,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 4994,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 5700.042,
+      "host_received": {
+        "usb": 5006,
+        "bus": 10012
+      },
+      "host_recovered": 159,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2438,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 3266,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 5047,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 5760.043,
+      "host_received": {
+        "usb": 5059,
+        "bus": 10118
+      },
+      "host_recovered": 162,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2463,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 3300,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 5100,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 5820.043,
+      "host_received": {
+        "usb": 5111,
+        "bus": 10222
+      },
+      "host_recovered": 163,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2489,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 3335,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 5154,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 5880.044,
+      "host_received": {
+        "usb": 5163,
+        "bus": 10326
+      },
+      "host_recovered": 167,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2515,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 3369,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 5207,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 5940.045,
+      "host_received": {
+        "usb": 5216,
+        "bus": 10432
+      },
+      "host_recovered": 169,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2541,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 3403,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 5259,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 6000.046,
+      "host_received": {
+        "usb": 5268,
+        "bus": 10536
+      },
+      "host_recovered": 171,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2566,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 3436,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 5311,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 6060.046,
+      "host_received": {
+        "usb": 5321,
+        "bus": 10642
+      },
+      "host_recovered": 172,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2592,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 3471,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 5364,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 6120.046,
+      "host_received": {
+        "usb": 5373,
+        "bus": 10746
+      },
+      "host_recovered": 175,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2617,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 3505,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 5418,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 6180.047,
+      "host_received": {
+        "usb": 5425,
+        "bus": 10850
+      },
+      "host_recovered": 180,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2643,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 3539,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 5471,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 6240.047,
+      "host_received": {
+        "usb": 5477,
+        "bus": 10954
+      },
+      "host_recovered": 183,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2669,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 3573,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 5523,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 6300.048,
+      "host_received": {
+        "usb": 5530,
+        "bus": 11060
+      },
+      "host_recovered": 184,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2695,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 3608,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 5577,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 6360.048,
+      "host_received": {
+        "usb": 5583,
+        "bus": 11166
+      },
+      "host_recovered": 185,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2721,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 3642,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 5630,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 6420.049,
+      "host_received": {
+        "usb": 5635,
+        "bus": 11270
+      },
+      "host_recovered": 187,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2746,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 3676,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 5683,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 6480.049,
+      "host_received": {
+        "usb": 5687,
+        "bus": 11374
+      },
+      "host_recovered": 190,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2771,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 3711,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 5736,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 6540.05,
+      "host_received": {
+        "usb": 5740,
+        "bus": 11480
+      },
+      "host_recovered": 192,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2797,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 3745,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 5789,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 6600.05,
+      "host_received": {
+        "usb": 5792,
+        "bus": 11584
+      },
+      "host_recovered": 194,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2823,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 3780,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 5842,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 6660.051,
+      "host_received": {
+        "usb": 5845,
+        "bus": 11690
+      },
+      "host_recovered": 196,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2848,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 3815,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 5896,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 6720.051,
+      "host_received": {
+        "usb": 5897,
+        "bus": 11794
+      },
+      "host_recovered": 198,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2874,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 3849,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 5949,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 6780.051,
+      "host_received": {
+        "usb": 5949,
+        "bus": 11898
+      },
+      "host_recovered": 201,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2899,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 3883,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 6002,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 6840.051,
+      "host_received": {
+        "usb": 6001,
+        "bus": 12002
+      },
+      "host_recovered": 203,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2925,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 3917,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 6055,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 6900.051,
+      "host_received": {
+        "usb": 6054,
+        "bus": 12108
+      },
+      "host_recovered": 204,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2951,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 3951,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 6108,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 6960.052,
+      "host_received": {
+        "usb": 6106,
+        "bus": 12212
+      },
+      "host_recovered": 204,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 2976,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 3985,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 6160,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 7020.053,
+      "host_received": {
+        "usb": 6159,
+        "bus": 12318
+      },
+      "host_recovered": 206,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3002,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 4020,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 6215,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 7080.053,
+      "host_received": {
+        "usb": 6210,
+        "bus": 12420
+      },
+      "host_recovered": 209,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3028,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 4054,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 6266,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 7140.054,
+      "host_received": {
+        "usb": 6263,
+        "bus": 12526
+      },
+      "host_recovered": 210,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3054,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 4088,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 6320,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 7200.054,
+      "host_received": {
+        "usb": 6315,
+        "bus": 12630
+      },
+      "host_recovered": 212,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3079,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 4123,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 6373,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 7260.054,
+      "host_received": {
+        "usb": 6367,
+        "bus": 12734
+      },
+      "host_recovered": 215,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3105,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 4157,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 6426,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 7320.055,
+      "host_received": {
+        "usb": 6420,
+        "bus": 12840
+      },
+      "host_recovered": 217,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3130,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 4192,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 6479,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 7380.056,
+      "host_received": {
+        "usb": 6472,
+        "bus": 12944
+      },
+      "host_recovered": 220,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3156,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 4226,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 6532,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 7440.056,
+      "host_received": {
+        "usb": 6524,
+        "bus": 13048
+      },
+      "host_recovered": 223,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3181,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 4260,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 6585,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 7500.057,
+      "host_received": {
+        "usb": 6577,
+        "bus": 13154
+      },
+      "host_recovered": 224,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3207,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 4294,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 6638,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 7560.057,
+      "host_received": {
+        "usb": 6629,
+        "bus": 13258
+      },
+      "host_recovered": 227,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3233,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 4329,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 6692,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 7620.058,
+      "host_received": {
+        "usb": 6682,
+        "bus": 13364
+      },
+      "host_recovered": 229,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3258,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 4363,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 6744,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 7680.058,
+      "host_received": {
+        "usb": 6734,
+        "bus": 13468
+      },
+      "host_recovered": 233,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3284,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 4397,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 6798,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 7740.059,
+      "host_received": {
+        "usb": 6786,
+        "bus": 13572
+      },
+      "host_recovered": 239,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3310,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 4432,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 6851,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 7800.06,
+      "host_received": {
+        "usb": 6838,
+        "bus": 13676
+      },
+      "host_recovered": 240,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3336,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 4465,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 6904,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 7860.06,
+      "host_received": {
+        "usb": 6891,
+        "bus": 13782
+      },
+      "host_recovered": 242,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3361,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 4499,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 6956,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 7920.061,
+      "host_received": {
+        "usb": 6944,
+        "bus": 13888
+      },
+      "host_recovered": 242,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3387,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 4534,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 7009,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 7980.061,
+      "host_received": {
+        "usb": 6997,
+        "bus": 13994
+      },
+      "host_recovered": 243,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3412,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 4569,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 7063,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 8040.062,
+      "host_received": {
+        "usb": 7049,
+        "bus": 14098
+      },
+      "host_recovered": 246,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3438,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 4603,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 7116,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 8100.063,
+      "host_received": {
+        "usb": 7102,
+        "bus": 14204
+      },
+      "host_recovered": 248,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3464,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 4636,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 7169,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 8160.064,
+      "host_received": {
+        "usb": 7154,
+        "bus": 14308
+      },
+      "host_recovered": 252,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3489,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 4671,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 7221,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 8220.064,
+      "host_received": {
+        "usb": 7206,
+        "bus": 14412
+      },
+      "host_recovered": 253,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3515,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 4705,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 7274,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 8280.065,
+      "host_received": {
+        "usb": 7259,
+        "bus": 14518
+      },
+      "host_recovered": 256,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3541,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 4739,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 7327,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 8340.065,
+      "host_received": {
+        "usb": 7311,
+        "bus": 14622
+      },
+      "host_recovered": 259,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3567,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 4774,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 7380,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 8400.066,
+      "host_received": {
+        "usb": 7364,
+        "bus": 14728
+      },
+      "host_recovered": 261,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3592,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 4807,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 7433,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 8460.066,
+      "host_received": {
+        "usb": 7416,
+        "bus": 14832
+      },
+      "host_recovered": 264,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3618,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 4842,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 7486,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 8520.067,
+      "host_received": {
+        "usb": 7469,
+        "bus": 14938
+      },
+      "host_recovered": 266,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3644,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 4875,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 7539,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 8580.067,
+      "host_received": {
+        "usb": 7520,
+        "bus": 15040
+      },
+      "host_recovered": 269,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3670,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 4909,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 7592,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 8640.067,
+      "host_received": {
+        "usb": 7573,
+        "bus": 15146
+      },
+      "host_recovered": 271,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3695,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 4944,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 7646,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 8700.067,
+      "host_received": {
+        "usb": 7625,
+        "bus": 15250
+      },
+      "host_recovered": 273,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3721,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 4978,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 7698,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 8760.068,
+      "host_received": {
+        "usb": 7677,
+        "bus": 15354
+      },
+      "host_recovered": 274,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3746,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 5013,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 7752,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 8820.068,
+      "host_received": {
+        "usb": 7728,
+        "bus": 15456
+      },
+      "host_recovered": 275,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3772,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 5048,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 7805,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 8880.069,
+      "host_received": {
+        "usb": 7781,
+        "bus": 15562
+      },
+      "host_recovered": 275,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3797,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 5082,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 7857,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 8940.069,
+      "host_received": {
+        "usb": 7833,
+        "bus": 15666
+      },
+      "host_recovered": 275,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3822,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 5116,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 7910,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    },
+    {
+      "elapsed_s": 9000.001,
+      "host_received": {
+        "usb": 7884,
+        "bus": 15768
+      },
+      "host_recovered": 280,
+      "host_terminal": 0,
+      "bus_baud": 48000,
+      "usb_baud": 500000,
+      "nodes": {
+        "Node1": {
+          "peer_completed": 3848,
+          "stack_watermark_B": 333,
+          "rtc_quality": 1,
+          "lcd_ready": null,
+          "lcd_error": null,
+          "peer_active": 1
+        },
+        "Node3": {
+          "peer_completed": 5150,
+          "stack_watermark_B": 286,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        },
+        "Node2": {
+          "peer_completed": 7964,
+          "stack_watermark_B": 339,
+          "rtc_quality": 2,
+          "lcd_ready": 1,
+          "lcd_error": 0,
+          "peer_active": 1
+        }
+      }
+    }
+  ],
+  "memory_checks": [
+    {
+      "elapsed_s": 0.0,
+      "match": true,
+      "blocks": {
+        "Node1/block0": {
+          "epoch": 3775398422,
+          "version": 45,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        },
+        "Node1/block1": {
+          "epoch": 3775398422,
+          "version": 42,
+          "sha256": "ffe92d4a77740935155d05c5844ee7bfbeabf95ad550bb31a83a6c705b7072d3"
+        },
+        "Node2/block0": {
+          "epoch": 2908217257,
+          "version": 35,
+          "sha256": "060381b77a2da6c859f498e00cf0cc075f2d0e16f17f5a2617cdf30f71308684"
+        },
+        "Node2/block1": {
+          "epoch": 2908217257,
+          "version": 34,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        }
+      }
+    },
+    {
+      "elapsed_s": 326.455,
+      "match": true,
+      "blocks": {
+        "Node1/block0": {
+          "epoch": 3775398422,
+          "version": 45,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        },
+        "Node1/block1": {
+          "epoch": 3775398422,
+          "version": 42,
+          "sha256": "ffe92d4a77740935155d05c5844ee7bfbeabf95ad550bb31a83a6c705b7072d3"
+        },
+        "Node2/block0": {
+          "epoch": 2908217257,
+          "version": 35,
+          "sha256": "060381b77a2da6c859f498e00cf0cc075f2d0e16f17f5a2617cdf30f71308684"
+        },
+        "Node2/block1": {
+          "epoch": 2908217257,
+          "version": 34,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        }
+      }
+    },
+    {
+      "elapsed_s": 625.658,
+      "match": true,
+      "blocks": {
+        "Node1/block0": {
+          "epoch": 3775398422,
+          "version": 45,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        },
+        "Node1/block1": {
+          "epoch": 3775398422,
+          "version": 42,
+          "sha256": "ffe92d4a77740935155d05c5844ee7bfbeabf95ad550bb31a83a6c705b7072d3"
+        },
+        "Node2/block0": {
+          "epoch": 2908217257,
+          "version": 35,
+          "sha256": "060381b77a2da6c859f498e00cf0cc075f2d0e16f17f5a2617cdf30f71308684"
+        },
+        "Node2/block1": {
+          "epoch": 2908217257,
+          "version": 34,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        }
+      }
+    },
+    {
+      "elapsed_s": 925.741,
+      "match": true,
+      "blocks": {
+        "Node1/block0": {
+          "epoch": 3775398422,
+          "version": 45,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        },
+        "Node1/block1": {
+          "epoch": 3775398422,
+          "version": 42,
+          "sha256": "ffe92d4a77740935155d05c5844ee7bfbeabf95ad550bb31a83a6c705b7072d3"
+        },
+        "Node2/block0": {
+          "epoch": 2908217257,
+          "version": 35,
+          "sha256": "060381b77a2da6c859f498e00cf0cc075f2d0e16f17f5a2617cdf30f71308684"
+        },
+        "Node2/block1": {
+          "epoch": 2908217257,
+          "version": 34,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        }
+      }
+    },
+    {
+      "elapsed_s": 1226.755,
+      "match": true,
+      "blocks": {
+        "Node1/block0": {
+          "epoch": 3775398422,
+          "version": 45,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        },
+        "Node1/block1": {
+          "epoch": 3775398422,
+          "version": 42,
+          "sha256": "ffe92d4a77740935155d05c5844ee7bfbeabf95ad550bb31a83a6c705b7072d3"
+        },
+        "Node2/block0": {
+          "epoch": 2908217257,
+          "version": 35,
+          "sha256": "060381b77a2da6c859f498e00cf0cc075f2d0e16f17f5a2617cdf30f71308684"
+        },
+        "Node2/block1": {
+          "epoch": 2908217257,
+          "version": 34,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        }
+      }
+    },
+    {
+      "elapsed_s": 1527.04,
+      "match": true,
+      "blocks": {
+        "Node1/block0": {
+          "epoch": 3775398422,
+          "version": 45,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        },
+        "Node1/block1": {
+          "epoch": 3775398422,
+          "version": 42,
+          "sha256": "ffe92d4a77740935155d05c5844ee7bfbeabf95ad550bb31a83a6c705b7072d3"
+        },
+        "Node2/block0": {
+          "epoch": 2908217257,
+          "version": 35,
+          "sha256": "060381b77a2da6c859f498e00cf0cc075f2d0e16f17f5a2617cdf30f71308684"
+        },
+        "Node2/block1": {
+          "epoch": 2908217257,
+          "version": 34,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        }
+      }
+    },
+    {
+      "elapsed_s": 1826.487,
+      "match": true,
+      "blocks": {
+        "Node1/block0": {
+          "epoch": 3775398422,
+          "version": 45,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        },
+        "Node1/block1": {
+          "epoch": 3775398422,
+          "version": 42,
+          "sha256": "ffe92d4a77740935155d05c5844ee7bfbeabf95ad550bb31a83a6c705b7072d3"
+        },
+        "Node2/block0": {
+          "epoch": 2908217257,
+          "version": 35,
+          "sha256": "060381b77a2da6c859f498e00cf0cc075f2d0e16f17f5a2617cdf30f71308684"
+        },
+        "Node2/block1": {
+          "epoch": 2908217257,
+          "version": 34,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        }
+      }
+    },
+    {
+      "elapsed_s": 2126.232,
+      "match": true,
+      "blocks": {
+        "Node1/block0": {
+          "epoch": 3775398422,
+          "version": 45,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        },
+        "Node1/block1": {
+          "epoch": 3775398422,
+          "version": 42,
+          "sha256": "ffe92d4a77740935155d05c5844ee7bfbeabf95ad550bb31a83a6c705b7072d3"
+        },
+        "Node2/block0": {
+          "epoch": 2908217257,
+          "version": 35,
+          "sha256": "060381b77a2da6c859f498e00cf0cc075f2d0e16f17f5a2617cdf30f71308684"
+        },
+        "Node2/block1": {
+          "epoch": 2908217257,
+          "version": 34,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        }
+      }
+    },
+    {
+      "elapsed_s": 2426.447,
+      "match": true,
+      "blocks": {
+        "Node1/block0": {
+          "epoch": 3775398422,
+          "version": 45,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        },
+        "Node1/block1": {
+          "epoch": 3775398422,
+          "version": 42,
+          "sha256": "ffe92d4a77740935155d05c5844ee7bfbeabf95ad550bb31a83a6c705b7072d3"
+        },
+        "Node2/block0": {
+          "epoch": 2908217257,
+          "version": 35,
+          "sha256": "060381b77a2da6c859f498e00cf0cc075f2d0e16f17f5a2617cdf30f71308684"
+        },
+        "Node2/block1": {
+          "epoch": 2908217257,
+          "version": 34,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        }
+      }
+    },
+    {
+      "elapsed_s": 2726.421,
+      "match": true,
+      "blocks": {
+        "Node1/block0": {
+          "epoch": 3775398422,
+          "version": 45,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        },
+        "Node1/block1": {
+          "epoch": 3775398422,
+          "version": 42,
+          "sha256": "ffe92d4a77740935155d05c5844ee7bfbeabf95ad550bb31a83a6c705b7072d3"
+        },
+        "Node2/block0": {
+          "epoch": 2908217257,
+          "version": 35,
+          "sha256": "060381b77a2da6c859f498e00cf0cc075f2d0e16f17f5a2617cdf30f71308684"
+        },
+        "Node2/block1": {
+          "epoch": 2908217257,
+          "version": 34,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        }
+      }
+    },
+    {
+      "elapsed_s": 3025.934,
+      "match": true,
+      "blocks": {
+        "Node1/block0": {
+          "epoch": 3775398422,
+          "version": 45,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        },
+        "Node1/block1": {
+          "epoch": 3775398422,
+          "version": 42,
+          "sha256": "ffe92d4a77740935155d05c5844ee7bfbeabf95ad550bb31a83a6c705b7072d3"
+        },
+        "Node2/block0": {
+          "epoch": 2908217257,
+          "version": 35,
+          "sha256": "060381b77a2da6c859f498e00cf0cc075f2d0e16f17f5a2617cdf30f71308684"
+        },
+        "Node2/block1": {
+          "epoch": 2908217257,
+          "version": 34,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        }
+      }
+    },
+    {
+      "elapsed_s": 3326.132,
+      "match": true,
+      "blocks": {
+        "Node1/block0": {
+          "epoch": 3775398422,
+          "version": 45,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        },
+        "Node1/block1": {
+          "epoch": 3775398422,
+          "version": 42,
+          "sha256": "ffe92d4a77740935155d05c5844ee7bfbeabf95ad550bb31a83a6c705b7072d3"
+        },
+        "Node2/block0": {
+          "epoch": 2908217257,
+          "version": 35,
+          "sha256": "060381b77a2da6c859f498e00cf0cc075f2d0e16f17f5a2617cdf30f71308684"
+        },
+        "Node2/block1": {
+          "epoch": 2908217257,
+          "version": 34,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        }
+      }
+    },
+    {
+      "elapsed_s": 3626.384,
+      "match": true,
+      "blocks": {
+        "Node1/block0": {
+          "epoch": 3775398422,
+          "version": 45,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        },
+        "Node1/block1": {
+          "epoch": 3775398422,
+          "version": 42,
+          "sha256": "ffe92d4a77740935155d05c5844ee7bfbeabf95ad550bb31a83a6c705b7072d3"
+        },
+        "Node2/block0": {
+          "epoch": 2908217257,
+          "version": 35,
+          "sha256": "060381b77a2da6c859f498e00cf0cc075f2d0e16f17f5a2617cdf30f71308684"
+        },
+        "Node2/block1": {
+          "epoch": 2908217257,
+          "version": 34,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        }
+      }
+    },
+    {
+      "elapsed_s": 3926.116,
+      "match": true,
+      "blocks": {
+        "Node1/block0": {
+          "epoch": 3775398422,
+          "version": 45,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        },
+        "Node1/block1": {
+          "epoch": 3775398422,
+          "version": 42,
+          "sha256": "ffe92d4a77740935155d05c5844ee7bfbeabf95ad550bb31a83a6c705b7072d3"
+        },
+        "Node2/block0": {
+          "epoch": 2908217257,
+          "version": 35,
+          "sha256": "060381b77a2da6c859f498e00cf0cc075f2d0e16f17f5a2617cdf30f71308684"
+        },
+        "Node2/block1": {
+          "epoch": 2908217257,
+          "version": 34,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        }
+      }
+    },
+    {
+      "elapsed_s": 4226.221,
+      "match": true,
+      "blocks": {
+        "Node1/block0": {
+          "epoch": 3775398422,
+          "version": 45,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        },
+        "Node1/block1": {
+          "epoch": 3775398422,
+          "version": 42,
+          "sha256": "ffe92d4a77740935155d05c5844ee7bfbeabf95ad550bb31a83a6c705b7072d3"
+        },
+        "Node2/block0": {
+          "epoch": 2908217257,
+          "version": 35,
+          "sha256": "060381b77a2da6c859f498e00cf0cc075f2d0e16f17f5a2617cdf30f71308684"
+        },
+        "Node2/block1": {
+          "epoch": 2908217257,
+          "version": 34,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        }
+      }
+    },
+    {
+      "elapsed_s": 4526.245,
+      "match": true,
+      "blocks": {
+        "Node1/block0": {
+          "epoch": 3775398422,
+          "version": 45,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        },
+        "Node1/block1": {
+          "epoch": 3775398422,
+          "version": 42,
+          "sha256": "ffe92d4a77740935155d05c5844ee7bfbeabf95ad550bb31a83a6c705b7072d3"
+        },
+        "Node2/block0": {
+          "epoch": 2908217257,
+          "version": 35,
+          "sha256": "060381b77a2da6c859f498e00cf0cc075f2d0e16f17f5a2617cdf30f71308684"
+        },
+        "Node2/block1": {
+          "epoch": 2908217257,
+          "version": 34,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        }
+      }
+    },
+    {
+      "elapsed_s": 4825.913,
+      "match": true,
+      "blocks": {
+        "Node1/block0": {
+          "epoch": 3775398422,
+          "version": 45,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        },
+        "Node1/block1": {
+          "epoch": 3775398422,
+          "version": 42,
+          "sha256": "ffe92d4a77740935155d05c5844ee7bfbeabf95ad550bb31a83a6c705b7072d3"
+        },
+        "Node2/block0": {
+          "epoch": 2908217257,
+          "version": 35,
+          "sha256": "060381b77a2da6c859f498e00cf0cc075f2d0e16f17f5a2617cdf30f71308684"
+        },
+        "Node2/block1": {
+          "epoch": 2908217257,
+          "version": 34,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        }
+      }
+    },
+    {
+      "elapsed_s": 5127.214,
+      "match": true,
+      "blocks": {
+        "Node1/block0": {
+          "epoch": 3775398422,
+          "version": 45,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        },
+        "Node1/block1": {
+          "epoch": 3775398422,
+          "version": 42,
+          "sha256": "ffe92d4a77740935155d05c5844ee7bfbeabf95ad550bb31a83a6c705b7072d3"
+        },
+        "Node2/block0": {
+          "epoch": 2908217257,
+          "version": 35,
+          "sha256": "060381b77a2da6c859f498e00cf0cc075f2d0e16f17f5a2617cdf30f71308684"
+        },
+        "Node2/block1": {
+          "epoch": 2908217257,
+          "version": 34,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        }
+      }
+    },
+    {
+      "elapsed_s": 5426.846,
+      "match": true,
+      "blocks": {
+        "Node1/block0": {
+          "epoch": 3775398422,
+          "version": 45,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        },
+        "Node1/block1": {
+          "epoch": 3775398422,
+          "version": 42,
+          "sha256": "ffe92d4a77740935155d05c5844ee7bfbeabf95ad550bb31a83a6c705b7072d3"
+        },
+        "Node2/block0": {
+          "epoch": 2908217257,
+          "version": 35,
+          "sha256": "060381b77a2da6c859f498e00cf0cc075f2d0e16f17f5a2617cdf30f71308684"
+        },
+        "Node2/block1": {
+          "epoch": 2908217257,
+          "version": 34,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        }
+      }
+    },
+    {
+      "elapsed_s": 5726.719,
+      "match": true,
+      "blocks": {
+        "Node1/block0": {
+          "epoch": 3775398422,
+          "version": 45,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        },
+        "Node1/block1": {
+          "epoch": 3775398422,
+          "version": 42,
+          "sha256": "ffe92d4a77740935155d05c5844ee7bfbeabf95ad550bb31a83a6c705b7072d3"
+        },
+        "Node2/block0": {
+          "epoch": 2908217257,
+          "version": 35,
+          "sha256": "060381b77a2da6c859f498e00cf0cc075f2d0e16f17f5a2617cdf30f71308684"
+        },
+        "Node2/block1": {
+          "epoch": 2908217257,
+          "version": 34,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        }
+      }
+    },
+    {
+      "elapsed_s": 6025.609,
+      "match": true,
+      "blocks": {
+        "Node1/block0": {
+          "epoch": 3775398422,
+          "version": 45,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        },
+        "Node1/block1": {
+          "epoch": 3775398422,
+          "version": 42,
+          "sha256": "ffe92d4a77740935155d05c5844ee7bfbeabf95ad550bb31a83a6c705b7072d3"
+        },
+        "Node2/block0": {
+          "epoch": 2908217257,
+          "version": 35,
+          "sha256": "060381b77a2da6c859f498e00cf0cc075f2d0e16f17f5a2617cdf30f71308684"
+        },
+        "Node2/block1": {
+          "epoch": 2908217257,
+          "version": 34,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        }
+      }
+    },
+    {
+      "elapsed_s": 6326.106,
+      "match": true,
+      "blocks": {
+        "Node1/block0": {
+          "epoch": 3775398422,
+          "version": 45,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        },
+        "Node1/block1": {
+          "epoch": 3775398422,
+          "version": 42,
+          "sha256": "ffe92d4a77740935155d05c5844ee7bfbeabf95ad550bb31a83a6c705b7072d3"
+        },
+        "Node2/block0": {
+          "epoch": 2908217257,
+          "version": 35,
+          "sha256": "060381b77a2da6c859f498e00cf0cc075f2d0e16f17f5a2617cdf30f71308684"
+        },
+        "Node2/block1": {
+          "epoch": 2908217257,
+          "version": 34,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        }
+      }
+    },
+    {
+      "elapsed_s": 6626.003,
+      "match": true,
+      "blocks": {
+        "Node1/block0": {
+          "epoch": 3775398422,
+          "version": 45,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        },
+        "Node1/block1": {
+          "epoch": 3775398422,
+          "version": 42,
+          "sha256": "ffe92d4a77740935155d05c5844ee7bfbeabf95ad550bb31a83a6c705b7072d3"
+        },
+        "Node2/block0": {
+          "epoch": 2908217257,
+          "version": 35,
+          "sha256": "060381b77a2da6c859f498e00cf0cc075f2d0e16f17f5a2617cdf30f71308684"
+        },
+        "Node2/block1": {
+          "epoch": 2908217257,
+          "version": 34,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        }
+      }
+    },
+    {
+      "elapsed_s": 6926.616,
+      "match": true,
+      "blocks": {
+        "Node1/block0": {
+          "epoch": 3775398422,
+          "version": 45,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        },
+        "Node1/block1": {
+          "epoch": 3775398422,
+          "version": 42,
+          "sha256": "ffe92d4a77740935155d05c5844ee7bfbeabf95ad550bb31a83a6c705b7072d3"
+        },
+        "Node2/block0": {
+          "epoch": 2908217257,
+          "version": 35,
+          "sha256": "060381b77a2da6c859f498e00cf0cc075f2d0e16f17f5a2617cdf30f71308684"
+        },
+        "Node2/block1": {
+          "epoch": 2908217257,
+          "version": 34,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        }
+      }
+    },
+    {
+      "elapsed_s": 7226.409,
+      "match": true,
+      "blocks": {
+        "Node1/block0": {
+          "epoch": 3775398422,
+          "version": 45,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        },
+        "Node1/block1": {
+          "epoch": 3775398422,
+          "version": 42,
+          "sha256": "ffe92d4a77740935155d05c5844ee7bfbeabf95ad550bb31a83a6c705b7072d3"
+        },
+        "Node2/block0": {
+          "epoch": 2908217257,
+          "version": 35,
+          "sha256": "060381b77a2da6c859f498e00cf0cc075f2d0e16f17f5a2617cdf30f71308684"
+        },
+        "Node2/block1": {
+          "epoch": 2908217257,
+          "version": 34,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        }
+      }
+    },
+    {
+      "elapsed_s": 7525.621,
+      "match": true,
+      "blocks": {
+        "Node1/block0": {
+          "epoch": 3775398422,
+          "version": 45,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        },
+        "Node1/block1": {
+          "epoch": 3775398422,
+          "version": 42,
+          "sha256": "ffe92d4a77740935155d05c5844ee7bfbeabf95ad550bb31a83a6c705b7072d3"
+        },
+        "Node2/block0": {
+          "epoch": 2908217257,
+          "version": 35,
+          "sha256": "060381b77a2da6c859f498e00cf0cc075f2d0e16f17f5a2617cdf30f71308684"
+        },
+        "Node2/block1": {
+          "epoch": 2908217257,
+          "version": 34,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        }
+      }
+    },
+    {
+      "elapsed_s": 7826.808,
+      "match": true,
+      "blocks": {
+        "Node1/block0": {
+          "epoch": 3775398422,
+          "version": 45,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        },
+        "Node1/block1": {
+          "epoch": 3775398422,
+          "version": 42,
+          "sha256": "ffe92d4a77740935155d05c5844ee7bfbeabf95ad550bb31a83a6c705b7072d3"
+        },
+        "Node2/block0": {
+          "epoch": 2908217257,
+          "version": 35,
+          "sha256": "060381b77a2da6c859f498e00cf0cc075f2d0e16f17f5a2617cdf30f71308684"
+        },
+        "Node2/block1": {
+          "epoch": 2908217257,
+          "version": 34,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        }
+      }
+    },
+    {
+      "elapsed_s": 8126.939,
+      "match": true,
+      "blocks": {
+        "Node1/block0": {
+          "epoch": 3775398422,
+          "version": 45,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        },
+        "Node1/block1": {
+          "epoch": 3775398422,
+          "version": 42,
+          "sha256": "ffe92d4a77740935155d05c5844ee7bfbeabf95ad550bb31a83a6c705b7072d3"
+        },
+        "Node2/block0": {
+          "epoch": 2908217257,
+          "version": 35,
+          "sha256": "060381b77a2da6c859f498e00cf0cc075f2d0e16f17f5a2617cdf30f71308684"
+        },
+        "Node2/block1": {
+          "epoch": 2908217257,
+          "version": 34,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        }
+      }
+    },
+    {
+      "elapsed_s": 8426.107,
+      "match": true,
+      "blocks": {
+        "Node1/block0": {
+          "epoch": 3775398422,
+          "version": 45,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        },
+        "Node1/block1": {
+          "epoch": 3775398422,
+          "version": 42,
+          "sha256": "ffe92d4a77740935155d05c5844ee7bfbeabf95ad550bb31a83a6c705b7072d3"
+        },
+        "Node2/block0": {
+          "epoch": 2908217257,
+          "version": 35,
+          "sha256": "060381b77a2da6c859f498e00cf0cc075f2d0e16f17f5a2617cdf30f71308684"
+        },
+        "Node2/block1": {
+          "epoch": 2908217257,
+          "version": 34,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        }
+      }
+    },
+    {
+      "elapsed_s": 8727.225,
+      "match": true,
+      "blocks": {
+        "Node1/block0": {
+          "epoch": 3775398422,
+          "version": 45,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        },
+        "Node1/block1": {
+          "epoch": 3775398422,
+          "version": 42,
+          "sha256": "ffe92d4a77740935155d05c5844ee7bfbeabf95ad550bb31a83a6c705b7072d3"
+        },
+        "Node2/block0": {
+          "epoch": 2908217257,
+          "version": 35,
+          "sha256": "060381b77a2da6c859f498e00cf0cc075f2d0e16f17f5a2617cdf30f71308684"
+        },
+        "Node2/block1": {
+          "epoch": 2908217257,
+          "version": 34,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        }
+      }
+    },
+    {
+      "elapsed_s": 9026.631,
+      "match": true,
+      "blocks": {
+        "Node1/block0": {
+          "epoch": 3775398422,
+          "version": 45,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        },
+        "Node1/block1": {
+          "epoch": 3775398422,
+          "version": 42,
+          "sha256": "ffe92d4a77740935155d05c5844ee7bfbeabf95ad550bb31a83a6c705b7072d3"
+        },
+        "Node2/block0": {
+          "epoch": 2908217257,
+          "version": 35,
+          "sha256": "060381b77a2da6c859f498e00cf0cc075f2d0e16f17f5a2617cdf30f71308684"
+        },
+        "Node2/block1": {
+          "epoch": 2908217257,
+          "version": 34,
+          "sha256": "3f45df5055f316af4ff36885503e241d4540215978f7b90f5600190528ac195d"
+        }
+      }
+    }
+  ],
+  "firmware_sha256": {
+    "firmware/app_atmega328p.hex": "17307afe211ff1356209a75c84d0f9d30cd743118444a1df0990b23fdb8405a0",
+    "firmware/app_atmega328pb.hex": "8e63dc925d09b695240bf47b38202fd5fb8a4cdc25de82a6777651d5767a40b4",
+    "firmware/app_trace_atmega328p.hex": "d7c2b048007b507a0d535d23a0252683c8caf4b7c31da124613dc121204ce55d",
+    "firmware/app_trace_atmega328pb.hex": "0d10a9f14f680514760498158bf6022fff4ef8786473364da28a16161e721c31",
+    "firmware/stage1_atmega328p.hex": "dfbae334284f65314034191419697b9b7f4f592343bc2a269cd361adf5b7d7e1",
+    "firmware/stage1_atmega328pb.hex": "e7c256e950a926b7fea6a29514b006b033b1891e6319ecd9dd8754cd5175320f"
+  },
+  "source_hashes": {
+    "health_private.jsonl": "26a16332117a0bf02be34482e5ff37ea9f2ddcbd2be40bba3d097c1e7a4415b8",
+    "sram.jsonl": "13176d8bc79cd1502f84b4084b417389b11597daad51843177e60399a7c35835",
+    "summary_private.json": "3abca4e378878a4d5904824e1f18dae8315098a627bb2206ffe6447a6c6b5c83",
+    "status.json": "b64d65d546dcc7e563b04899a3489cb68a138defc53c87c54e1415e680a0378d",
+    "supervised_soak.py": "bc9f51a7d74fe2793021f10039d5d79079be034cc31308324e983a192c08da23"
+  }
+}

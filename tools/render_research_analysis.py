@@ -222,7 +222,10 @@ def e14_waveforms():
  from reportlab.graphics.shapes import Image
  d=Drawing(FW,FW*3.8/8.1);d.add(Image(0,0,FW,FW*3.8/8.1,str(D/'NLP_BUS_E14_Waveforms_20261226.png')));return d
 
-figs={1:topology,2:mem,3:ablation,4:rtc_suppression,5:goodput,6:fullwaves,7:zoomwaves,8:comparewaves,9:retries,10:peers,11:rtcgraph,12:v25_waveforms,13:v26_waveforms,14:v27_stack,15:v27_waveforms,16:v28_collaboration,17:v28_waveforms,18:e14_policy,19:e14_forecast,20:e14_waveforms}
+def final_v28():
+ from reportlab.graphics.shapes import Image
+ w=FW*.82;h=w*4.6/8.1;d=Drawing(FW,h);d.add(Image((FW-w)/2,0,w,h,str(D/'NLP_BUS_v28_Final_150min_20261226.png')));return d
+figs={1:topology,2:mem,3:ablation,4:rtc_suppression,5:goodput,6:fullwaves,7:zoomwaves,8:comparewaves,9:retries,10:peers,11:rtcgraph,12:v25_waveforms,13:v26_waveforms,14:v27_stack,15:v27_waveforms,16:v28_collaboration,17:v28_waveforms,18:e14_policy,19:e14_forecast,20:e14_waveforms,21:final_v28}
 # Title and author span the full width; all prose thereafter uses two columns.
 ls=src.read_text(encoding='utf-8').splitlines();i=0;meta=[]
 while len(meta)<3:

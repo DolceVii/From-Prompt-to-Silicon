@@ -58,5 +58,11 @@
   "short_v28_duration_s": 100.9,
   "research_e14": "completed_primary_frozen_model",
   "short_e14_pass": true,
-  "short_e14_duration_s": 98.7
+  "short_e14_duration_s": 98.7,
+  "final_v28_pass": true,
+  "final_v28_duration_s": 9000.0,
+  "final_v28_host_received": 23652,
+  "final_v28_peer_completed": 16962,
+  "final_v28_memory_checks": 124,
+  "final_v28_evidence": "NLP_BUS_v28_Final_150min_20261226.json"
 }
