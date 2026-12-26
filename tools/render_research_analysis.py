@@ -181,7 +181,12 @@ def rtcgraph():
  for i,e in enumerate(Wdata['rtc_auto']):
   xx=(i+.5)*FW/3;label(d,xx,24,str(e['pulses'])+' παλμοί SCL',9.5,True,'middle');label(d,xx,11,'εκκίνηση' if not e['elapsed_s'] else f'{e["elapsed_s"]:.3f} s',8.5,False,'middle')
  return d
-figs={1:topology,2:mem,3:ablation,4:goodput,5:fullwaves,6:zoomwaves,7:comparewaves,8:retries,9:peers,10:rtcgraph}
+def rtc_suppression():
+ # Identical original measured plot also embedded in the 29-page technical report.
+ from reportlab.graphics.shapes import Image
+ d=Drawing(FW,FW*.60);d.add(Image(0,0,FW,FW*.60,str(D/'NLP_BUS_RTC_Suppression_20261225.png')));return d
+
+figs={1:topology,2:mem,3:ablation,4:rtc_suppression,5:goodput,6:fullwaves,7:zoomwaves,8:comparewaves,9:retries,10:peers,11:rtcgraph}
 # Title and author span the full width; all prose thereafter uses two columns.
 ls=src.read_text(encoding='utf-8').splitlines();i=0;meta=[]
 while len(meta)<3:

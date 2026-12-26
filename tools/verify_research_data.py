@@ -78,6 +78,9 @@ def verify(data_dir):
     need(len(a['attempts'])==2 and all(not x['host_ok'] and not x['capture']['count'] for x in a['attempts']),'52k double timeout')
     need(b['attempts'][0]['host_ok'] and b['attempts'][0]['exact_response'] and b['attempts'][0]['capture']['count']==64,'48k requalified response')
     need([v['pulses'] for v in pulse['rtc_auto']]==[2,8,8],'Measured diagnostic pulse counts')
+    rtc=data['RTC_source_suppression'];need(len(rtc['events'])==len(rtc['clock_states'])==130 and rtc['summary']['echo_probes']==260 and rtc['summary']['first_failures']==16 and rtc['summary']['final_failures']==0,'RTC suppression original experiment')
+    need(rtc['summary']['phases']['locked']['locked_triplets']==48 and rtc['summary']['phases']['resumed']['locked_triplets']==49,'RTC suppression lock counts')
+    need(hashlib.sha256((p/'NLP_BUS_RTC_Suppression_20261225.png').read_bytes()).hexdigest()=='4c22c81c51c61b1f257e652316f5be329818de5a5bb67ec39d33d86c31226b50','Original RTC chart identical')
     need(sum(x['pages_verified'] for x in data['ota_verified_routes']['shared_memory_candidate_install_20261226.json'])==414,'OTA pages')
     return {'verified':True,'waveforms':wave_count,'fragments':len(pulse['fragments']),'host':23544,'peer':16974,'first_recovered':348,'sram_checks':504,'rtc_samples':499,'retry_rtt_ms':b['attempts'][0]['host_rtt_ms']}
 
