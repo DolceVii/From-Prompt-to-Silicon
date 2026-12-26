@@ -77,7 +77,7 @@
   "offline_verifier_counter_fix": "unsigned 16-bit peer and LCD counters; unchanged uint32 uptime; synthetic wrap, reverse and range regression tests",
   "unified_report": {
     "path": "docs/NLP_BUS_Experimental_Report_20261225.pdf",
-    "pages": 41,
-    "sha256": "98a22c03f863e8a908b81e24cb5831c4b77854ac75d7e4c2d8a1f08f44d74506"
+    "pages": 43,
+    "sha256": "3a013f10447be1ef2e60884dd0dee26e70fb330908b755e01bc1d08fdf48a1ee"
   }
 }

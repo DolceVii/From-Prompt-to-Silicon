@@ -43,6 +43,10 @@ def title(c):
   c.drawCentredString(W/2,H-y,line)
 overlay(doc[0],(44,40,551,109),title)
 # Change only the cross-reference in the first-page text block; retain design.
+def contribution(c):
+ y=para(c,'Η <b>επαληθευμένη συνεισφορά</b> είναι η ενοποίηση CPU, κοινόχρηστης SRAM με CAS, καταγραφής, RTC, TinyML και OTA σε 8-bit AVR με 2 KiB SRAM. Εξετάστηκαν PJON [3], Jacdac [4,39], Firmata [5], TeenyLIME [36,37] και νεότερη έρευνα TinyML [40–43]. Δεν εντοπίστηκε πλήρως αντίστοιχος συνδυασμός στις εξετασθείσες πηγές (XXXV–XXXVI).',304.1,H-287,251.2)
+ assert H-y<=395,H-y
+overlay(doc[0],(303.5,286.0,556.0,393.0),contribution)
 def first(c):
  y=para(c,'<b>Διάρθρωση.</b> Η ενιαία τεχνική και επιστημονική αναφορά αναλύει τους μηχανισμούς, τον κώδικα, τις συγκρίσεις και τα πειράματα. Οι προηγούμενες εκδόσεις διακρίνονται από την τελική v28. Η μεθοδολογία και οι πρόσθετες στατιστικές λεπτομέρειες ολοκληρώνουν την αξιολόγηση. Τα δημόσια JSON και οι offline επαληθευτές διατίθενται στο αποθετήριο.',304.1,H-529,251.2)
  assert H-y<=640
@@ -99,6 +103,45 @@ y=para(c,'Πίνακας XL. E3: πέντε αντιστοιχισμένες ε�
 y=table(y,[['Πολιτική','Πρώτες/τελικές','P95 (ms)','Πρόσθετη αναμονή (ms)'],['none','1/0','69,80','0,00'],['fixed_22ms','3/0','80,82','22,00'],['online_beta','2/0','78,47','12,19'],['fixed_25ms','2/0','84,00','25,00']],[125,100,90,FW-315])
 assert y>49,y
 footer(40)
+# Targeted prior-art mapping and explicit evidence traceability.
+def wrap_table(y,rows,widths):
+ cell=ParagraphStyle('Cell',fontName='Times',fontSize=9.0,leading=10.6,alignment=TA_LEFT)
+ hdr=ParagraphStyle('Hdr',parent=cell,fontName='Times-Bold')
+ data=[[Paragraph(html.escape(str(v)),hdr if i==0 else cell) for v in row] for i,row in enumerate(rows)]
+ t=Table(data,colWidths=widths);t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#e8e8e8')),('VALIGN',(0,0),(-1,-1),'TOP'),('LINEBELOW',(0,0),(-1,0),.5,colors.grey),('LINEBELOW',(0,-1),(-1,-1),.5,colors.grey),('TOPPADDING',(0,0),(-1,-1),3),('BOTTOMPADDING',(0,0),(-1,-1),3)]));_,th=t.wrap(FW,1000);t.drawOn(c,M,y-th);return y-th-7
+left=[
+'<b>Ερευνητικό κενό.</b> Η σύγκριση αφορά ολόκληρη την αρχιτεκτονική, όχι την πρωτιά μιας λειτουργίας ή τη μεγαλύτερη ονομαστική ταχύτητα. Ορίζονται έξι απαιτήσεις: (Α) λειτουργία σε κάθε κόμβο AVR 8-bit με 2 KiB SRAM, σε μία κοινή γραμμή δεδομένων, (Β) αναγνώριση υπηρεσιών και αυτόνομη εκτέλεση μεταξύ CPU, (Γ) οριοθετημένη κοινόχρηστη SRAM με epoch/version και ατομική CAS, (Δ) TinyML τοπικά για εκτίμηση αστοχιών επικοινωνίας, (Ε) κοινός χρόνος και ψηφιακή καταγραφή πακέτων/ακμών με ανάκτηση, (ΣΤ) αυθεντικοποιημένη αναβάθμιση μέσω του ίδιου διαύλου. Η πρωτοτυπία εξετάζεται στη συνύπαρξη Α–ΣΤ, όχι σε αυθαίρετο άθροισμα χαρακτηριστικών.',
+'<b>Μέθοδος αναζήτησης (26.12.2026).</b> Στοχευμένη χαρτογράφηση ανοικτής βιβλιογραφίας, IEEE/ACM, arXiv, αρχικών αποθετηρίων και δημοσιευμένων εγγράφων πατεντών μέσω Google Patents. Χρησιμοποιήθηκαν συνδυασμοί ATmega328P/AVR, single-wire, distributed/shared memory, CAS, TinyML, firmware update, diagnostics, self-recovery. Εξετάστηκαν και μεγαλύτεροι MCU ως δυνητικά συναφείς. Το αρχείο PROTOCOL_COMPARISON_GR.md διατηρεί τα ερωτήματα και τις πηγές. Δεν δηλώνεται εξαντλητική ανασκόπηση ή νομική κρίση κατοχυρωσιμότητας.',
+'<b>Κριτήριο αντιστοίχισης.</b> Απαιτείται τεκμηριωμένη υλοποίηση στο ίδιο ολοκληρωμένο σύστημα. Η απουσία αναφοράς σε λειτουργία δεν ισοδυναμεί με απόδειξη ανυπαρξίας· το σύμβολο «—» στον πίνακα σημαίνει μη τεκμηριωμένο στην εξετασθείσα πηγή.'
+]
+right=[
+'<b>Πλησιέστερα συστήματα.</b> Το PJON [3,32,38] επιτυγχάνει μονοσύρματη πολυκόμβια επικοινωνία σε AVR. Το Jacdac [4,39] προσφέρει αναγνώριση υπηρεσιών και ενημέρωση firmware, ενώ η επίσημη υλοποίηση PADAUK απαιτεί μόλις 64 B RAM για τις βασικές λειτουργίες· συνεπώς δεν προβάλλεται πρωτιά ως προς ελάχιστη RAM. Το TeenyLIME [36,37] παρέχει κοινό χώρο tuples μεταξύ γειτονικών κόμβων, όχι την ίδια byte-addressed διεπαφή με CAS και epoch.',
+'<b>PLX (Bosse, 2026) [40].</b> Στενά συναφής κατανεμημένη εικονική μηχανή με TinyML, σύγχρονο συντονισμό και μηνύματα ανάγνωσης/εγγραφής. Στον Πίνακα 6 της εργασίας, VM + Net + ML αντιστοιχεί σε 64 kB ROM και 20 kB RAM σε STM32 με τρεις θύρες. Η κοινή μνήμη του UNIX χρησιμοποιείται για προσομοίωση/παρατήρηση και διαφέρει από την πρόσβαση μεταξύ AVR. Η διαφορά είναι αρχιτεκτονική και περιορισμός πόρων, όχι benchmark ταχύτητας.',
+'<b>Μηχανική μάθηση.</b> Το SOS [44] τεκμηριώνει προγενέστερη δυναμική αναβάθμιση σε ασύρματα AVR. Το DDSNN [41] διαμερίζει νευρωνικό δίκτυο σε ESP32-S3 (512 kB SRAM). Η εργασία [42] εκτελεί MNIST σε ATmega328P με 1,3 kB RAM. TDMiL [43] εξετάζει ετερογενή κατανεμημένη εκπαίδευση. Άρα ούτε TinyML σε AVR ούτε κατανεμημένο inference είναι αυτοτελείς πρωτιές. Το NLP-BUS αξιολογεί μικρό μοντέλο πρόβλεψης συμπεριφοράς του διαύλου, όχι ισοδύναμο DNN.'
+]
+y=cols('XXXV. Έλεγχος πρωτοτυπίας και συναφών αρχιτεκτονικών',left,right)
+y=para(c,'Πίνακας XLI. Συνοπτική αντιστοίχιση του εξετασθέντος τεχνικού πεδίου (—: δεν τεκμηριώνεται).',M,y,FW,cap)
+y=wrap_table(y,[['Σύστημα','Πραγματική συνάφεια','Διαφορά από την πλήρη Α–ΣΤ'],['PJON [3,38]','Multi-master, software PHY σε ATmega· 1,97–3,34 kB/s αναφοράς','Ολοκληρωμένη συνεργασία/μνήμη/ML/OTA: —'],['Jacdac [4,39]','Αυτοαναγνώριση, υπηρεσίες, OTA· παραλλαγή PADAUK 64 B RAM','Ενιαίο σύνολο SRAM/CAS, ML, διάγνωση: —'],['TeenyLIME [36,37]','Κατανεμημένη κοινή μνήμη tuples','Byte blocks/CAS και η υπόλοιπη ενοποίηση: —'],['PLX [40]','Κατανεμημένη VM και ML· 20 kB RAM για VM + Net + ML, STM32','UART/mesh, όχι το ίδιο PHY ή όριο RAM'],['DDSNN [41]','Κατανεμημένο DNN, ESP32-S3 512 kB SRAM','Διαφορετικό ML, Wi-Fi και πολύ μεγαλύτερη μνήμη'],['PuneCon [42]','Τοπική inference σε ATmega328P· 1,3 kB RAM','Συνεργασία/κοινή SRAM/OTA: —'],['TDMiL [43], SOS [44]','Κατανεμημένη μάθηση / δυναμική αναβάθμιση σε WSN','Πλήρης συνδυασμός Α–ΣΤ: —'],['NLP-BUS v28','Α–ΣΤ με τις επιφυλάξεις της επόμενης ενότητας','Πραγματικά τεκμήρια ανά λειτουργία, ίδιο πρωτότυπο']],[115,198,FW-313])
+y=para(c,'Οι αναφερόμενες τιμές πόρων δεν είναι μετρήσεις ισοδύναμου έργου. Στο δικό μας v28 το static SRAM είναι 1.540 B για τους ιδιοκτήτες μνήμης και 1.631 B για τον Node3. Η πειραματική τιμή watermark περιλαμβάνεται χωριστά στον Πίνακα XLII. Το μικρότερο υλικό του Jacdac και το πιο σύνθετο ML των άλλων εργασιών αποκλείουν γενικούς ισχυρισμούς υπεροχής.',M,y,FW,body)
+assert y>49,y
+footer(41)
+left=[
+'<b>Προγενέστερη τεχνική πατεντών.</b> Τα US20010052056A1 [45] και US10031790B1 [46] περιγράφουν αντιστοίχως διαμοίραση μνήμης μέσω σειριακής διασύνδεσης και κατανεμημένο embedded σύστημα με δεδομένα, διάγνωση και ασφαλή ενημέρωση. Το US20150067119A1 [47] περιλαμβάνει προγραμματισμό μεταξύ κόμβων, ενώ US5579299A [48] μονοσύρματη επικοινωνία με διαιτησία. Το US20080256526A1 [49] περιγράφει ανάκτηση firmware από ομότιμη συσκευή. Το US5517015A [50] περιέχει ασφάλεια και αναγνώριση συσκευής πάνω σε 1-Wire με έναν master. Τα έγγραφα αυτά αναιρούν γενικούς ισχυρισμούς πρωτιάς για τις επιμέρους ιδέες. Δεν βρέθηκε σε αυτά το συγκεκριμένο σύνολο Α–ΣΤ υπό τον περιορισμό Α.',
+'<b>Ουσιαστική τεχνική σύνδεση.</b> Οι υπηρεσίες χρησιμοποιούν κοινό PHY και ελεγχόμενη ταυτότητα συναλλαγής. Ο ιδιοκτήτης SRAM αποφασίζει μία CAS, ο requester ελέγχει ticket/operation ID και επανελέγχει την κατάσταση όταν λείπει ACK. Ο παρατηρητής καταγράφει το ίδιο φυσικό δίκτυο, με χρονική αναφορά RTC. Η συντήρηση περιορίζει ανταγωνιστική κίνηση με lease και επαναφέρει τις υπηρεσίες μετά την OTA. Έτσι η συνεισφορά δεν είναι μόνο κατάλογος ανεξάρτητων αλγορίθμων: αφορά τη συνύπαρξη και την αλληλεπίδραση σε περιορισμένους πόρους.'
+]
+right=[
+'<b>Ελεγχόμενη διατύπωση πρωτοτυπίας.</b> Στο σύνολο των εξετασθέντων πηγών έως 26.12.2026 δεν εντοπίστηκε πλήρως αντίστοιχη, δημοσιευμένη και πειραματικά επαληθευμένη αρχιτεκτονική Α–ΣΤ σε AVR με μόλις 2 KiB SRAM ανά κόμβο και μία κοινή γραμμή δεδομένων. Η εργασία τεκμηριώνει τον συγκεκριμένο συνδυασμό και τους μετρημένους συμβιβασμούς του. Δεν αποδεικνύει παγκόσμια χρονική προτεραιότητα, πατέντα, ούτε υπεροχή σε κάθε κριτήριο.',
+'<b>Αποτελέσματα που στηρίζουν τη διατύπωση.</b> Τα στοιχεία του Πίνακα XLII προέρχονται από διαφορετικά, ρητώς προσδιορισμένα πειράματα. Το τελικό v28 150λεπτο δεν εκτέλεσε OTA ή διαρκείς CAS. Οι OTA, οι ανταγωνιστικές εγγραφές και οι μετρήσεις TinyML έχουν δικά τους δεδομένα. Τα δύο blocks-owners και ο ψηφιακός παρατηρητής λειτουργούν στο ίδιο πρωτότυπο. Η δημοσιευόμενη έκδοση έχει 85/85 offline Python tests, χωρίς να εξισώνονται με φυσικά πειράματα.',
+'<b>Όρια.</b> Οι τρεις κόμβοι δεν αποδεικνύουν κλιμάκωση. Η SRAM δεν είναι ενιαίος φυσικός χώρος ή cache-coherent. Δεν επιβεβαιώθηκε υπεροχή TinyML έναντι κανόνα, ούτε αναλογική πιστοποίηση του D8. Οι έξι από εννέα διαδρομές Stage 1 και η ανάκτηση μεταξύ σελίδων Flash δεν εγγυώνται κάθε περίπτωση διακοπής.'
+]
+y=cols('XXXVI. Τεκμήρια της συνεισφοράς και όρια ισχυρισμού',left,right)
+y=para(c,'Πίνακας XLII. Ερευνητικές απαιτήσεις και υφιστάμενες μετρήσεις που τις στηρίζουν.',M,y,FW,cap)
+y=wrap_table(y,[['Απαίτηση','Επαληθευμένο αποτέλεσμα','Τεκμήριο / σελίδα'],['Α. Πόροι','2 KiB ανά MCU· ελάχιστο stack 286 B σε Node3','v28 / 36'],['Β. CPU/υπηρεσίες','16.962 peer εργασίες, 0 τελικές· αυτόματη αναγνώριση','v28 / 36, 10'],['Γ. SRAM και CAS','128 B, 124/124 read-only, 32/32 ενεργές μεταφορές, 24/24 CAS με έναν νικητή','v28 / 36–37'],['Δ. TinyML','960 αιτήματα, 0 τελικές απώλειες· όχι υπεροχή ML','E20 / 38'],['Ε. Διάγνωση/χρόνος','280 ανακτήσεις, 453/453 RTC καταστάσεις· πραγματικά frames έως 162 B','v28 / 36, 25–26'],['ΣΤ. OTA','207/207 σελίδες ανά διαδρομή εφαρμογής· ανάκτηση Stage 1 μεταξύ σελίδων','Πίνακας IX / 10']],[125,274,FW-399])
+y=para(c,'Πίνακας XLIII. Αντιστοίχιση δημοσιευμένων τεχνικών εγγράφων πατεντών.',M,y,FW,cap)
+y=wrap_table(y,[['Έγγραφο','Αντίστοιχη προγενέστερη ιδέα','Διακριτή υλοποίηση'],['US20010052056A1 [45]','Σειριακή διασύνδεση και κοινή μνήμη','Ειδικές πλακέτες/λογική μεταφοράς δεδομένων'],['US10031790B1 [46]','Κοινά δεδομένα, διάγνωση, ασφαλής αναβάθμιση','ECU/gateway και bulletin board'],['US20150067119A1 [47]','Προγραμματισμός μεταξύ κόμβων','State machines και ενδεικτικά BLE'],['US5579299A [48]','Διαιτησία σε κοινή γραμμή','J1850, ξεχωριστή λογική Link/IDR'],['US20080256526A1 [49]','Ομότιμη ανάκτηση firmware','Αποθήκευση εναλλακτικών εικόνων σε εξωτερική μνήμη'],['US5517015A [50]','1-Wire αναγνώριση και ασφαλής μνήμη','Ένας bus master, όχι αντίστοιχη CPU συνεργασία']],[139,182,FW-321])
+assert y>49,y
+footer(42)
+
 # Consolidated numbering of the full technical report. Preserve all references
 # and add clickable links from the former scientific bibliography/repo sources.
 refs=[
@@ -139,23 +182,35 @@ refs=[
 ('Elsevier. Generative AI policies for journals.','https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals'),
 ('P. Costa et al. TeenyLIME: Transiently Shared Tuple Space Middleware for Wireless Sensor Networks, 2006.','https://www.microsoft.com/en-us/research/publication/teenylime-transiently-shared-tuple-space-middleware-wireless-sensor-networks/'),
 ('P. Costa et al. Programming Wireless Sensor Networks with the TeenyLIME Middleware, 2007.','https://www.microsoft.com/en-us/research/publication/programming-wireless-sensor-networks-teenylime-middleware/'),
-('PJON 13.1 (2db76ac). SoftwareBitBang reference source.','https://github.com/gioblu/PJON/blob/2db76ac20be37072920ee2c533292465e07f60cf/src/strategies/SoftwareBitBang/SoftwareBitBang.h')
+('PJON 13.1 (2db76ac). SoftwareBitBang reference source.','https://github.com/gioblu/PJON/blob/2db76ac20be37072920ee2c533292465e07f60cf/src/strategies/SoftwareBitBang/SoftwareBitBang.h'),
+('Microsoft. Jacdac firmware for PADAUK.', 'https://github.com/microsoft/jacdac-padauk'),
+('S. Bosse. A Distributed Virtual Machine for Mesh-Grid Sensor Networks. Algorithms 19(6), 445, 2026.', 'https://doi.org/10.3390/a19060445'),
+('Y. Bolat et al. Decentralized Distributed Sequential Neural Networks Inference. Sensors 25(15), 4595, 2025.', 'https://doi.org/10.3390/s25154595'),
+('Memory-Efficient Neural Network Deployment Methodology for Low-RAM Microcontrollers. PuneCon 2024.', 'https://doi.org/10.1109/PuneCon63413.2024.10895526'),
+('TDMiL: Tiny Distributed Machine Learning for Microcontroller-Based Interconnected Devices. IEEE, 2024.', 'https://ieeexplore.ieee.org/document/10745482/'),
+('C.-C. Han et al. A Dynamic Operating System for Sensor Nodes. MobiSys 2005.', 'https://static.usenix.org/events/mobisys05/tech/full_papers/han/han_html/index.html'),
+('US20010052056A1. Novel multiprocessor distributed memory system. 2001.', 'https://patents.google.com/patent/US20010052056A1/en'),
+('US10031790B1. Sharing information in a distributed framework. 2018.', 'https://patents.google.com/patent/US10031790B1/en'),
+('US20150067119A1. Dynamic Programming and Control of Networked Sensors and Microcontrollers. 2015.', 'https://patents.google.com/patent/US20150067119A1/en'),
+('US5579299A. Communications network, a dual mode data transfer system. 1996.', 'https://patents.google.com/patent/US5579299A/en'),
+('US20080256526A1. Automated firmware restoration to a peer programmable hardware device. 2008.', 'https://patents.google.com/patent/US20080256526A1/en'),
+('US5517015A. Communication module. 1996.', 'https://patents.google.com/patent/US5517015A/en')
 ]
 c.setFont('Times-Bold',11.8);c.drawCentredString(W/2,H-51,'Βιβλιογραφία')
 # Link texts are compact, full URLs are visible in docs/BIBLIOGRAPHY_GR.md.
-for start,end,x in [(0,19,M),(19,38,M+CW+G)]:
+for start,end,x in [(0,25,M),(25,50,M+CW+G)]:
  y=H-72
  for i in range(start,end):
   entry=refs[i];text=f'[{i+1}] {html.escape(entry[0])}'
   for j,u in enumerate(entry[1:],1):text+=f' <link href="{html.escape(u,quote=True)}" color="#31556c">[{j if len(entry)>2 else "Πηγή"}]</link>'
   y=para(c,text,x,y,CW,ref,6.0)
  assert y>49,(start,y)
-footer(41);c.save()
+footer(43);c.save()
 supp=fitz.open(stream=buf.getvalue(),filetype='pdf');doc.insert_pdf(supp,links=True)
 doc.set_metadata({**doc.metadata,'title':'NLP-BUS (Neural Language Protocol Bus): Αυτόνομο δίκτυο μικροελεγκτών 8-bit χαμηλού κόστους με κατανεμημένη τεχνητή νοημοσύνη, κατανεμημένη κοινόχρηστη SRAM και αυτοδιάγνωση','author':'Georgios Kourtidis','subject':'Αρχιτεκτονική, μετρήσεις και αξιολόγηση NLP-BUS 2.1.0 / v28'})
 doc.save(a.output,garbage=4,deflate=True);doc.close()
 d=fitz.open(a.output)
-assert len(d)==41 and 'Βιβλιογραφία' in d[-1].get_text()
+assert len(d)==43 and 'Βιβλιογραφία' in d[-1].get_text()
 assert 'NLP_BUS_Research_Analysis_GR.pdf' not in '\n'.join(x.get_text() for x in d)
 print('Unified report:',len(d),'pages; original technical content preserved, non-duplicated complement and one bibliography')
 

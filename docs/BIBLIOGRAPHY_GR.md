@@ -54,3 +54,18 @@
 37. [P²IT: Predicting Packet Interarrival Time](https://tns.thss.tsinghua.edu.cn/sun/publications/2013.15.pdf), IEEE MASS 2013.
 38. J. Gama et al., [On evaluating stream learning algorithms](https://doi.org/10.1007/s10994-012-5320-9), 2013.
 39. [Matplotlib](https://matplotlib.org/stable/), διαγράμματα, και [Microsoft C/C++ Build Tools](https://learn.microsoft.com/en-us/cpp/build/building-on-the-command-line?view=msvc-170), τοπικοί έλεγχοι C.
+
+## Συμπληρωματικές πρωτογενείς πηγές ελέγχου πρωτοτυπίας
+
+- [Jacdac PADAUK](https://github.com/microsoft/jacdac-padauk)
+- [Bosse, PLX (2026)](https://doi.org/10.3390/a19060445)
+- [Bolat et al., DDSNN (2025)](https://doi.org/10.3390/s25154595)
+- [PuneCon 2024](https://doi.org/10.1109/PuneCon63413.2024.10895526)
+- [TDMiL (IEEE)](https://ieeexplore.ieee.org/document/10745482/)
+- [SOS (MobiSys 2005)](https://static.usenix.org/events/mobisys05/tech/full_papers/han/han_html/index.html)
+- [US20010052056A1](https://patents.google.com/patent/US20010052056A1/en)
+- [US10031790B1](https://patents.google.com/patent/US10031790B1/en)
+- [US20150067119A1](https://patents.google.com/patent/US20150067119A1/en)
+- [US5579299A](https://patents.google.com/patent/US5579299A/en)
+- [US20080256526A1](https://patents.google.com/patent/US20080256526A1/en)
+- [US5517015A](https://patents.google.com/patent/US5517015A/en)

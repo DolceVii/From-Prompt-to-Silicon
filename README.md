@@ -36,7 +36,7 @@
 ## Τεκμηρίωση
 
 - [Οδηγοί, αρχιτεκτονική, αναπαραγωγιμότητα και ιστορικά τεκμήρια](docs/README.md)
-- [Ενιαία τεχνική και επιστημονική αναφορά (PDF)](docs/NLP_BUS_Experimental_Report_20261225.pdf)
+- [Ενιαία τεχνική και επιστημονική αναφορά (PDF)](docs/NLP_BUS_Experimental_Report_20261225.pdf) · [Έλεγχος πρωτοτυπίας και συγκρίσεις](docs/PROTOCOL_COMPARISON_GR.md)
 - [Manifest τρέχουσας έκδοσης](docs/NLP_BUS_Release_Manifest.json) · [Περιορισμοί και πίνακας σφαλμάτων](docs/FAULT_MATRIX_GR.md)
 - [Ιστορικό αλλαγών](CHANGELOG.md) · [Βιβλιογραφία](docs/BIBLIOGRAPHY_GR.md)
 
