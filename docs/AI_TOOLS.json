@@ -30,7 +30,8 @@
               "lcd.16x2",
               "ml.link",
               "peer.task",
-              "rtc.time"
+              "rtc.time",
+              "mem.shared"
             ]
           },
           "action": {
@@ -67,6 +68,39 @@
           },
           "worker": {
             "type": "string"
+          },
+          "epoch": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4294967295
+          },
+          "proposal": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4294967295
+          },
+          "block": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 31
+          },
+          "length": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "data_hex": {
+            "type": "string"
           }
         },
         "required": [
@@ -100,6 +134,12 @@
     ],
     "rtc.time": [
       "status"
+    ],
+    "mem.shared": [
+      "info",
+      "open",
+      "read",
+      "cas"
     ]
   }
 }

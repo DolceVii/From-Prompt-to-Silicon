@@ -211,6 +211,9 @@ def main():
     state(status='starting',port=args.port);STOP.unlink(missing_ok=True)
     with serial.Serial(args.port,250000,timeout=.015,write_timeout=1) as s:
         time.sleep(2);l=Link(s);qualified=False;ml_advice=[];requalification_failures=0;recoveries=0
+        # Counters survive every renegotiation during this process. A separate
+        # session ID distinguishes process restart from a legitimate counter reset.
+        session_id=os.urandom(8).hex();total_good=collections.Counter();total_bad=collections.Counter();total_raw=collections.Counter();total_recovered=collections.Counter();generation=0
         try:
             gateway,remote=auto_nodes(s,l,gateway,remote);print('Auto-discovered gateway:',gateway.hex(),'remote:',[u.hex() for u in remote],flush=True)
             # Each node runs its own inference; use the most conservative advice only.
@@ -243,18 +246,18 @@ def main():
                         until=time.monotonic()+delay
                         while not STOP.exists() and time.monotonic()<until:time.sleep(.25)
                     continue
-                qualified=True;requalification_failures=0;good=collections.Counter();bad=collections.Counter();raw_losses=collections.Counter();recovered=collections.Counter();rolling={'usb':collections.deque(maxlen=50),'bus':collections.deque(maxlen=50)};raw_rolling={'usb':collections.deque(maxlen=50),'bus':collections.deque(maxlen=50)}
+                generation+=1;qualified=True;requalification_failures=0;good=collections.Counter();bad=collections.Counter();raw_losses=collections.Counter();recovered=collections.Counter();rolling={'usb':collections.deque(maxlen=50),'bus':collections.deque(maxlen=50)};raw_rolling={'usb':collections.deque(maxlen=50),'bus':collections.deque(maxlen=50)}
                 while not STOP.exists() and (not args.duration or time.monotonic()-started<args.duration):
                     send(s,RENEW);time.sleep(.025)
                     service_requests(l,[gateway]+remote)
                     for k,u in [('usb',gateway)]+[('bus',u) for u in remote]:
-                        payload=rng.randbytes(48);ok=echo(l,u,payload,.25);first=ok;raw_rolling[k].append(not first);raw_losses[k]+=not first
+                        payload=rng.randbytes(48);ok=echo(l,u,payload,.25);first=ok;raw_rolling[k].append(not first);raw_losses[k]+=not first;total_raw[k]+=not first
                         if not first:
                             for attempt in range(2):
                                 time.sleep(rng.uniform(.005,.025));ok=echo(l,u,payload,.25)
-                                if ok:recovered[k]+=1;break
-                        rolling[k].append(not ok);good[k]+=ok;bad[k]+=not ok
-                    state(status='active',port=args.port,usb_baud=usb,bus_baud=bus,received=dict(good),lost=dict(bad),raw_losses=dict(raw_losses),recovered=dict(recovered),ml_advice=ml_advice,requalifications=recoveries,nodes=[u.hex() for u in [gateway]+remote])
+                                if ok:recovered[k]+=1;total_recovered[k]+=1;break
+                        rolling[k].append(not ok);good[k]+=ok;bad[k]+=not ok;total_good[k]+=ok;total_bad[k]+=not ok
+                    state(status='active',port=args.port,usb_baud=usb,bus_baud=bus,received=dict(good),lost=dict(bad),raw_losses=dict(raw_losses),recovered=dict(recovered),ml_advice=ml_advice,requalifications=recoveries,session_id=session_id,generation=generation,total_received=dict(total_good),total_lost=dict(total_bad),total_raw_losses=dict(total_raw),total_recovered=dict(total_recovered),nodes=[u.hex() for u in [gateway]+remote])
                     action=link_action(rolling,raw_rolling,ui,bi)
                     if action!='continue':
                         state(status='downgrading',port=args.port,usb_baud=usb,bus_baud=bus,received=dict(good),lost=dict(bad),raw_losses=dict(raw_losses),recovered=dict(recovered),action=action)

@@ -138,9 +138,9 @@ def run_coordinated_upload(link,uid,manifest,image,key,run,expected=(),progress=
     leases may safely expire; local USB transfer does not require the bus.
     """
     try:
-        from .updater import BEGIN,PAGE,FINISH,RUN,make_page
+        from .updater import BEGIN,PAGE,FINISH,RUN,make_page,finish_then_run
     except ImportError:
-        from updater import BEGIN,PAGE,FINISH,RUN,make_page
+        from updater import BEGIN,PAGE,FINISH,RUN,make_page,finish_then_run
     gateway,apps,found=auto_inventory(link,uid,expected)
     target_state=snapshot_target(link,uid) if uid in apps and run else None
     local=(uid==gateway)
@@ -153,13 +153,12 @@ def run_coordinated_upload(link,uid,manifest,image,key,run,expected=(),progress=
             require(PAGE,uid,make_page(key,manifest,i,image[128*i:128*(i+1)]),index=i,timeout=3,retries=5)
             progress(f'{i+1}/{total}')
         if not local:m.renew(force=True)
-        require(FINISH,uid,timeout=30 if local else 10,retries=3)
+        outcome=finish_then_run(link,require,uid,run,finish_timeout=30 if local else 10)
         if run:
-            require(RUN,uid,timeout=4,retries=5)
             time.sleep(2);m.reacquire_after_run(uid)
         elif local:
             # Local gateway stays in boot by user request. Remaining leases
             # cannot be explicitly released through it; bounded TTL expires.
             m.held.clear()
     if run:restore_target(link,uid,target_state)
-    return {'route':'local USB' if local else 'remote NLP-BUS','runtime_restored':bool(run and target_state is not None),'target_previously_boot':found.get(uid.hex())=='boot'}
+    return {'route':'local USB' if local else 'remote NLP-BUS','runtime_restored':bool(run and target_state is not None),'target_previously_boot':found.get(uid.hex())=='boot',**outcome}

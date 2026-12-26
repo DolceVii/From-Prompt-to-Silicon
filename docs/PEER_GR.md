@@ -64,3 +64,9 @@ python tools/nlpctl.py --uid <UID_A> sm-job-status
 Πραγματική επαλήθευση: πρώτη μερική δοκιμή 20 peer αντιγραφές και διακοπή λόγω χαμένου ACK· η εκ των υστέρων ανάγνωση επιβεβαίωσε την 11η εργασία του Node1. Επανάληψη 27/27 ελέγχων, 24/24 άμεσες peer αντιγραφές, 5/5 συγκρούσεις CAS με έναν νικητή και ανεξάρτητη καταγραφή αιτήματος μνήμης 37 B με CRC στον Node3. Οι δοκιμές και τα όρια καταγράφονται στο τεχνικό PDF.
 
 Προηγούμενη βιβλιογραφική προσέγγιση κοινών δεδομένων σε αισθητήρες: TeenyLIME (2006), https://www.microsoft.com/en-us/research/publication/teenylime-transiently-shared-tuple-space-middleware-wireless-sensor-networks/ . Δεν αποτελεί ισχυρισμό παγκόσμιας πρωτοτυπίας για την ιδέα shared memory.
+
+
+## Αναθεώρηση εφαρμογής v25: ταυτότητα εργασίας
+Η νέα εντολή SM_JOB_CTL START (30 B payload) μεταφέρει πρόσθετο u32 operation_id. Η επέκταση status (action 0, byte 1) επιστρέφει 18 B με το ίδιο operation_id. Ο host αποδέχεται επανεξέταση χαμένου ACK μόνο εάν ταιριάζουν ticket και operation_id. Η ίδια τελευταία εργασία δεν επανεκτελείται από τον owner. Τα legacy αιτήματα 26 B και status ενός byte διατηρούν την παλαιά μορφή απάντησης. Η νέα CLI χρησιμοποιεί την εκτεταμένη μορφή.
+
+CAS: εάν λείπει ACK αλλά τα bytes και η έκδοση επιβεβαιώνουν την τελική κατάσταση χωρίς να αποδεικνύουν ποιος writer έγραψε, η CLI επιστρέφει status=8 (OUTCOME_UNKNOWN), state_verified=true, operation_verified=false. Δεν αναφέρει ψευδώς επιτυχία συγκεκριμένης πράξης. Το `nlp_agent` διαθέτει typed info/open/read/cas για `mem.shared` όπου το firmware το διαφημίζει. Το copy/status παραμένει στο CLI.

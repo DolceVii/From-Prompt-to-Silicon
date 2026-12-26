@@ -1,0 +1,53 @@
+{
+  "project": "NLP-BUS 2.1.0",
+  "revision": "app-v25",
+  "date": "2026-12-26",
+  "baseline_commit": "fbf6257481718e8a8254ea33255a692c7d23c0d0",
+  "toolchain": "AVR-GCC 7.3.0-atmel3.6.1-arduino7; build_boot.ps1 -Trace",
+  "firmware_sha256": {
+    "firmware/app_atmega328p.hex": "bbb24a0d177854b68d543c99184afb426b20d7aeda28432bcfa3246e8658c912",
+    "firmware/app_atmega328pb.hex": "df02e77a3c241b8d0ff16f59fda7410cf9a8517a9b067f7a4d5f1670d3549052",
+    "firmware/app_trace_atmega328p.hex": "cbebaca01df3b3a0c873834c0788440aa27eeb33a326bd9ca15c1a48b9c4aee4",
+    "firmware/app_trace_atmega328pb.hex": "686129a2400f974e0102b4f7347b4424ba085e1df7329df7a935add2d3b907dc",
+    "firmware/stage1_atmega328p.hex": "dfbae334284f65314034191419697b9b7f4f592343bc2a269cd361adf5b7d7e1",
+    "firmware/stage1_atmega328pb.hex": "e7c256e950a926b7fea6a29514b006b033b1891e6319ecd9dd8754cd5175320f"
+  },
+  "application_profiles": {
+    "Node1": "app_atmega328pb.hex",
+    "Node2": "app_atmega328p.hex",
+    "Node3": "app_trace_atmega328pb.hex"
+  },
+  "hardware_verified": [
+    "app_atmega328pb.hex",
+    "app_atmega328p.hex",
+    "app_trace_atmega328pb.hex"
+  ],
+  "compiled_only": [
+    "app_trace_atmega328p.hex"
+  ],
+  "flash_sram_bytes": {
+    "app_atmega328p.hex": [
+      22252,
+      1506
+    ],
+    "app_atmega328pb.hex": [
+      22312,
+      1506
+    ],
+    "app_trace_atmega328p.hex": [
+      20908,
+      1619
+    ],
+    "app_trace_atmega328pb.hex": [
+      20966,
+      1619
+    ]
+  },
+  "stage1_unchanged": true,
+  "root_private_not_included": true,
+  "historical_soak": "v23/v24, not v25",
+  "offline_python_tests": 59,
+  "native_c_suites": 6,
+  "short_v25_pass": true,
+  "short_v25_duration_s": 99.0
+}

@@ -140,3 +140,11 @@ Get-Content build/adaptive_state.json
 ## Λογική κοινόχρηστη SRAM και πλήρες καταγραφικό
 
 Η ενσωματωμένη αναθεώρηση παρέχει mem.shared σε εφαρμογές χωρίς NLP_TRACE, 2 × 32 B ανά ιδιοκτήτη. Οι εντολές sm-info/open/read/cas/copy/job-status περιγράφονται στον [οδηγό PEER](PEER_GR.md). Η προαιρετική έκδοση trace υποστηρίζει πλήρη αποκωδικοποιημένα πλαίσια και χωριστή καταγραφή ακμών στον ίδιο buffer, βλ. [TRACE_GR](TRACE_GR.md). Ο κόμβος παρατηρητή δεν προϋποθέτει δέσμευση κοινής SRAM. Μη χρησιμοποιείς δεύτερο πρόγραμμα σειριακής επικοινωνίας κατά τη δοκιμή ή τον προγραμματισμό.
+
+
+## Ενιαίος offline έλεγχος έκδοσης
+Η τρέχουσα εφαρμογή μεταγλωττίζεται με `build_boot.ps1 -Trace` (όχι με το ιστορικό PHY demo `build.ps1`). Από καθαρό αντίγραφο στο Windows PC:
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File VERIFY_OFFLINE.ps1
+```
+Ο runner εξετάζει Python, native C, AVR build και ακριβή δημόσια HEX, τα δημοσιευμένα δεδομένα και το ZIP. Δεν ανοίγει COM, δεν εγκαθιστά εργαλεία, δεν χρειάζεται keys. Απαιτεί τον ήδη τεκμηριωμένο AVR-GCC και MSVC Build Tools. AVR simulator και φυσικά πειράματα είναι χωριστοί έλεγχοι.

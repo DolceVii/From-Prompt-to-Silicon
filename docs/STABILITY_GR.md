@@ -87,3 +87,7 @@
 ## Επαλήθευση δημοσιευμένων ερευνητικών δεδομένων
 
 `python tools/verify_research_data.py` : offline επαλήθευση αριθμών, πραγματικών ακμών, CRC, SHA-256 και ανάκτησης, χωρίς αλλαγή σε hardware. `python -m unittest discover -s tests -q` (50/50 επιτυχείς Python checks). Το [ευρετήριο αποτελεσμάτων](NLP_BUS_Research_Results_20261226.json) καταγράφει διακριτές γενιές firmware και πειράματα. Βλέπε [επιστημονική τεχνική σύνθεση](NLP_BUS_Research_Analysis_GR.pdf) και [τεχνική αναφορά](NLP_BUS_Experimental_Report_20261225.pdf).
+
+
+## Αναθεώρηση ελεγκτή v25: κριτήρια αποδοχής
+Τα πεδία session_id, generation και total_received/total_lost/total_raw_losses/total_recovered παραμένουν αθροιστικά στην ίδια διεργασία, ακόμη μετά από επαναδιαπραγμάτευση. Το stability_probe απορρίπτει ελλιπείς/φθίνοντες counters, επανεκκίνηση συνεδρίας, οριστικές απώλειες πέρα από το δηλωμένο όριο και ανακολουθία uptime. Χρησιμοποιεί το μετρημένο watermark αντί απλού στιγμιαίου stack gap. Το προεπιλεγμένο κριτήριο οριστικών απωλειών είναι μηδέν. Ρητό profile για την ενσωματωμένη παραλλαγή: `--stack-min 200 --require-rtc` (δεν αποτελεί στατική απόδειξη ασφάλειας stack).

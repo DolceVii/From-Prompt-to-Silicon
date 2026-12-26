@@ -186,7 +186,11 @@ def rtc_suppression():
  from reportlab.graphics.shapes import Image
  d=Drawing(FW,FW*.60);d.add(Image(0,0,FW,FW*.60,str(D/'NLP_BUS_RTC_Suppression_20261225.png')));return d
 
-figs={1:topology,2:mem,3:ablation,4:rtc_suppression,5:goodput,6:fullwaves,7:zoomwaves,8:comparewaves,9:retries,10:peers,11:rtcgraph}
+def v25_waveforms():
+ from reportlab.graphics.shapes import Image
+ d=Drawing(FW,FW*3.8/8.1);d.add(Image(0,0,FW,FW*3.8/8.1,str(D/'NLP_BUS_v25_Waveforms_20261226.png')));return d
+
+figs={1:topology,2:mem,3:ablation,4:rtc_suppression,5:goodput,6:fullwaves,7:zoomwaves,8:comparewaves,9:retries,10:peers,11:rtcgraph,12:v25_waveforms}
 # Title and author span the full width; all prose thereafter uses two columns.
 ls=src.read_text(encoding='utf-8').splitlines();i=0;meta=[]
 while len(meta)<3:

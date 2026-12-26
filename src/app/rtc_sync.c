@@ -57,7 +57,8 @@ static uint16_t token,started,finished,deadline,last16,seq,rxseq,accepted_seq,ev
 static uint8_t pending_source[UID],accepted_source[UID];
 static uint32_t local,anchor_local,last_sample_local,last_sample_sec,anchor_sec,source_last_valid,accepted_local,rx_local,event_local,event_sec,follow_sec,rtc_read_local;
 static uint16_t anchor_ms,event_ms,follow_ms;
-static uint8_t have_sample,probe_done,rtc_present,probe_in_progress,consecutive_read_fail,confidence;
+static uint8_t have_sample,probe_done,rtc_present,probe_in_progress,consecutive_read_fail,confidence,probe_attempts;
+#define RTC_PROBE_MAX 4
 static int16_t source_phase_error,receiver_residual,temperature_q;
 static uint8_t temperature_valid;
 static uint32_t temperature_local;
@@ -139,11 +140,11 @@ static void finish(uint8_t r){
   /* Preserve EN32kHz. Writing 1 to alarm flags leaves them unchanged; clear OSF only. */
   status_write=(data[15]&0x08)|0x03;stage=ST_SET_OSF;begin(OSF_WRITE);return;}
  if(stage==ST_SET_OSF){stage=ST_SET_FINAL;begin(READ);return;}
- if(stage==ST_SET_FINAL){uint32_t sec;if((data[15]&0x80)||!decode(data,&sec)||(sec!=requested_sec&&sec!=requested_sec+1)){result=8;stage=ST_NORMAL;return;}stage=ST_NORMAL;rtc_present=1;auto_enable();}
+ if(stage==ST_SET_FINAL){uint32_t sec;if((data[15]&0x80)||!decode(data,&sec)||(sec!=requested_sec&&sec!=requested_sec+1)){result=8;stage=ST_NORMAL;return;}stage=ST_NORMAL;rtc_present=probe_done=1;auto_enable();}
  if(op==READ&&probe_in_progress){uint32_t sec;probe_in_progress=0;
   /* DS3231 has no device ID register. Check calendar, reserved status/temperature bits,
      and require observed second rollover before claiming a valid source. */
-  if(decode(data,&sec)&&!(data[15]&0x70)&&!(data[18]&0x3f)){rtc_present=1;rtc_ok_reads++;if(!(data[15]&0x80)){auto_enable();observe();}}
+  if(decode(data,&sec)&&!(data[15]&0x70)&&!(data[18]&0x3f)){probe_done=1;rtc_present=1;rtc_ok_reads++;if(!(data[15]&0x80)){auto_enable();observe();}}
   return;
  }
  if(op==READ&&source_on){rtc_ok_reads++;consecutive_read_fail=0;observe();}
@@ -160,7 +161,14 @@ void rtc_source(uint8_t mode){
 void rtc_tick(uint16_t now){
  update(now);
  if(!phase){
-  if(!probe_done&&due32(local,200)){probe_done=probe_in_progress=1;stage=ST_NORMAL;begin(READ);return;}
+  /* An initial fault is not proof of absent hardware. Retry at bounded
+      intervals (1, 5, 20 s), then leave absent nodes alone. No calendar write. */
+   if(!source_on&&!probe_done&&due32(local,200)&&due32(local,next_read)){
+    ++probe_attempts;probe_in_progress=1;
+    if(probe_attempts>=RTC_PROBE_MAX)probe_done=1;
+    next_read=local+(probe_attempts==1?1000UL:probe_attempts==2?5000UL:20000UL);
+    stage=ST_NORMAL;begin(READ);return;
+   }
   if(source_on&&due32(local,next_read)){next_read=local+(consecutive_read_fail>=3?5000:100);stage=ST_NORMAL;begin(READ);}return;}
 
  if(phase==WAIT_STOP){if(!(RCR&STOP)){finish(final_result);return;}if(due16(now,deadline)){(void)rtc_recover_bus();finish(6);}return;}

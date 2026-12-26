@@ -1,0 +1,28 @@
+{
+  "scope": "Selected actual E1, E2R, E3, E4 per-request original fields; block/sequence preserve measured order; no invented timestamps; no UID or keys. Original archive verified privately, not uploaded.",
+  "rows": 10900,
+  "csv_sha256": "d12b4a809b1134082fef3b8bf1eec7e5814bc9bbbc75d975b7ea92496a82d6f1",
+  "archived_analysis_sha256": {
+    "journal_rtc_ablation_analysis_20261225.json": "71bc1eefd86d4256258ddc794a6781854a983985b3af94ca014817d8c78b6bf5",
+    "journal_load_reacquisition_20261225_analysis.json": "4b45413b80670534b4e36bfcaf857c0defe06a790ddf843960e89a7a40bbfcb4",
+    "journal_tinyml_policy_20261225_analysis.json": "4afa074e1f24e8b5d0c60026eb5eb56ab8b5a5d5d6895461a73d6846527e782b",
+    "journal_peer_ablation_analysis_20261226.json": "983fb4bab0a302188a48ab5cecddf686945145d32316333add93e2191917900e",
+    "journal_stress_ceiling_speed_20261226.json": "a2633e0e26282484800cd436395588d6ccf0c9cef5040d505efed9d5f542b7a5",
+    "journal_stress_ceiling_20261226.json": "9c6093ed2c39d958d98c1d5882cf17038775914c29590498f286e4057971ce40",
+    "rtc_final_validation_20261226_summary.json": "81bb7fc39424b00b29bae27679ce8866b458cdc8e575f206ecb189aa4dc5fa57",
+    "journal_queue_ablation_result_20261225.json": "cdb19e98a9dd9e14c622dd4afa8d7c799e358e0cce24ec9028a85179f115a8aa",
+    "journal_compile_baselines_20261225.json": "62d96c45b8620c1202c47c5808e2ed5d13ed581de0b2871d1c180fa4290264e7",
+    "journal_shared_memory_validation_repeat_20261226.json": "73d896d3eef411ad5b892931bc3926a5dfe872433347704b1a16ab5ae6add281",
+    "journal_packet_trace_validation_20261226.json": "01c06b14864034563d3c22d5bba5c0b7be1f940845568ece5b4330f2f523b974",
+    "rtc_link_compact_coordinated_install_20261225.json": "73a4975b8cd4987a2da7bf70b1b0cd5efd0bb7e8b8171bec73aa8a347b319282",
+    "rtc_busclear_candidate_install_20261225.json": "ec2fc693481b020eafbc3aa012f3dab773c533222a13cc52f81cd203a87915f5",
+    "packet_trace_candidate_install_20261226.json": "04e70887f5d0e78297c592d526be98385d6c377a791ea17e7ca4227eda5e2a79",
+    "shared_memory_candidate_install_20261226.json": "225e008ca902a70235466f43747415c6e5fc8502199141401256577b16fe2d0f"
+  },
+  "archived_trial_sha256": {
+    "journal_rtc_ablation_20261225.json": "7f4ab2ee56760cbf057cb8977597ab931a4652aff681c4bc920efcd32903cfb1",
+    "journal_load_reacquisition_20261225.json": "0669423db4486a4c44028303a3f080d2868cd47f29d7d170d6ae3d960d3ad73e",
+    "journal_tinyml_policy_20261225.json": "27eeefcd62220c294a0a99dfc90fcf8d46f52951b1f0919c8c33c1810055ef0a",
+    "journal_peer_ablation_20261226.json": "fc848f56a264032b3d2c13af5f7b2c12d687288f81e7f85ae642354ab391d1b0"
+  }
+}

@@ -89,6 +89,14 @@ def make_page(key,manifest,index,page):
     ix=struct.pack('<H',index)
     return ix+page+mac(key,b'\xb1'+manifest[-16:]+ix+page)
 
+class BootStatusError(RuntimeError):
+    def __init__(self,src,status):
+        self.src=src;self.status=status
+        super().__init__(f'{src.hex()}: boot status {status}')
+
+class UpdateOutcomeUnknown(RuntimeError):
+    pass
+
 class Link:
     def __init__(self,serial):
         self.serial=serial;self.decoder=Decoder()
@@ -107,7 +115,16 @@ class Link:
         raise TimeoutError(f'op {op} index {index}: no verified ACK')
     def require(self,*a,**kw):
         src,status=self.request(*a,**kw)
-        if status:raise RuntimeError(f'{src.hex()}: boot status {status}')
+        if status:raise BootStatusError(src,status)
+    def probe_application(self,uid,timeout=1,retries=5):
+        # Directed read-only INFO. Application responses cannot be confused with
+        # root INFO (status=0). This does not claim cryptographic image identity.
+        for _ in range(retries):
+            self.serial.write(make_frame(INFO,uid));self.serial.flush()
+            for op,src,p in self.listen(time.monotonic()+timeout):
+                if op==INFO|0x80 and src==uid and len(p)==3 and p[0]==0x10:return True
+        return False
+
     def discover(self,seconds=4):
         found={}
         end=time.monotonic()+seconds
@@ -116,6 +133,29 @@ class Link:
             for op,uid,p in self.listen(min(end,time.monotonic()+.75)):
                 if op==INFO|0x80 and len(p)==3:found[uid.hex()]='application' if p[0]==0x10 else 'boot'
         return found
+
+def finish_then_run(link,require,uid,run,*,finish_timeout=10):
+    """No root change. Never assert verified when both decisive ACKs are absent."""
+    finish_ack=False;run_ack=False;app_observed=False
+    try:
+        require(FINISH,uid,timeout=finish_timeout,retries=3)
+        finish_ack=True
+    except (TimeoutError,BootStatusError) as e:
+        if isinstance(e,BootStatusError) and e.status!=5:raise
+        if not run:
+            raise UpdateOutcomeUnknown('FINISH ACK absent; target left in boot mode as requested') from e
+    if run:
+        try:
+            require(RUN,uid,timeout=4,retries=2)
+            run_ack=True
+        except (TimeoutError,BootStatusError) as e:
+            if isinstance(e,BootStatusError) and e.status!=1:raise
+            app_observed=link.probe_application(uid)
+            if not app_observed:
+                raise UpdateOutcomeUnknown('RUN not acknowledged; application not confirmed') from e
+        if not (finish_ack or run_ack):
+            raise UpdateOutcomeUnknown('Application observed but both FINISH and RUN ACKs absent; exact image not independently verified')
+    return {'finish_ack':finish_ack,'run_ack':run_ack,'application_observed_after_missing_run_ack':app_observed,'verified_via':'FINISH' if finish_ack else 'RUN_BOOT_VALID'}
 
 def read_key(p):
     data=pathlib.Path(p).read_bytes()
@@ -192,7 +232,7 @@ def main():
         for i in range(total):
             link.require(PAGE,uid,make_page(key,m,i,image[128*i:128*(i+1)]),index=i,timeout=3)
             print(f'{i+1}/{total}',flush=True)
-        link.require(FINISH,uid,timeout=30)
-        if args.run:link.require(RUN,uid,timeout=4)
+        outcome=finish_then_run(link,link.require,uid,args.run,finish_timeout=30)
+        print('Update outcome:',outcome,flush=True)
         print(f'VERIFIED {args.component} in {time.monotonic()-start:.2f} s')
 if __name__=='__main__':main()

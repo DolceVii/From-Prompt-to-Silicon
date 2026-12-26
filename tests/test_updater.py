@@ -1,4 +1,5 @@
 import unittest, tempfile, pathlib, binascii
+from unittest.mock import Mock
 from tools.updater import *
 class UpdateHostTest(unittest.TestCase):
     def test_framing_edges(self):
@@ -30,4 +31,18 @@ class UpdateHostTest(unittest.TestCase):
             with self.assertRaises(ValueError):parse_ihex(p,APP)
             p.write_text(rec(0x6f80,0,b'\x0c\x94')+'\n'+rec(0,1,b'')+'\n')
             with self.assertRaises(ValueError):parse_ihex(p,STAGE1)
+    def test_finish_missing_ack_run_verified(self):
+        uid=b'A'*11; link=Mock(); require=Mock(side_effect=[BootStatusError(uid,5),None])
+        outcome=finish_then_run(link,require,uid,True)
+        self.assertFalse(outcome['finish_ack']);self.assertTrue(outcome['run_ack'])
+    def test_run_ack_missing_after_finish(self):
+        uid=b'A'*11; link=Mock();link.probe_application.return_value=True; require=Mock(side_effect=[None,TimeoutError()])
+        self.assertTrue(finish_then_run(link,require,uid,True)['application_observed_after_missing_run_ack'])
+    def test_both_acks_missing_do_not_claim_success(self):
+        uid=b'A'*11; link=Mock();link.probe_application.return_value=True; require=Mock(side_effect=[TimeoutError(),TimeoutError()])
+        with self.assertRaises(UpdateOutcomeUnknown):finish_then_run(link,require,uid,True)
+    def test_no_run_preserved_after_lost_finish(self):
+        uid=b'A'*11; link=Mock();require=Mock(side_effect=TimeoutError())
+        with self.assertRaises(UpdateOutcomeUnknown):finish_then_run(link,require,uid,False)
+        self.assertEqual(require.call_count,1);link.probe_application.assert_not_called()
 if __name__=='__main__':unittest.main()

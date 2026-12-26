@@ -1,0 +1,29 @@
+param([string]$OutputDir="build\offline_validation",[switch]$SkipReleaseVerification)
+$ErrorActionPreference='Stop'
+Set-Location $PSScriptRoot
+function Check-Exit($name){if($LASTEXITCODE -ne 0){throw "$name failed ($LASTEXITCODE)"}}
+python -m unittest discover -s tests -v
+Check-Exit 'Python tests'
+$vswhere=Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Microsoft Visual Studio\Installer\vswhere.exe'
+if(!(Test-Path -LiteralPath $vswhere)){throw 'Native C tests require Visual Studio Build Tools; no tests silently skipped'}
+$vs=& $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+if(!$vs){throw 'MSVC C compiler unavailable'}
+$vc=Join-Path $vs 'VC\Auxiliary\Build\vcvars64.bat'
+New-Item -ItemType Directory -Force $OutputDir|Out-Null
+$out=(Resolve-Path -LiteralPath $OutputDir).Path
+$tests=@('test_maintenance_lease','test_shared_mem','test_packet_trace','test_twi_bus_clear','test_rtc_recovery_integration','test_rtc_probe_retry')
+foreach($t in $tests){
+    $command='"'+$vc+'" >nul && cl /nologo /std:c11 /W4 /WX /wd4244 /wd4267 /wd4146 /wd4310 /wd4459 /TC /Itests\fake_avr tests\'+$t+'.c /Fo:"'+$out+'\'+$t+'.obj" /Fe:"'+$out+'\'+$t+'.exe" && "'+$out+'\'+$t+'.exe"'
+    cmd.exe /c $command
+    Check-Exit $t
+}
+& .\build_boot.ps1 -Trace -OutputDir $OutputDir
+Check-Exit 'AVR build'
+foreach($hex in Get-ChildItem -LiteralPath $out -Filter '*.hex'){
+    $current=Join-Path 'firmware' $hex.Name
+    if(!(Test-Path $current) -or (Get-FileHash $current).Hash -ne (Get-FileHash $hex.FullName).Hash){throw "HEX mismatch $($hex.Name)"}
+}
+python tools\verify_research_data.py
+Check-Exit 'Research data'
+if(!$SkipReleaseVerification){python tools\verify_release.py; Check-Exit 'Release ZIP'}
+Write-Output 'Offline validation complete: Python, native C, AVR builds, evidence. Physical hardware and AVR simulator tests are separate, not claimed by this runner.'
