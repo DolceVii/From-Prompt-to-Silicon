@@ -35,8 +35,9 @@ def overlay(page,rect,draw):
  draw(c);c.showPage();c.save();o=fitz.open(stream=b.getvalue(),filetype='pdf');page.show_pdf_page(page.rect,o,0,overlay=True);o.close()
 def title(c):
  c.setFillColor(colors.black)
- lines=[('NLP-BUS (Neural Language Protocol Bus):',21),('Αυτόνομο δίκτυο μικροελεγκτών 8-bit χαμηλού κόστους',17),('με κατανεμημένη τεχνητή νοημοσύνη, λογικά κοινή SRAM και αυτοδιάγνωση',14.5)]
+ lines=[('NLP-BUS (Neural Language Protocol Bus):',21),('Αυτόνομο δίκτυο μικροελεγκτών 8-bit χαμηλού κόστους',17),('με κατανεμημένη τεχνητή νοημοσύνη, κατανεμημένη κοινόχρηστη SRAM και αυτοδιάγνωση',12.4)]
  for (line,size),y in zip(lines,[61,81,103]):
+  size=min(size,size*(FW-4)/pdfmetrics.stringWidth(line,'Times-Bold',size))
   c.setFont('Times-Bold',size)
   assert pdfmetrics.stringWidth(line,'Times-Bold',size)<FW
   c.drawCentredString(W/2,H-y,line)
@@ -151,7 +152,7 @@ for start,end,x in [(0,19,M),(19,38,M+CW+G)]:
  assert y>49,(start,y)
 footer(41);c.save()
 supp=fitz.open(stream=buf.getvalue(),filetype='pdf');doc.insert_pdf(supp,links=True)
-doc.set_metadata({**doc.metadata,'title':'NLP-BUS (Neural Language Protocol Bus): Αυτόνομο δίκτυο μικροελεγκτών 8-bit χαμηλού κόστους με κατανεμημένη τεχνητή νοημοσύνη, λογικά κοινή SRAM και αυτοδιάγνωση','author':'Georgios Kourtidis','subject':'Αρχιτεκτονική, μετρήσεις και αξιολόγηση NLP-BUS 2.1.0 / v28'})
+doc.set_metadata({**doc.metadata,'title':'NLP-BUS (Neural Language Protocol Bus): Αυτόνομο δίκτυο μικροελεγκτών 8-bit χαμηλού κόστους με κατανεμημένη τεχνητή νοημοσύνη, κατανεμημένη κοινόχρηστη SRAM και αυτοδιάγνωση','author':'Georgios Kourtidis','subject':'Αρχιτεκτονική, μετρήσεις και αξιολόγηση NLP-BUS 2.1.0 / v28'})
 doc.save(a.output,garbage=4,deflate=True);doc.close()
 d=fitz.open(a.output)
 assert len(d)==41 and 'Βιβλιογραφία' in d[-1].get_text()

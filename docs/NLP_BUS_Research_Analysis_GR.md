@@ -1,4 +1,4 @@
-# NLP-BUS (Neural Language Protocol Bus): Αυτόνομο δίκτυο 8-bit μικροελεγκτών με κατανεμημένες υπηρεσίες, λογικά κοινή SRAM και αυτοδιάγνωση
+# NLP-BUS (Neural Language Protocol Bus): Αυτόνομο δίκτυο 8-bit μικροελεγκτών με κατανεμημένες υπηρεσίες, κατανεμημένη κοινόχρηστη SRAM και αυτοδιάγνωση
 
 Georgios Kourtidis
 
