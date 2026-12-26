@@ -162,7 +162,7 @@ static uint8_t enqueue(const uint8_t*b,uint8_t n){
  memcpy(q,b,n);queued=n;tx_age.active=phy_ms();attempts=0;return 1;
 }
 static uint8_t app_frame(uint8_t*out,uint8_t op,const uint8_t*dest,const uint8_t*payload,uint8_t len){
- out[0]=SYNC;out[1]=12+len;out[2]=op;memcpy(out+3,dest,NLP_UID_LEN);memcpy(out+14,payload,len);
+ out[0]=SYNC;out[1]=12+len;out[2]=op;memcpy(out+3,dest,NLP_UID_LEN);if(payload!=out+14)memcpy(out+14,payload,len);
  uint16_t c=0xffff;for(uint8_t i=1;i<14+len;i++)c=crc(c,out[i]);out[14+len]=(uint8_t)c;out[15+len]=c>>8;return 16+len;
 }
 /* Retain a computed response in the existing worker cache when both TX
@@ -318,10 +318,10 @@ static void handle(decoder*d,uint8_t from_usb){
  }
 #ifdef NLP_TRACE
  if(op==0x6e&&local&&d->bytes[1]>=13){
-  uint8_t action=d->bytes[14],p[35],b[51],n=11,offset=0;
+  uint8_t action=d->bytes[14],b[51],*p=b+14,n=11,offset=0;
   p[0]=0;
-  if(action==1&&d->bytes[1]==14&&!trace_armed&&phy_trace_state()!=1&&packet_trace.state!=PKT_ARMED&&!queued&&!sending){
-   phy_trace_packet_reset();pkt_arm(&packet_trace,d->bytes[15],phy_ms());
+  if(action==1&&d->bytes[1]==14&&!trace_armed&&!phy_trace_busy()&&packet_trace.state!=PKT_ARMED&&!queued&&!sending){
+   if(phy_trace_packet_reset())pkt_arm(&packet_trace,d->bytes[15],phy_ms());else p[0]=1;
   }else if(action==0&&d->bytes[1]==13){}
   else if(action==3&&d->bytes[1]==13&&packet_trace.state==PKT_ARMED){packet_trace.state=PKT_IDLE;packet_trace.count=0;}
   else if(action==2&&d->bytes[1]==14&&(packet_trace.state==PKT_FULL||packet_trace.state==PKT_PARTIAL)){
@@ -334,10 +334,10 @@ static void handle(decoder*d,uint8_t from_usb){
   uint8_t len=app_frame(b,0xee,uid,p,n);if(from_usb)uart_send(b,len);else enqueue(b,len);return;
  }
  if(op==TRACE_CTL&&local&&d->bytes[1]>=13){
-  uint8_t action=d->bytes[14],p[38],b[54],n=6;
+  uint8_t action=d->bytes[14],b[54],*p=b+14,n=6;
   p[0]=0;p[1]=phy_trace_state();p[2]=phy_trace_count();p[3]=0;write16(p+4,phy_get_ticks());
   /* ARM replies before capture; READ pages only after capture ended. */
-  if(action==1&&d->bytes[1]==13&&!trace_armed&&phy_trace_state()!=1&&packet_trace.state!=PKT_ARMED&&!queued&&!sending){
+  if(action==1&&d->bytes[1]==13&&!trace_armed&&!phy_trace_busy()&&packet_trace.state!=PKT_ARMED&&!queued&&!sending){
     packet_trace.state=PKT_IDLE;packet_trace.count=0;trace_armed=1;trace_at=phy_ms()+10;trace_arm_deadline=phy_ms()+150;p[1]=5;p[2]=0;
   }else if(action==0&&d->bytes[1]==13){if(trace_armed)p[1]=5;}
   else if(action==2&&d->bytes[1]==14&&!trace_armed&&p[1]>=2){
@@ -351,21 +351,21 @@ static void handle(decoder*d,uint8_t from_usb){
  }
 #endif
  if(op==0x61&&local&&from_usb&&d->bytes[1]>=13){
-  uint8_t action=d->bytes[14],p[30],b[46];p[0]=0;
+  uint8_t action=d->bytes[14],b[46],*p=b+14;p[0]=0;
   if(action==1&&d->bytes[1]==15)rtc_read(read16(d->bytes+15));
   else if(action==2&&d->bytes[1]==22)p[0]=rtc_set(read16(d->bytes+15),d->bytes+17);
   else if(action==3&&d->bytes[1]==14&&d->bytes[15]<=3)rtc_source(d->bytes[15]);
   else if(action!=0||d->bytes[1]!=13)return;
-  rtc_diag_status(p+1);uart_send(b,app_frame(b,0xe1,uid,p,sizeof(p)));return;
+  rtc_diag_status(p+1);uart_send(b,app_frame(b,0xe1,uid,p,sizeof(b)-16));return;
  }
  if((op==0x62||op==0x63||op==0x67)&&!from_usb&&zero_uid(dst)){
   rtc_rx(op,d->bytes+14,d->bytes[1]-12,phy_ms());return;
  }
- if(op==0x65&&local&&d->bytes[1]==12){uint8_t p[44],b[60];rtc_state(p);uint8_t len=app_frame(b,0xe5,uid,p,sizeof(p));if(from_usb)uart_send(b,len);else enqueue(b,len);return;}
+ if(op==0x65&&local&&d->bytes[1]==12){uint8_t b[60],*p=b+14;rtc_state(p);uint8_t len=app_frame(b,0xe5,uid,p,sizeof(b)-16);if(from_usb)uart_send(b,len);else enqueue(b,len);return;}
  if(op==0x66&&local&&d->bytes[1]==14){rtc_event_request(read16(d->bytes+14));return;}
- if(op==0x68&&local&&d->bytes[1]==12){uint8_t p[15],b[31];rtc_event_status(p);uint8_t len=app_frame(b,0xe8,uid,p,sizeof(p));if(from_usb)uart_send(b,len);else enqueue(b,len);return;}
+ if(op==0x68&&local&&d->bytes[1]==12){uint8_t b[31],*p=b+14;rtc_event_status(p);uint8_t len=app_frame(b,0xe8,uid,p,sizeof(b)-16);if(from_usb)uart_send(b,len);else enqueue(b,len);return;}
  if(op==0x6c&&local&&(d->bytes[1]==13||d->bytes[1]==17)){
-  uint8_t action=d->bytes[14],p[6],b[22];uint16_t now=phy_ms();quiet_poll(now);
+  uint8_t action=d->bytes[14],b[22],*p=b+14;uint16_t now=phy_ms();quiet_poll(now);
   uint8_t was=quiet.active,status=1;
   if((action==0&&d->bytes[1]==13)||(action!=0&&d->bytes[1]==17)){
    uint16_t token=action?read16(d->bytes+15):0,ttl=action?read16(d->bytes+17):0;
@@ -374,26 +374,26 @@ static void handle(decoder*d,uint8_t from_usb){
    if(!status&&was&&!quiet.active)quiet_resume(now);
   }
   p[0]=status;p[1]=quiet.active;write16(p+2,quiet.token);write16(p+4,maintenance_remaining(&quiet,now));
-  uint8_t len=app_frame(b,0xec,uid,p,sizeof(p));if(from_usb)uart_send(b,len);else enqueue(b,len);return;
+  uint8_t len=app_frame(b,0xec,uid,p,sizeof(b)-16);if(from_usb)uart_send(b,len);else enqueue(b,len);return;
  }
  if(op==0x6b&&local&&d->bytes[1]==12){
-  uint16_t stop_errors,overflows;uint8_t p[24],b[40];
+  uint16_t stop_errors,overflows;uint8_t b[40],*p=b+14;
   phy_diag_read(&stop_errors,&overflows);
   write16(p,diag_q_forward);write16(p+2,diag_q_reply);write16(p+4,diag_q_peer);
   write16(p+6,diag_q_other);write16(p+8,diag_tx_drop);write16(p+10,diag_bus_crc);
   write16(p+12,phy_collisions());write16(p+14,stop_errors);write16(p+16,overflows);write16(p+18,diag_deferred);write16(p+20,diag_peer_cached);write16(p+22,diag_third_deferred);
-  uint8_t len=app_frame(b,0xeb,uid,p,sizeof(p));if(from_usb)uart_send(b,len);else enqueue(b,len);return;
+  uint8_t len=app_frame(b,0xeb,uid,p,sizeof(b)-16);if(from_usb)uart_send(b,len);else enqueue(b,len);return;
  }
  if(op==0x6f&&local&&d->bytes[1]==12){
-  uint8_t p[8],b[24];write16(p,diag_queue_expired);write16(p+2,diag_blocked_start);
+  uint8_t b[24],*p=b+14;write16(p,diag_queue_expired);write16(p+2,diag_blocked_start);
   write16(p+4,diag_rate_drop);write16(p+6,diag_lease_revert);
-  uint8_t len=app_frame(b,0xef,uid,p,sizeof(p));if(from_usb)uart_send(b,len);else enqueue(b,len);return;
+  uint8_t len=app_frame(b,0xef,uid,p,sizeof(b)-16);if(from_usb)uart_send(b,len);else enqueue(b,len);return;
  }
- if(op==0x6d&&local&&d->bytes[1]==12){uint8_t p[10],b[26];rtc_recovery_diag(p);uint8_t len=app_frame(b,0xed,uid,p,sizeof(p));if(from_usb)uart_send(b,len);else enqueue(b,len);return;}
- if(op==0x6a&&local&&d->bytes[1]==12){uint8_t p[38],b[54];lcd_rtc_buffer(p);uint8_t len=app_frame(b,0xea,uid,p,sizeof(p));if(from_usb)uart_send(b,len);else enqueue(b,len);return;}
- if(op==0x69&&local&&d->bytes[1]==12){uint8_t p[6],b[22];uint16_t sp;ATOMIC_BLOCK(ATOMIC_RESTORESTATE){sp=SP;}write16(p,(uint16_t)(uintptr_t)&__bss_end-RAMSTART);write16(p+2,sp-(uint16_t)(uintptr_t)&__bss_end);write16(p+4,stack_free_marked());uint8_t len=app_frame(b,0xe9,uid,p,sizeof(p));if(from_usb)uart_send(b,len);else enqueue(b,len);return;}
+ if(op==0x6d&&local&&d->bytes[1]==12){uint8_t b[26],*p=b+14;rtc_recovery_diag(p);uint8_t len=app_frame(b,0xed,uid,p,sizeof(b)-16);if(from_usb)uart_send(b,len);else enqueue(b,len);return;}
+ if(op==0x6a&&local&&d->bytes[1]==12){uint8_t b[54],*p=b+14;lcd_rtc_buffer(p);uint8_t len=app_frame(b,0xea,uid,p,sizeof(b)-16);if(from_usb)uart_send(b,len);else enqueue(b,len);return;}
+ if(op==0x69&&local&&d->bytes[1]==12){uint8_t b[22],*p=b+14;uint16_t sp;ATOMIC_BLOCK(ATOMIC_RESTORESTATE){sp=SP;}write16(p,(uint16_t)(uintptr_t)&__bss_end-RAMSTART);write16(p+2,sp-(uint16_t)(uintptr_t)&__bss_end);write16(p+4,stack_free_marked());uint8_t len=app_frame(b,0xe9,uid,p,sizeof(b)-16);if(from_usb)uart_send(b,len);else enqueue(b,len);return;}
  if(op==CAPS&&local&&d->bytes[1]==12){
-  uint8_t p[18],b[34];p[0]=0;p[1]=1;
+  uint8_t b[34],*p=b+14;p[0]=0;p[1]=1;
 #ifdef __AVR_ATmega328PB__
   p[2]=2;
 #else
@@ -405,10 +405,10 @@ static void handle(decoder*d,uint8_t from_usb){
 #endif
   write16(p+8,26496);write16(p+10,RAMEND-RAMSTART+1);write16(p+12,(uint16_t)(uintptr_t)&__bss_end-RAMSTART);
   write16(p+14,SP-(uint16_t)(uintptr_t)&__bss_end);write16(p+16,phy_get_ticks());
-  uint8_t len=app_frame(b,CAPS|0x80,uid,p,sizeof(p));if(from_usb)uart_send(b,len);else enqueue(b,len);return;
+  uint8_t len=app_frame(b,CAPS|0x80,uid,p,sizeof(b)-16);if(from_usb)uart_send(b,len);else enqueue(b,len);return;
  }
  if(op==RESOURCE&&local&&d->bytes[1]==13){
-  uint8_t index=d->bytes[14],p[24],b[40],n=0;uint16_t a=0,c=0;const char*name=0;
+  uint8_t index=d->bytes[14],b[40],*p=b+14,n=0;uint16_t a=0,c=0;const char*name=0;
   p[0]=0;p[1]=index;p[2]=index+1;p[3]=index+1;p[4]=1;
   if(index==0){p[4]|=2|(led_mode?4:0);p[5]=GPIO;p[6]=0x0f;a=4;c=led_interval;name=name_gpio;n=7;}
   else if(index==1){uint8_t ls[15];lcd_status(ls);p[4]|=(ls[1]?2:0)|(ls[4]?4:0);p[5]=LCD;p[6]=0x0f;a=ls[0];c=ls[2];name=name_lcd;n=8;}
@@ -449,8 +449,8 @@ static void handle(decoder*d,uint8_t from_usb){
     memcpy(peer_worker,p,NLP_UID_LEN);peer_rate=rate;peer_period=period;peer_active=1;peer_waiting=0;peer_attempt=0;peer_retries=0;peer_sent=peer_completed=peer_failed=peer_last_prob=peer_last_cycles=peer_last_rtt=0;peer_next=phy_ms()+period;status=0;
    }
   }
-  uint8_t payload[35],b[51];payload[0]=status;payload[1]=peer_active;payload[2]=peer_waiting;payload[3]=peer_rate;write16(payload+4,peer_period);write16(payload+6,peer_sent);write16(payload+8,peer_completed);write16(payload+10,peer_failed);write16(payload+12,peer_last_prob);write16(payload+14,peer_last_cycles);write16(payload+16,peer_last_rtt);write16(payload+18,peer_served);memcpy(payload+20,peer_worker,NLP_UID_LEN);write16(payload+31,peer_retries);write16(payload+33,peer_worker_exec);
-  uint8_t len=app_frame(b,PEER_CTL|0x80,uid,payload,sizeof(payload));if(from_usb)uart_send(b,len);else enqueue(b,len);return;
+  uint8_t b[51],*payload=b+14;payload[0]=status;payload[1]=peer_active;payload[2]=peer_waiting;payload[3]=peer_rate;write16(payload+4,peer_period);write16(payload+6,peer_sent);write16(payload+8,peer_completed);write16(payload+10,peer_failed);write16(payload+12,peer_last_prob);write16(payload+14,peer_last_cycles);write16(payload+16,peer_last_rtt);write16(payload+18,peer_served);memcpy(payload+20,peer_worker,NLP_UID_LEN);write16(payload+31,peer_retries);write16(payload+33,peer_worker_exec);
+  uint8_t len=app_frame(b,PEER_CTL|0x80,uid,payload,sizeof(b)-16);if(from_usb)uart_send(b,len);else enqueue(b,len);return;
  }
  if(op==ML&&local&&d->bytes[1]==13){
   uint8_t rate=d->bytes[14],status=(rate<12||rate>100)?1:0;
@@ -519,6 +519,41 @@ static void handle(decoder*d,uint8_t from_usb){
  }
  if(from_usb&&!local)enqueue(d->bytes,d->need);
 }
+static void __attribute__((noinline)) service_tick(void){
+  uint8_t r=phy_result();if(sending&&r){sending=0;if(r==1||++attempts>=5){if(r!=1)diag_tx_drop++;if(bus_pending==1&&q[2]==BUS_RATE&&q[1]==14&&zero_uid(q+3)){bus_pending=r==1?2:0;bus_switch=phy_ms()+60;}if(r==1&&q[2]==PROBE&&zero_uid(q+3))rtc_trace_stamp(read16(q+queued-2),phy_ms());rtc_tx_done(q[2],r==1,phy_ms(),q+14);queued=0;
+   /* PHY ISR has released the active borrowed buffer. Promote only now. */
+   promote_pending();
+}else next_delay=2+(jitter()%12);}
+  uint16_t now=phy_ms();queue_expire(now);
+  if(bus_pending==2&&due(now,bus_switch)&&rate_transition(now,bus_ticks_pending)){bus_pending=0;bus_active=1;bus_expire=now+12000;}
+  if(bus_active&&due(now,bus_expire)&&rate_transition(now,1333)){bus_active=0;if(diag_lease_revert!=255)diag_lease_revert++;last_hello=now;}
+  (void)peer_reply_flush();
+  quiet_poll(now);led_tick(now);rtc_tick(now);if(!rtc_busy()){if(lcd_rtc_enabled()&&(uint16_t)(now-lcd_rtc_due)>=250){uint8_t f[6],v,dst;int16_t t;uint8_t q=rtc_display_data(f,&t,&v,&dst);lcd_rtc_display(f,q,t,v,dst);lcd_rtc_due=now;}lcd_tick(now);}
+  if(!quiet.active&&!queued&&!sending
+#ifdef NLP_TRACE
+  &&!trace_armed&&!phy_trace_busy()
+#endif
+  ){uint8_t n;uint8_t op=rtc_tx_frame(q+14,uid,&n);if(op){
+    q[0]=SYNC;q[1]=12+n;q[2]=op;memset(q+3,0,NLP_UID_LEN);
+    uint16_t c=0xffff;for(uint8_t i=1;i<14+n;i++)c=crc(c,q[i]);q[14+n]=(uint8_t)c;q[15+n]=c>>8;queued=16+n;tx_age.active=phy_ms();attempts=0;
+  }}
+#ifdef NLP_TRACE
+  phy_trace_tick();
+  if(trace_armed&&!queued&&!sending&&due(now,trace_at)){
+    if(phy_trace_start()){trace_armed=0;bus.used=0;}
+    else if(due(now,trace_arm_deadline))trace_armed=0;
+  }
+  if(!trace_armed&&!phy_trace_busy())peer_tick(now);
+#else
+  sm_job_tick(now);peer_tick(now);
+#endif
+  if(usb_pending&&due(now,usb_switch)){uart_div(usb_div_pending);usb_pending=0;usb_active=1;usb_expire=now+12000;}
+  if(usb_active&&due(now,usb_expire)){uart_div(7);usb_active=0;last_hello=now;}
+  if(!quiet.active&&!bus_pending&&!bus_active&&!usb_pending&&!usb_active&&!queued&&(uint16_t)(now-last_ota)>4000&&(uint16_t)(now-last_hello)>1200+(rng%400)){
+   uint8_t x[19];make_info(x);enqueue(x,sizeof(x));uart_send(x,sizeof(x));last_hello=now;next_delay=3+(jitter()%9);
+  }
+  if(queued&&!sending&&bus_pending!=2&&!(bus_active&&due(phy_ms(),bus_expire)))sending=phy_send_bytes(q,queued,next_delay?next_delay:3);
+}
 int main(void){
  cli();MCUSR=0;wdt_disable();uart_init();phy_init();led_write(0);
 #ifdef __AVR_ATmega328PB__
@@ -539,38 +574,6 @@ int main(void){
    pkt_expire(&packet_trace,pkt_now);
   }
 #endif
-  uint8_t r=phy_result();if(sending&&r){sending=0;if(r==1||++attempts>=5){if(r!=1)diag_tx_drop++;if(bus_pending==1&&q[2]==BUS_RATE&&q[1]==14&&zero_uid(q+3)){bus_pending=r==1?2:0;bus_switch=phy_ms()+60;}if(r==1&&q[2]==PROBE&&zero_uid(q+3))rtc_trace_stamp(read16(q+queued-2),phy_ms());rtc_tx_done(q[2],r==1,phy_ms(),q+14);queued=0;
-   /* PHY ISR has released the active borrowed buffer. Promote only now. */
-   promote_pending();
-}else next_delay=2+(jitter()%12);}
-  uint16_t now=phy_ms();queue_expire(now);
-  if(bus_pending==2&&due(now,bus_switch)&&rate_transition(now,bus_ticks_pending)){bus_pending=0;bus_active=1;bus_expire=now+12000;}
-  if(bus_active&&due(now,bus_expire)&&rate_transition(now,1333)){bus_active=0;if(diag_lease_revert!=255)diag_lease_revert++;last_hello=now;}
-  (void)peer_reply_flush();
-  quiet_poll(now);led_tick(now);rtc_tick(now);if(!rtc_busy()){if(lcd_rtc_enabled()&&(uint16_t)(now-lcd_rtc_due)>=250){uint8_t f[6],v,dst;int16_t t;uint8_t q=rtc_display_data(f,&t,&v,&dst);lcd_rtc_display(f,q,t,v,dst);lcd_rtc_due=now;}lcd_tick(now);}
-  if(!quiet.active&&!queued&&!sending
-#ifdef NLP_TRACE
-  &&!trace_armed&&phy_trace_state()!=1
-#endif
-  ){uint8_t n;uint8_t op=rtc_tx_frame(q+14,uid,&n);if(op){
-    q[0]=SYNC;q[1]=12+n;q[2]=op;memset(q+3,0,NLP_UID_LEN);
-    uint16_t c=0xffff;for(uint8_t i=1;i<14+n;i++)c=crc(c,q[i]);q[14+n]=(uint8_t)c;q[15+n]=c>>8;queued=16+n;tx_age.active=phy_ms();attempts=0;
-  }}
-#ifdef NLP_TRACE
-  phy_trace_tick();
-  if(trace_armed&&!queued&&!sending&&due(now,trace_at)){
-    if(phy_trace_start()){trace_armed=0;bus.used=0;}
-    else if(due(now,trace_arm_deadline))trace_armed=0;
-  }
-  if(!trace_armed&&phy_trace_state()!=1)peer_tick(now);
-#else
-  sm_job_tick(now);peer_tick(now);
-#endif
-  if(usb_pending&&due(now,usb_switch)){uart_div(usb_div_pending);usb_pending=0;usb_active=1;usb_expire=now+12000;}
-  if(usb_active&&due(now,usb_expire)){uart_div(7);usb_active=0;last_hello=now;}
-  if(!quiet.active&&!bus_pending&&!bus_active&&!usb_pending&&!usb_active&&!queued&&(uint16_t)(now-last_ota)>4000&&(uint16_t)(now-last_hello)>1200+(rng%400)){
-   uint8_t x[19];make_info(x);enqueue(x,sizeof(x));uart_send(x,sizeof(x));last_hello=now;next_delay=3+(jitter()%9);
-  }
-  if(queued&&!sending&&bus_pending!=2&&!(bus_active&&due(phy_ms(),bus_expire)))sending=phy_send_bytes(q,queued,next_delay?next_delay:3);
+  service_tick();
  }
 }

@@ -13,6 +13,11 @@ int main(void){
  assert(!(DDRB&1)&&!(PORTB&1)&&(TIMSK1&_BV(ICIE1))&&!(TIMSK1&_BV(OCIE1A)));
  mode=TX;DDRB=1;assert(!phy_recover_ticks(333));assert(mode==TX&&DDRB==1&&phy_get_ticks()==1333);
  mode=TRACE;trace_state=1;TCCR1B|=_BV(ICES1);assert(phy_recover_ticks(333));assert(trace_state==4&&mode==IDLE&&!(TCCR1B&_BV(ICES1))&&!(DDRB&1));
+ /* ISR reaches cap before main trace_tick releases ownership. */
+ mode=TRACE;trace_state=3;trace_n=PHY_TRACE_MAX;trace_deltas[0]=123;
+ assert(phy_trace_busy()&&!phy_trace_packet_reset()&&trace_state==3&&trace_n==PHY_TRACE_MAX&&trace_deltas[0]==123);
+ phy_trace_tick();assert(!phy_trace_busy()&&mode==IDLE&&trace_state==3);
+ assert(phy_trace_packet_reset()&&trace_state==0&&trace_n==0);
  assert(!phy_recover_ticks(0));assert(phy_get_ticks()==333);
  puts("Application PHY model: LOW receive recovery, TX borrowed buffer protected, trace abort, open drain PASS");return 0;
 }
