@@ -11,7 +11,7 @@ if(!$vs){throw 'MSVC C compiler unavailable'}
 $vc=Join-Path $vs 'VC\Auxiliary\Build\vcvars64.bat'
 New-Item -ItemType Directory -Force $OutputDir|Out-Null
 $out=(Resolve-Path -LiteralPath $OutputDir).Path
-$tests=@('test_maintenance_lease','test_shared_mem','test_packet_trace','test_twi_bus_clear','test_rtc_recovery_integration','test_rtc_probe_retry')
+$tests=@('test_maintenance_lease','test_shared_mem','test_packet_trace','test_twi_bus_clear','test_rtc_recovery_integration','test_rtc_probe_retry','test_tx_queue_deadline','test_phy_rate_recovery')
 foreach($t in $tests){
     $command='"'+$vc+'" >nul && cl /nologo /std:c11 /W4 /WX /wd4244 /wd4267 /wd4146 /wd4310 /wd4459 /TC /Itests\fake_avr tests\'+$t+'.c /Fo:"'+$out+'\'+$t+'.obj" /Fe:"'+$out+'\'+$t+'.exe" && "'+$out+'\'+$t+'.exe"'
     cmd.exe /c $command
@@ -25,5 +25,7 @@ foreach($hex in Get-ChildItem -LiteralPath $out -Filter '*.hex'){
 }
 python tools\verify_research_data.py
 Check-Exit 'Research data'
+python tools\verify_v26_data.py
+Check-Exit 'v26 evidence'
 if(!$SkipReleaseVerification){python tools\verify_release.py; Check-Exit 'Release ZIP'}
 Write-Output 'Offline validation complete: Python, native C, AVR builds, evidence. Physical hardware and AVR simulator tests are separate, not claimed by this runner.'

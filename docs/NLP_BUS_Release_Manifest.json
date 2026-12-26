@@ -1,14 +1,14 @@
 {
   "project": "NLP-BUS 2.1.0",
-  "revision": "app-v25",
+  "revision": "app-v26",
   "date": "2026-12-26",
-  "baseline_commit": "fbf6257481718e8a8254ea33255a692c7d23c0d0",
+  "baseline_commit": "b1565bae36f82cb6a1cfa533877f0740bcaef6ad",
   "toolchain": "AVR-GCC 7.3.0-atmel3.6.1-arduino7; build_boot.ps1 -Trace",
   "firmware_sha256": {
-    "firmware/app_atmega328p.hex": "bbb24a0d177854b68d543c99184afb426b20d7aeda28432bcfa3246e8658c912",
-    "firmware/app_atmega328pb.hex": "df02e77a3c241b8d0ff16f59fda7410cf9a8517a9b067f7a4d5f1670d3549052",
-    "firmware/app_trace_atmega328p.hex": "cbebaca01df3b3a0c873834c0788440aa27eeb33a326bd9ca15c1a48b9c4aee4",
-    "firmware/app_trace_atmega328pb.hex": "686129a2400f974e0102b4f7347b4424ba085e1df7329df7a935add2d3b907dc",
+    "firmware/app_atmega328p.hex": "1c62cbfce5ebd0935118f2fd40762b82d8cef054a7057bdfdc45aaeac163bf2b",
+    "firmware/app_atmega328pb.hex": "fe61863001f1762a8a36b356bdcc4396565f0f7c97a6f95c83dd86dfc02464b4",
+    "firmware/app_trace_atmega328p.hex": "67a603b5be833aad0ee6b44c1af11ffdd22d3fd43b808bf0bdf4992c6eb3aa14",
+    "firmware/app_trace_atmega328pb.hex": "363d05367f97987263cc76e94b3ff62e1b838a1cc20271d08b2d7051ad716dbf",
     "firmware/stage1_atmega328p.hex": "dfbae334284f65314034191419697b9b7f4f592343bc2a269cd361adf5b7d7e1",
     "firmware/stage1_atmega328pb.hex": "e7c256e950a926b7fea6a29514b006b033b1891e6319ecd9dd8754cd5175320f"
   },
@@ -27,27 +27,29 @@
   ],
   "flash_sram_bytes": {
     "app_atmega328p.hex": [
-      22252,
-      1506
+      22942,
+      1518
     ],
     "app_atmega328pb.hex": [
-      22312,
-      1506
+      23002,
+      1518
     ],
     "app_trace_atmega328p.hex": [
-      20908,
-      1619
+      21634,
+      1631
     ],
     "app_trace_atmega328pb.hex": [
-      20966,
-      1619
+      21688,
+      1631
     ]
   },
   "stage1_unchanged": true,
   "root_private_not_included": true,
   "historical_soak": "v23/v24, not v25",
-  "offline_python_tests": 59,
-  "native_c_suites": 6,
+  "offline_python_tests": 65,
+  "native_c_suites": 8,
   "short_v25_pass": true,
-  "short_v25_duration_s": 99.0
+  "short_v25_duration_s": 99.0,
+  "short_v26_pass": true,
+  "short_v26_duration_s": 100.4
 }

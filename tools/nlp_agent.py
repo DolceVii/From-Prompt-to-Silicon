@@ -6,7 +6,7 @@ ROOT=pathlib.Path(__file__).resolve().parents[1]
 
 def state():
     p=ROOT/'build/adaptive_state.json';s=json.loads(p.read_text(encoding='utf-8'))
-    if s.get('status')!='active' or time.time()-p.stat().st_mtime>15:raise RuntimeError('Adaptive link is not active')
+    if s.get('status') not in ('active','degraded') or time.time()-p.stat().st_mtime>15:raise RuntimeError('Adaptive link is not active')
     return s
 
 def invoke(uid,command,*extra):
@@ -15,7 +15,7 @@ def invoke(uid,command,*extra):
     return r
 
 def inventory():
-    s=state();return {'schema':1,'port':s['port'],'usb_baud':s['usb_baud'],'bus_baud':s['bus_baud'],'nodes':[invoke(uid,'describe') for uid in s['nodes']]}
+    s=state();return {'schema':1,'port':s['port'],'usb_baud':s['usb_baud'],'bus_baud':s['bus_baud'],'degraded':bool(s.get('degraded')),'missing_nodes':s.get('missing_nodes',[]),'expected_nodes':s.get('expected_nodes',s['nodes']),'nodes':[invoke(uid,'describe') for uid in s['nodes']]}
 
 # Action ordering is defined by the resource's protocol action bitmask.
 ACTIONS={'gpio.d4':['status','set','blink','stop'],'lcd.16x2':['status','configure','text','clock'],'ml.link':['predict'],'peer.task':['status','start','stop'],'rtc.time':['status'],'mem.shared':['info','open','read','cas']}

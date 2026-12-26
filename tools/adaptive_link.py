@@ -5,6 +5,8 @@ import argparse,collections,json,os,pathlib,random,struct,time,serial
 from updater import Link,make_frame
 from mailbox_io import read_json,write_json,unlink,retry_io
 from speed_probe import BUS_RATE,USB_RATE,echo,check
+from node_health import Membership
+from queue_diagnostics import queue_diag_request
 from rtc_time import rtc_state_request,rtc_buffer_request,rtc_stack_request,rtc_init_now,rtc_recovery_request
 RENEW=0x23
 RELEASE=0x24
@@ -56,9 +58,9 @@ def link_action(rolling,raw_rolling,ui,bi):
     if any(final.values()):return 'requalify'
     return 'continue'
 
-def configure(s,l,gateway,remote,bus_baud,usb_baud):
-    found=l.discover(3)
-    if not all(found.get(u.hex())=='application' for u in [gateway]+remote):raise RuntimeError('Baseline discovery failed: '+str(found))
+def configure(s,l,gateway,remote,bus_baud,usb_baud,found=None,report=None):
+    if found is None:found=l.discover(3)
+    if not all(found.get(u.hex())=='application' for u in [gateway]+list(remote)):raise RuntimeError('Baseline discovery failed: '+str(found))
     send(s,BUS_RATE,payload=struct.pack('<H',round(16000000/bus_baud)));time.sleep(.35)
     div=16000000//(8*usb_baud)-1;send(s,USB_RATE,gateway,bytes([div]));ack=False
     for op,src,p in l.listen(time.monotonic()+.06):
@@ -66,6 +68,7 @@ def configure(s,l,gateway,remote,bus_baud,usb_baud):
     time.sleep(.15);s.baudrate=usb_baud;l.decoder.buf.clear();s.reset_input_buffer()
     if not ack:return False,False
     local=check_with_retries(l,gateway,20,64,.1,501,usb_baud==USB_RATES[-1]);remote_checks=[check_with_retries(l,u,12,48,.25,510+n,True) for n,u in enumerate(remote)]
+    if report is not None:report.update(local=quality_ok(local,usb_baud==USB_RATES[-1]),remote={u:quality_ok(x,True) for u,x in zip(remote,remote_checks)})
     print('Qualification',usb_baud,bus_baud,local,remote_checks,flush=True)
     return quality_ok(local,usb_baud==USB_RATES[-1]),all(quality_ok(x,True) for x in remote_checks)
 
@@ -160,6 +163,8 @@ def service_requests(link,allowed):
                 result=rtc_stack_request(link,uid)
             elif req.get('type')=='rtc-recovery':
                 result=rtc_recovery_request(link,uid)
+            elif req.get('type')=='link-queue':
+                result=queue_diag_request(link,uid)
             elif req.get('type')=='rtc-init':
                 if uid!=allowed[0] or req.get('confirm') is not True:raise ValueError('RTC initialization requires explicit confirmation and a local USB RTC gateway')
                 result=rtc_init_now(link,uid)
@@ -189,7 +194,7 @@ def service_requests(link,allowed):
             try:unlink(claimed)
             except PermissionError as e:print('Mailbox cleanup temporarily unavailable:',e,flush=True)
 
-def auto_nodes(s,l,gateway,remote):
+def auto_nodes(s,l,gateway,remote,known=()):
     found=l.discover(4);apps=[bytes.fromhex(k) for k,v in found.items() if v=='application']
     if gateway is None:
         for candidate in apps:
@@ -201,21 +206,29 @@ def auto_nodes(s,l,gateway,remote):
                 gateway=candidate;time.sleep(.15);send(s,RELEASE);time.sleep(.6);l.decoder.buf.clear();s.reset_input_buffer();break
         if gateway is None:raise RuntimeError('No local USB gateway identified')
     if gateway not in apps:raise RuntimeError('Gateway application not discovered')
-    if remote is None:remote=[u for u in apps if u!=gateway]
+    if remote is None:
+        remote=list(dict.fromkeys([u for u in apps if u!=gateway]+[u for u in known if u!=gateway and gateway in known]))
     if gateway in remote or len(set(remote))!=len(remote):raise ValueError('Invalid remote list')
     return gateway,remote
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--port',required=True);p.add_argument('--gateway');p.add_argument('--remote',nargs='*');p.add_argument('--duration',type=int,default=0);p.add_argument('--start-bus',type=int,choices=BUS_RATES,default=48000);p.add_argument('--start-usb',type=int,choices=USB_RATES,default=500000);args=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--port',required=True);p.add_argument('--gateway');p.add_argument('--remote',nargs='*');p.add_argument('--rediscovery-min-s',type=int,default=30);p.add_argument('--duration',type=int,default=0);p.add_argument('--start-bus',type=int,choices=BUS_RATES,default=48000);p.add_argument('--start-usb',type=int,choices=USB_RATES,default=500000);args=p.parse_args()
+    if not 10<=args.rediscovery_min_s<=120:p.error('Rediscovery interval must be 10–120 s')
     gateway=bytes.fromhex(args.gateway) if args.gateway else None;remote=[bytes.fromhex(x) for x in args.remote] if args.remote is not None else None;bi=BUS_RATES.index(args.start_bus);ui=USB_RATES.index(args.start_usb);started=time.monotonic();rng=random.Random(0x4e4c50)
-    state(status='starting',port=args.port);STOP.unlink(missing_ok=True)
+    known=[]
+    try:
+        prior=read_json(STATE)
+        if prior.get('port','').upper()==args.port.upper():
+            known=[bytes.fromhex(u) for u in prior.get('expected_nodes',[]) if isinstance(u,str) and len(u)==22]
+    except (OSError,ValueError,TypeError):known=[]
+    state(status='starting',port=args.port,expected_nodes=[u.hex() for u in known]);STOP.unlink(missing_ok=True)
     with serial.Serial(args.port,250000,timeout=.015,write_timeout=1) as s:
         time.sleep(2);l=Link(s);qualified=False;ml_advice=[];requalification_failures=0;recoveries=0
         # Counters survive every renegotiation during this process. A separate
         # session ID distinguishes process restart from a legitimate counter reset.
-        session_id=os.urandom(8).hex();total_good=collections.Counter();total_bad=collections.Counter();total_raw=collections.Counter();total_recovered=collections.Counter();generation=0
+        session_id=os.urandom(8).hex();total_good=collections.Counter();total_bad=collections.Counter();total_raw=collections.Counter();total_recovered=collections.Counter();generation=0;last_isolation=None;last_isolation_time=0;members=None
         try:
-            gateway,remote=auto_nodes(s,l,gateway,remote);print('Auto-discovered gateway:',gateway.hex(),'remote:',[u.hex() for u in remote],flush=True)
+            gateway,remote=auto_nodes(s,l,gateway,remote,known);members=Membership(gateway,remote,scan_min=args.rediscovery_min_s);print('Auto-discovered gateway:',gateway.hex(),'expected:',[u.hex() for u in remote],flush=True)
             # Each node runs its own inference; use the most conservative advice only.
             # A missing model never disables the measured-link qualification.
             found=l.discover(3)
@@ -229,38 +242,66 @@ def main():
                 limit=min(v['recommended_kbit'] for v in ml_advice)*1000
                 while bi+1<len(BUS_RATES) and BUS_RATES[bi]>limit:bi+=1
             print('On-device TinyML advice',ml_advice,flush=True)
+            def session_fields():
+                return dict(session_id=session_id,generation=generation,total_received=dict(total_good),total_lost=dict(total_bad),total_raw_losses=dict(total_raw),total_recovered=dict(total_recovered),**members.snapshot(time.monotonic()))
             while not STOP.exists() and (not args.duration or time.monotonic()-started<args.duration):
-                usb=USB_RATES[ui];bus=BUS_RATES[bi];state(status='qualifying',port=args.port,usb_baud=usb,bus_baud=bus)
-                try:uok,bok=configure(s,l,gateway,remote,bus,usb)
+                usb=USB_RATES[ui];bus=BUS_RATES[bi];state(status='qualifying',port=args.port,usb_baud=usb,bus_baud=bus,**session_fields())
+                found=l.discover(3);present=members.baseline_members(found)
+                if found.get(gateway.hex())!='application':
+                    # A missing baseline gateway is not evidence that a faster
+                    # USB rate is faulty. Remain in recovery and poll at baseline.
+                    state(status='recovering',port=args.port,usb_baud=250000,bus_baud=12000,reason='gateway_not_discovered',**session_fields())
+                    until=time.monotonic()+3
+                    while not STOP.exists() and time.monotonic()<until:time.sleep(.25)
+                    continue
+                qualification={}
+                try:uok,bok=configure(s,l,gateway,present,bus,usb,found=found,report=qualification)
                 except (RuntimeError,TimeoutError) as e:
                     print('Qualification error',str(e),flush=True);uok=bok=False
+                if uok and not bok and bi==len(BUS_RATES)-1 and 'remote' in qualification:
+                    # At the recovery rate, retain proven healthy members and
+                    # expose the remaining expected UIDs as unavailable.
+                    present=tuple(u for u in present if qualification['remote'].get(u))
+                    bok=True
                 if not uok or not bok:
-                    state(status='downgrading',port=args.port,usb_baud=usb,bus_baud=bus,usb_ok=uok,bus_ok=bok)
+                    state(status='downgrading',port=args.port,usb_baud=usb,bus_baud=bus,usb_ok=uok,bus_ok=bok,**session_fields())
                     baseline(s,l)
                     if not uok and ui+1<len(USB_RATES):ui+=1
                     elif not bok and bi+1<len(BUS_RATES):bi+=1
                     else:
                         requalification_failures+=1
-                        state(status='recovering',port=args.port,usb_baud=250000,bus_baud=12000,attempt=requalification_failures)
+                        state(status='recovering',port=args.port,usb_baud=250000,bus_baud=12000,attempt=requalification_failures,**session_fields())
                         delay=min(10,2**min(requalification_failures,3))
                         until=time.monotonic()+delay
                         while not STOP.exists() and time.monotonic()<until:time.sleep(.25)
                     continue
-                generation+=1;qualified=True;requalification_failures=0;good=collections.Counter();bad=collections.Counter();raw_losses=collections.Counter();recovered=collections.Counter();rolling={'usb':collections.deque(maxlen=50),'bus':collections.deque(maxlen=50)};raw_rolling={'usb':collections.deque(maxlen=50),'bus':collections.deque(maxlen=50)}
+                members.qualified(present,time.monotonic());generation+=1;qualified=True;requalification_failures=0;good=collections.Counter();bad=collections.Counter();raw_losses=collections.Counter();recovered=collections.Counter();rolling={'usb':collections.deque(maxlen=50),'bus':collections.deque(maxlen=50)};raw_rolling={'usb':collections.deque(maxlen=50),'bus':collections.deque(maxlen=50)}
                 while not STOP.exists() and (not args.duration or time.monotonic()-started<args.duration):
                     send(s,RENEW);time.sleep(.025)
-                    service_requests(l,[gateway]+remote)
-                    for k,u in [('usb',gateway)]+[('bus',u) for u in remote]:
-                        payload=rng.randbytes(48);ok=echo(l,u,payload,.25);first=ok;raw_rolling[k].append(not first);raw_losses[k]+=not first;total_raw[k]+=not first
+                    service_requests(l,[gateway]+list(members.active))
+                    for k,u in [('usb',gateway)]+[('bus',u) for u in members.active]:
+                        payload=rng.randbytes(48);probe_start=time.monotonic();ok=echo(l,u,payload,.25);first=ok;raw_rolling[k].append(not first);raw_losses[k]+=not first;total_raw[k]+=not first
                         if not first:
                             for attempt in range(2):
                                 time.sleep(rng.uniform(.005,.025));ok=echo(l,u,payload,.25)
                                 if ok:recovered[k]+=1;total_recovered[k]+=1;break
                         rolling[k].append(not ok);good[k]+=ok;bad[k]+=not ok;total_good[k]+=ok;total_bad[k]+=not ok
-                    state(status='active',port=args.port,usb_baud=usb,bus_baud=bus,received=dict(good),lost=dict(bad),raw_losses=dict(raw_losses),recovered=dict(recovered),ml_advice=ml_advice,requalifications=recoveries,session_id=session_id,generation=generation,total_received=dict(total_good),total_lost=dict(total_bad),total_raw_losses=dict(total_raw),total_recovered=dict(total_recovered),nodes=[u.hex() for u in [gateway]+remote])
+                        now=time.monotonic();members.health[u].observe(first,ok,(now-probe_start)*1000,now)
+                    state(status='degraded' if members.missing else 'active',port=args.port,usb_baud=usb,bus_baud=bus,received=dict(good),lost=dict(bad),raw_losses=dict(raw_losses),recovered=dict(recovered),ml_advice=ml_advice,requalifications=recoveries,**session_fields())
                     action=link_action(rolling,raw_rolling,ui,bi)
+                    # Inferred absence is not a measured link-rate failure.
+                    # First rediscover at baseline; only failed qualification
+                    # of an observed application can cause a downshift.
+                    if action!='usb':
+                        now=time.monotonic();isolated=members.isolated_failure()
+                        if isolated is not None:
+                            # Repeated terminal failures of an observed member
+                            # after rediscovery permit measured fallback.
+                            action='bus' if isolated==last_isolation and now-last_isolation_time<60 and bi+1<len(BUS_RATES) else 'rediscover'
+                            last_isolation=isolated;last_isolation_time=now
+                        elif members.rediscover_due(now):action='rediscover'
                     if action!='continue':
-                        state(status='downgrading',port=args.port,usb_baud=usb,bus_baud=bus,received=dict(good),lost=dict(bad),raw_losses=dict(raw_losses),recovered=dict(recovered),action=action)
+                        state(status='recovering' if action=='rediscover' else 'downgrading',port=args.port,usb_baud=usb,bus_baud=bus,received=dict(good),lost=dict(bad),raw_losses=dict(raw_losses),recovered=dict(recovered),action=action,**session_fields())
                         print('Link action',action,dict(bad),'raw',dict(raw_losses),'recovered',dict(recovered),flush=True)
                         baseline(s,l)
                         if action=='usb':ui+=1
@@ -270,5 +311,5 @@ def main():
                     time.sleep(1.0)
                 if qualified:break
         finally:
-            state(status='stopping',port=args.port);baseline(s,l);found=l.discover(3);state(status='stopped',port=args.port,usb_baud=250000,bus_baud=12000,nodes=found);STOP.unlink(missing_ok=True)
+            state(status='stopping',port=args.port,expected_nodes=[u.hex() for u in known] if members is None else members.snapshot(time.monotonic())['expected_nodes']);baseline(s,l);found=l.discover(3);state(status='stopped',port=args.port,usb_baud=250000,bus_baud=12000,nodes=found,expected_nodes=[u.hex() for u in known] if members is None else members.snapshot(time.monotonic())['expected_nodes']);STOP.unlink(missing_ok=True)
 if __name__=='__main__':main()

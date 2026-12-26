@@ -18,6 +18,7 @@
 #include "shared_mem.h"
 #endif
 #include "maintenance_lease.h"
+#include "tx_queue_deadline.h"
 #include "../boot/update.h"
 #ifndef NLP_UART_BAUD
 #define NLP_UART_BAUD 250000UL
@@ -47,7 +48,8 @@ static uint16_t trace_at,trace_arm_deadline;
 static nlp_packet_trace packet_trace;
 _Static_assert(PHY_TRACE_MAX*2>=PKT_TRACE_CAPACITY,"packet trace buffer");
 #endif
-static uint16_t last_hello,last_ota,next_delay,lcd_rtc_due;
+static uint16_t last_hello,last_ota,lcd_rtc_due;
+static uint8_t next_delay;
 static uint16_t rng=0x9e37;
 static nlp_maintenance quiet;
 static uint8_t quiet_restore_bcast;
@@ -56,8 +58,12 @@ extern uint8_t rtc_bcast_enabled(void);
 static uint16_t diag_q_forward,diag_q_reply,diag_q_peer,diag_q_other,diag_tx_drop,diag_bus_crc,diag_deferred;
 static uint8_t pending_q[PHY_MAX_FRAME],pending_len,pending_len2;
 static uint16_t diag_third_deferred;
+static uint16_t diag_queue_expired,diag_blocked_start,diag_rate_drop;
+static uint8_t diag_lease_revert; /* rare event, saturates at 255 */
+static nlp_tx_age tx_age;
 
 extern void phy_diag_read(uint16_t *stop_errors,uint16_t *overflows);
+extern uint8_t phy_recover_ticks(uint16_t ticks);
 
 extern uint8_t __bss_end;
 /* Approximate stack watermark: fill unused RAM below active main frame,
@@ -101,6 +107,7 @@ static void led_tick(uint16_t now){
 
 /* Temporary rates only. Physical reset restores the recovery defaults. */
 static uint16_t bus_ticks_pending,bus_switch,bus_expire,usb_switch,usb_expire;
+/* bus_pending: 1=awaiting transmitted broadcast, 2=scheduled switch. */
 static uint8_t bus_active,usb_active,usb_pending,usb_div_pending,bus_pending;
 static uint8_t due(uint16_t now,uint16_t target){return (int16_t)(now-target)>=0;}
 static uint16_t crc(uint16_t c,uint8_t b){c^=(uint16_t)b<<8;for(uint8_t i=0;i<8;i++)c=c&0x8000?(c<<1)^0x1021:c<<1;return c;}
@@ -142,7 +149,7 @@ static uint8_t enqueue(const uint8_t*b,uint8_t n){
    * A long frame still has the full buffer when no second frame is present. */
   if(!pending_len2&&(uint16_t)pending_len+n<=PHY_MAX_FRAME){
    memcpy(pending_q+pending_len,b,n);
-   if(pending_len){pending_len2=n;diag_third_deferred++;}else pending_len=n;
+   if(pending_len){pending_len2=n;tx_age.pending2=phy_ms();diag_third_deferred++;}else{pending_len=n;tx_age.pending=phy_ms();}
    diag_deferred++;return 1;
   }
   uint8_t op=b[2];
@@ -152,7 +159,7 @@ static uint8_t enqueue(const uint8_t*b,uint8_t n){
   else diag_q_other++;
   return 0;
  }
- memcpy(q,b,n);queued=n;attempts=0;return 1;
+ memcpy(q,b,n);queued=n;tx_age.active=phy_ms();attempts=0;return 1;
 }
 static uint8_t app_frame(uint8_t*out,uint8_t op,const uint8_t*dest,const uint8_t*payload,uint8_t len){
  out[0]=SYNC;out[1]=12+len;out[2]=op;memcpy(out+3,dest,NLP_UID_LEN);memcpy(out+14,payload,len);
@@ -168,14 +175,41 @@ static uint8_t peer_reply_flush(void){
  memcpy(b+14,uid,NLP_UID_LEN);write16(b+25,peer_cache_ticket);
  b[27]=0;b[28]=peer_cache_rate;write16(b+29,peer_cache_prob);write16(b+31,peer_cache_cycles);
  uint16_t c=0xffff;for(uint8_t i=1;i<33;i++)c=crc(c,b[i]);write16(b+33,c);
- if(queued){if(pending_len){pending_len2=35;diag_third_deferred++;}else pending_len=35;diag_deferred++;}else{queued=35;attempts=0;}
+ if(queued){if(pending_len){pending_len2=35;tx_age.pending2=phy_ms();diag_third_deferred++;}else{pending_len=35;tx_age.pending=phy_ms();}diag_deferred++;}else{queued=35;tx_age.active=phy_ms();attempts=0;}
  peer_reply_pending=0;peer_served++;return 1;
 }
 static void promote_pending(void){
  if(!pending_len)return;
  memcpy(q,pending_q,pending_len);queued=pending_len;
  if(pending_len2)memmove(pending_q,pending_q+pending_len,pending_len2);
- pending_len=pending_len2;pending_len2=0;attempts=0;
+ pending_len=pending_len2;pending_len2=0;nlp_tx_promote_age(&tx_age);attempts=0;
+}
+/* A queued frame cannot live indefinitely while D8 remains occupied. A
+ * completed/in-flight frame is never overwritten by the main loop. */
+static uint8_t zero_uid(const uint8_t *u);
+static void queue_expire(uint16_t now){
+ while(queued&&!sending&&nlp_tx_expired(now,tx_age.active)){
+  diag_queue_expired++;if(!attempts)diag_blocked_start++;
+  if(bus_pending==1&&q[2]==BUS_RATE&&q[1]==14&&zero_uid(q+3))bus_pending=0;
+  rtc_tx_done(q[2],0,now,q+14);queued=0;promote_pending();
+ }
+}
+static void queue_rate_discard(uint16_t now){
+ while(queued&&!sending){diag_rate_drop++;rtc_tx_done(q[2],0,now,q+14);queued=0;promote_pending();}
+}
+/* Complete a scheduled switch even when D8 is low; the PHY releases its
+ * open-drain pin, aborts only receive/trace, and never drives HIGH. */
+static uint8_t rate_transition(uint16_t now,uint16_t ticks){
+ if(sending)return 0;
+ queue_rate_discard(now);
+ if(peer_reply_pending){peer_reply_pending=0;diag_rate_drop++;}
+ if(!phy_recover_ticks(ticks))return 0;
+ bus.used=0;
+#ifdef NLP_TRACE
+ trace_armed=0;
+ if(packet_trace.state==PKT_ARMED){packet_trace.state=PKT_TIMEOUT;packet_trace.count=0;packet_trace.crc_ok=0;packet_trace.reason=3;packet_trace.end=now;}
+#endif
+ return 1;
 }
 static void quiet_resume(uint16_t now){
  if(quiet_restore_bcast)rtc_source(3);
@@ -350,6 +384,11 @@ static void handle(decoder*d,uint8_t from_usb){
   write16(p+12,phy_collisions());write16(p+14,stop_errors);write16(p+16,overflows);write16(p+18,diag_deferred);write16(p+20,diag_peer_cached);write16(p+22,diag_third_deferred);
   uint8_t len=app_frame(b,0xeb,uid,p,sizeof(p));if(from_usb)uart_send(b,len);else enqueue(b,len);return;
  }
+ if(op==0x6f&&local&&d->bytes[1]==12){
+  uint8_t p[8],b[24];write16(p,diag_queue_expired);write16(p+2,diag_blocked_start);
+  write16(p+4,diag_rate_drop);write16(p+6,diag_lease_revert);
+  uint8_t len=app_frame(b,0xef,uid,p,sizeof(p));if(from_usb)uart_send(b,len);else enqueue(b,len);return;
+ }
  if(op==0x6d&&local&&d->bytes[1]==12){uint8_t p[10],b[26];rtc_recovery_diag(p);uint8_t len=app_frame(b,0xed,uid,p,sizeof(p));if(from_usb)uart_send(b,len);else enqueue(b,len);return;}
  if(op==0x6a&&local&&d->bytes[1]==12){uint8_t p[38],b[54];lcd_rtc_buffer(p);uint8_t len=app_frame(b,0xea,uid,p,sizeof(p));if(from_usb)uart_send(b,len);else enqueue(b,len);return;}
  if(op==0x69&&local&&d->bytes[1]==12){uint8_t p[6],b[22];uint16_t sp;ATOMIC_BLOCK(ATOMIC_RESTORESTATE){sp=SP;}write16(p,(uint16_t)(uintptr_t)&__bss_end-RAMSTART);write16(p+2,sp-(uint16_t)(uintptr_t)&__bss_end);write16(p+4,stack_free_marked());uint8_t len=app_frame(b,0xe9,uid,p,sizeof(p));if(from_usb)uart_send(b,len);else enqueue(b,len);return;}
@@ -454,16 +493,16 @@ static void handle(decoder*d,uint8_t from_usb){
  }
  if((op==LEASE_RENEW||op==LEASE_RELEASE)&&zero_uid(dst)&&d->bytes[1]==12){
   uint16_t now=phy_ms();
-  if(from_usb&&bus_active&&!enqueue(d->bytes,d->need))return;
-  if(bus_active)bus_expire=now+(op==LEASE_RENEW?12000:300);
-  if(from_usb&&usb_active)usb_expire=now+(op==LEASE_RENEW?12000:350);
+  if(from_usb&&usb_active&&!due(now,usb_expire))usb_expire=now+(op==LEASE_RENEW?12000:350);
+  if(from_usb&&bus_active&&!due(now,bus_expire)&&!enqueue(d->bytes,d->need))return;
+  if(bus_active&&!due(now,bus_expire))bus_expire=now+(op==LEASE_RENEW?12000:300);
   last_ota=now;return;
  }
  if(op==BUS_RATE&&zero_uid(dst)&&d->bytes[1]==14){
   uint16_t ticks=(uint16_t)d->bytes[14]|((uint16_t)d->bytes[15]<<8);
   if(ticks<160||ticks>2000||bus_active||bus_pending)return;
   if(from_usb&&!enqueue(d->bytes,d->need))return;
-  bus_ticks_pending=ticks;bus_pending=1;bus_switch=phy_ms()+(from_usb?120:60);
+  bus_ticks_pending=ticks;bus_pending=from_usb?1:2;bus_switch=phy_ms()+60;
   last_ota=phy_ms();return;
  }
  if(op==USB_RATE&&local&&from_usb&&d->bytes[1]==13&&!usb_active&&!usb_pending){
@@ -500,19 +539,22 @@ int main(void){
    pkt_expire(&packet_trace,pkt_now);
   }
 #endif
-  uint8_t r=phy_result();if(sending&&r){sending=0;if(r==1||++attempts>=5){if(r!=1)diag_tx_drop++;if(r==1&&q[2]==PROBE&&zero_uid(q+3))rtc_trace_stamp(read16(q+queued-2),phy_ms());rtc_tx_done(q[2],r==1,phy_ms(),q+14);queued=0;
+  uint8_t r=phy_result();if(sending&&r){sending=0;if(r==1||++attempts>=5){if(r!=1)diag_tx_drop++;if(bus_pending==1&&q[2]==BUS_RATE&&q[1]==14&&zero_uid(q+3)){bus_pending=r==1?2:0;bus_switch=phy_ms()+60;}if(r==1&&q[2]==PROBE&&zero_uid(q+3))rtc_trace_stamp(read16(q+queued-2),phy_ms());rtc_tx_done(q[2],r==1,phy_ms(),q+14);queued=0;
    /* PHY ISR has released the active borrowed buffer. Promote only now. */
    promote_pending();
 }else next_delay=2+(jitter()%12);}
+  uint16_t now=phy_ms();queue_expire(now);
+  if(bus_pending==2&&due(now,bus_switch)&&rate_transition(now,bus_ticks_pending)){bus_pending=0;bus_active=1;bus_expire=now+12000;}
+  if(bus_active&&due(now,bus_expire)&&rate_transition(now,1333)){bus_active=0;if(diag_lease_revert!=255)diag_lease_revert++;last_hello=now;}
   (void)peer_reply_flush();
-  uint16_t now=phy_ms();quiet_poll(now);led_tick(now);rtc_tick(now);if(!rtc_busy()){if(lcd_rtc_enabled()&&(uint16_t)(now-lcd_rtc_due)>=250){uint8_t f[6],v,dst;int16_t t;uint8_t q=rtc_display_data(f,&t,&v,&dst);lcd_rtc_display(f,q,t,v,dst);lcd_rtc_due=now;}lcd_tick(now);}
+  quiet_poll(now);led_tick(now);rtc_tick(now);if(!rtc_busy()){if(lcd_rtc_enabled()&&(uint16_t)(now-lcd_rtc_due)>=250){uint8_t f[6],v,dst;int16_t t;uint8_t q=rtc_display_data(f,&t,&v,&dst);lcd_rtc_display(f,q,t,v,dst);lcd_rtc_due=now;}lcd_tick(now);}
   if(!quiet.active&&!queued&&!sending
 #ifdef NLP_TRACE
   &&!trace_armed&&phy_trace_state()!=1
 #endif
   ){uint8_t n;uint8_t op=rtc_tx_frame(q+14,uid,&n);if(op){
     q[0]=SYNC;q[1]=12+n;q[2]=op;memset(q+3,0,NLP_UID_LEN);
-    uint16_t c=0xffff;for(uint8_t i=1;i<14+n;i++)c=crc(c,q[i]);q[14+n]=(uint8_t)c;q[15+n]=c>>8;queued=16+n;attempts=0;
+    uint16_t c=0xffff;for(uint8_t i=1;i<14+n;i++)c=crc(c,q[i]);q[14+n]=(uint8_t)c;q[15+n]=c>>8;queued=16+n;tx_age.active=phy_ms();attempts=0;
   }}
 #ifdef NLP_TRACE
   phy_trace_tick();
@@ -524,13 +566,11 @@ int main(void){
 #else
   sm_job_tick(now);peer_tick(now);
 #endif
-  if(bus_pending&&due(now,bus_switch)&&!queued&&!sending&&phy_set_ticks(bus_ticks_pending)){bus_pending=0;bus_active=1;bus_expire=now+12000;bus.used=0;}
-  if(bus_active&&due(now,bus_expire)&&!queued&&!sending&&phy_set_ticks(1333)){bus_active=0;bus.used=0;last_hello=now;}
   if(usb_pending&&due(now,usb_switch)){uart_div(usb_div_pending);usb_pending=0;usb_active=1;usb_expire=now+12000;}
   if(usb_active&&due(now,usb_expire)){uart_div(7);usb_active=0;last_hello=now;}
   if(!quiet.active&&!bus_pending&&!bus_active&&!usb_pending&&!usb_active&&!queued&&(uint16_t)(now-last_ota)>4000&&(uint16_t)(now-last_hello)>1200+(rng%400)){
    uint8_t x[19];make_info(x);enqueue(x,sizeof(x));uart_send(x,sizeof(x));last_hello=now;next_delay=3+(jitter()%9);
   }
-  if(queued&&!sending)sending=phy_send_bytes(q,queued,next_delay?next_delay:3);
+  if(queued&&!sending&&bus_pending!=2&&!(bus_active&&due(phy_ms(),bus_expire)))sending=phy_send_bytes(q,queued,next_delay?next_delay:3);
  }
 }

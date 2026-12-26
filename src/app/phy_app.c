@@ -142,6 +142,22 @@ uint8_t phy_set_ticks(uint16_t ticks){
     return ok;
 }
 
+/* Application recovery only: force a receive-side rate change without
+ * waiting for an idle HIGH line. Never abort a borrowed TX buffer or drive HIGH. */
+uint8_t phy_recover_ticks(uint16_t ticks){
+ uint8_t ok=0;
+ if(ticks<160||ticks>4000)return 0;
+ ATOMIC_BLOCK(ATOMIC_RESTORESTATE){
+  if(mode!=TX){
+#ifdef NLP_TRACE
+   if(mode==TRACE){trace_state=4;TCCR1B=_BV(CS10);}
+#endif
+   bit_ticks=ticks;rx_head=rx_tail=0;tx_result=0;listen();ok=1;
+  }
+ }
+ return ok;
+}
+
 uint16_t phy_get_ticks(void){uint16_t t; ATOMIC_BLOCK(ATOMIC_RESTORESTATE){t=bit_ticks;} return t;}
 
 #ifdef NLP_TRACE

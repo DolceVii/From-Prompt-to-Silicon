@@ -3,7 +3,7 @@ import argparse,json,os,pathlib,time,uuid,datetime,struct
 from mailbox_io import read_json,write_json,unlink
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--uid',required=True);p.add_argument('command',choices=['status','on','off','blink','stop','lcd-status','lcd-config','lcd-text','lcd-clock','predict','peer-start','peer-status','peer-stop','describe','rtc-status','rtc-buffer','rtc-stack','rtc-recovery','rtc-init','sm-info','sm-open','sm-read','sm-cas','sm-copy','sm-job-status']);p.add_argument('--interval-ms',type=int,default=500);p.add_argument('--lcd-kind',choices=['parallel','i2c'],default='i2c');p.add_argument('--address',type=lambda x:int(x,0),default=0);p.add_argument('--line1',default='');p.add_argument('--line2',default='');p.add_argument('--rate-kbit',type=int,default=48);p.add_argument('--worker');p.add_argument('--confirm-rtc-set',action='store_true',help='Explicit one-shot RTC UTC calendar initialization');p.add_argument('--epoch',type=lambda x:int(x,0),default=0);p.add_argument('--proposal',type=lambda x:int(x,0),default=0);p.add_argument('--block',type=int,default=0);p.add_argument('--offset',type=int,default=0);p.add_argument('--length',type=int,default=32);p.add_argument('--version',type=lambda x:int(x,0),default=0);p.add_argument('--data-hex',default='');p.add_argument('--remote-epoch',type=lambda x:int(x,0),default=0);p.add_argument('--remote-block',type=int,default=0);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--uid',required=True);p.add_argument('command',choices=['status','on','off','blink','stop','lcd-status','lcd-config','lcd-text','lcd-clock','predict','peer-start','peer-status','peer-stop','describe','rtc-status','rtc-buffer','rtc-stack','rtc-recovery','link-queue','rtc-init','sm-info','sm-open','sm-read','sm-cas','sm-copy','sm-job-status']);p.add_argument('--interval-ms',type=int,default=500);p.add_argument('--lcd-kind',choices=['parallel','i2c'],default='i2c');p.add_argument('--address',type=lambda x:int(x,0),default=0);p.add_argument('--line1',default='');p.add_argument('--line2',default='');p.add_argument('--rate-kbit',type=int,default=48);p.add_argument('--worker');p.add_argument('--confirm-rtc-set',action='store_true',help='Explicit one-shot RTC UTC calendar initialization');p.add_argument('--epoch',type=lambda x:int(x,0),default=0);p.add_argument('--proposal',type=lambda x:int(x,0),default=0);p.add_argument('--block',type=int,default=0);p.add_argument('--offset',type=int,default=0);p.add_argument('--length',type=int,default=32);p.add_argument('--version',type=lambda x:int(x,0),default=0);p.add_argument('--data-hex',default='');p.add_argument('--remote-epoch',type=lambda x:int(x,0),default=0);p.add_argument('--remote-block',type=int,default=0);a=p.parse_args()
     uid=bytes.fromhex(a.uid);assert len(uid)==11,'UID length must be 11 bytes'
     if a.command=='describe':
         request={'uid':a.uid,'type':'describe'}
@@ -27,6 +27,7 @@ def main():
             else:
                 if not a.worker or len(bytes.fromhex(a.worker))!=11 or bytes.fromhex(a.worker)==uid or not 1<=a.remote_epoch<=0xffffffff or not 0<=a.remote_block<2:raise ValueError('Invalid remote owner/epoch/block')
                 request.update(remote=a.worker,remote_epoch=a.remote_epoch,remote_block=a.remote_block)
+    elif a.command=='link-queue':request={'uid':a.uid,'type':'link-queue'}
     elif a.command.startswith('rtc-'):
         if a.command=='rtc-init' and not a.confirm_rtc_set:raise ValueError('rtc-init requires --confirm-rtc-set')
         request={'uid':a.uid,'type':a.command}
@@ -57,7 +58,9 @@ def main():
     state=ROOT/'build/adaptive_state.json';deadline=time.monotonic()+35
     while True:
         active=read_json(state);age=time.time()-state.stat().st_mtime
-        if active.get('status')=='active' and age<=10:break
+        if active.get('status') in ('active','degraded') and age<=10:
+            if a.uid.lower() in active.get('missing_nodes',[]):raise RuntimeError('Expected node absent; awaiting baseline rediscovery')
+            break
         if active.get('status') not in ('starting','qualifying','downgrading','recovering') or age>30 or time.monotonic()>=deadline:raise RuntimeError('Adaptive controller is not active')
         time.sleep(.25)
     req=ROOT/'build/requests';res=ROOT/'build/responses';req.mkdir(exist_ok=True);res.mkdir(exist_ok=True)
