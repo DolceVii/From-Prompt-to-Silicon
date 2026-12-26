@@ -1,5 +1,10 @@
 # Ενημερώσεις έκδοσης NLP-BUS
 
+## 2.1.0 — Εσωτερική αναθεώρηση v28 (26/12/2026)
+
+- E11: extended transaction ID, exact CAS replay τελευταίας εγγραφής, έλεγχος αρχικού peer request και query nonce, issuer ledger host.
+- E13: αντιστοιχισμένο workload CPU/SRAM, contention, διερεύνηση polling και wait-copy. [Πραγματικές δοκιμές](docs/NLP_BUS_Corrections_v28_GR.md).
+
 ## 2.1.0 — Εσωτερική αναθεώρηση v27 (26/12/2026)
 
 - E09: payload στο τελικό frame, χωριστή service_tick, αποκλειστικός trace buffer.

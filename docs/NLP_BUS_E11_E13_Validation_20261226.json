@@ -1,0 +1,2039 @@
+{
+  "revision": "app-v28",
+  "cli_wait": {
+    "status": "complete",
+    "elapsed_ms": 2543.883,
+    "attempts": 2,
+    "exact_bytes": true,
+    "version_delta": 1,
+    "terminal_job": true,
+    "restored_exact": true
+  },
+  "ota": [
+    {
+      "node": 1,
+      "version": 28,
+      "pages_verified": 207,
+      "verified": true,
+      "seconds": 17.083,
+      "sha256": "8e63dc925d09b695240bf47b38202fd5fb8a4cdc25de82a6777651d5767a40b4",
+      "stack_baseline": 333,
+      "rtc_quality": 1,
+      "lcd_kind": 0,
+      "gpio_mode": 2,
+      "peer_active": 1
+    },
+    {
+      "node": 2,
+      "version": 28,
+      "pages_verified": 207,
+      "verified": true,
+      "seconds": 50.198,
+      "sha256": "17307afe211ff1356209a75c84d0f9d30cd743118444a1df0990b23fdb8405a0",
+      "stack_baseline": 346,
+      "rtc_quality": 2,
+      "lcd_kind": 2,
+      "gpio_mode": 2,
+      "peer_active": 1
+    },
+    {
+      "node": 3,
+      "version": 28,
+      "pages_verified": 207,
+      "verified": true,
+      "seconds": 48.825,
+      "sha256": "0d10a9f14f680514760498158bf6022fff4ef8786473364da28a16161e721c31",
+      "stack_baseline": 286,
+      "rtc_quality": 2,
+      "lcd_kind": 1,
+      "gpio_mode": 2,
+      "peer_active": 1
+    }
+  ],
+  "issuer_seed": [
+    {
+      "node": 1,
+      "app_versions": [
+        27,
+        28
+      ],
+      "stage1_version": 3,
+      "uid_private": true,
+      "ledger_seeded": true
+    },
+    {
+      "node": 2,
+      "app_versions": [
+        27,
+        28
+      ],
+      "stage1_version": 3,
+      "uid_private": true,
+      "ledger_seeded": true
+    },
+    {
+      "node": 3,
+      "app_versions": [
+        27,
+        28
+      ],
+      "stage1_version": 4,
+      "uid_private": true,
+      "ledger_seeded": true
+    }
+  ],
+  "identity": [
+    {
+      "node": 1,
+      "kind": "cas_exact_replay",
+      "dropped_actual_ack": 1,
+      "attempts": 2,
+      "replayed_ack": true,
+      "duplicate_status": 0,
+      "changed_payload_status": 9,
+      "stale_version_status": 3,
+      "wrong_epoch_status": 1,
+      "version_delta": 1,
+      "exact_bytes": true
+    },
+    {
+      "node": 2,
+      "kind": "cas_exact_replay",
+      "dropped_actual_ack": 1,
+      "attempts": 2,
+      "replayed_ack": true,
+      "duplicate_status": 0,
+      "changed_payload_status": 9,
+      "stale_version_status": 3,
+      "wrong_epoch_status": 1,
+      "version_delta": 1,
+      "exact_bytes": true
+    },
+    {
+      "node": 1,
+      "kind": "cas_cache_displaced",
+      "dropped_actual_ack": 1,
+      "status": 8,
+      "wire_status": 3,
+      "state_verified": true,
+      "operation_verified": false,
+      "version_delta": 1
+    },
+    {
+      "node": 1,
+      "kind": "peer_duplicate_changed_body",
+      "same_ticket": true,
+      "replay_status": 0,
+      "changed_body_status": 9,
+      "version_delta": 1,
+      "exact_bytes": true
+    }
+  ],
+  "copy_pairs": [
+    {
+      "pair": 0,
+      "source": 2,
+      "destination": 1,
+      "block": 0,
+      "useful_bytes": 32,
+      "order": [
+        "host",
+        "peer"
+      ],
+      "payload_sha256": "19d6eb6671da8721a4d1fe3a7b619c6017a6dc352a497941d97a031aa16aecd7",
+      "runs": [
+        {
+          "mode": "host",
+          "elapsed_ms": 46.969,
+          "useful_goodput_Bps": 681.293,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 1,
+          "host_tx_bytes": 159,
+          "host_tx_frames": 3,
+          "observed_mem_rx_bytes": 199,
+          "observed_mem_rx_frames": 3
+        },
+        {
+          "mode": "peer",
+          "elapsed_ms": 565.14,
+          "useful_goodput_Bps": 56.623,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 2,
+          "host_tx_bytes": 553,
+          "host_tx_frames": 23,
+          "observed_mem_rx_bytes": 913,
+          "observed_mem_rx_frames": 23
+        }
+      ]
+    },
+    {
+      "pair": 1,
+      "source": 1,
+      "destination": 2,
+      "block": 0,
+      "useful_bytes": 32,
+      "order": [
+        "peer",
+        "host"
+      ],
+      "payload_sha256": "5ea6d8c11038c54164387d3dcd0cd8b7c7fcdb690e8e7667ad966f6c94e00ed4",
+      "runs": [
+        {
+          "mode": "peer",
+          "elapsed_ms": 735.799,
+          "useful_goodput_Bps": 43.49,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 2,
+          "host_tx_bytes": 179,
+          "host_tx_frames": 6,
+          "observed_mem_rx_bytes": 229,
+          "observed_mem_rx_frames": 5
+        },
+        {
+          "mode": "host",
+          "elapsed_ms": 85.687,
+          "useful_goodput_Bps": 373.454,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 1,
+          "host_tx_bytes": 159,
+          "host_tx_frames": 3,
+          "observed_mem_rx_bytes": 199,
+          "observed_mem_rx_frames": 3
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "source": 2,
+      "destination": 1,
+      "block": 1,
+      "useful_bytes": 32,
+      "order": [
+        "host",
+        "peer"
+      ],
+      "payload_sha256": "89a8a11d8a9d515fb19d4ce3eb763fbf992412afeff266d7ce411d18662a46db",
+      "runs": [
+        {
+          "mode": "host",
+          "elapsed_ms": 66.67,
+          "useful_goodput_Bps": 479.977,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 1,
+          "host_tx_bytes": 159,
+          "host_tx_frames": 3,
+          "observed_mem_rx_bytes": 199,
+          "observed_mem_rx_frames": 3
+        },
+        {
+          "mode": "peer",
+          "elapsed_ms": 562.451,
+          "useful_goodput_Bps": 56.894,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 2,
+          "host_tx_bytes": 553,
+          "host_tx_frames": 23,
+          "observed_mem_rx_bytes": 913,
+          "observed_mem_rx_frames": 23
+        }
+      ]
+    },
+    {
+      "pair": 3,
+      "source": 1,
+      "destination": 2,
+      "block": 1,
+      "useful_bytes": 32,
+      "order": [
+        "peer",
+        "host"
+      ],
+      "payload_sha256": "dd87f72d07fe5751272a96b7aaece4e105b5dca38e88d8b753794afaf313e39a",
+      "runs": [
+        {
+          "mode": "peer",
+          "elapsed_ms": 267.326,
+          "useful_goodput_Bps": 119.704,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 1,
+          "host_tx_bytes": 157,
+          "host_tx_frames": 5,
+          "observed_mem_rx_bytes": 229,
+          "observed_mem_rx_frames": 5
+        },
+        {
+          "mode": "host",
+          "elapsed_ms": 101.812,
+          "useful_goodput_Bps": 314.304,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 1,
+          "host_tx_bytes": 159,
+          "host_tx_frames": 3,
+          "observed_mem_rx_bytes": 199,
+          "observed_mem_rx_frames": 3
+        }
+      ]
+    },
+    {
+      "pair": 4,
+      "source": 2,
+      "destination": 1,
+      "block": 0,
+      "useful_bytes": 32,
+      "order": [
+        "host",
+        "peer"
+      ],
+      "payload_sha256": "6cb8aa304b16931af5aa16aceffe839ea9587a96e0961c05bd9f4065148947f4",
+      "runs": [
+        {
+          "mode": "host",
+          "elapsed_ms": 48.116,
+          "useful_goodput_Bps": 665.059,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 1,
+          "host_tx_bytes": 159,
+          "host_tx_frames": 3,
+          "observed_mem_rx_bytes": 199,
+          "observed_mem_rx_frames": 3
+        },
+        {
+          "mode": "peer",
+          "elapsed_ms": 566.187,
+          "useful_goodput_Bps": 56.518,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 2,
+          "host_tx_bytes": 553,
+          "host_tx_frames": 23,
+          "observed_mem_rx_bytes": 913,
+          "observed_mem_rx_frames": 23
+        }
+      ]
+    },
+    {
+      "pair": 5,
+      "source": 1,
+      "destination": 2,
+      "block": 0,
+      "useful_bytes": 32,
+      "order": [
+        "peer",
+        "host"
+      ],
+      "payload_sha256": "94a54cad5c6a8578d6cba920e8479f1eef69fb23ac48ae6a2b4f238baeeacca8",
+      "runs": [
+        {
+          "mode": "peer",
+          "elapsed_ms": 240.025,
+          "useful_goodput_Bps": 133.32,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 1,
+          "host_tx_bytes": 157,
+          "host_tx_frames": 5,
+          "observed_mem_rx_bytes": 229,
+          "observed_mem_rx_frames": 5
+        },
+        {
+          "mode": "host",
+          "elapsed_ms": 85.747,
+          "useful_goodput_Bps": 373.193,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 1,
+          "host_tx_bytes": 159,
+          "host_tx_frames": 3,
+          "observed_mem_rx_bytes": 199,
+          "observed_mem_rx_frames": 3
+        }
+      ]
+    },
+    {
+      "pair": 6,
+      "source": 2,
+      "destination": 1,
+      "block": 1,
+      "useful_bytes": 32,
+      "order": [
+        "host",
+        "peer"
+      ],
+      "payload_sha256": "ac6dfde9a05545defe09fb512bdb29b69b82c908c11bf69653cae4aa897b0d29",
+      "runs": [
+        {
+          "mode": "host",
+          "elapsed_ms": 68.038,
+          "useful_goodput_Bps": 470.328,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 1,
+          "host_tx_bytes": 159,
+          "host_tx_frames": 3,
+          "observed_mem_rx_bytes": 199,
+          "observed_mem_rx_frames": 3
+        },
+        {
+          "mode": "peer",
+          "elapsed_ms": 564.292,
+          "useful_goodput_Bps": 56.708,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 2,
+          "host_tx_bytes": 553,
+          "host_tx_frames": 23,
+          "observed_mem_rx_bytes": 913,
+          "observed_mem_rx_frames": 23
+        }
+      ]
+    },
+    {
+      "pair": 7,
+      "source": 1,
+      "destination": 2,
+      "block": 1,
+      "useful_bytes": 32,
+      "order": [
+        "peer",
+        "host"
+      ],
+      "payload_sha256": "169754ebcaa11226fcdd43439023f6df77f6c39c69f30cade2bb12c240612fdc",
+      "runs": [
+        {
+          "mode": "peer",
+          "elapsed_ms": 302.111,
+          "useful_goodput_Bps": 105.921,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 1,
+          "host_tx_bytes": 157,
+          "host_tx_frames": 5,
+          "observed_mem_rx_bytes": 229,
+          "observed_mem_rx_frames": 5
+        },
+        {
+          "mode": "host",
+          "elapsed_ms": 84.883,
+          "useful_goodput_Bps": 376.988,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 1,
+          "host_tx_bytes": 159,
+          "host_tx_frames": 3,
+          "observed_mem_rx_bytes": 199,
+          "observed_mem_rx_frames": 3
+        }
+      ]
+    }
+  ],
+  "copy_summary": {
+    "host": {
+      "latency_ms": {
+        "n": 8,
+        "minimum": 46.969,
+        "maximum": 101.812,
+        "median": 76.46,
+        "p95_nearest_rank": 101.812
+      },
+      "aggregate_useful_goodput_Bps": 435.432,
+      "host_tx_bytes": 1272,
+      "observed_mem_rx_bytes": 1592,
+      "host_tx_frames": 24,
+      "useful_bytes": 256
+    },
+    "peer": {
+      "latency_ms": {
+        "n": 8,
+        "minimum": 240.025,
+        "maximum": 735.799,
+        "median": 563.371,
+        "p95_nearest_rank": 735.799
+      },
+      "aggregate_useful_goodput_Bps": 67.309,
+      "host_tx_bytes": 2862,
+      "observed_mem_rx_bytes": 4568,
+      "host_tx_frames": 113,
+      "useful_bytes": 256
+    }
+  },
+  "poll_followup": [
+    {
+      "pair": 0,
+      "order": [
+        "fast_poll",
+        "quiet350"
+      ],
+      "runs": [
+        {
+          "mode": "fast_poll",
+          "attempts": 1,
+          "elapsed_ms": 37.706,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "observed_response": {
+            "armed": true,
+            "exact": true,
+            "count": 77,
+            "crc": true,
+            "start_after_sample_ms": 44,
+            "duration_ms": 15
+          }
+        },
+        {
+          "mode": "quiet350",
+          "attempts": 1,
+          "elapsed_ms": 357.665,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "observed_response": {
+            "armed": true,
+            "exact": true,
+            "count": 77,
+            "crc": true,
+            "start_after_sample_ms": 66,
+            "duration_ms": 16
+          }
+        }
+      ]
+    },
+    {
+      "pair": 1,
+      "order": [
+        "quiet350",
+        "fast_poll"
+      ],
+      "runs": [
+        {
+          "mode": "quiet350",
+          "attempts": 1,
+          "elapsed_ms": 358.571,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "observed_response": {
+            "armed": true,
+            "exact": true,
+            "count": 77,
+            "crc": true,
+            "start_after_sample_ms": 44,
+            "duration_ms": 16
+          }
+        },
+        {
+          "mode": "fast_poll",
+          "attempts": 3,
+          "elapsed_ms": 1062.039,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "observed_response": {
+            "armed": true,
+            "exact": true,
+            "count": 77,
+            "crc": true,
+            "start_after_sample_ms": 1041,
+            "duration_ms": 16
+          }
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "order": [
+        "fast_poll",
+        "quiet350"
+      ],
+      "runs": [
+        {
+          "mode": "fast_poll",
+          "attempts": 1,
+          "elapsed_ms": 64.838,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "observed_response": {
+            "armed": true,
+            "exact": true,
+            "count": 77,
+            "crc": true,
+            "start_after_sample_ms": 47,
+            "duration_ms": 16
+          }
+        },
+        {
+          "mode": "quiet350",
+          "attempts": 1,
+          "elapsed_ms": 357.782,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "observed_response": {
+            "armed": true,
+            "exact": true,
+            "count": 77,
+            "crc": true,
+            "start_after_sample_ms": 43,
+            "duration_ms": 16
+          }
+        }
+      ]
+    },
+    {
+      "pair": 3,
+      "order": [
+        "quiet350",
+        "fast_poll"
+      ],
+      "runs": [
+        {
+          "mode": "quiet350",
+          "attempts": 1,
+          "elapsed_ms": 358.681,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "observed_response": {
+            "armed": true,
+            "exact": true,
+            "count": 77,
+            "crc": true,
+            "start_after_sample_ms": 44,
+            "duration_ms": 16
+          }
+        },
+        {
+          "mode": "fast_poll",
+          "attempts": 2,
+          "elapsed_ms": 558.061,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "observed_response": {
+            "armed": true,
+            "exact": true,
+            "count": 77,
+            "crc": true,
+            "start_after_sample_ms": 542,
+            "duration_ms": 15
+          }
+        }
+      ]
+    }
+  ],
+  "poll_summary": {
+    "fast_poll": {
+      "attempts": [
+        1,
+        3,
+        1,
+        2
+      ],
+      "first_attempt": 2,
+      "observed_exact": 4
+    },
+    "quiet350": {
+      "attempts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "first_attempt": 4,
+      "observed_exact": 4
+    }
+  },
+  "delayed_contention": [
+    {
+      "trial": 0,
+      "destination": 1,
+      "delay_ms": 0,
+      "winner": "host",
+      "host_status": 0,
+      "peer_state": 3,
+      "peer_error": 3,
+      "version_delta": 1,
+      "exact_winner_bytes": true
+    },
+    {
+      "trial": 1,
+      "destination": 2,
+      "delay_ms": 0,
+      "winner": "host",
+      "host_status": 0,
+      "peer_state": 3,
+      "peer_error": 3,
+      "version_delta": 1,
+      "exact_winner_bytes": true
+    },
+    {
+      "trial": 2,
+      "destination": 1,
+      "delay_ms": 100,
+      "winner": "peer",
+      "host_status": 3,
+      "peer_state": 2,
+      "peer_error": 0,
+      "version_delta": 1,
+      "exact_winner_bytes": true
+    },
+    {
+      "trial": 3,
+      "destination": 2,
+      "delay_ms": 100,
+      "winner": "peer",
+      "host_status": 3,
+      "peer_state": 2,
+      "peer_error": 0,
+      "version_delta": 1,
+      "exact_winner_bytes": true
+    },
+    {
+      "trial": 4,
+      "destination": 1,
+      "delay_ms": 300,
+      "winner": "peer",
+      "host_status": 3,
+      "peer_state": 2,
+      "peer_error": 0,
+      "version_delta": 1,
+      "exact_winner_bytes": true
+    },
+    {
+      "trial": 5,
+      "destination": 2,
+      "delay_ms": 300,
+      "winner": "peer",
+      "host_status": 3,
+      "peer_state": 2,
+      "peer_error": 0,
+      "version_delta": 1,
+      "exact_winner_bytes": true
+    },
+    {
+      "trial": 6,
+      "destination": 1,
+      "delay_ms": 650,
+      "winner": "peer",
+      "host_status": 3,
+      "peer_state": 2,
+      "peer_error": 0,
+      "version_delta": 1,
+      "exact_winner_bytes": true
+    },
+    {
+      "trial": 7,
+      "destination": 2,
+      "delay_ms": 650,
+      "winner": "peer",
+      "host_status": 3,
+      "peer_state": 2,
+      "peer_error": 0,
+      "version_delta": 1,
+      "exact_winner_bytes": true
+    }
+  ],
+  "optimized_copy_pairs": [
+    {
+      "pair": 0,
+      "source": 2,
+      "destination": 1,
+      "block": 0,
+      "useful_bytes": 32,
+      "order": [
+        "host",
+        "peer"
+      ],
+      "payload_sha256": "19d6eb6671da8721a4d1fe3a7b619c6017a6dc352a497941d97a031aa16aecd7",
+      "runs": [
+        {
+          "mode": "host",
+          "elapsed_ms": 50.259,
+          "useful_goodput_Bps": 636.697,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 1,
+          "host_tx_bytes": 159,
+          "host_tx_frames": 3,
+          "observed_mem_rx_bytes": 199,
+          "observed_mem_rx_frames": 3
+        },
+        {
+          "mode": "peer",
+          "elapsed_ms": 116.089,
+          "useful_goodput_Bps": 275.651,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 1,
+          "host_tx_bytes": 135,
+          "host_tx_frames": 4,
+          "observed_mem_rx_bytes": 191,
+          "observed_mem_rx_frames": 4
+        }
+      ]
+    },
+    {
+      "pair": 1,
+      "source": 1,
+      "destination": 2,
+      "block": 0,
+      "useful_bytes": 32,
+      "order": [
+        "peer",
+        "host"
+      ],
+      "payload_sha256": "5ea6d8c11038c54164387d3dcd0cd8b7c7fcdb690e8e7667ad966f6c94e00ed4",
+      "runs": [
+        {
+          "mode": "peer",
+          "elapsed_ms": 236.24,
+          "useful_goodput_Bps": 135.456,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 1,
+          "host_tx_bytes": 135,
+          "host_tx_frames": 4,
+          "observed_mem_rx_bytes": 191,
+          "observed_mem_rx_frames": 4
+        },
+        {
+          "mode": "host",
+          "elapsed_ms": 116.193,
+          "useful_goodput_Bps": 275.403,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 1,
+          "host_tx_bytes": 159,
+          "host_tx_frames": 3,
+          "observed_mem_rx_bytes": 199,
+          "observed_mem_rx_frames": 3
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "source": 2,
+      "destination": 1,
+      "block": 1,
+      "useful_bytes": 32,
+      "order": [
+        "host",
+        "peer"
+      ],
+      "payload_sha256": "89a8a11d8a9d515fb19d4ce3eb763fbf992412afeff266d7ce411d18662a46db",
+      "runs": [
+        {
+          "mode": "host",
+          "elapsed_ms": 50.661,
+          "useful_goodput_Bps": 631.645,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 1,
+          "host_tx_bytes": 159,
+          "host_tx_frames": 3,
+          "observed_mem_rx_bytes": 199,
+          "observed_mem_rx_frames": 3
+        },
+        {
+          "mode": "peer",
+          "elapsed_ms": 116.426,
+          "useful_goodput_Bps": 274.852,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 1,
+          "host_tx_bytes": 135,
+          "host_tx_frames": 4,
+          "observed_mem_rx_bytes": 191,
+          "observed_mem_rx_frames": 4
+        }
+      ]
+    },
+    {
+      "pair": 3,
+      "source": 1,
+      "destination": 2,
+      "block": 1,
+      "useful_bytes": 32,
+      "order": [
+        "peer",
+        "host"
+      ],
+      "payload_sha256": "dd87f72d07fe5751272a96b7aaece4e105b5dca38e88d8b753794afaf313e39a",
+      "runs": [
+        {
+          "mode": "peer",
+          "elapsed_ms": 237.216,
+          "useful_goodput_Bps": 134.898,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 1,
+          "host_tx_bytes": 135,
+          "host_tx_frames": 4,
+          "observed_mem_rx_bytes": 191,
+          "observed_mem_rx_frames": 4
+        },
+        {
+          "mode": "host",
+          "elapsed_ms": 601.639,
+          "useful_goodput_Bps": 53.188,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 2,
+          "host_tx_bytes": 236,
+          "host_tx_frames": 4,
+          "observed_mem_rx_bytes": 199,
+          "observed_mem_rx_frames": 3
+        }
+      ]
+    },
+    {
+      "pair": 4,
+      "source": 2,
+      "destination": 1,
+      "block": 0,
+      "useful_bytes": 32,
+      "order": [
+        "host",
+        "peer"
+      ],
+      "payload_sha256": "6cb8aa304b16931af5aa16aceffe839ea9587a96e0961c05bd9f4065148947f4",
+      "runs": [
+        {
+          "mode": "host",
+          "elapsed_ms": 50.719,
+          "useful_goodput_Bps": 630.932,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 1,
+          "host_tx_bytes": 159,
+          "host_tx_frames": 3,
+          "observed_mem_rx_bytes": 199,
+          "observed_mem_rx_frames": 3
+        },
+        {
+          "mode": "peer",
+          "elapsed_ms": 115.52,
+          "useful_goodput_Bps": 277.008,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 1,
+          "host_tx_bytes": 135,
+          "host_tx_frames": 4,
+          "observed_mem_rx_bytes": 191,
+          "observed_mem_rx_frames": 4
+        }
+      ]
+    },
+    {
+      "pair": 5,
+      "source": 1,
+      "destination": 2,
+      "block": 0,
+      "useful_bytes": 32,
+      "order": [
+        "peer",
+        "host"
+      ],
+      "payload_sha256": "94a54cad5c6a8578d6cba920e8479f1eef69fb23ac48ae6a2b4f238baeeacca8",
+      "runs": [
+        {
+          "mode": "peer",
+          "elapsed_ms": 269.471,
+          "useful_goodput_Bps": 118.751,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 1,
+          "host_tx_bytes": 135,
+          "host_tx_frames": 4,
+          "observed_mem_rx_bytes": 191,
+          "observed_mem_rx_frames": 4
+        },
+        {
+          "mode": "host",
+          "elapsed_ms": 90.039,
+          "useful_goodput_Bps": 355.402,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 1,
+          "host_tx_bytes": 159,
+          "host_tx_frames": 3,
+          "observed_mem_rx_bytes": 199,
+          "observed_mem_rx_frames": 3
+        }
+      ]
+    },
+    {
+      "pair": 6,
+      "source": 2,
+      "destination": 1,
+      "block": 1,
+      "useful_bytes": 32,
+      "order": [
+        "host",
+        "peer"
+      ],
+      "payload_sha256": "ac6dfde9a05545defe09fb512bdb29b69b82c908c11bf69653cae4aa897b0d29",
+      "runs": [
+        {
+          "mode": "host",
+          "elapsed_ms": 50.567,
+          "useful_goodput_Bps": 632.826,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 1,
+          "host_tx_bytes": 159,
+          "host_tx_frames": 3,
+          "observed_mem_rx_bytes": 199,
+          "observed_mem_rx_frames": 3
+        },
+        {
+          "mode": "peer",
+          "elapsed_ms": 116.284,
+          "useful_goodput_Bps": 275.189,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 1,
+          "host_tx_bytes": 135,
+          "host_tx_frames": 4,
+          "observed_mem_rx_bytes": 191,
+          "observed_mem_rx_frames": 4
+        }
+      ]
+    },
+    {
+      "pair": 7,
+      "source": 1,
+      "destination": 2,
+      "block": 1,
+      "useful_bytes": 32,
+      "order": [
+        "peer",
+        "host"
+      ],
+      "payload_sha256": "169754ebcaa11226fcdd43439023f6df77f6c39c69f30cade2bb12c240612fdc",
+      "runs": [
+        {
+          "mode": "peer",
+          "elapsed_ms": 264.063,
+          "useful_goodput_Bps": 121.183,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 1,
+          "host_tx_bytes": 135,
+          "host_tx_frames": 4,
+          "observed_mem_rx_bytes": 191,
+          "observed_mem_rx_frames": 4
+        },
+        {
+          "mode": "host",
+          "elapsed_ms": 89.038,
+          "useful_goodput_Bps": 359.398,
+          "exact_bytes": true,
+          "version_delta": 1,
+          "attempts": 1,
+          "host_tx_bytes": 159,
+          "host_tx_frames": 3,
+          "observed_mem_rx_bytes": 199,
+          "observed_mem_rx_frames": 3
+        }
+      ]
+    }
+  ],
+  "optimized_copy_summary": {
+    "host": {
+      "latency_ms": {
+        "n": 8,
+        "minimum": 50.259,
+        "maximum": 601.639,
+        "median": 69.879,
+        "p95_nearest_rank": 601.639
+      },
+      "aggregate_useful_goodput_Bps": 232.915,
+      "host_tx_bytes": 1349,
+      "observed_mem_rx_bytes": 1592,
+      "first_attempt": 7,
+      "useful_bytes": 256
+    },
+    "peer": {
+      "latency_ms": {
+        "n": 8,
+        "minimum": 115.52,
+        "maximum": 269.471,
+        "median": 176.333,
+        "p95_nearest_rank": 269.471
+      },
+      "aggregate_useful_goodput_Bps": 173.995,
+      "host_tx_bytes": 1080,
+      "observed_mem_rx_bytes": 1528,
+      "first_attempt": 8,
+      "useful_bytes": 256
+    }
+  },
+  "followup_restored_pool": [
+    {
+      "node": 1,
+      "block": 0,
+      "exact_bytes": true,
+      "same_epoch": true,
+      "version_before": 19,
+      "version_after": 32
+    },
+    {
+      "node": 1,
+      "block": 1,
+      "exact_bytes": true,
+      "same_epoch": true,
+      "version_before": 18,
+      "version_after": 31
+    },
+    {
+      "node": 2,
+      "block": 0,
+      "exact_bytes": true,
+      "same_epoch": true,
+      "version_before": 17,
+      "version_after": 24
+    },
+    {
+      "node": 2,
+      "block": 1,
+      "exact_bytes": true,
+      "same_epoch": true,
+      "version_before": 16,
+      "version_after": 23
+    }
+  ],
+  "optimized_restored_pool": [
+    {
+      "node": 1,
+      "block": 0,
+      "exact_bytes": true,
+      "same_epoch": true,
+      "version_before": 32,
+      "version_after": 43
+    },
+    {
+      "node": 1,
+      "block": 1,
+      "exact_bytes": true,
+      "same_epoch": true,
+      "version_before": 31,
+      "version_after": 42
+    },
+    {
+      "node": 2,
+      "block": 0,
+      "exact_bytes": true,
+      "same_epoch": true,
+      "version_before": 24,
+      "version_after": 35
+    },
+    {
+      "node": 2,
+      "block": 1,
+      "exact_bytes": true,
+      "same_epoch": true,
+      "version_before": 23,
+      "version_after": 34
+    }
+  ],
+  "raw_repeat": [
+    {
+      "word": "SRAM",
+      "ticks_per_bit": 333,
+      "count": 78,
+      "crc_ok": true,
+      "exact_match": true,
+      "deltas_ticks": [
+        0,
+        421,
+        330,
+        333,
+        332,
+        334,
+        332,
+        333,
+        1004,
+        1654,
+        332,
+        989,
+        347,
+        1988,
+        331,
+        658,
+        348,
+        3009,
+        314,
+        2976,
+        346,
+        2976,
+        348,
+        2977,
+        350,
+        2973,
+        348,
+        2974,
+        348,
+        2976,
+        347,
+        2976,
+        349,
+        2975,
+        348,
+        2976,
+        346,
+        2976,
+        349,
+        324,
+        664,
+        665,
+        332,
+        334,
+        331,
+        325,
+        352,
+        652,
+        333,
+        664,
+        332,
+        333,
+        332,
+        325,
+        348,
+        324,
+        332,
+        1664,
+        330,
+        326,
+        348,
+        324,
+        332,
+        336,
+        660,
+        667,
+        330,
+        326,
+        347,
+        991,
+        331,
+        665,
+        331,
+        658,
+        347,
+        658,
+        665,
+        664
+      ],
+      "edges_ticks": [
+        0,
+        421,
+        751,
+        1084,
+        1416,
+        1750,
+        2082,
+        2415,
+        3419,
+        5073,
+        5405,
+        6394,
+        6741,
+        8729,
+        9060,
+        9718,
+        10066,
+        13075,
+        13389,
+        16365,
+        16711,
+        19687,
+        20035,
+        23012,
+        23362,
+        26335,
+        26683,
+        29657,
+        30005,
+        32981,
+        33328,
+        36304,
+        36653,
+        39628,
+        39976,
+        42952,
+        43298,
+        46274,
+        46623,
+        46947,
+        47611,
+        48276,
+        48608,
+        48942,
+        49273,
+        49598,
+        49950,
+        50602,
+        50935,
+        51599,
+        51931,
+        52264,
+        52596,
+        52921,
+        53269,
+        53593,
+        53925,
+        55589,
+        55919,
+        56245,
+        56593,
+        56917,
+        57249,
+        57585,
+        58245,
+        58912,
+        59242,
+        59568,
+        59915,
+        60906,
+        61237,
+        61902,
+        62233,
+        62891,
+        63238,
+        63896,
+        64561,
+        65225
+      ],
+      "frame_hex": "d5102000000000000000000000005352414d24e6",
+      "byte_start_ticks": [
+        0,
+        3419,
+        6741,
+        10066,
+        13389,
+        16711,
+        20035,
+        23362,
+        26683,
+        30005,
+        33328,
+        36653,
+        39976,
+        43298,
+        46623,
+        49950,
+        53269,
+        56593,
+        59915,
+        63238
+      ]
+    }
+  ],
+  "paired_latency_peer_minus_host_ms": [
+    518.171,
+    650.112,
+    495.781,
+    165.514,
+    518.071,
+    154.278,
+    496.254,
+    217.228
+  ],
+  "cpu_trials": [
+    {
+      "rate_kbit": 12,
+      "probability_permille": 1000,
+      "local_cycles": 63,
+      "host_remote_cycles": 63,
+      "peer_worker_cycles": 62,
+      "local_host_rtt_ms": 3.459,
+      "host_remote_rtt_ms": 19.433,
+      "peer_dispatch_rtt_ms": 21,
+      "peer_observation_wall_ms": 534.479,
+      "peer_jobs": 1,
+      "equal_result": true
+    },
+    {
+      "rate_kbit": 24,
+      "probability_permille": 1000,
+      "local_cycles": 63,
+      "host_remote_cycles": 63,
+      "peer_worker_cycles": 62,
+      "local_host_rtt_ms": 3.194,
+      "host_remote_rtt_ms": 19.514,
+      "peer_dispatch_rtt_ms": 21,
+      "peer_observation_wall_ms": 536.322,
+      "peer_jobs": 1,
+      "equal_result": true
+    },
+    {
+      "rate_kbit": 36,
+      "probability_permille": 1000,
+      "local_cycles": 63,
+      "host_remote_cycles": 63,
+      "peer_worker_cycles": 62,
+      "local_host_rtt_ms": 3.01,
+      "host_remote_rtt_ms": 18.852,
+      "peer_dispatch_rtt_ms": 21,
+      "peer_observation_wall_ms": 529.752,
+      "peer_jobs": 1,
+      "equal_result": true
+    },
+    {
+      "rate_kbit": 48,
+      "probability_permille": 999,
+      "local_cycles": 164,
+      "host_remote_cycles": 164,
+      "peer_worker_cycles": 163,
+      "local_host_rtt_ms": 2.822,
+      "host_remote_rtt_ms": 19.012,
+      "peer_dispatch_rtt_ms": 22,
+      "peer_observation_wall_ms": 533.087,
+      "peer_jobs": 1,
+      "equal_result": true
+    },
+    {
+      "rate_kbit": 54,
+      "probability_permille": 817,
+      "local_cycles": 164,
+      "host_remote_cycles": 164,
+      "peer_worker_cycles": 163,
+      "local_host_rtt_ms": 3.028,
+      "host_remote_rtt_ms": 18.66,
+      "peer_dispatch_rtt_ms": 21,
+      "peer_observation_wall_ms": 536.355,
+      "peer_jobs": 1,
+      "equal_result": true
+    },
+    {
+      "rate_kbit": 56,
+      "probability_permille": 385,
+      "local_cycles": 164,
+      "host_remote_cycles": 164,
+      "peer_worker_cycles": 163,
+      "local_host_rtt_ms": 3.556,
+      "host_remote_rtt_ms": 33.13,
+      "peer_dispatch_rtt_ms": 22,
+      "peer_observation_wall_ms": 533.779,
+      "peer_jobs": 1,
+      "equal_result": true
+    },
+    {
+      "rate_kbit": 60,
+      "probability_permille": 12,
+      "local_cycles": 164,
+      "host_remote_cycles": 164,
+      "peer_worker_cycles": 163,
+      "local_host_rtt_ms": 3.291,
+      "host_remote_rtt_ms": 19.272,
+      "peer_dispatch_rtt_ms": 51,
+      "peer_observation_wall_ms": 561.638,
+      "peer_jobs": 1,
+      "equal_result": true
+    },
+    {
+      "rate_kbit": 64,
+      "probability_permille": 0,
+      "local_cycles": 59,
+      "host_remote_cycles": 59,
+      "peer_worker_cycles": 58,
+      "local_host_rtt_ms": 3.541,
+      "host_remote_rtt_ms": 18.985,
+      "peer_dispatch_rtt_ms": 21,
+      "peer_observation_wall_ms": 527.353,
+      "peer_jobs": 1,
+      "equal_result": true
+    }
+  ],
+  "cpu_summary": {
+    "local_cycles": {
+      "n": 8,
+      "minimum": 59,
+      "maximum": 164,
+      "median": 113.5,
+      "p95_nearest_rank": 164
+    },
+    "host_remote_cycles": {
+      "n": 8,
+      "minimum": 59,
+      "maximum": 164,
+      "median": 113.5,
+      "p95_nearest_rank": 164
+    },
+    "peer_worker_cycles": {
+      "n": 8,
+      "minimum": 58,
+      "maximum": 163,
+      "median": 112.5,
+      "p95_nearest_rank": 163
+    },
+    "local_host_rtt_ms": {
+      "n": 8,
+      "minimum": 2.822,
+      "maximum": 3.556,
+      "median": 3.242,
+      "p95_nearest_rank": 3.556
+    },
+    "host_remote_rtt_ms": {
+      "n": 8,
+      "minimum": 18.66,
+      "maximum": 33.13,
+      "median": 19.142,
+      "p95_nearest_rank": 33.13
+    },
+    "peer_dispatch_rtt_ms": {
+      "n": 8,
+      "minimum": 21,
+      "maximum": 51,
+      "median": 21.0,
+      "p95_nearest_rank": 51
+    },
+    "peer_observation_wall_ms": {
+      "n": 8,
+      "minimum": 527.353,
+      "maximum": 561.638,
+      "median": 534.129,
+      "p95_nearest_rank": 561.638
+    }
+  },
+  "contention": [
+    {
+      "trial": 0,
+      "destination": 1,
+      "block": 0,
+      "winner": "host",
+      "host_status": 0,
+      "peer_state": 3,
+      "peer_error": 3,
+      "version_delta": 1,
+      "exact_winner_bytes": true
+    },
+    {
+      "trial": 1,
+      "destination": 2,
+      "block": 0,
+      "winner": "host",
+      "host_status": 0,
+      "peer_state": 3,
+      "peer_error": 3,
+      "version_delta": 1,
+      "exact_winner_bytes": true
+    },
+    {
+      "trial": 2,
+      "destination": 1,
+      "block": 1,
+      "winner": "host",
+      "host_status": 0,
+      "peer_state": 3,
+      "peer_error": 3,
+      "version_delta": 1,
+      "exact_winner_bytes": true
+    },
+    {
+      "trial": 3,
+      "destination": 2,
+      "block": 1,
+      "winner": "host",
+      "host_status": 0,
+      "peer_state": 3,
+      "peer_error": 3,
+      "version_delta": 1,
+      "exact_winner_bytes": true
+    },
+    {
+      "trial": 4,
+      "destination": 1,
+      "block": 0,
+      "winner": "host",
+      "host_status": 0,
+      "peer_state": 3,
+      "peer_error": 3,
+      "version_delta": 1,
+      "exact_winner_bytes": true
+    },
+    {
+      "trial": 5,
+      "destination": 2,
+      "block": 0,
+      "winner": "host",
+      "host_status": 0,
+      "peer_state": 3,
+      "peer_error": 3,
+      "version_delta": 1,
+      "exact_winner_bytes": true
+    },
+    {
+      "trial": 6,
+      "destination": 1,
+      "block": 1,
+      "winner": "host",
+      "host_status": 0,
+      "peer_state": 3,
+      "peer_error": 3,
+      "version_delta": 1,
+      "exact_winner_bytes": true
+    },
+    {
+      "trial": 7,
+      "destination": 2,
+      "block": 1,
+      "winner": "host",
+      "host_status": 0,
+      "peer_state": 3,
+      "peer_error": 3,
+      "version_delta": 1,
+      "exact_winner_bytes": true
+    }
+  ],
+  "contention_wins": {
+    "host": 8,
+    "peer": 0
+  },
+  "peer_packet_metadata": [
+    {
+      "trial": 0,
+      "exact": true,
+      "count": 41,
+      "crc": true,
+      "duration_ms": 9,
+      "op": "SM_REQ",
+      "action": "extended_read",
+      "uid_redacted": true
+    }
+  ],
+  "raw_captures": [
+    {
+      "word": "CAS",
+      "ticks_per_bit": 333,
+      "count": 68,
+      "crc_ok": true,
+      "exact_match": true,
+      "deltas_ticks": [
+        0,
+        421,
+        330,
+        333,
+        332,
+        334,
+        332,
+        333,
+        1004,
+        324,
+        1330,
+        1321,
+        347,
+        1987,
+        335,
+        654,
+        348,
+        2978,
+        346,
+        2975,
+        348,
+        2975,
+        349,
+        2975,
+        348,
+        2975,
+        348,
+        2978,
+        346,
+        2976,
+        347,
+        2975,
+        348,
+        2975,
+        348,
+        2976,
+        347,
+        2976,
+        348,
+        325,
+        665,
+        1332,
+        329,
+        328,
+        347,
+        322,
+        332,
+        1663,
+        332,
+        324,
+        347,
+        326,
+        664,
+        666,
+        330,
+        334,
+        332,
+        324,
+        348,
+        658,
+        331,
+        666,
+        332,
+        664,
+        672,
+        658,
+        1328,
+        667
+      ],
+      "edges_ticks": [
+        0,
+        421,
+        751,
+        1084,
+        1416,
+        1750,
+        2082,
+        2415,
+        3419,
+        3743,
+        5073,
+        6394,
+        6741,
+        8728,
+        9063,
+        9717,
+        10065,
+        13043,
+        13389,
+        16364,
+        16712,
+        19687,
+        20036,
+        23011,
+        23359,
+        26334,
+        26682,
+        29660,
+        30006,
+        32982,
+        33329,
+        36304,
+        36652,
+        39627,
+        39975,
+        42951,
+        43298,
+        46274,
+        46622,
+        46947,
+        47612,
+        48944,
+        49273,
+        49601,
+        49948,
+        50270,
+        50602,
+        52265,
+        52597,
+        52921,
+        53268,
+        53594,
+        54258,
+        54924,
+        55254,
+        55588,
+        55920,
+        56244,
+        56592,
+        57250,
+        57581,
+        58247,
+        58579,
+        59243,
+        59915,
+        60573,
+        61901,
+        62568
+      ],
+      "frame_hex": "d50f200000000000000000000000434153929e",
+      "byte_start_ticks": [
+        0,
+        3419,
+        6741,
+        10065,
+        13389,
+        16712,
+        20036,
+        23359,
+        26682,
+        30006,
+        33329,
+        36652,
+        39975,
+        43298,
+        46622,
+        49948,
+        53268,
+        56592,
+        59915
+      ]
+    },
+    {
+      "word": "PEER",
+      "ticks_per_bit": 333,
+      "count": 80,
+      "crc_ok": true,
+      "exact_match": true,
+      "deltas_ticks": [
+        0,
+        421,
+        330,
+        333,
+        333,
+        333,
+        331,
+        333,
+        1004,
+        1654,
+        333,
+        990,
+        347,
+        1986,
+        332,
+        657,
+        348,
+        2975,
+        349,
+        2976,
+        346,
+        2976,
+        349,
+        2974,
+        349,
+        2978,
+        347,
+        2973,
+        348,
+        2979,
+        344,
+        2976,
+        348,
+        2976,
+        347,
+        2976,
+        348,
+        2975,
+        348,
+        1654,
+        331,
+        335,
+        330,
+        325,
+        349,
+        324,
+        331,
+        334,
+        331,
+        999,
+        330,
+        327,
+        347,
+        326,
+        330,
+        333,
+        332,
+        997,
+        335,
+        323,
+        346,
+        658,
+        332,
+        666,
+        330,
+        335,
+        333,
+        322,
+        348,
+        326,
+        331,
+        998,
+        331,
+        990,
+        347,
+        990,
+        331,
+        335,
+        330,
+        666
+      ],
+      "edges_ticks": [
+        0,
+        421,
+        751,
+        1084,
+        1417,
+        1750,
+        2081,
+        2414,
+        3418,
+        5072,
+        5405,
+        6395,
+        6742,
+        8728,
+        9060,
+        9717,
+        10065,
+        13040,
+        13389,
+        16365,
+        16711,
+        19687,
+        20036,
+        23010,
+        23359,
+        26337,
+        26684,
+        29657,
+        30005,
+        32984,
+        33328,
+        36304,
+        36652,
+        39628,
+        39975,
+        42951,
+        43299,
+        46274,
+        46622,
+        48276,
+        48607,
+        48942,
+        49272,
+        49597,
+        49946,
+        50270,
+        50601,
+        50935,
+        51266,
+        52265,
+        52595,
+        52922,
+        53269,
+        53595,
+        53925,
+        54258,
+        54590,
+        55587,
+        55922,
+        56245,
+        56591,
+        57249,
+        57581,
+        58247,
+        58577,
+        58912,
+        59245,
+        59567,
+        59915,
+        60241,
+        60572,
+        61570,
+        61901,
+        62891,
+        63238,
+        64228,
+        64559,
+        64894,
+        65224,
+        65890
+      ],
+      "frame_hex": "d510200000000000000000000000504545521194",
+      "byte_start_ticks": [
+        0,
+        3418,
+        6742,
+        10065,
+        13389,
+        16711,
+        20036,
+        23359,
+        26684,
+        30005,
+        33328,
+        36652,
+        39975,
+        43299,
+        46622,
+        49946,
+        53269,
+        56591,
+        59915,
+        63238
+      ]
+    },
+    {
+      "word": "SRAM",
+      "ticks_per_bit": 333,
+      "count": 104,
+      "crc_ok": false,
+      "exact_match": false
+    }
+  ],
+  "restored_pool": [
+    {
+      "node": 1,
+      "block": 0,
+      "exact_bytes": true,
+      "same_epoch": true,
+      "version_before": 1,
+      "version_after": 19
+    },
+    {
+      "node": 1,
+      "block": 1,
+      "exact_bytes": true,
+      "same_epoch": true,
+      "version_before": 1,
+      "version_after": 18
+    },
+    {
+      "node": 2,
+      "block": 0,
+      "exact_bytes": true,
+      "same_epoch": true,
+      "version_before": 1,
+      "version_after": 17
+    },
+    {
+      "node": 2,
+      "block": 1,
+      "exact_bytes": true,
+      "same_epoch": true,
+      "version_before": 1,
+      "version_after": 16
+    }
+  ],
+  "peer_restored": true,
+  "short_stability": {
+    "duration_s": 100.9,
+    "valid": 6,
+    "samples": 6,
+    "host_final_losses_delta": 0,
+    "resets_detected": 0,
+    "min_stack_gap": 286,
+    "screened_pass": true,
+    "host_received": 255,
+    "host_recovered": 1,
+    "peer_completed": 189,
+    "rtc_qualified_all": true
+  },
+  "python_tests": 77,
+  "native_c_suites": 8,
+  "Node3_trace_hex_unchanged": true,
+  "limitations": {
+    "runtime_authentication": false,
+    "issuer_local_policy": true,
+    "peer_timing_scope": "Local/host-remote RTT includes host round trip; peer dispatch RTT measured by requester; scheduled observation wall includes setup/wait.",
+    "copy_timing_scope": "Host start through final destination readback. Counts host TX and observed memory replies, not all bus bytes.",
+    "physical_fault_injection": false,
+    "ACK_injection": "Discarded actual CRC-valid host observation, not physical line corruption.",
+    "pool_ram": "Owner-serialized bounded volatile memory, not shared physical address space."
+  }
+}

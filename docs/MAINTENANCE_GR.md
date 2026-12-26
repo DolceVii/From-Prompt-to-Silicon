@@ -41,3 +41,6 @@ python tools/updater.py --port COM8 --baud 250000 upload --uid <UID_ΣΤΟΧΟΥ
 
 ## Διόρθωση επιβεβαίωσης FINISH/RUN (host)
 Η ρουτίνα `finish_then_run` διαχωρίζει ACK FINISH, ACK RUN και read-only άμεσο INFO του ενεργού application. Όταν λείπει το FINISH ACK, δεν αλλάζει την επιλογή του χρήστη να παραμείνει στον bootloader. Μπορεί να επιβεβαιώσει RUN μόνο εφόσον είχε ζητηθεί. Αν λείπουν και τα δύο αποφασιστικά ACK, δεν δηλώνεται VERIFIED απλώς επειδή παρατηρήθηκε application. Τα σενάρια έχουν ελεγχθεί με mock host tests, όχι με τεχνητές απώλειες ACK σε πραγματική Flash. Ο immutable Stage 0 και Stage 1 παραμένουν αμετάβλητοι.
+
+## Πολιτική εκδότη v28
+Ο ελεγχόμενος CLI uploader κάνει `make_manifest_checked` με ιδιωτικό issuer ledger δίπλα στο key file. Το ίδιο version επιτρέπεται μόνο με ακριβώς ίδια κανονικοποιημένα padded bytes και μήκος. Η ρίζα παραμένει αμετάβλητη· η πολιτική είναι τοπική, όχι προστατευμένο monotonic storage ή runtime MAC. [Μοντέλο απειλών](SECURITY_MODEL_GR.md).

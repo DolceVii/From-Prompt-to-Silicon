@@ -24,5 +24,22 @@ int main(void){
  memset(&a,0,sizeof a);assert(sm_read(&a,epoch,0,0,1,y,&v)==SM_BAD_EPOCH);
  assert(sm_open(&a,111,&other)==SM_OK&&other==111);
  assert(sm_cas(&a,epoch,0,0,1,0,x,&v)==SM_BAD_EPOCH);
- puts("shared memory: two owners, 64B each, CAS/stale version, bounds, epoch reset and saturation PASS");return 0;
+ /* Extended CAS replay is exact, with bounded last-commit cache. */
+ uint8_t origin[11]={1},other_origin[11]={2},replayed=0;
+ assert(sm_cas_tx(&a,111,0,0,4,0,x,origin,0,&v,&replayed)==SM_BAD_RANGE);
+ assert(sm_cas_tx(&a,111,0,0,4,0,x,origin,55,&v,&replayed)==SM_OK&&v==1&&!replayed);
+ assert(sm_cas_tx(&a,111,0,0,4,0,x,origin,55,&v,&replayed)==SM_OK&&v==1&&replayed);
+ assert(sm_cas_tx(&a,111,0,1,4,0,x,origin,55,&v,&replayed)==SM_TX_MISMATCH&&v==1);
+ assert(sm_cas_tx(&a,111,1,0,4,0,x,origin,55,&v,&replayed)==SM_TX_MISMATCH);
+ assert(sm_cas_tx(&a,111,0,0,4,1,x,origin,55,&v,&replayed)==SM_TX_MISMATCH);
+ x[0]^=1;assert(sm_cas_tx(&a,111,0,0,4,0,x,origin,55,&v,&replayed)==SM_TX_MISMATCH);x[0]^=1;
+ assert(sm_cas_tx(&a,111,0,0,4,0,x,other_origin,55,&v,&replayed)==SM_CONFLICT);
+ assert(sm_cas_tx(&a,111,1,0,4,0,x,origin,56,&v,&replayed)==SM_OK&&!replayed);
+ assert(sm_cas_tx(&a,111,0,0,4,0,x,origin,55,&v,&replayed)==SM_CONFLICT&&!replayed);
+ assert(sm_cas_tx(&a,111,1,0,4,0,x,origin,56,&v,&replayed)==SM_OK&&replayed);
+ assert(sm_cas(&a,111,1,0,4,1,x,&v)==SM_OK&&v==2);
+ assert(sm_cas_tx(&a,111,1,0,4,0,x,origin,56,&v,&replayed)==SM_CONFLICT&&!replayed);
+ memset(&a,0,sizeof a);assert(sm_open(&a,112,&epoch)==SM_OK);
+ assert(sm_cas_tx(&a,111,0,0,4,0,x,origin,55,&v,&replayed)==SM_BAD_EPOCH);
+ puts("shared memory: two owners, 64B each, CAS/stale version, bounds, epoch reset, saturation, exact replay and identity conflict PASS");return 0;
 }

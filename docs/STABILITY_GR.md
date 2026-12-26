@@ -101,3 +101,6 @@
 Ο επαναλήψιμος σύντομος έλεγχος στην τρικόμβια διάταξη εκτελείται από `tools/stack_stress_probe.py` με ρητό port/revision/output. Σταματά και επανεκκινεί τον host controller, όχι τις υπηρεσίες peer/RTC. Τα ιδιωτικά UID/μη ταυτοποιημένες ακμές παραμένουν στο τοπικό αρχείο.
 
 Σύντομη τελική δοκιμή v27: 99,5 s, 255/255 host, 191 peer, 4 ανακτήσεις πρώτης απόπειρας, 0 τελικές απώλειες, 6/6 δείγματα RTC/υπηρεσιών, min watermark 286 B. Στις τρεις προγραμματισμένες αναβαθμίσεις OTA παρατηρήθηκε ασυνέχεια uptime, όχι αιτία reset από MCUSR.
+
+## Αναθεώρηση v28
+100.9 s: 255 host, 189 peer, 0 τελικές απώλειες, 286 B min watermark. Ο σύντομος έλεγχος δεν είναι νέα 150λεπτη δοκιμή. Επαναλήψιμα προσωρινά tests με `tools/transaction_workload_probe.py --port COM8 --revision 28 --output build/probe.json --mode identity-and-matched --confirm-temporary-writes` (ή mode followup/optimized). Η διαδικασία γράφει προσωρινά RAM, επαναφέρει bytes, αλλά αυξάνει CAS versions και επανεκκινεί μετρητές peer στην κύρια δοκιμή· ιδιωτικά captures και snapshot δεν δημοσιεύονται αυτούσια.

@@ -182,6 +182,14 @@ def stop_adaptive_session(port):
         time.sleep(.25)
     raise RuntimeError('Adaptive controller did not release USB; wait for recovery or stop it first')
 
+def make_manifest_checked(ledger_path,key,uid,region,version,length,image):
+    # Reserve canonical padded image + length before issuing the manifest.
+    # This is local issuer policy, not a change to the protected Stage 0.
+    try:from .issuer_ledger import reserve_image_version
+    except ImportError:from issuer_ledger import reserve_image_version
+    reserve_image_version(ledger_path,uid,region,version,length,image)
+    return make_manifest(key,uid,region,version,length,image)
+
 def main():
     a=argparse.ArgumentParser(description=__doc__)
     a.add_argument('--port',required=True);a.add_argument('--baud',type=int,default=UART_BAUD)
@@ -206,16 +214,17 @@ def main():
                 if d.get('port','').upper()==args.port.upper() and time.time()-path.stat().st_mtime<300:
                     expected=[bytes.fromhex(s) for s in d.get('nodes',[]) if isinstance(s,str)]
             except (OSError,ValueError,TypeError):pass
+    if args.command=='upload':
+        uid=bytes.fromhex(args.uid);key=read_key(args.key_file)
+        region=APP if args.component=='app' else STAGE1
+        image,length=parse_ihex(args.hex,region)
+        m=make_manifest_checked(pathlib.Path(args.key_file).with_name('issuer_ledger.json'),key,uid,region,args.version,length,image)
     stop_adaptive_session(args.port)
     import serial
     with serial.Serial(args.port,args.baud,timeout=.05,write_timeout=2) as port:
         time.sleep(1.5);link=Link(port)
         if args.command=='discover':
             print(json.dumps(link.discover(),indent=2));return
-        uid=bytes.fromhex(args.uid);key=read_key(args.key_file)
-        region=APP if args.component=='app' else STAGE1
-        image,length=parse_ihex(args.hex,region)
-        m=make_manifest(key,uid,region,args.version,length,image)
         start=time.monotonic()
         if not args.legacy_quiet:
             if args.baud!=UART_BAUD:raise ValueError('Automatic maintenance requires recovery UART rate')
