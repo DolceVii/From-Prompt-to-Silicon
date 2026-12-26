@@ -46,7 +46,7 @@
   "stage1_unchanged": true,
   "root_private_not_included": true,
   "historical_soak": "v23/v24, not v25",
-  "offline_python_tests": 85,
+  "offline_python_tests": 88,
   "native_c_suites": 8,
   "short_v25_pass": true,
   "short_v25_duration_s": 99.0,
@@ -77,7 +77,25 @@
   "offline_verifier_counter_fix": "unsigned 16-bit peer and LCD counters; unchanged uint32 uptime; synthetic wrap, reverse and range regression tests",
   "unified_report": {
     "path": "docs/NLP_BUS_Experimental_Report_20261225.pdf",
-    "pages": 43,
-    "sha256": "855a8f0b762149ea55266ae87435585c6b9b1fbb9575dfb71692b106d25dee97"
+    "pages": 45,
+    "sha256": "5312ceaf5e6baeb41ba3171d2de122b591e15e0fcf62735d5580334422892e05"
+  },
+  "e21_recovery": {
+    "path": "docs/NLP_BUS_E21_Recovery_20261226.json",
+    "pairs": 24,
+    "transactions": 48,
+    "injected_pairs": 16,
+    "confirmed_single": 0,
+    "confirmed_recovery": 16,
+    "sham_pairs": 8,
+    "exact_once": 48
+  },
+  "e21b_identity": {
+    "path": "docs/NLP_BUS_E21b_Identity_20261226.json",
+    "pairs": 16,
+    "transactions": 32,
+    "confirmed_new_id": 0,
+    "confirmed_same_id": 16,
+    "exact_once": 32
   }
 }

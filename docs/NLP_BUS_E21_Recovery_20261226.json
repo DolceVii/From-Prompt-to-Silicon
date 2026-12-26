@@ -1,0 +1,1045 @@
+{
+  "status": "complete",
+  "scope": "E21 actual nodes; matched CAS, one positive ACK deliberately hidden from host, not physical line fault; identical operation protocol and verification.",
+  "pairs": [
+    {
+      "pair": 0,
+      "node": 1,
+      "block": 0,
+      "fault": true,
+      "order": [
+        "single",
+        "recovery"
+      ],
+      "payload_sha256": "dcfa50d3b7587e11dd9158c7e1c73cb069dec1810117982efa21087c9a2fc625",
+      "runs": [
+        {
+          "mode": "single",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": null,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 507.121,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "recovery",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 510.32,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 1,
+      "node": 2,
+      "block": 0,
+      "fault": true,
+      "order": [
+        "single",
+        "recovery"
+      ],
+      "payload_sha256": "8d5ab165b001551a8f72d9d3e993fce8b4e0e0390d8904cc0d3c400a93dd2875",
+      "runs": [
+        {
+          "mode": "single",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": null,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 512.677,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "recovery",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 548.447,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "node": 1,
+      "block": 1,
+      "fault": false,
+      "order": [
+        "recovery",
+        "single"
+      ],
+      "payload_sha256": "991543a74c227bf249249acb69ddd3f8fc1e9ba3147653cc00bef1bf71e80d37",
+      "runs": [
+        {
+          "mode": "recovery",
+          "dropped_ack": 0,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 4.911,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "single",
+          "dropped_ack": 0,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 4.926,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 3,
+      "node": 2,
+      "block": 1,
+      "fault": true,
+      "order": [
+        "recovery",
+        "single"
+      ],
+      "payload_sha256": "9af8b6508a7aa032b76d6f3ee4274eb3c89d7709efa8c66298361218dbe1acd5",
+      "runs": [
+        {
+          "mode": "recovery",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 542.659,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "single",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": null,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 504.49,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 4,
+      "node": 1,
+      "block": 0,
+      "fault": true,
+      "order": [
+        "single",
+        "recovery"
+      ],
+      "payload_sha256": "8bf82bf62e5b8902ff754cdd4bcc3b46b90ccdfec840ab07dbb0ab56f3e8ffdd",
+      "runs": [
+        {
+          "mode": "single",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": null,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 508.717,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "recovery",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 534.864,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 5,
+      "node": 2,
+      "block": 0,
+      "fault": false,
+      "order": [
+        "single",
+        "recovery"
+      ],
+      "payload_sha256": "4577bace1bb6ac36b5bc3dfb8f5a6489ea66dc4cf39ffdfd6e34e5d14e196773",
+      "runs": [
+        {
+          "mode": "single",
+          "dropped_ack": 0,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 40.409,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "recovery",
+          "dropped_ack": 0,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 40.38,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 6,
+      "node": 1,
+      "block": 1,
+      "fault": true,
+      "order": [
+        "recovery",
+        "single"
+      ],
+      "payload_sha256": "ab8e26d26f6adb9c6ddf3f80938a78c892bd71784d3664951255129a8b8b1a16",
+      "runs": [
+        {
+          "mode": "recovery",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 522.837,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "single",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": null,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 521.123,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 7,
+      "node": 2,
+      "block": 1,
+      "fault": true,
+      "order": [
+        "recovery",
+        "single"
+      ],
+      "payload_sha256": "4509c018e0592107867388dfa41922ff7f99e03da7f2c9ff0247bb0b03ae4152",
+      "runs": [
+        {
+          "mode": "recovery",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 544.539,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "single",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": null,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 521.296,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 8,
+      "node": 1,
+      "block": 0,
+      "fault": false,
+      "order": [
+        "single",
+        "recovery"
+      ],
+      "payload_sha256": "48cec1c30002ad927aa931146447cd2bfe8207bb535be72ddd6fc43676710c4a",
+      "runs": [
+        {
+          "mode": "single",
+          "dropped_ack": 0,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 4.916,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "recovery",
+          "dropped_ack": 0,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 4.948,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 9,
+      "node": 2,
+      "block": 0,
+      "fault": true,
+      "order": [
+        "single",
+        "recovery"
+      ],
+      "payload_sha256": "774f6d07a52fa09008d0a11d270de3dd8bf6177f0122aaab6cb4dc712ad81afb",
+      "runs": [
+        {
+          "mode": "single",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": null,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 517.101,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "recovery",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 546.714,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 10,
+      "node": 1,
+      "block": 1,
+      "fault": true,
+      "order": [
+        "recovery",
+        "single"
+      ],
+      "payload_sha256": "9a7e95a0e73d9ee0bfe74456f13414a548156c07d1cd8f2a5a6b55005afb57ed",
+      "runs": [
+        {
+          "mode": "recovery",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 506.708,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "single",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": null,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 503.003,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 11,
+      "node": 2,
+      "block": 1,
+      "fault": false,
+      "order": [
+        "recovery",
+        "single"
+      ],
+      "payload_sha256": "e85a6382bd4d7216afa9f27270a5eecffc1d33ed3828a771712292a9c0cad7d8",
+      "runs": [
+        {
+          "mode": "recovery",
+          "dropped_ack": 0,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 40.069,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "single",
+          "dropped_ack": 0,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 40.322,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 12,
+      "node": 1,
+      "block": 0,
+      "fault": true,
+      "order": [
+        "single",
+        "recovery"
+      ],
+      "payload_sha256": "458477e924c2d6c7102bb522a92d2bda41c23c56d4013fd88f4d848a17929fc2",
+      "runs": [
+        {
+          "mode": "single",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": null,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 515.566,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "recovery",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 536.696,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 13,
+      "node": 2,
+      "block": 0,
+      "fault": true,
+      "order": [
+        "single",
+        "recovery"
+      ],
+      "payload_sha256": "247e3992df9ec2c54eeb0db2cbf46ee5a5ad81c8e5e09b86721de714312283fa",
+      "runs": [
+        {
+          "mode": "single",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": null,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 520.649,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "recovery",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 555.651,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 14,
+      "node": 1,
+      "block": 1,
+      "fault": false,
+      "order": [
+        "recovery",
+        "single"
+      ],
+      "payload_sha256": "8067a02347cf3cb30269906a016b7f791ba624da53a2af03735620ba6a58b5f1",
+      "runs": [
+        {
+          "mode": "recovery",
+          "dropped_ack": 0,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 4.93,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "single",
+          "dropped_ack": 0,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 4.962,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 15,
+      "node": 2,
+      "block": 1,
+      "fault": true,
+      "order": [
+        "recovery",
+        "single"
+      ],
+      "payload_sha256": "6d0cde4579b8b22eb8abeb0970507b57225296e021b3e4be6f524b15ee46d458",
+      "runs": [
+        {
+          "mode": "recovery",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 578.443,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "single",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": null,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 526.081,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 16,
+      "node": 1,
+      "block": 0,
+      "fault": true,
+      "order": [
+        "single",
+        "recovery"
+      ],
+      "payload_sha256": "ff1f8b32db75a04d8696eb8c24dfa34a30caf86aa9273340ceb3f9ed56dfba54",
+      "runs": [
+        {
+          "mode": "single",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": null,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 511.977,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "recovery",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 521.8,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 17,
+      "node": 2,
+      "block": 0,
+      "fault": false,
+      "order": [
+        "single",
+        "recovery"
+      ],
+      "payload_sha256": "db9bbe5882caa98340728806ce769aed867399a9ff07f5706a6ef3e60eaf31de",
+      "runs": [
+        {
+          "mode": "single",
+          "dropped_ack": 0,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 39.694,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "recovery",
+          "dropped_ack": 0,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 40.257,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 18,
+      "node": 1,
+      "block": 1,
+      "fault": true,
+      "order": [
+        "recovery",
+        "single"
+      ],
+      "payload_sha256": "07a847b0ea35aa48825e74e64ac691ee40c0f90ebb159ac44fe9dee351c81638",
+      "runs": [
+        {
+          "mode": "recovery",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 525.521,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "single",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": null,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 523.241,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 19,
+      "node": 2,
+      "block": 1,
+      "fault": true,
+      "order": [
+        "recovery",
+        "single"
+      ],
+      "payload_sha256": "8dd3c28e36b38706a4a404eacd7d31a8e54e2c50736430c2af5131a3da782472",
+      "runs": [
+        {
+          "mode": "recovery",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 554.418,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "single",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": null,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 503.48,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 20,
+      "node": 1,
+      "block": 0,
+      "fault": false,
+      "order": [
+        "single",
+        "recovery"
+      ],
+      "payload_sha256": "83b3745618c21df9486fd4c336eea99d960fdc4dd8552b13b0ad3923b346eb7b",
+      "runs": [
+        {
+          "mode": "single",
+          "dropped_ack": 0,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 4.977,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "recovery",
+          "dropped_ack": 0,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 4.909,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 21,
+      "node": 2,
+      "block": 0,
+      "fault": true,
+      "order": [
+        "single",
+        "recovery"
+      ],
+      "payload_sha256": "f8639f22b6672b998b88db003b3d18fa0151eacbd16f9ddd522e24a2d7e88cb3",
+      "runs": [
+        {
+          "mode": "single",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": null,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 504.527,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "recovery",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 563.629,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 22,
+      "node": 1,
+      "block": 1,
+      "fault": true,
+      "order": [
+        "recovery",
+        "single"
+      ],
+      "payload_sha256": "359565e1d553e7cb95d213b2a166edf8f3658100a79c7d66f4c0efa5d8cd4f3c",
+      "runs": [
+        {
+          "mode": "recovery",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 531.944,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "single",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": null,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 520.031,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 23,
+      "node": 2,
+      "block": 1,
+      "fault": false,
+      "order": [
+        "recovery",
+        "single"
+      ],
+      "payload_sha256": "e4e9ca5ff116ad55c0b99f103db69a5ce390860117b477510fb621fe8850898a",
+      "runs": [
+        {
+          "mode": "recovery",
+          "dropped_ack": 0,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 40.546,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "single",
+          "dropped_ack": 0,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 1,
+          "replayed_ack": false,
+          "elapsed_ms": 40.505,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    }
+  ],
+  "health": [
+    [
+      {
+        "node": 1,
+        "quality": 1,
+        "watermark_B": 333,
+        "gpio_mode": 2,
+        "lcd_ready": 0
+      },
+      {
+        "node": 2,
+        "quality": 2,
+        "watermark_B": 339,
+        "gpio_mode": 2,
+        "lcd_ready": 1
+      },
+      {
+        "node": 3,
+        "quality": 2,
+        "watermark_B": 286,
+        "gpio_mode": 2,
+        "lcd_ready": 1
+      }
+    ],
+    [
+      {
+        "node": 1,
+        "quality": 1,
+        "watermark_B": 333,
+        "gpio_mode": 2,
+        "lcd_ready": 0
+      },
+      {
+        "node": 2,
+        "quality": 2,
+        "watermark_B": 339,
+        "gpio_mode": 2,
+        "lcd_ready": 1
+      },
+      {
+        "node": 3,
+        "quality": 2,
+        "watermark_B": 286,
+        "gpio_mode": 2,
+        "lcd_ready": 1
+      }
+    ],
+    [
+      {
+        "node": 1,
+        "quality": 1,
+        "watermark_B": 333,
+        "gpio_mode": 2,
+        "lcd_ready": 0
+      },
+      {
+        "node": 2,
+        "quality": 2,
+        "watermark_B": 339,
+        "gpio_mode": 2,
+        "lcd_ready": 1
+      },
+      {
+        "node": 3,
+        "quality": 2,
+        "watermark_B": 286,
+        "gpio_mode": 2,
+        "lcd_ready": 1
+      }
+    ],
+    [
+      {
+        "node": 1,
+        "quality": 1,
+        "watermark_B": 333,
+        "gpio_mode": 2,
+        "lcd_ready": 0
+      },
+      {
+        "node": 2,
+        "quality": 2,
+        "watermark_B": 339,
+        "gpio_mode": 2,
+        "lcd_ready": 1
+      },
+      {
+        "node": 3,
+        "quality": 2,
+        "watermark_B": 286,
+        "gpio_mode": 2,
+        "lcd_ready": 1
+      }
+    ],
+    [
+      {
+        "node": 1,
+        "quality": 1,
+        "watermark_B": 333,
+        "gpio_mode": 2,
+        "lcd_ready": 0
+      },
+      {
+        "node": 2,
+        "quality": 2,
+        "watermark_B": 339,
+        "gpio_mode": 2,
+        "lcd_ready": 1
+      },
+      {
+        "node": 3,
+        "quality": 2,
+        "watermark_B": 286,
+        "gpio_mode": 2,
+        "lcd_ready": 1
+      }
+    ],
+    [
+      {
+        "node": 1,
+        "quality": 1,
+        "watermark_B": 333,
+        "gpio_mode": 2,
+        "lcd_ready": 0
+      },
+      {
+        "node": 2,
+        "quality": 2,
+        "watermark_B": 339,
+        "gpio_mode": 2,
+        "lcd_ready": 1
+      },
+      {
+        "node": 3,
+        "quality": 2,
+        "watermark_B": 286,
+        "gpio_mode": 2,
+        "lcd_ready": 1
+      }
+    ]
+  ],
+  "rates": [
+    500000,
+    48000
+  ],
+  "design": {
+    "seed": 2819,
+    "fault_pairs": 16,
+    "sham_pairs": 8,
+    "payload_bytes": 32,
+    "order": "AB/BA within groups; alternate owners and blocks",
+    "baseline": "one request, no retry",
+    "treatment": "normal CAS with matching operation ID and retry",
+    "fault": "drop first positively decoded matching successful CAS ACK at host listener, not on physical wire",
+    "primary": "confirmed status OK within protocol; independently read back bytes and version for both arms",
+    "stop": "first unintended timeout, mismatch, missing injected ACK, health or integrity failure; restore original bytes",
+    "rates": [
+      500000,
+      48000
+    ]
+  },
+  "restored_pool": [
+    {
+      "node": 1,
+      "block": 0,
+      "exact_bytes": true,
+      "same_epoch": true,
+      "version_before": 104,
+      "version_after": 129
+    },
+    {
+      "node": 1,
+      "block": 1,
+      "exact_bytes": true,
+      "same_epoch": true,
+      "version_before": 100,
+      "version_after": 125
+    },
+    {
+      "node": 2,
+      "block": 0,
+      "exact_bytes": true,
+      "same_epoch": true,
+      "version_before": 94,
+      "version_after": 119
+    },
+    {
+      "node": 2,
+      "block": 1,
+      "exact_bytes": true,
+      "same_epoch": true,
+      "version_before": 92,
+      "version_after": 117
+    }
+  ],
+  "reconnected": true,
+  "post_rates": [
+    500000,
+    48000
+  ]
+}

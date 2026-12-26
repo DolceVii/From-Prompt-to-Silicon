@@ -16,6 +16,8 @@
 - [E19/E20 — ανάλυση](NLP_BUS_Review_Validation_GR.md), [δεδομένα](NLP_BUS_Review_Validation_20261226.json), [μετρήσεις](NLP_BUS_Review_Experiments_20261226.png) και [παλμοί](NLP_BUS_Review_Waveforms_20261226.png).
 - [Σύγκριση πρωτοκόλλων](PROTOCOL_COMPARISON_GR.md), [μήτρα σφαλμάτων](FAULT_MATRIX_GR.md), [σταθερότητα](STABILITY_GR.md).
 
+- [Αρχιτεκτονική συμβολή, E21/E21b και στοιχεία ανάκτησης](ARCHITECTURE_EVIDENCE_GR.md) · [E21](NLP_BUS_E21_Recovery_20261226.json) · [E21b](NLP_BUS_E21b_Identity_20261226.json).
+
 ## 3. Ιστορικά τεκμήρια έρευνας (δεν είναι εκδόσεις εγκατάστασης)
 
 Διατηρούνται οι παλαιότερες πραγματικές μετρήσεις και αποτυχημένες δοκιμές, με τις αρχικές ετικέτες τους, ώστε να αναπαράγονται οι συγκρίσεις της ενιαίας αναφοράς. Δεν περιλαμβάνονται παλαιά εγκαταστάσιμα HEX.

@@ -1,0 +1,718 @@
+{
+  "status": "complete",
+  "scope": "E21b physical matched retries, change operation identity only; real first successful ACK hidden from host, not a physical bus fault.",
+  "pairs": [
+    {
+      "pair": 0,
+      "node": 1,
+      "block": 0,
+      "fault": true,
+      "order": [
+        "new_id",
+        "same_id"
+      ],
+      "payload_sha256": "c35b77487e0c3b90b8633f61c9b36c5e3a660409f1c6a21bf3d3315fe86ab5b9",
+      "runs": [
+        {
+          "mode": "new_id",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": 3,
+          "attempts": 2,
+          "replayed_ack": false,
+          "elapsed_ms": 510.857,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "same_id",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 529.974,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 1,
+      "node": 2,
+      "block": 0,
+      "fault": true,
+      "order": [
+        "new_id",
+        "same_id"
+      ],
+      "payload_sha256": "4f6be38016d7861bc9f27e012388b7ed78c5acf6e9e09df1fecdd0a972a74bee",
+      "runs": [
+        {
+          "mode": "new_id",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": 3,
+          "attempts": 2,
+          "replayed_ack": false,
+          "elapsed_ms": 556.294,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "same_id",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 541.533,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "node": 1,
+      "block": 1,
+      "fault": true,
+      "order": [
+        "same_id",
+        "new_id"
+      ],
+      "payload_sha256": "76df92170f389e75bfdf0bd159c6a7c29f8775dde1a9b5fe25d9b0e2eed273ff",
+      "runs": [
+        {
+          "mode": "same_id",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 521.01,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "new_id",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": 3,
+          "attempts": 2,
+          "replayed_ack": false,
+          "elapsed_ms": 515.708,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 3,
+      "node": 2,
+      "block": 1,
+      "fault": true,
+      "order": [
+        "same_id",
+        "new_id"
+      ],
+      "payload_sha256": "9d6f7f984427e026ec01dd782a6528f625ff3fe7846375fb24dac504b86f5328",
+      "runs": [
+        {
+          "mode": "same_id",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 560.09,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "new_id",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": 3,
+          "attempts": 2,
+          "replayed_ack": false,
+          "elapsed_ms": 537.978,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 4,
+      "node": 1,
+      "block": 0,
+      "fault": true,
+      "order": [
+        "new_id",
+        "same_id"
+      ],
+      "payload_sha256": "25acc9cf107fe9adcf985ce8f782c97e4674e45c40ae2fcd2c4efd46a1f26696",
+      "runs": [
+        {
+          "mode": "new_id",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": 3,
+          "attempts": 2,
+          "replayed_ack": false,
+          "elapsed_ms": 530.74,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "same_id",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 525.764,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 5,
+      "node": 2,
+      "block": 0,
+      "fault": true,
+      "order": [
+        "new_id",
+        "same_id"
+      ],
+      "payload_sha256": "8782b5f052804643d17eebc77a1a7c553b95540ae76872961fab905ae79dfe47",
+      "runs": [
+        {
+          "mode": "new_id",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": 3,
+          "attempts": 2,
+          "replayed_ack": false,
+          "elapsed_ms": 540.931,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "same_id",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 534.658,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 6,
+      "node": 1,
+      "block": 1,
+      "fault": true,
+      "order": [
+        "same_id",
+        "new_id"
+      ],
+      "payload_sha256": "b028d392cc2e91cf79c3735f18e676f94e4f9ddffa7f6bcba1ff8e80a7c61824",
+      "runs": [
+        {
+          "mode": "same_id",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 509.42,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "new_id",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": 3,
+          "attempts": 2,
+          "replayed_ack": false,
+          "elapsed_ms": 509.806,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 7,
+      "node": 2,
+      "block": 1,
+      "fault": true,
+      "order": [
+        "same_id",
+        "new_id"
+      ],
+      "payload_sha256": "3843d999465cc6705b424d6ccadcf941b51228839bed0f6032d320047c03241a",
+      "runs": [
+        {
+          "mode": "same_id",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 560.681,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "new_id",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": 3,
+          "attempts": 2,
+          "replayed_ack": false,
+          "elapsed_ms": 538.479,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 8,
+      "node": 1,
+      "block": 0,
+      "fault": true,
+      "order": [
+        "new_id",
+        "same_id"
+      ],
+      "payload_sha256": "967069dd85f0f0d001f74e2ebdcb695c2e470da2fd1b0c75e5f9e96c0bfa3a2f",
+      "runs": [
+        {
+          "mode": "new_id",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": 3,
+          "attempts": 2,
+          "replayed_ack": false,
+          "elapsed_ms": 514.766,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "same_id",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 517.191,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 9,
+      "node": 2,
+      "block": 0,
+      "fault": true,
+      "order": [
+        "new_id",
+        "same_id"
+      ],
+      "payload_sha256": "24139253b86446e5b11d2404d7dab5354038faaf2b04a643fe743d3a7a74ce8e",
+      "runs": [
+        {
+          "mode": "new_id",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": 3,
+          "attempts": 2,
+          "replayed_ack": false,
+          "elapsed_ms": 565.513,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "same_id",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 567.824,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 10,
+      "node": 1,
+      "block": 1,
+      "fault": true,
+      "order": [
+        "same_id",
+        "new_id"
+      ],
+      "payload_sha256": "b1e6ff179309f25cced4c10b4a780872df14ab98db2b64639234e18fd2a257fc",
+      "runs": [
+        {
+          "mode": "same_id",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 526.484,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "new_id",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": 3,
+          "attempts": 2,
+          "replayed_ack": false,
+          "elapsed_ms": 519.593,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 11,
+      "node": 2,
+      "block": 1,
+      "fault": true,
+      "order": [
+        "same_id",
+        "new_id"
+      ],
+      "payload_sha256": "67886b9e2941c1f50e7e88dc081520157338f54243ffa7c08c60a30a4cae764a",
+      "runs": [
+        {
+          "mode": "same_id",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 564.855,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "new_id",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": 3,
+          "attempts": 2,
+          "replayed_ack": false,
+          "elapsed_ms": 571.675,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 12,
+      "node": 1,
+      "block": 0,
+      "fault": true,
+      "order": [
+        "new_id",
+        "same_id"
+      ],
+      "payload_sha256": "d85ab7eadca2ef1793c2f4754b5aa9bb5466ab79e2aee3e7ca6d94b34632d367",
+      "runs": [
+        {
+          "mode": "new_id",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": 3,
+          "attempts": 2,
+          "replayed_ack": false,
+          "elapsed_ms": 533.578,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "same_id",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 513.456,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 13,
+      "node": 2,
+      "block": 0,
+      "fault": true,
+      "order": [
+        "new_id",
+        "same_id"
+      ],
+      "payload_sha256": "db0b0d6991919b402c9bef55ae1c93087143921547cda82fb5ebd6f33bfa4864",
+      "runs": [
+        {
+          "mode": "new_id",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": 3,
+          "attempts": 2,
+          "replayed_ack": false,
+          "elapsed_ms": 536.862,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "same_id",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 548.006,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 14,
+      "node": 1,
+      "block": 1,
+      "fault": true,
+      "order": [
+        "same_id",
+        "new_id"
+      ],
+      "payload_sha256": "8537b76961ec21765c24327d7634714b50c0b5d4074bf593e5b3ee7f7d12ceab",
+      "runs": [
+        {
+          "mode": "same_id",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 519.778,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "new_id",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": 3,
+          "attempts": 2,
+          "replayed_ack": false,
+          "elapsed_ms": 514.098,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    },
+    {
+      "pair": 15,
+      "node": 2,
+      "block": 1,
+      "fault": true,
+      "order": [
+        "same_id",
+        "new_id"
+      ],
+      "payload_sha256": "c839863e99e37a85a7062995748dc00e2488f674a963f66b4ae43e4925fdec45",
+      "runs": [
+        {
+          "mode": "same_id",
+          "dropped_ack": 1,
+          "confirmed": true,
+          "status": 0,
+          "attempts": 2,
+          "replayed_ack": true,
+          "elapsed_ms": 565.051,
+          "version_delta": 1,
+          "exact_bytes": true
+        },
+        {
+          "mode": "new_id",
+          "dropped_ack": 1,
+          "confirmed": false,
+          "status": 3,
+          "attempts": 2,
+          "replayed_ack": false,
+          "elapsed_ms": 550.467,
+          "version_delta": 1,
+          "exact_bytes": true
+        }
+      ]
+    }
+  ],
+  "health": [
+    [
+      {
+        "node": 1,
+        "quality": 1,
+        "watermark_B": 333,
+        "gpio_mode": 2,
+        "lcd_ready": 0
+      },
+      {
+        "node": 2,
+        "quality": 2,
+        "watermark_B": 339,
+        "gpio_mode": 2,
+        "lcd_ready": 1
+      },
+      {
+        "node": 3,
+        "quality": 2,
+        "watermark_B": 286,
+        "gpio_mode": 2,
+        "lcd_ready": 1
+      }
+    ],
+    [
+      {
+        "node": 1,
+        "quality": 1,
+        "watermark_B": 333,
+        "gpio_mode": 2,
+        "lcd_ready": 0
+      },
+      {
+        "node": 2,
+        "quality": 2,
+        "watermark_B": 339,
+        "gpio_mode": 2,
+        "lcd_ready": 1
+      },
+      {
+        "node": 3,
+        "quality": 2,
+        "watermark_B": 286,
+        "gpio_mode": 2,
+        "lcd_ready": 1
+      }
+    ],
+    [
+      {
+        "node": 1,
+        "quality": 1,
+        "watermark_B": 333,
+        "gpio_mode": 2,
+        "lcd_ready": 0
+      },
+      {
+        "node": 2,
+        "quality": 2,
+        "watermark_B": 339,
+        "gpio_mode": 2,
+        "lcd_ready": 1
+      },
+      {
+        "node": 3,
+        "quality": 2,
+        "watermark_B": 286,
+        "gpio_mode": 2,
+        "lcd_ready": 1
+      }
+    ],
+    [
+      {
+        "node": 1,
+        "quality": 1,
+        "watermark_B": 333,
+        "gpio_mode": 2,
+        "lcd_ready": 0
+      },
+      {
+        "node": 2,
+        "quality": 2,
+        "watermark_B": 339,
+        "gpio_mode": 2,
+        "lcd_ready": 1
+      },
+      {
+        "node": 3,
+        "quality": 2,
+        "watermark_B": 286,
+        "gpio_mode": 2,
+        "lcd_ready": 1
+      }
+    ]
+  ],
+  "rates": [
+    500000,
+    48000
+  ],
+  "design": {
+    "seed": 2820,
+    "fault_pairs": 16,
+    "payload_bytes": 32,
+    "order": "AB/BA, alternate owners and blocks",
+    "baseline": "retry same expected version and ticket with new operation ID",
+    "treatment": "retry same expected version, ticket and operation ID",
+    "fault": "drop first positively decoded matching successful CAS ACK at host listener, not on physical wire",
+    "primary": "confirmed status OK vs conflict; independently verify exact bytes and version for both arms",
+    "stop": "first unintended timeout, mismatch, missing injected ACK, health or integrity failure; restore original bytes",
+    "rates": [
+      500000,
+      48000
+    ]
+  },
+  "restored_pool": [
+    {
+      "node": 1,
+      "block": 0,
+      "exact_bytes": true,
+      "same_epoch": true,
+      "version_before": 129,
+      "version_after": 146
+    },
+    {
+      "node": 1,
+      "block": 1,
+      "exact_bytes": true,
+      "same_epoch": true,
+      "version_before": 125,
+      "version_after": 142
+    },
+    {
+      "node": 2,
+      "block": 0,
+      "exact_bytes": true,
+      "same_epoch": true,
+      "version_before": 119,
+      "version_after": 136
+    },
+    {
+      "node": 2,
+      "block": 1,
+      "exact_bytes": true,
+      "same_epoch": true,
+      "version_before": 117,
+      "version_after": 134
+    }
+  ],
+  "reconnected": true,
+  "post_rates": [
+    500000,
+    48000
+  ]
+}

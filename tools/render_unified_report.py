@@ -35,7 +35,7 @@ def overlay(page,rect,draw):
  draw(c);c.showPage();c.save();o=fitz.open(stream=b.getvalue(),filetype='pdf');page.show_pdf_page(page.rect,o,0,overlay=True);o.close()
 def title(c):
  c.setFillColor(colors.black)
- lines=[('NLP-BUS (Neural Language Protocol Bus):',21),('Αυτόνομο δίκτυο μικροελεγκτών 8-bit χαμηλού κόστους',17),('με κατανεμημένη τεχνητή νοημοσύνη, κατανεμημένη κοινόχρηστη SRAM και αυτοδιάγνωση',12.4)]
+ lines=[('NLP-BUS (Neural Language Protocol Bus):',21),('Αυτόνομο δίκτυο μικροελεγκτών 8-bit χαμηλού κόστους',17),('με κατανεμημένες υπηρεσίες CPU, τοπικό TinyML, κοινόχρηστη SRAM και αυτοδιάγνωση',12.4)]
  for (line,size),y in zip(lines,[61,81,103]):
   size=min(size,size*(FW-4)/pdfmetrics.stringWidth(line,'Times-Bold',size))
   c.setFont('Times-Bold',size)
@@ -143,6 +143,8 @@ y=para(c,'<b>Δήλωση χρήσης παραγωγικής AI.</b> Το ChatG
 assert y>49,y
 footer(42)
 
+exec(compile((ROOT/'tools/render_architecture_e21.py').read_text(encoding='utf-8'), 'render_architecture_e21.py','exec'))
+
 # Consolidated numbering of the full technical report. Preserve all references
 # and add clickable links from the former scientific bibliography/repo sources.
 refs=[
@@ -206,7 +208,7 @@ for start,end,x in [(0,25,M),(25,50,M+CW+G)]:
   for j,u in enumerate(entry[1:],1):text+=f' <link href="{html.escape(u,quote=True)}" color="#31556c">[{j if len(entry)>2 else "Πηγή"}]</link>'
   y=para(c,text,x,y,CW,ref,6.0)
  assert y>49,(start,y)
-footer(43);c.save()
+footer(45);c.save()
 supp=fitz.open(stream=buf.getvalue(),filetype='pdf');doc.insert_pdf(supp,links=True)
 
 def polish_document(doc):
@@ -238,6 +240,7 @@ def polish_document(doc):
 (29,'Γ. Λογική κοινή SRAM','<b>Γ. Κατανεμημένη κοινόχρηστη SRAM.</b> Η επέκταση SM_JOB_CTL χρησιμοποιεί 32-bit operation_id μαζί με το ticket. 4/4 απευθείας αντιγραφές σε δύο κατευθύνσεις με ακριβή δεδομένα και version+1· 4/4 παρωχημένες CAS απορρίφθηκαν. Οι τέσσερις αρχικές περιοχές αποθηκεύτηκαν και αποκαταστάθηκαν, με νέες epochs μετά την OTA. Αν χαθεί το ACK και δεν είναι γνωστό ποιος έγραψε, ο υπολογιστής δηλώνει αβεβαιότητα, όχι επιτυχία.'),
 (29,'Β. Συνεργασία CPU και χρονισμός','<b>Β. Συνεργασία CPU και χρονισμός.</b> Οι δύο αναγνώσεις TCNT1 έγιναν ατομικές μέσω ATOMIC_BLOCK. Οι διακοπές δεν απενεργοποιούνται σε όλη τη διάρκεια της πρόβλεψης. Σε 9/9 αντιστοιχισμένες μετρήσεις ο ίδιος κόμβος και ρυθμός έδωσαν ακριβώς ίδια πρόβλεψη. Διάμεσος 163 κύκλοι τοπικής και 163 κύκλοι απομακρυσμένης εκτέλεσης, διάμεσος χρόνου επικοινωνίας 16 ms. Ο χρόνος μεταφοράς υπερβαίνει τον καθαρό υπολογισμό· δεν αποδείχθηκε επιτάχυνση.'),
 (34,'4. Ολοκληρωμένη σύγκριση','<b>4. Ολοκληρωμένη σύγκριση.</b> 32/32 ομάδες μετρήσεων, 384 αιτήματα ανά σκέλος. 16/16 ζεύγη με ίδια απόφαση αναμονής, 0/16 με διαφορετική. Αστοχίες πρώτης προσπάθειας 3/0, τελικές 0/0. Μετρήθηκαν RTT από την πρώτη εκπομπή έως την έγκυρη απάντηση, χωριστά η καθυστέρηση προγραμματισμού, ο ρυθμός αιτημάτων και ο ωφέλιμος ρυθμός μεταφοράς. Όταν οι αποφάσεις ήταν ίδιες, δεν προκύπτει αιτιώδες όφελος.'),
+(38,'6. E20: σχεδιασμός.','<b>6. E20: σχεδιασμός.</b> 12 ζεύγη στα 48 kbit/s με slot 40 ms, 8 στα 52 kbit/s με slot 150 ms. Κοινά 8 warmup, 24 αιτήματα των 48 B ανά σκέλος, ισορροπία σειράς. Frozen ML και κανόνας αποφασίζουν πριν από κάθε ζεύγος, frozen Beta πρόβλεψη χωριστά. 20 ζεύγη, 40 σκέλη, 960 αιτήματα, 0 τελικές απώλειες.'),
 (36,'1. Διάταξη και κριτήρια','<b>1. Διάταξη και κριτήρια.</b> Ίδια v28 στους τρεις ATmega, 48 kbit/s D8 και 500 kbaud USB, RTC, συνεργασία κόμβων, LED και LCD ενεργά. 9.000 s, 151/151 έγκυρα δείγματα ανά 60 s. Νέα ανεξάρτητη δοκιμή, όχι τα προηγούμενα 150λεπτα άλλων εκδόσεων. Κριτήρια απόρριψης: τελική απώλεια, επανεκκίνηση ή αλλαγή συνεδρίας, μη έγκυρο RTC/LCD ή ελεύθερη στοίβα κάτω από 200 B.'),
 ]
  work={}
@@ -278,10 +281,10 @@ def polish_document(doc):
  print('Language edits:',len(edits),'paragraphs')
 
 polish_document(doc)
-doc.set_metadata({**doc.metadata,'title':'NLP-BUS (Neural Language Protocol Bus): Αυτόνομο δίκτυο μικροελεγκτών 8-bit χαμηλού κόστους με κατανεμημένη τεχνητή νοημοσύνη, κατανεμημένη κοινόχρηστη SRAM και αυτοδιάγνωση','author':'Georgios Kourtidis','subject':'Αρχιτεκτονική, μετρήσεις και αξιολόγηση NLP-BUS 2.1.0 / v28'})
+doc.set_metadata({**doc.metadata,'title':'NLP-BUS (Neural Language Protocol Bus): Αυτόνομο δίκτυο μικροελεγκτών 8-bit χαμηλού κόστους με κατανεμημένες υπηρεσίες CPU, τοπικό TinyML, κοινόχρηστη SRAM και αυτοδιάγνωση','author':'Georgios Kourtidis','subject':'Αρχιτεκτονική, μετρήσεις και αξιολόγηση NLP-BUS 2.1.0 / v28'})
 doc.save(a.output,garbage=4,deflate=True);doc.close()
 d=fitz.open(a.output)
-assert len(d)==43 and 'Βιβλιογραφία' in d[-1].get_text()
+assert len(d)==45 and 'Βιβλιογραφία' in d[-1].get_text()
 assert 'NLP_BUS_Research_Analysis_GR.pdf' not in '\n'.join(x.get_text() for x in d)
 print('Unified report:',len(d),'pages; original technical content preserved, non-duplicated complement and one bibliography')
 

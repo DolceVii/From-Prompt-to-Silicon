@@ -706,3 +706,8 @@ E4: οκτώ ισορροπημένα ζεύγη AB/BA, 48 B, 0,30 s, δύο σ�
 [20] J. Elson, L. Girod, D. Estrin. Fine-Grained Network Time Synchronization Using Reference Broadcasts. OSDI 2002. https://www.usenix.org/conference/osdi-02/fine-grained-network-time-synchronization-using-reference-broadcasts
 
 [21] PJON v13.1 (2db76ac), SoftwareBitBang reference implementation. https://github.com/gioblu/PJON/blob/2db76ac20be37072920ee2c533292465e07f60cf/src/strategies/SoftwareBitBang/SoftwareBitBang.h
+
+
+## Συμπληρωματική αρχιτεκτονική αξιολόγηση E21/E21b
+
+Οι σχεδιαστικές ιδιότητες, ο προϋπολογισμός SRAM και οι συγκρίσεις ανάκτησης έναντι μίας προσπάθειας και έναντι νέας ταυτότητας συναλλαγής τεκμηριώνονται στο [ARCHITECTURE_EVIDENCE_GR.md](ARCHITECTURE_EVIDENCE_GR.md) και στις σ. 43–44 της ενιαίας αναφοράς. Η τοπική TinyML προβλέπει τη συμπεριφορά του διαύλου, όχι ισοδύναμο κατανεμημένο DNN.
