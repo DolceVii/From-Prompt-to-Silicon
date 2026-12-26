@@ -27,6 +27,7 @@
 - [E1–E5 και μετρήσεις](NLP_BUS_Research_Results_20261226.json) · [CSV 10.900 αιτημάτων](NLP_BUS_Research_Trials_20261226.csv) · [manifest](NLP_BUS_Research_Trial_Manifest_20261226.json).
 - [Ε11/Ε13](NLP_BUS_E11_E13_Validation_20261226.json) · [E14](NLP_BUS_E14_Analysis_GR.md) · [E14 δεδομένα](NLP_BUS_E14_Validation_20261226.json) · [πραγματικά ticks και ανάκτηση](NLP_BUS_Waveforms_Recovery_20261226.json).
 - [Φωτογραφίες πρωτοτύπου](media/).
+- [Βίντεο ζωντανών διαγνωστικών LCD](media/nlp-bus-live-diagnostics-20261226.mp4).
 
 Η ενιαία επιστημονική αναφορά είναι ελληνική τεχνική τεκμηρίωση, όχι υποβληθέν ή αποδεκτό άρθρο.
 
