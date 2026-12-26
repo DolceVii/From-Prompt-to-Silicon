@@ -5,7 +5,7 @@ import argparse,collections,json,os,pathlib,random,struct,time,serial
 from updater import Link,make_frame
 from mailbox_io import read_json,write_json,unlink,retry_io
 from speed_probe import BUS_RATE,USB_RATE,echo,check
-from rtc_time import rtc_state_request,rtc_buffer_request,rtc_stack_request,rtc_init_now
+from rtc_time import rtc_state_request,rtc_buffer_request,rtc_stack_request,rtc_init_now,rtc_recovery_request
 RENEW=0x23
 RELEASE=0x24
 BUS_RATES=(56000,48000,36000,24000,12000)
@@ -138,12 +138,28 @@ def service_requests(link,allowed):
             if uid not in allowed:raise ValueError('Unknown UID')
             if req.get('type')=='describe':
                 result=describe_request(link,uid)
+            elif req.get('type','').startswith('sm-'):
+                import nlp_shared_mem as mem
+                cmd=req['type'];ticket=random.randrange(65536)
+                if cmd=='sm-info':result=mem.info(link.serial,link,uid,ticket)
+                elif cmd=='sm-open':result=mem.open_pool(link.serial,link,uid,ticket,int(req['proposal']))
+                elif cmd=='sm-read':result=mem.read(link.serial,link,uid,ticket,int(req['epoch']),int(req['block']),int(req['offset']),int(req['length']))
+                elif cmd=='sm-cas':result=mem.cas(link.serial,link,uid,ticket,int(req['epoch']),int(req['block']),int(req['version']),bytes.fromhex(req['data_hex']),int(req['offset']))
+                elif cmd=='sm-copy':
+                    remote=bytes.fromhex(req['remote'])
+                    if remote not in allowed or remote==uid:raise ValueError('Unknown/invalid memory owner')
+                    result=mem.start_copy(link.serial,link,uid,remote,int(req['remote_epoch']),int(req['remote_block']),int(req['block']),int(req['epoch']),int(req['version']))
+                elif cmd=='sm-job-status':result=mem.job_status(link.serial,link,uid)
+                else:raise ValueError('Unknown memory command')
+                if isinstance(result.get('data'),bytes):result['data_hex']=result.pop('data').hex()
             elif req.get('type')=='rtc-status':
                 result=rtc_state_request(link,uid)
             elif req.get('type')=='rtc-buffer':
                 result=rtc_buffer_request(link,uid)
             elif req.get('type')=='rtc-stack':
                 result=rtc_stack_request(link,uid)
+            elif req.get('type')=='rtc-recovery':
+                result=rtc_recovery_request(link,uid)
             elif req.get('type')=='rtc-init':
                 if uid!=allowed[0] or req.get('confirm') is not True:raise ValueError('RTC initialization requires explicit confirmation and a local USB RTC gateway')
                 result=rtc_init_now(link,uid)

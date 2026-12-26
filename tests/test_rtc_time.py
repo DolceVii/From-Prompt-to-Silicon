@@ -1,6 +1,6 @@
 import datetime as dt,struct,pathlib,sys,unittest
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/'tools'))
-from rtc_time import parse_state,parse_lcd_buffer,parse_stack,parse_event,parse_diag,utc_calendar_bytes,END_2099
+from rtc_time import parse_state,parse_lcd_buffer,parse_stack,parse_event,parse_diag,parse_recovery,utc_calendar_bytes,END_2099
 from nlp_agent import resolve
 class TestRTC(unittest.TestCase):
     def raw(self,q=2,sec=851524731,ms=200,temp=87,valid=1):
@@ -22,6 +22,11 @@ class TestRTC(unittest.TestCase):
         with self.assertRaises(ValueError):utc_calendar_bytes(t.replace(tzinfo=None))
     def test_readback(self):
         b=struct.pack('<BBBHHHBB',0,2,0,42,65534,2,19,0)+bytes.fromhex('51381405251226000000000000001c08001580');x=parse_diag(b);self.assertFalse(x['osf']);self.assertEqual(x['control'],28);self.assertEqual(x['register_status'],8);self.assertEqual(x['transaction_ms'],4)
+    def test_recovery_diagnostics(self):
+        x=parse_recovery(struct.pack('<HHHBBBB',3,2,1,1,6,3,7));self.assertEqual(x['bus_idle'],2);self.assertEqual(x['pulses'],7);self.assertTrue(x['before_stop_pending']);self.assertTrue(x['after_sda_high'])
+        self.assertEqual(parse_recovery(bytes(10))['last_result_name'],'never')
+        for raw in (b'',struct.pack('<HHHBBBB',2,1,0,1,6,3,1),struct.pack('<HHHBBBB',1,1,0,1,6,3,10),struct.pack('<HHHBBBB',0,0,0,0,0,0,1)):
+            with self.assertRaises(ValueError):parse_recovery(raw)
     def test_physical_source_selection(self):
         inv={'nodes':[{'uid':'a','resources':[{'name':'rtc.time','available':True,'ready':False,'actions':1,'parameter0':0,'parameter1':1}]},{'uid':'b','resources':[{'name':'rtc.time','available':True,'ready':True,'actions':1,'parameter0':2,'parameter1':0}]}]}
         self.assertEqual(resolve(inv,{'resource':'rtc.time','action':'status'})[0]['uid'],'a');self.assertEqual(resolve(inv,{'resource':'rtc.time','action':'status','uid':'b'})[0]['uid'],'b')

@@ -168,6 +168,9 @@ void phy_trace_tick(void){
         }
     }
 }
+/* Sharing is exclusive: caller never arms edge and decoded capture together. */
+volatile uint8_t *phy_trace_packet_buffer(void){return (volatile uint8_t *)trace_deltas;}
+void phy_trace_packet_reset(void){trace_state=trace_n=0;}
 uint8_t phy_trace_state(void){return trace_state;}
 uint8_t phy_trace_count(void){return trace_n;}
 uint16_t phy_trace_delta(uint8_t index){

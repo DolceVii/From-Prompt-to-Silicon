@@ -19,6 +19,8 @@ void phy_trace_tick(void);
 uint8_t phy_trace_state(void);
 uint8_t phy_trace_count(void);
 uint16_t phy_trace_delta(uint8_t index);
+volatile uint8_t *phy_trace_packet_buffer(void);
+void phy_trace_packet_reset(void);
 #endif
 #endif
 

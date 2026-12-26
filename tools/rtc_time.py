@@ -67,6 +67,15 @@ def parse_diag(raw):
         except ValueError:result['utc_calendar']=None
     return result
 
+def parse_recovery(raw):
+    if len(raw)!=10:raise ValueError('Invalid RTC recovery diagnostic length')
+    attempts,idle,failed,result,before,after,pulses=struct.unpack('<HHHBBBB',raw)
+    if result>4 or before>7 or after>3 or pulses>9 or (idle+failed)&65535!=attempts:
+        raise ValueError('Invalid RTC recovery fields')
+    if result==0 and (attempts or idle or failed or before or after or pulses):raise ValueError('Invalid initial RTC recovery diagnostic')
+    return dict(status=0,attempts=attempts,bus_idle=idle,failed=failed,last_result=result,last_result_name={0:'never',1:'lines_released',2:'scl_low',3:'sda_low',4:'stop_not_released'}[result],before_sda_high=bool(before&1),before_scl_high=bool(before&2),before_stop_pending=bool(before&4),after_sda_high=bool(after&1),after_scl_high=bool(after&2),pulses=pulses)
+
+def rtc_recovery_request(link,uid):return parse_recovery(request(link,uid,0x6d)[0])
 def rtc_state_request(link,uid):return parse_state(request(link,uid,0x65)[0])
 def rtc_buffer_request(link,uid):return parse_lcd_buffer(request(link,uid,0x6a)[0])
 def rtc_stack_request(link,uid):return parse_stack(request(link,uid,0x69)[0])

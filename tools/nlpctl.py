@@ -3,10 +3,30 @@ import argparse,json,os,pathlib,time,uuid,datetime,struct
 from mailbox_io import read_json,write_json,unlink
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--uid',required=True);p.add_argument('command',choices=['status','on','off','blink','stop','lcd-status','lcd-config','lcd-text','lcd-clock','predict','peer-start','peer-status','peer-stop','describe','rtc-status','rtc-buffer','rtc-stack','rtc-init']);p.add_argument('--interval-ms',type=int,default=500);p.add_argument('--lcd-kind',choices=['parallel','i2c'],default='i2c');p.add_argument('--address',type=lambda x:int(x,0),default=0);p.add_argument('--line1',default='');p.add_argument('--line2',default='');p.add_argument('--rate-kbit',type=int,default=48);p.add_argument('--worker');p.add_argument('--confirm-rtc-set',action='store_true',help='Explicit one-shot RTC UTC calendar initialization');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--uid',required=True);p.add_argument('command',choices=['status','on','off','blink','stop','lcd-status','lcd-config','lcd-text','lcd-clock','predict','peer-start','peer-status','peer-stop','describe','rtc-status','rtc-buffer','rtc-stack','rtc-recovery','rtc-init','sm-info','sm-open','sm-read','sm-cas','sm-copy','sm-job-status']);p.add_argument('--interval-ms',type=int,default=500);p.add_argument('--lcd-kind',choices=['parallel','i2c'],default='i2c');p.add_argument('--address',type=lambda x:int(x,0),default=0);p.add_argument('--line1',default='');p.add_argument('--line2',default='');p.add_argument('--rate-kbit',type=int,default=48);p.add_argument('--worker');p.add_argument('--confirm-rtc-set',action='store_true',help='Explicit one-shot RTC UTC calendar initialization');p.add_argument('--epoch',type=lambda x:int(x,0),default=0);p.add_argument('--proposal',type=lambda x:int(x,0),default=0);p.add_argument('--block',type=int,default=0);p.add_argument('--offset',type=int,default=0);p.add_argument('--length',type=int,default=32);p.add_argument('--version',type=lambda x:int(x,0),default=0);p.add_argument('--data-hex',default='');p.add_argument('--remote-epoch',type=lambda x:int(x,0),default=0);p.add_argument('--remote-block',type=int,default=0);a=p.parse_args()
     uid=bytes.fromhex(a.uid);assert len(uid)==11,'UID length must be 11 bytes'
     if a.command=='describe':
         request={'uid':a.uid,'type':'describe'}
+    elif a.command.startswith('sm-'):
+        request={'uid':a.uid,'type':a.command}
+        if a.command=='sm-open':
+            import secrets
+            proposal=a.proposal or (secrets.randbits(32) or 1)
+            if not 1<=proposal<=0xffffffff:raise ValueError('Invalid epoch proposal')
+            request['proposal']=proposal
+        elif a.command in ('sm-read','sm-cas','sm-copy'):
+            if not 1<=a.epoch<=0xffffffff or not 0<=a.block<2 or not 0<=a.version<=0xffffffff:raise ValueError('Invalid shared memory epoch, block or version')
+            request.update(epoch=a.epoch,block=a.block,version=a.version)
+            if a.command=='sm-read':
+                if not 0<=a.offset<32 or not 1<=a.length<=32-a.offset:raise ValueError('Invalid shared memory range')
+                request.update(offset=a.offset,length=a.length)
+            elif a.command=='sm-cas':
+                data=bytes.fromhex(a.data_hex)
+                if not 0<=a.offset<32 or not 1<=len(data)<=32-a.offset:raise ValueError('Invalid shared memory write range')
+                request.update(offset=a.offset,data_hex=data.hex())
+            else:
+                if not a.worker or len(bytes.fromhex(a.worker))!=11 or bytes.fromhex(a.worker)==uid or not 1<=a.remote_epoch<=0xffffffff or not 0<=a.remote_block<2:raise ValueError('Invalid remote owner/epoch/block')
+                request.update(remote=a.worker,remote_epoch=a.remote_epoch,remote_block=a.remote_block)
     elif a.command.startswith('rtc-'):
         if a.command=='rtc-init' and not a.confirm_rtc_set:raise ValueError('rtc-init requires --confirm-rtc-set')
         request={'uid':a.uid,'type':a.command}

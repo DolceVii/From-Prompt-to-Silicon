@@ -3,6 +3,7 @@
  * SYNC/FOLLOW-UP timestamps are main-loop frame processing/completion, NOT edge capture.
  */
 #include <avr/io.h>
+#include <util/delay.h>
 #include <string.h>
 #include "rtc_sync.h"
 #ifdef __AVR_ATmega328PB__
@@ -42,6 +43,14 @@
 #define ST_SET_VERIFY 2
 #define ST_SET_OSF 3
 #define ST_SET_FINAL 4
+#define TWI_GPIO_MASK (_BV(PC4)|_BV(PC5))
+#define TWI_CLEAR_LINES() ((PINC>>PC4)&3)
+#define TWI_CLEAR_LOW(m) (DDRC|=(uint8_t)((m)<<PC4))
+#define TWI_CLEAR_RELEASE(m) (DDRC&=(uint8_t)~((m)<<PC4))
+#define TWI_CLEAR_WAIT() _delay_us(5)
+#include "twi_bus_clear.h"
+static uint16_t rtc_recover_attempts,rtc_recover_idle,rtc_recover_failed;
+static uint8_t rtc_recover_result,rtc_recover_before,rtc_recover_after,rtc_recover_pulses;
 static uint8_t phase,result,reason,count,final_result,data[N],writecal[7],op,stage,status_write;
 static uint8_t source_on,bcast_on,source_valid,received_valid,sync_pending,follow_pending,event_pending,event_valid,event_kind,event_q;
 static uint16_t token,started,finished,deadline,last16,seq,rxseq,accepted_seq,event_token,event_pending_token,rtc_ok_reads,rtc_fail_reads;
@@ -80,9 +89,25 @@ static uint8_t quality_at(uint32_t at){
 static void advance(uint8_t p,uint8_t v){phase=p;deadline=last16+5;RCR=v;}
 uint8_t rtc_busy(void){return phase!=0;}
 static void stop(uint8_t r){final_result=r;advance(WAIT_STOP,INT|STOP|EN);}
+/* Only the TWI peripheral and PC4/PC5 are touched. No calendar write,
+ * no node restart; never force SCL/SDA high. A failed transfer remains failed.
+ * In the normal source loop the next fresh read follows the existing backoff. */
+static uint8_t rtc_recover_bus(void){
+ rtc_recover_attempts++;rtc_recover_before=TWI_CLEAR_LINES()|((RCR&STOP)?4:0);
+ RCR=0;PORTC&=(uint8_t)~TWI_GPIO_MASK;
+ rtc_recover_result=twi_bus_clear(&rtc_recover_pulses);
+ rtc_recover_after=TWI_CLEAR_LINES();
+ RSR=0;RBR=152;RCR=EN;
+ if(rtc_recover_result==TWI_CLEAR_OK){rtc_recover_idle++;return 1;}
+ rtc_recover_failed++;return 0;
+}
+void rtc_recovery_diag(uint8_t*p){
+ put16(p,rtc_recover_attempts);put16(p+2,rtc_recover_idle);put16(p+4,rtc_recover_failed);
+ p[6]=rtc_recover_result;p[7]=rtc_recover_before;p[8]=rtc_recover_after;p[9]=rtc_recover_pulses;
+}
 static void begin(uint8_t o){
  op=o;count=reason=0;started=last16;result=1;
- if((RCR&STOP)||((PINC&(_BV(PC4)|_BV(PC5)))!=(_BV(PC4)|_BV(PC5)))){result=5;phase=0;finished=last16;stage=ST_NORMAL;if(op==READ&&(source_on||probe_in_progress)){rtc_fail_reads++;if(source_on&&consecutive_read_fail<255)consecutive_read_fail++;}probe_in_progress=0;return;}
+ if(((RCR&STOP)||TWI_CLEAR_LINES()!=3)&&!rtc_recover_bus()){result=5;phase=0;finished=last16;stage=ST_NORMAL;if(op==READ&&(source_on||probe_in_progress)){rtc_fail_reads++;if(source_on&&consecutive_read_fail<255)consecutive_read_fail++;}probe_in_progress=0;return;}
  RSR=0;RBR=152;advance(WAIT_START,INT|START|EN);
 }
 static void auto_enable(void){source_on=bcast_on=1;source_valid=have_sample=0;received_valid=confidence=0;next_read=local;next_sync=local;consecutive_read_fail=0;}
@@ -138,7 +163,7 @@ void rtc_tick(uint16_t now){
   if(!probe_done&&due32(local,200)){probe_done=probe_in_progress=1;stage=ST_NORMAL;begin(READ);return;}
   if(source_on&&due32(local,next_read)){next_read=local+(consecutive_read_fail>=3?5000:100);stage=ST_NORMAL;begin(READ);}return;}
 
- if(phase==WAIT_STOP){if(!(RCR&STOP)){finish(final_result);return;}if(due16(now,deadline)){RCR=0;finish(6);}return;}
+ if(phase==WAIT_STOP){if(!(RCR&STOP)){finish(final_result);return;}if(due16(now,deadline)){(void)rtc_recover_bus();finish(6);}return;}
  if(due16(now,deadline)||due16(now,started+50)){reason=RSR&0xf8;stop(4);return;}
  if(!(RCR&INT))return;
  uint8_t st=RSR&0xf8;

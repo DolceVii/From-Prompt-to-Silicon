@@ -6,6 +6,7 @@ uint8_t rtc_busy(void);
 void rtc_read(uint16_t token);
 uint8_t rtc_set(uint16_t token,const uint8_t *bcd);
 void rtc_diag_status(uint8_t *p);
+void rtc_recovery_diag(uint8_t *p);
 void rtc_source(uint8_t mode);
 void rtc_state(uint8_t *p);
 uint8_t rtc_tx_frame(uint8_t *payload,const uint8_t *uid,uint8_t *n);
