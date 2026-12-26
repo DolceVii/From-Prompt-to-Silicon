@@ -50,7 +50,7 @@
 
 ![Συγχρονισμένη ένδειξη ώρας και θερμοκρασίας στις δύο LCD του NLP-BUS](docs/media/rtc-dual-lcd-live-20261226.jpg)
 
-[Βίντεο επίδειξης της πραγματικής διάταξης και των ζωντανών διαγνωστικών LCD (30 s)](docs/media/nlp-bus-live-diagnostics-20261226.mp4).
+[Λήψη βίντεο επίδειξης της πραγματικής διάταξης και των ζωντανών διαγνωστικών LCD (30 s)](https://raw.githubusercontent.com/DolceVii/From-Prompt-to-Silicon/main/docs/media/nlp-bus-live-diagnostics-20261226.mp4).
 
 [Φωτογραφίες του έργου](docs/media/).
 
