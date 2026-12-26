@@ -14,7 +14,7 @@
 
 | Μέγεθος | TinyML frozen | Κανόνας |
 |---|---:|---:|
-| Πρώτες αστοχίες / αιτήματα | 3/384 | 0/384 |
+| Αστοχίες πρώτης προσπάθειας / αιτήματα | 3/384 | 0/384 |
 | Τελικές απώλειες | 0 | 0 |
 | Median RTT (ms) | 60,365 | 60,445 |
 | P95 RTT (ms) | 142,536 | 147,434 |
@@ -22,9 +22,9 @@
 | Useful goodput (B/s) | 239,772 | 239,982 |
 | Πραγματικό offered rate (req/s) | 4,995 | 5,0 |
 
-Σχ. 18. Πρώτες αστοχίες και useful goodput ανά ρυθμό, από τα ολοκληρωμένα πραγματικά blocks της κύριας σειράς. Η τιμή goodput δεν είναι το θεωρητικό bit rate του PHY.
+Σχ. 18. Αστοχίες πρώτης προσπάθειας και useful goodput ανά ρυθμό, από τα ολοκληρωμένα πραγματικά blocks της κύριας σειράς. Η τιμή goodput δεν είναι το θεωρητικό bit rate του PHY.
 
-**Shadow online training και held-out.** Ο host ενημέρωσε challenger Beta-binomial ανά rate/node από τα 8 πρώτα ζεύγη (warmup και δύο arms), με prior 8 αποτελεσματικές παρατηρήσεις από τα αρχικά train counts και Beta(1,1). Πάγωσε μετά το όγδοο ζεύγος, πριν από τα 8 held-out ζεύγη. Δημόσιο artifact παραμέτρων, χωρίς UID και χωρίς deployment. Ο κανόνας πιθανότητας χρησιμοποιεί train counts + μόνο το κοινό προηγούμενο warmup με Laplace smoothing. Το frozen μοντέλο χρησιμοποιεί αποκλειστικά τη διαθέσιμη εκ των προτέρων on-device πρόβλεψη. Brier στην αρχική p, log loss με clipping 0,001–0,999, held-out 384 αποτελέσματα με 2 πρώτες αστοχίες.
+**Shadow online training και held-out.** Ο host ενημέρωσε challenger Beta-binomial ανά rate/node από τα 8 πρώτα ζεύγη (warmup και δύο arms), με prior 8 αποτελεσματικές παρατηρήσεις από τα αρχικά train counts και Beta(1,1). Πάγωσε μετά το όγδοο ζεύγος, πριν από τα 8 held-out ζεύγη. Δημόσιο artifact παραμέτρων, χωρίς UID και χωρίς deployment. Ο κανόνας πιθανότητας χρησιμοποιεί train counts + μόνο το κοινό προηγούμενο warmup με Laplace smoothing. Το frozen μοντέλο χρησιμοποιεί αποκλειστικά τη διαθέσιμη εκ των προτέρων on-device πρόβλεψη. Brier στην αρχική p, log loss με clipping 0,001–0,999, held-out 384 αποτελέσματα με 2 αστοχίες πρώτης προσπάθειας.
 
 | Held-out | Brier | Log loss |
 |---|---:|---:|
