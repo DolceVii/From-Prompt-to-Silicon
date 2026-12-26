@@ -13,10 +13,11 @@ import fitz
 import argparse
 parser=argparse.ArgumentParser(description='Offline τεχνική σύνθεση NLP-BUS από δημοσιευμένα δεδομένα. Δεν χρησιμοποιεί το hardware.')
 parser.add_argument('--output',type=Path)
+parser.add_argument('--source',type=Path)
 parser.add_argument('--qa',action='store_true')
 args=parser.parse_args()
 ROOT=Path(__file__).resolve().parents[1];D=ROOT/'docs';B=ROOT/'build'/'research_render';B.mkdir(parents=True,exist_ok=True)
-src=D/'NLP_BUS_Research_Analysis_GR.md';out=args.output or B/'NLP_BUS_Research_Analysis_GR.pdf'
+src=args.source or D/'NLP_BUS_Research_Analysis_GR.md';out=args.output or B/'NLP_BUS_Research_Analysis_GR.pdf'
 public=json.loads((D/'NLP_BUS_Research_Results_20261226.json').read_text(encoding='utf-8-sig'))
 E1=public['E1_rtc_ablation'];E4=public['E4_peer_ablation'];E2=public['E2R_load'];F=public['final_integrated_150min'];Wdata=json.loads((D/'NLP_BUS_Waveforms_Recovery_20261226.json').read_text(encoding='utf-8'));waves=Wdata['verified_broadcasts'];frags=Wdata['fragments'];ret=Wdata['response_trials']['return48k'][0]['attempts'];fail=Wdata['response_trials']['52k'][-1]['attempts']
 WIN=Path('C:/Windows/Fonts');LIN=Path('/usr/share/fonts/truetype/liberation2');font_dir=WIN if WIN.exists() else LIN
@@ -30,6 +31,8 @@ caption=ParagraphStyle('Caption',parent=body,fontSize=8.6,leading=10.5,alignment
 cell=ParagraphStyle('Cell',fontName='Times',fontSize=8.8,leading=10.7,alignment=TA_LEFT);headcell=ParagraphStyle('HeadCell',parent=cell,fontName='Times-Bold');code=ParagraphStyle('Code',fontName='Courier',fontSize=8.25,leading=10.3,spaceAfter=0)
 refstyle=ParagraphStyle('Ref',parent=body,fontSize=8.9,leading=10.6,alignment=TA_LEFT,leftIndent=12,firstLineIndent=-12,spaceAfter=3)
 esc=lambda t:html.escape(t,quote=False)
+def inline(t):
+ return re.sub(r'\*\*(.+?)\*\*',r'<b>\1</b>',esc(t)).replace(chr(96),'')
 co=canvas.Canvas(str(out),pagesize=A4,pageCompression=1);co.setTitle('NLP-BUS: Αυτόνομο δίκτυο 8-bit μικροελεγκτών');co.setAuthor('Georgios Kourtidis');pg=1;y=TOP
 log=[]
 def foot():
@@ -225,7 +228,13 @@ def e14_waveforms():
 def final_v28():
  from reportlab.graphics.shapes import Image
  w=FW*.82;h=w*4.6/8.1;d=Drawing(FW,h);d.add(Image((FW-w)/2,0,w,h,str(D/'NLP_BUS_v28_Final_150min_20261226.png')));return d
-figs={1:topology,2:mem,3:ablation,4:rtc_suppression,5:goodput,6:fullwaves,7:zoomwaves,8:comparewaves,9:retries,10:peers,11:rtcgraph,12:v25_waveforms,13:v26_waveforms,14:v27_stack,15:v27_waveforms,16:v28_collaboration,17:v28_waveforms,18:e14_policy,19:e14_forecast,20:e14_waveforms,21:final_v28}
+def review_results():
+ from reportlab.graphics.shapes import Image
+ d=Drawing(FW,FW*2.7/8.1);d.add(Image(0,0,FW,FW*2.7/8.1,str(D/'NLP_BUS_Review_Experiments_20261226.png')));return d
+def review_waveforms():
+ from reportlab.graphics.shapes import Image
+ d=Drawing(FW,FW*3.8/8.1);d.add(Image(0,0,FW,FW*3.8/8.1,str(D/'NLP_BUS_Review_Waveforms_20261226.png')));return d
+figs={1:topology,2:mem,3:ablation,4:rtc_suppression,5:goodput,6:fullwaves,7:zoomwaves,8:comparewaves,9:retries,10:peers,11:rtcgraph,12:v25_waveforms,13:v26_waveforms,14:v27_stack,15:v27_waveforms,16:v28_collaboration,17:v28_waveforms,18:e14_policy,19:e14_forecast,20:e14_waveforms,21:final_v28,22:review_results,23:review_waveforms}
 # Title and author span the full width; all prose thereafter uses two columns.
 ls=src.read_text(encoding='utf-8').splitlines();i=0;meta=[]
 while len(meta)<3:
@@ -264,7 +273,7 @@ while i<len(ls):
   num=int(re.match(r'^Σχ\. (\d+)\.',t).group(1));assert num in figs;pending=wide([figs[num](),Paragraph(esc(t),caption)],pending);continue
  if t.startswith('Περίληψη.') or t.startswith('Λέξεις κλειδιά:'):
   key='Περίληψη.' if t.startswith('Περίληψη.') else 'Λέξεις κλειδιά:';pending.append(Paragraph('<b>'+esc(key)+'</b>'+esc(t[len(key):]),body));continue
- pending.append(Paragraph(esc(t),body))
+ pending.append(Paragraph(inline(t),body))
 flush_pending(pending)
 # bibliography exclusively last, columns balanced; keep separate heading.
 refhead=Paragraph('Βιβλιογραφία',heading);rh=itemh(refhead,FW)
@@ -273,9 +282,11 @@ y-=rh;refhead.drawOn(co,M,y);y-=8
 flush_pending(refs);foot();co.save()
 # Audit and render every page.
 pdf=fitz.open(out);print('Pages',len(pdf),'bytes',out.stat().st_size);alltext='\n'.join(p.get_text() for p in pdf)
-for key in ('23.544','16.974','504/504','499/499','34,839','1.236,643','264 / 0','Βιβλιογραφία','24/24'):
+assert all(k in pdf[0].get_text() for k in ('23.652','16.962','124/124','453/453'))
+assert_old=('23.544','16.974','504/504','499/499')
+for key in (*assert_old,'34,839','1.236,643','264 / 0','Βιβλιογραφία','24/24'):
  assert key in alltext,key
-assert 'Βιβλιογραφία' in pdf[-1].get_text() and all('Βιβλιογραφία' not in p.get_text() for p in list(pdf)[:-1]);assert all(50<=a[2] and a[3]<=H-30 for a in log), [a for a in log if a[2]<50]
+assert '|---|---' not in alltext and alltext.count('Βιβλιογραφία')==1 and 'Βιβλιογραφία' in pdf[-1].get_text();assert all(50<=a[2] and a[3]<=H-30 for a in log), [a for a in log if a[2]<50]
 if not args.qa:
  print('QA text and pagination passed');sys.exit(0)
 from PIL import Image,ImageOps

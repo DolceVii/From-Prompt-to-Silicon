@@ -41,5 +41,16 @@ int main(void){
  assert(sm_cas_tx(&a,111,1,0,4,0,x,origin,56,&v,&replayed)==SM_CONFLICT&&!replayed);
  memset(&a,0,sizeof a);assert(sm_open(&a,112,&epoch)==SM_OK);
  assert(sm_cas_tx(&a,111,0,0,4,0,x,origin,55,&v,&replayed)==SM_BAD_EPOCH);
+ /* Explicit scope test: reset clears volatile epoch. A delayed OPEN with
+    a reused proposal is accepted; stale CAS can therefore commit. This is
+    an expected limitation of the trusted, fresh-client-nonce model. */
+ memset(&a,0,sizeof a);
+ assert(sm_open(&a,111,&epoch)==SM_OK&&epoch==111);
+ assert(sm_cas_tx(&a,111,0,0,4,0,x,origin,55,&v,&replayed)==SM_OK&&v==1&&!replayed);
+ /* Fresh epoch rejects the same stale CAS; no persistent anti-replay claim. */
+ memset(&a,0,sizeof a);
+ assert(sm_open(&a,112,&epoch)==SM_OK&&epoch==112);
+ assert(sm_cas_tx(&a,111,0,0,4,0,x,origin,55,&v,&replayed)==SM_BAD_EPOCH);
+ puts("scope: stale OPEN with reused epoch admits stale CAS; fresh epoch rejects it (expected limitation)");
  puts("shared memory: two owners, 64B each, CAS/stale version, bounds, epoch reset, saturation, exact replay and identity conflict PASS");return 0;
 }

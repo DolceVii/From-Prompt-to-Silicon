@@ -13,3 +13,8 @@ bootloader/polling_start.S -text
 
 # Preserve measured per-request CSV byte identity across Windows/Linux.
 docs/NLP_BUS_Research_Trials_20261226.csv -text
+
+# Preserve executed review script bytes for SHA-256 reproducibility.
+tools/review_sram_probe.py -text
+tools/review_disagreement_probe.py -text
+tools/analyze_review_validation.py -text

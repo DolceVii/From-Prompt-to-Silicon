@@ -46,7 +46,7 @@
   "stage1_unchanged": true,
   "root_private_not_included": true,
   "historical_soak": "v23/v24, not v25",
-  "offline_python_tests": 80,
+  "offline_python_tests": 81,
   "native_c_suites": 8,
   "short_v25_pass": true,
   "short_v25_duration_s": 99.0,
@@ -64,5 +64,14 @@
   "final_v28_host_received": 23652,
   "final_v28_peer_completed": 16962,
   "final_v28_memory_checks": 124,
-  "final_v28_evidence": "NLP_BUS_v28_Final_150min_20261226.json"
+  "final_v28_evidence": "NLP_BUS_v28_Final_150min_20261226.json",
+  "review_followup": "docs/NLP_BUS_Review_Validation_20261226.json",
+  "review_sram_matched_transfers": 32,
+  "review_sram_contentions": 24,
+  "review_dual_retest_jobs": 32,
+  "review_ml_requests": 960,
+  "review_ml_discordant_pairs": 3,
+  "review_ml_final_losses": 0,
+  "review_new_waveforms": 3,
+  "final_v28_public_sample_schema": 2
 }

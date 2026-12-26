@@ -114,3 +114,7 @@
 
 ## Αναθεώρηση v28
 100.9 s: 255 host, 189 peer, 0 τελικές απώλειες, 286 B min watermark. Ο σύντομος έλεγχος δεν είναι νέα 150λεπτη δοκιμή. Επαναλήψιμα προσωρινά tests με `tools/transaction_workload_probe.py --port COM8 --revision 28 --output build/probe.json --mode identity-and-matched --confirm-temporary-writes` (ή mode followup/optimized). Η διαδικασία γράφει προσωρινά RAM, επαναφέρει bytes, αλλά αυξάνει CAS versions και επανεκκινεί μετρητές peer στην κύρια δοκιμή· ιδιωτικά captures και snapshot δεν δημοσιεύονται αυτούσια.
+
+## Πρόσθετα ελεγχόμενα tests v28
+
+Η σειρά 150 λεπτών επαληθεύεται από εμπλουτισμένα δημόσια δείγματα με counters και uptime. Η μεταγενέστερη E19 περιλαμβάνει μία διακοπή αρχικής διπλής σειράς και ολοκληρωμένη χωριστή επανάληψη, όχι νέο soak. Η E20 ολοκλήρωσε 960 αιτήματα, μηδέν τελικές απώλειες, 3/3 νέες broadcast λήψεις. Οι κόμβοι επανήλθαν στα 48 kbit/s / 500 kbaud.
