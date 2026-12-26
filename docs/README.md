@@ -1,0 +1,29 @@
+# Ευρετήριο τεκμηρίωσης NLP-BUS
+
+Η τρέχουσα εγκατάσταση είναι αποκλειστικά **2.1.0 / app-v28** με τον διορθωμένο offline verifier. [Λήψη ZIP](../install/NLP_BUS_2.1.0.zip?raw=true) · [Αρχική σελίδα](../README.md).
+
+## 1. Εγκατάσταση και λειτουργία
+
+- [Οδηγός εγκατάστασης](TUTORIAL_GR.md), [hardware](HARDWARE_GR.md), [AI adapter](AGENT_GR.md) και [tool schema](AI_TOOLS.json).
+- [Πρωτόκολλο και bootloader](BOOT_PROTOCOL_DRAFT_GR.md), [συντήρηση/OTA](MAINTENANCE_GR.md) και [μοντέλο ασφαλείας](SECURITY_MODEL_GR.md).
+- [Συνεργασία CPU και λογική SRAM](PEER_GR.md), [RTC](RTC_GR.md), [καταγραφή παλμών](TRACE_GR.md), [TinyML](TINYML_GR.md).
+- [Τρέχον manifest](NLP_BUS_Release_Manifest.json).
+
+## 2. Τρέχουσα τεκμηρίωση και επαληθευμένα πειράματα v28
+
+- [Τεχνική αναφορά PDF](NLP_BUS_Experimental_Report_20261225.pdf), [επιστημονική ανάλυση PDF](NLP_BUS_Research_Analysis_GR.pdf) και [επεξεργάσιμο κείμενο](NLP_BUS_Research_Analysis_GR.md).
+- [Τελική 150λεπτη δοκιμή v28](NLP_BUS_v28_Final_150min_GR.md), [δεδομένα 151 δειγμάτων](NLP_BUS_v28_Final_150min_20261226.json), [διάγραμμα](NLP_BUS_v28_Final_150min_20261226.png).
+- [E19/E20 — ανάλυση](NLP_BUS_Review_Validation_GR.md), [δεδομένα](NLP_BUS_Review_Validation_20261226.json), [μετρήσεις](NLP_BUS_Review_Experiments_20261226.png) και [παλμοί](NLP_BUS_Review_Waveforms_20261226.png).
+- [Σύγκριση πρωτοκόλλων](PROTOCOL_COMPARISON_GR.md), [μήτρα σφαλμάτων](FAULT_MATRIX_GR.md), [σταθερότητα](STABILITY_GR.md).
+
+## 3. Ιστορικά τεκμήρια έρευνας (δεν είναι εκδόσεις εγκατάστασης)
+
+Διατηρούνται οι παλαιότερες πραγματικές μετρήσεις και αποτυχημένες δοκιμές, με τις αρχικές ετικέτες τους, ώστε να αναπαράγονται οι συγκρίσεις των δύο PDF. Δεν περιλαμβάνονται παλαιά εγκαταστάσιμα HEX.
+
+- [Ιστορικό αλλαγών](../CHANGELOG.md) · [αρχικό build](BUILD_TEST_GR.md) · [ιστορική έρευνα bootloader](BOOTLOADER_RESEARCH_GR.md) · [έλεγχοι bootloader](BOOT_BUILD_TEST_GR.md).
+- [v25](NLP_BUS_Corrections_v25_GR.md), [v26](NLP_BUS_Corrections_v26_GR.md), [v27](NLP_BUS_Corrections_v27_GR.md), [διορθώσεις v28](NLP_BUS_Corrections_v28_GR.md).
+- [E1–E5 και μετρήσεις](NLP_BUS_Research_Results_20261226.json) · [CSV 10.900 αιτημάτων](NLP_BUS_Research_Trials_20261226.csv) · [manifest](NLP_BUS_Research_Trial_Manifest_20261226.json).
+- [Ε11/Ε13](NLP_BUS_E11_E13_Validation_20261226.json) · [E14](NLP_BUS_E14_Analysis_GR.md) · [E14 δεδομένα](NLP_BUS_E14_Validation_20261226.json) · [πραγματικά ticks και ανάκτηση](NLP_BUS_Waveforms_Recovery_20261226.json).
+- [Φωτογραφίες πρωτοτύπου](media/).
+
+Οι επιστημονικές αναφορές είναι ελληνική τεχνική τεκμηρίωση, όχι υποβληθέν ή αποδεκτό άρθρο.

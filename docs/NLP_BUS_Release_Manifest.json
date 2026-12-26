@@ -46,7 +46,7 @@
   "stage1_unchanged": true,
   "root_private_not_included": true,
   "historical_soak": "v23/v24, not v25",
-  "offline_python_tests": 81,
+  "offline_python_tests": 85,
   "native_c_suites": 8,
   "short_v25_pass": true,
   "short_v25_duration_s": 99.0,
@@ -73,5 +73,6 @@
   "review_ml_discordant_pairs": 3,
   "review_ml_final_losses": 0,
   "review_new_waveforms": 3,
-  "final_v28_public_sample_schema": 2
+  "final_v28_public_sample_schema": 2,
+  "offline_verifier_counter_fix": "unsigned 16-bit peer and LCD counters; unchanged uint32 uptime; synthetic wrap, reverse and range regression tests"
 }
