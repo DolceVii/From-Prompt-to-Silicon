@@ -96,7 +96,7 @@
 
 ## Επαλήθευση δημοσιευμένων ερευνητικών δεδομένων
 
-`python tools/verify_research_data.py` : offline επαλήθευση αριθμών, πραγματικών ακμών, CRC, SHA-256 και ανάκτησης, χωρίς αλλαγή σε hardware. `python -m unittest discover -s tests -q` (50/50 επιτυχείς Python checks). Το [ευρετήριο αποτελεσμάτων](NLP_BUS_Research_Results_20261226.json) καταγράφει διακριτές γενιές firmware και πειράματα. Βλέπε [επιστημονική τεχνική σύνθεση](NLP_BUS_Research_Analysis_GR.pdf) και [τεχνική αναφορά](NLP_BUS_Experimental_Report_20261225.pdf).
+`python tools/verify_research_data.py` : offline επαλήθευση αριθμών, πραγματικών ακμών, CRC, SHA-256 και ανάκτησης, χωρίς αλλαγή σε hardware. `python -m unittest discover -s tests -q` (50/50 επιτυχείς Python checks). Το [ευρετήριο αποτελεσμάτων](NLP_BUS_Research_Results_20261226.json) καταγράφει διακριτές γενιές firmware και πειράματα. Βλέπε [ενιαία τεχνική και επιστημονική αναφορά](NLP_BUS_Experimental_Report_20261225.pdf).
 
 
 ## Αναθεώρηση ελεγκτή v25: κριτήρια αποδοχής

@@ -11,14 +11,14 @@
 
 ## 2. Τρέχουσα τεκμηρίωση και επαληθευμένα πειράματα v28
 
-- [Τεχνική αναφορά PDF](NLP_BUS_Experimental_Report_20261225.pdf), [επιστημονική ανάλυση PDF](NLP_BUS_Research_Analysis_GR.pdf) και [επεξεργάσιμο κείμενο](NLP_BUS_Research_Analysis_GR.md).
+- [Ενιαία τεχνική και επιστημονική αναφορά PDF](NLP_BUS_Experimental_Report_20261225.pdf) και [πηγαίο κείμενο συμπληρωματικής ανάλυσης](NLP_BUS_Research_Analysis_GR.md).
 - [Τελική 150λεπτη δοκιμή v28](NLP_BUS_v28_Final_150min_GR.md), [δεδομένα 151 δειγμάτων](NLP_BUS_v28_Final_150min_20261226.json), [διάγραμμα](NLP_BUS_v28_Final_150min_20261226.png).
 - [E19/E20 — ανάλυση](NLP_BUS_Review_Validation_GR.md), [δεδομένα](NLP_BUS_Review_Validation_20261226.json), [μετρήσεις](NLP_BUS_Review_Experiments_20261226.png) και [παλμοί](NLP_BUS_Review_Waveforms_20261226.png).
 - [Σύγκριση πρωτοκόλλων](PROTOCOL_COMPARISON_GR.md), [μήτρα σφαλμάτων](FAULT_MATRIX_GR.md), [σταθερότητα](STABILITY_GR.md).
 
 ## 3. Ιστορικά τεκμήρια έρευνας (δεν είναι εκδόσεις εγκατάστασης)
 
-Διατηρούνται οι παλαιότερες πραγματικές μετρήσεις και αποτυχημένες δοκιμές, με τις αρχικές ετικέτες τους, ώστε να αναπαράγονται οι συγκρίσεις των δύο PDF. Δεν περιλαμβάνονται παλαιά εγκαταστάσιμα HEX.
+Διατηρούνται οι παλαιότερες πραγματικές μετρήσεις και αποτυχημένες δοκιμές, με τις αρχικές ετικέτες τους, ώστε να αναπαράγονται οι συγκρίσεις της ενιαίας αναφοράς. Δεν περιλαμβάνονται παλαιά εγκαταστάσιμα HEX.
 
 - [Ιστορικό αλλαγών](../CHANGELOG.md) · [αρχικό build](BUILD_TEST_GR.md) · [ιστορική έρευνα bootloader](BOOTLOADER_RESEARCH_GR.md) · [έλεγχοι bootloader](BOOT_BUILD_TEST_GR.md).
 - [v25](NLP_BUS_Corrections_v25_GR.md), [v26](NLP_BUS_Corrections_v26_GR.md), [v27](NLP_BUS_Corrections_v27_GR.md), [διορθώσεις v28](NLP_BUS_Corrections_v28_GR.md).
@@ -26,4 +26,6 @@
 - [Ε11/Ε13](NLP_BUS_E11_E13_Validation_20261226.json) · [E14](NLP_BUS_E14_Analysis_GR.md) · [E14 δεδομένα](NLP_BUS_E14_Validation_20261226.json) · [πραγματικά ticks και ανάκτηση](NLP_BUS_Waveforms_Recovery_20261226.json).
 - [Φωτογραφίες πρωτοτύπου](media/).
 
-Οι επιστημονικές αναφορές είναι ελληνική τεχνική τεκμηρίωση, όχι υποβληθέν ή αποδεκτό άρθρο.
+Η ενιαία επιστημονική αναφορά είναι ελληνική τεχνική τεκμηρίωση, όχι υποβληθέν ή αποδεκτό άρθρο.
+
+Η ενοποίηση αναπαράγεται με `tools/render_unified_report.py` και το αρχικό PDF του commit `55e410750427f3a279bf299ea42253d776f3d374` ως `--base`.
