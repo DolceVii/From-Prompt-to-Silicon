@@ -2,7 +2,7 @@
   "project": "NLP-BUS 2.1.0",
   "revision": "app-v28",
   "date": "2026-12-26",
-  "baseline_commit": "1a711284fe56b06b89653f3c29f314be32d6fabe",
+  "baseline_commit": "6853b4dd8ccc904adc59848646d8fbb2745784d4",
   "toolchain": "AVR-GCC 7.3.0-atmel3.6.1-arduino7; build_boot.ps1 -Trace",
   "firmware_sha256": {
     "firmware/app_atmega328p.hex": "17307afe211ff1356209a75c84d0f9d30cd743118444a1df0990b23fdb8405a0",
@@ -46,7 +46,7 @@
   "stage1_unchanged": true,
   "root_private_not_included": true,
   "historical_soak": "v23/v24, not v25",
-  "offline_python_tests": 77,
+  "offline_python_tests": 80,
   "native_c_suites": 8,
   "short_v25_pass": true,
   "short_v25_duration_s": 99.0,
@@ -55,5 +55,8 @@
   "short_v27_pass": true,
   "short_v27_duration_s": 99.5,
   "short_v28_pass": true,
-  "short_v28_duration_s": 100.9
+  "short_v28_duration_s": 100.9,
+  "research_e14": "completed_primary_frozen_model",
+  "short_e14_pass": true,
+  "short_e14_duration_s": 98.7
 }

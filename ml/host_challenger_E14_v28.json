@@ -1,0 +1,79 @@
+{
+  "status": "shadow_only_not_deployed",
+  "source": "E14_v28 primary adapt pairs 0-7 only, warmup+both arms; no heldout or stress update",
+  "model": "Beta-binomial rate/node",
+  "prior": "8 effective empirical train samples + Beta(1,1)",
+  "posterior_frozen": {
+    "12_Node2": [
+      65.0,
+      1.0
+    ],
+    "12_Node3": [
+      65.0,
+      1.0
+    ],
+    "24_Node2": [
+      65.0,
+      1.0
+    ],
+    "24_Node3": [
+      65.0,
+      1.0
+    ],
+    "36_Node2": [
+      65.0,
+      1.0
+    ],
+    "36_Node3": [
+      65.0,
+      1.0
+    ],
+    "48_Node2": [
+      64.0,
+      2.0
+    ],
+    "48_Node3": [
+      65.0,
+      1.0
+    ]
+  },
+  "primary_heldout_scores": {
+    "model": {
+      "n": 384,
+      "first_losses": 2,
+      "brier": 0.0052033750000000005,
+      "log_loss_clipped": 0.03697318147237808
+    },
+    "rule": {
+      "n": 384,
+      "first_losses": 2,
+      "brier": 0.00568624386109525,
+      "log_loss_clipped": 0.04676128889107406
+    },
+    "online": {
+      "n": 384,
+      "first_losses": 2,
+      "brier": 0.005287247474747475,
+      "log_loss_clipped": 0.03710164954334492
+    }
+  },
+  "stress_scores_complete_pairs_only": {
+    "model": {
+      "n": 384,
+      "brier": 0.0025999583333333335,
+      "log_loss_clipped": 0.018986840902980806
+    },
+    "rule": {
+      "n": 384,
+      "brier": 0.002600171670684491,
+      "log_loss_clipped": 0.018478074431494868
+    },
+    "online": {
+      "n": 384,
+      "brier": 0.003020259412304866,
+      "log_loss_clipped": 0.032044919312311994
+    }
+  },
+  "production_model_sha256": "e9490c9e5f40d91ed8011c5f21cb76139b6a6ac38161efd265cd5d4dd270dda2",
+  "production_model_id": 1
+}

@@ -1,5 +1,9 @@
 # Ενημερώσεις έκδοσης NLP-BUS
 
+## 2.1.0 — Έρευνα E14 στην ίδια v28 (26/12/2026)
+
+- Αντιστοιχισμένη πραγματική σύγκριση TinyML/κανόνα, χρονικά χωρισμένος shadow challenger, stress και ψηφιακές καταγραφές. [Ανάλυση](docs/NLP_BUS_E14_Analysis_GR.md). Το firmware και το production model δεν αλλάζουν.
+
 ## 2.1.0 — Εσωτερική αναθεώρηση v28 (26/12/2026)
 
 - E11: extended transaction ID, exact CAS replay τελευταίας εγγραφής, έλεγχος αρχικού peer request και query nonce, issuer ledger host.
