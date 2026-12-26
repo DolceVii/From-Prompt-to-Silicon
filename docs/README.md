@@ -7,7 +7,7 @@
 - [Οδηγός εγκατάστασης](TUTORIAL_GR.md), [hardware](HARDWARE_GR.md), [AI adapter](AGENT_GR.md) και [tool schema](AI_TOOLS.json).
 - [Πρωτόκολλο και bootloader](BOOT_PROTOCOL_DRAFT_GR.md), [συντήρηση/OTA](MAINTENANCE_GR.md) και [μοντέλο ασφαλείας](SECURITY_MODEL_GR.md).
 - [Συνεργασία CPU και λογική SRAM](PEER_GR.md), [RTC](RTC_GR.md), [καταγραφή παλμών](TRACE_GR.md), [TinyML](TINYML_GR.md).
-- [Τρέχον manifest](NLP_BUS_Release_Manifest.json).
+- [Τρέχον manifest](NLP_BUS_Release_Manifest.json) · [πλήρης βιβλιογραφία](BIBLIOGRAPHY_GR.md).
 
 ## 2. Τρέχουσα τεκμηρίωση και επαληθευμένα πειράματα v28
 
