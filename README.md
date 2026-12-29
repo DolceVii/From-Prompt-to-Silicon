@@ -52,6 +52,8 @@
 
 [Λήψη βίντεο επίδειξης της πραγματικής διάταξης και των ζωντανών διαγνωστικών LCD (30 s)](https://raw.githubusercontent.com/DolceVii/From-Prompt-to-Silicon/main/docs/media/nlp-bus-live-diagnostics-20261226.mp4).
 
+![NLP-BUS σε λειτουργία με παλμογράφο, ζωντανά στατιστικά και RTC](docs/media/nlp-bus-oscilloscope-20261228.jpg)
+
 [Φωτογραφίες του έργου](docs/media/).
 
 ## Αναφορά δημιουργού και άδεια
