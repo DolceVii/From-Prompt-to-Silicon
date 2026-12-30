@@ -1,0 +1,20 @@
+{
+  "run": "V14_wave",
+  "records": 249,
+  "crc_valid": 249,
+  "crc_invalid": 0,
+  "observed_span_s": 61.335,
+  "verified_info_responders": 3,
+  "rates_bps": {
+    "12000": 249
+  },
+  "opcode_counts": {
+    "0x62": 62,
+    "0x63": 62,
+    "0x81": 125
+  },
+  "matched_rtc_pairs": 62,
+  "unmatched_follow_records": 0,
+  "temperature_c_min": 23.5,
+  "temperature_c_max": 23.75
+}
