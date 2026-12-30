@@ -56,12 +56,12 @@
 
 [Φωτογραφίες του έργου](docs/media/).
 
+## Flipper Zero — φορητός αναλυτής NLP-BUS
+
+[Πείραμα, πηγαίος κώδικας, εφαρμογή και ανωνυμοποιημένες μετρήσεις](experiments/flipper-analyzer/README.md): 15.810/15.810 έγκυρα καταγεγραμμένα πακέτα, 3.815 ζεύγη RTC από πραγματική λήψη στα 12 kbit/s. Η έκδοση V1.3 εμφανίζει ώρα και θερμοκρασία του δικτύου.
+
 ## Αναφορά δημιουργού και άδεια
 
 Georgios Kourtidis — From Prompt to Silicon / NLP-BUS — https://github.com/DolceVii/From-Prompt-to-Silicon
 
 MIT, Copyright © 2026 Georgios Kourtidis. Βλ. [LICENSE](LICENSE), [NOTICE](NOTICE.md) και [CITATION.cff](CITATION.cff).
-
-## Flipper Zero — φορητός αναλυτής NLP-BUS
-
-[Πείραμα, πηγαίος κώδικας, εφαρμογή και ανωνυμοποιημένες μετρήσεις](experiments/flipper-analyzer/README.md): 15.810/15.810 έγκυρα καταγεγραμμένα πακέτα, 3.815 ζεύγη RTC από πραγματική λήψη στα 12 kbit/s. Η έκδοση V1.3 εμφανίζει ώρα και θερμοκρασία του δικτύου.
