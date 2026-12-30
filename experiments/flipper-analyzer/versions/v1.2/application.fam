@@ -1,0 +1,13 @@
+App(
+    appid="nlp_bus_analyzer",
+    name="NLP-BUS Analyzer",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="nlp_bus_analyzer_app",
+    requires=["gui","storage"],
+    stack_size=4096,
+    fap_category="GPIO",
+    fap_version="1.2",
+    fap_description="Passive 3.3V NLP-BUS receiver on PA7, no transmission",
+)
+
+

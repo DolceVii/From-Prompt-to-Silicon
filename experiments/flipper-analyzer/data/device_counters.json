@@ -1,0 +1,4 @@
+{
+  "V12_long": {"edges":1746194,"decoded_bytes":348275,"crc_valid":13298,"crc_errors":0,"stop_errors":0,"capture_overflows":0,"logged":13298,"log_drops":0,"log_errors":0},
+  "V13_extended": {"edges":246926,"decoded_bytes":49281,"crc_valid":1884,"crc_errors":0,"stop_errors":0,"capture_overflows":0,"logged":1884,"log_drops":0,"log_errors":0,"rtc_pairs":465,"rtc_rejected":0}
+}

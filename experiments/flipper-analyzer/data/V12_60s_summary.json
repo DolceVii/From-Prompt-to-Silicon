@@ -1,0 +1,18 @@
+{
+  "run": "V12_60s",
+  "records": 123,
+  "crc_valid": 123,
+  "crc_invalid": 0,
+  "observed_span_s": 60.078,
+  "verified_info_responders": 3,
+  "rates_bps": {
+    "12000": 123
+  },
+  "opcode_counts": {
+    "0x81": 123
+  },
+  "matched_rtc_pairs": 0,
+  "unmatched_follow_records": 0,
+  "temperature_c_min": null,
+  "temperature_c_max": null
+}

@@ -1,0 +1,20 @@
+{
+  "run": "V13_extended",
+  "records": 1884,
+  "crc_valid": 1884,
+  "crc_invalid": 0,
+  "observed_span_s": 466.676,
+  "verified_info_responders": 3,
+  "rates_bps": {
+    "12000": 1884
+  },
+  "opcode_counts": {
+    "0x81": 954,
+    "0x62": 465,
+    "0x63": 465
+  },
+  "matched_rtc_pairs": 465,
+  "unmatched_follow_records": 0,
+  "temperature_c_min": 24.0,
+  "temperature_c_max": 24.25
+}

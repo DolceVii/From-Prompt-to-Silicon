@@ -1,0 +1,29 @@
+{
+  "run": "V12_LCD_RTC_GPIO",
+  "records": 347,
+  "crc_valid": 347,
+  "crc_invalid": 0,
+  "observed_span_s": 109.727,
+  "verified_info_responders": 3,
+  "rates_bps": {
+    "12000": 347
+  },
+  "opcode_counts": {
+    "0x81": 227,
+    "0x01": 12,
+    "0x65": 4,
+    "0xE5": 4,
+    "0x31": 12,
+    "0xB1": 12,
+    "0x30": 8,
+    "0xB0": 8,
+    "0x62": 26,
+    "0x63": 26,
+    "0x6A": 4,
+    "0xEA": 4
+  },
+  "matched_rtc_pairs": 26,
+  "unmatched_follow_records": 0,
+  "temperature_c_min": 25.0,
+  "temperature_c_max": 25.25
+}
