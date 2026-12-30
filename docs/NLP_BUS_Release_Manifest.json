@@ -1,14 +1,14 @@
 {
   "project": "NLP-BUS 2.1.0",
-  "revision": "app-v28",
-  "date": "2026-12-26",
+  "revision": "app-v29",
+  "date": "2026-12-30",
   "baseline_commit": "6853b4dd8ccc904adc59848646d8fbb2745784d4",
   "toolchain": "AVR-GCC 7.3.0-atmel3.6.1-arduino7; build_boot.ps1 -Trace",
   "firmware_sha256": {
-    "firmware/app_atmega328p.hex": "17307afe211ff1356209a75c84d0f9d30cd743118444a1df0990b23fdb8405a0",
-    "firmware/app_atmega328pb.hex": "8e63dc925d09b695240bf47b38202fd5fb8a4cdc25de82a6777651d5767a40b4",
-    "firmware/app_trace_atmega328p.hex": "d7c2b048007b507a0d535d23a0252683c8caf4b7c31da124613dc121204ce55d",
-    "firmware/app_trace_atmega328pb.hex": "0d10a9f14f680514760498158bf6022fff4ef8786473364da28a16161e721c31",
+    "firmware/app_atmega328p.hex": "6e6203f41dc651178bac582e4df9e6a72a45abddf225beaee71e9d7a74665a40",
+    "firmware/app_atmega328pb.hex": "40c80ac18a75700e1ae2a87a9da9b43d2bb5d449f705c5603360ca03e5fdaa99",
+    "firmware/app_trace_atmega328p.hex": "b09abd33126f937a559a3c44e1481b9aa42a79e3c8d9f5b8b83a9dc6dc90534a",
+    "firmware/app_trace_atmega328pb.hex": "5a12d579f04e740b11bff5f65e491bd13cebdf9d664836b41052b0c497e00d95",
     "firmware/stage1_atmega328p.hex": "dfbae334284f65314034191419697b9b7f4f592343bc2a269cd361adf5b7d7e1",
     "firmware/stage1_atmega328pb.hex": "e7c256e950a926b7fea6a29514b006b033b1891e6319ecd9dd8754cd5175320f"
   },
@@ -27,20 +27,20 @@
   ],
   "flash_sram_bytes": {
     "app_atmega328p.hex": [
-      23562,
-      1540
+      23650,
+      1546
     ],
     "app_atmega328pb.hex": [
-      23616,
-      1540
+      23704,
+      1546
     ],
     "app_trace_atmega328p.hex": [
-      21038,
-      1631
+      21126,
+      1637
     ],
     "app_trace_atmega328pb.hex": [
-      21092,
-      1631
+      21180,
+      1637
     ]
   },
   "stage1_unchanged": true,
@@ -77,8 +77,10 @@
   "offline_verifier_counter_fix": "unsigned 16-bit peer and LCD counters; unchanged uint32 uptime; synthetic wrap, reverse and range regression tests",
   "unified_report": {
     "path": "docs/NLP_BUS_Experimental_Report_20261225.pdf",
-    "pages": 45,
-    "sha256": "5312ceaf5e6baeb41ba3171d2de122b591e15e0fcf62735d5580334422892e05"
+    "pages": 47,
+    "sha256": "5a096b281e525c685b3adc0c48b80f025ae2c2d60b79b2667dd820eb2028b555",
+    "historical_pages": 45,
+    "supplement": "app-v29 Timer1, pp. 46–47"
   },
   "e21_recovery": {
     "path": "docs/NLP_BUS_E21_Recovery_20261226.json",
@@ -97,5 +99,27 @@
     "confirmed_new_id": 0,
     "confirmed_same_id": 16,
     "exact_once": 32
+  },
+  "previous_revision": "app-v28",
+  "previous_release_commit": "7aff78a293d357aa246dec19988ede8125ef3dc8",
+  "v29_validation": {
+    "document": "docs/NLP_BUS_v29_Timer1_GR.md",
+    "host_requests": 900,
+    "host_verified": 900,
+    "flipper_verified_frames": 2290,
+    "flipper_matching_responses": 900,
+    "local_usb_stress_verified": 1071,
+    "late_compare": 0,
+    "physical_profiles": 3,
+    "stage1_unchanged": true
+  },
+  "windows_package": {
+    "path": "install/NLP_BUS_2.1.0.zip",
+    "contents": "runtime, source, tests, numeric evidence and documentation; report PDF and photo/video media available in full repository",
+    "excludes": [
+      "docs/NLP_BUS_Experimental_Report_20261225.pdf",
+      "docs/media/",
+      "experiments/flipper-analyzer/media/"
+    ]
   }
 }

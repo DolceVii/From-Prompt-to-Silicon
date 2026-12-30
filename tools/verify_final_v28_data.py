@@ -55,9 +55,16 @@ def verify(d=None):
  assert min(n['stack_watermark_B'] for x in r for n in x['nodes'].values())==286
  assert len(m)==31 and s['memory_checks']==4*len(m)==124 and len(m[0]['blocks'])==4 and all(x['match'] and x['blocks']==m[0]['blocks'] for x in m)
  assert all(len(b['sha256'])==64 for b in m[0]['blocks'].values())
- for f,h in d['firmware_sha256'].items():assert hashlib.sha256((R/f).read_bytes()).hexdigest()==h
+ # Historical v28 evidence is bound to the archived release manifest, not future application HEX.
+ current=json.loads((R/'docs/NLP_BUS_Release_Manifest.json').read_text(encoding='utf-8'))
+ historical=R/'docs/NLP_BUS_v28_Release_Manifest_20261226.json'
+ old=json.loads(historical.read_text(encoding='utf-8')) if historical.exists() else current
+ assert old['revision']=='app-v28' and d['firmware_sha256']==old['firmware_sha256']
+ for f,h in current['firmware_sha256'].items():assert hashlib.sha256((R/f).read_bytes()).hexdigest()==h
+ for f,h in old['firmware_sha256'].items():
+  if f.startswith('firmware/stage1_'):assert current['firmware_sha256'][f]==h
  return {'host':host,'peer':peer,'samples':len(r)}
 
 if __name__=='__main__':
  verify()
- print('v28 150min: independent 151 snapshots, host counters, uptime, 16-bit peer/LCD counters, GPIO, RTC, stack, SRAM, 6 HEX verified')
+ print('v28 150min: independent 151 snapshots, host counters, uptime, 16-bit peer/LCD counters, GPIO, RTC, stack, SRAM, archived v28 manifest and current 6 HEX verified')

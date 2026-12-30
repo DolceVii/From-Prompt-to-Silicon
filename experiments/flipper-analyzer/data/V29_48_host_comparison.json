@@ -1,0 +1,7500 @@
+{
+  "blocks": [
+    {
+      "label": "ALL_V29_RTC_ON",
+      "first_seq": 1,
+      "last_seq": 900,
+      "sent": [
+        450,
+        450
+      ],
+      "passed": [
+        450,
+        450
+      ],
+      "failures": [],
+      "duration_s": 146.969,
+      "before": [
+        {
+          "queue_forward_drop": 0,
+          "queue_reply_drop": 0,
+          "queue_peer_drop": 0,
+          "queue_other_drop": 0,
+          "tx_drop": 0,
+          "bus_crc": 0,
+          "collisions": 0,
+          "stop_errors": 0,
+          "rx_overflow": 0,
+          "deferred": 10,
+          "peer_cached": 0,
+          "third_deferred": 0,
+          "tx_late": 0,
+          "queue_expired": 0,
+          "blocked_start": 0,
+          "rate_transition_drops": 1,
+          "lease_reverts": 1,
+          "ticks": 333
+        },
+        {
+          "queue_forward_drop": 0,
+          "queue_reply_drop": 0,
+          "queue_peer_drop": 0,
+          "queue_other_drop": 0,
+          "tx_drop": 0,
+          "bus_crc": 0,
+          "collisions": 0,
+          "stop_errors": 0,
+          "rx_overflow": 0,
+          "deferred": 1,
+          "peer_cached": 0,
+          "third_deferred": 0,
+          "tx_late": 0,
+          "queue_expired": 0,
+          "blocked_start": 0,
+          "rate_transition_drops": 0,
+          "lease_reverts": 0,
+          "ticks": 333
+        },
+        {
+          "queue_forward_drop": 0,
+          "queue_reply_drop": 0,
+          "queue_peer_drop": 0,
+          "queue_other_drop": 0,
+          "tx_drop": 0,
+          "bus_crc": 0,
+          "collisions": 0,
+          "stop_errors": 0,
+          "rx_overflow": 0,
+          "deferred": 0,
+          "peer_cached": 0,
+          "third_deferred": 0,
+          "tx_late": 0,
+          "queue_expired": 0,
+          "blocked_start": 0,
+          "rate_transition_drops": 0,
+          "lease_reverts": 0,
+          "ticks": 333
+        }
+      ],
+      "after": [
+        {
+          "queue_forward_drop": 0,
+          "queue_reply_drop": 0,
+          "queue_peer_drop": 0,
+          "queue_other_drop": 0,
+          "tx_drop": 0,
+          "bus_crc": 0,
+          "collisions": 0,
+          "stop_errors": 0,
+          "rx_overflow": 0,
+          "deferred": 43,
+          "peer_cached": 0,
+          "third_deferred": 0,
+          "tx_late": 0,
+          "queue_expired": 0,
+          "blocked_start": 0,
+          "rate_transition_drops": 1,
+          "lease_reverts": 1,
+          "ticks": 333
+        },
+        {
+          "queue_forward_drop": 0,
+          "queue_reply_drop": 0,
+          "queue_peer_drop": 0,
+          "queue_other_drop": 0,
+          "tx_drop": 0,
+          "bus_crc": 0,
+          "collisions": 0,
+          "stop_errors": 0,
+          "rx_overflow": 0,
+          "deferred": 1,
+          "peer_cached": 0,
+          "third_deferred": 0,
+          "tx_late": 0,
+          "queue_expired": 0,
+          "blocked_start": 0,
+          "rate_transition_drops": 0,
+          "lease_reverts": 0,
+          "ticks": 333
+        },
+        {
+          "queue_forward_drop": 0,
+          "queue_reply_drop": 0,
+          "queue_peer_drop": 0,
+          "queue_other_drop": 0,
+          "tx_drop": 0,
+          "bus_crc": 0,
+          "collisions": 0,
+          "stop_errors": 0,
+          "rx_overflow": 0,
+          "deferred": 0,
+          "peer_cached": 0,
+          "third_deferred": 0,
+          "tx_late": 0,
+          "queue_expired": 0,
+          "blocked_start": 0,
+          "rate_transition_drops": 0,
+          "lease_reverts": 0,
+          "ticks": 333
+        }
+      ],
+      "delta": [
+        {
+          "queue_forward_drop": 0,
+          "queue_reply_drop": 0,
+          "queue_peer_drop": 0,
+          "queue_other_drop": 0,
+          "tx_drop": 0,
+          "bus_crc": 0,
+          "collisions": 0,
+          "stop_errors": 0,
+          "rx_overflow": 0,
+          "deferred": 33,
+          "peer_cached": 0,
+          "third_deferred": 0,
+          "tx_late": 0,
+          "queue_expired": 0,
+          "blocked_start": 0,
+          "rate_transition_drops": 0,
+          "lease_reverts": 0
+        },
+        {
+          "queue_forward_drop": 0,
+          "queue_reply_drop": 0,
+          "queue_peer_drop": 0,
+          "queue_other_drop": 0,
+          "tx_drop": 0,
+          "bus_crc": 0,
+          "collisions": 0,
+          "stop_errors": 0,
+          "rx_overflow": 0,
+          "deferred": 0,
+          "peer_cached": 0,
+          "third_deferred": 0,
+          "tx_late": 0,
+          "queue_expired": 0,
+          "blocked_start": 0,
+          "rate_transition_drops": 0,
+          "lease_reverts": 0
+        },
+        {
+          "queue_forward_drop": 0,
+          "queue_reply_drop": 0,
+          "queue_peer_drop": 0,
+          "queue_other_drop": 0,
+          "tx_drop": 0,
+          "bus_crc": 0,
+          "collisions": 0,
+          "stop_errors": 0,
+          "rx_overflow": 0,
+          "deferred": 0,
+          "peer_cached": 0,
+          "third_deferred": 0,
+          "tx_late": 0,
+          "queue_expired": 0,
+          "blocked_start": 0,
+          "rate_transition_drops": 0,
+          "lease_reverts": 0
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "sequence": 1,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 0.0001,
+      "rtt_ms": 51.43
+    },
+    {
+      "sequence": 2,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 0.0515,
+      "rtt_ms": 52.344
+    },
+    {
+      "sequence": 3,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 0.3326,
+      "rtt_ms": 28.974
+    },
+    {
+      "sequence": 4,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 0.3615,
+      "rtt_ms": 35.119
+    },
+    {
+      "sequence": 5,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 0.6308,
+      "rtt_ms": 28.822
+    },
+    {
+      "sequence": 6,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 0.6596,
+      "rtt_ms": 35.018
+    },
+    {
+      "sequence": 7,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 0.9419,
+      "rtt_ms": 28.754
+    },
+    {
+      "sequence": 8,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 0.9707,
+      "rtt_ms": 35.553
+    },
+    {
+      "sequence": 9,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 1.1718,
+      "rtt_ms": 28.516
+    },
+    {
+      "sequence": 10,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 1.2003,
+      "rtt_ms": 34.728
+    },
+    {
+      "sequence": 11,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 1.4379,
+      "rtt_ms": 28.489
+    },
+    {
+      "sequence": 12,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 1.4664,
+      "rtt_ms": 35.149
+    },
+    {
+      "sequence": 13,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 1.7359,
+      "rtt_ms": 28.935
+    },
+    {
+      "sequence": 14,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 1.7649,
+      "rtt_ms": 34.547
+    },
+    {
+      "sequence": 15,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 2.1961,
+      "rtt_ms": 28.475
+    },
+    {
+      "sequence": 16,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 2.2246,
+      "rtt_ms": 34.072
+    },
+    {
+      "sequence": 17,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 2.4095,
+      "rtt_ms": 29.249
+    },
+    {
+      "sequence": 18,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 2.4388,
+      "rtt_ms": 35.125
+    },
+    {
+      "sequence": 19,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 2.7114,
+      "rtt_ms": 29.606
+    },
+    {
+      "sequence": 20,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 2.741,
+      "rtt_ms": 35.058
+    },
+    {
+      "sequence": 21,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 2.9307,
+      "rtt_ms": 29.175
+    },
+    {
+      "sequence": 22,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 2.9599,
+      "rtt_ms": 35.314
+    },
+    {
+      "sequence": 23,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 3.2392,
+      "rtt_ms": 28.341
+    },
+    {
+      "sequence": 24,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 3.2676,
+      "rtt_ms": 35.424
+    },
+    {
+      "sequence": 25,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 3.5539,
+      "rtt_ms": 29.243
+    },
+    {
+      "sequence": 26,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 3.5832,
+      "rtt_ms": 34.688
+    },
+    {
+      "sequence": 27,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 3.8845,
+      "rtt_ms": 29.202
+    },
+    {
+      "sequence": 28,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 3.9137,
+      "rtt_ms": 35.686
+    },
+    {
+      "sequence": 29,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 4.1123,
+      "rtt_ms": 28.403
+    },
+    {
+      "sequence": 30,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 4.1407,
+      "rtt_ms": 34.642
+    },
+    {
+      "sequence": 31,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 4.7039,
+      "rtt_ms": 29.041
+    },
+    {
+      "sequence": 32,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 4.7329,
+      "rtt_ms": 35.214
+    },
+    {
+      "sequence": 33,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 5.0176,
+      "rtt_ms": 42.949
+    },
+    {
+      "sequence": 34,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 5.0606,
+      "rtt_ms": 51.969
+    },
+    {
+      "sequence": 35,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 5.2924,
+      "rtt_ms": 28.907
+    },
+    {
+      "sequence": 36,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 5.3213,
+      "rtt_ms": 34.666
+    },
+    {
+      "sequence": 37,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 5.6332,
+      "rtt_ms": 29.326
+    },
+    {
+      "sequence": 38,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 5.6625,
+      "rtt_ms": 34.394
+    },
+    {
+      "sequence": 39,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 5.8873,
+      "rtt_ms": 28.722
+    },
+    {
+      "sequence": 40,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 5.916,
+      "rtt_ms": 35.16
+    },
+    {
+      "sequence": 41,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 6.2139,
+      "rtt_ms": 28.14
+    },
+    {
+      "sequence": 42,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 6.242,
+      "rtt_ms": 35.352
+    },
+    {
+      "sequence": 43,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 6.5207,
+      "rtt_ms": 28.778
+    },
+    {
+      "sequence": 44,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 6.5495,
+      "rtt_ms": 35.272
+    },
+    {
+      "sequence": 45,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 7.0742,
+      "rtt_ms": 29.416
+    },
+    {
+      "sequence": 46,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 7.1036,
+      "rtt_ms": 35.774
+    },
+    {
+      "sequence": 47,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 7.3753,
+      "rtt_ms": 29.555
+    },
+    {
+      "sequence": 48,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 7.4049,
+      "rtt_ms": 35.12
+    },
+    {
+      "sequence": 49,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 7.6436,
+      "rtt_ms": 28.976
+    },
+    {
+      "sequence": 50,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 7.6726,
+      "rtt_ms": 34.75
+    },
+    {
+      "sequence": 51,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 7.8972,
+      "rtt_ms": 29.543
+    },
+    {
+      "sequence": 52,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 7.9268,
+      "rtt_ms": 34.558
+    },
+    {
+      "sequence": 53,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 8.204,
+      "rtt_ms": 28.448
+    },
+    {
+      "sequence": 54,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 8.2324,
+      "rtt_ms": 34.576
+    },
+    {
+      "sequence": 55,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 8.4501,
+      "rtt_ms": 28.537
+    },
+    {
+      "sequence": 56,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 8.4787,
+      "rtt_ms": 34.862
+    },
+    {
+      "sequence": 57,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 8.6929,
+      "rtt_ms": 29.042
+    },
+    {
+      "sequence": 58,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 8.7219,
+      "rtt_ms": 34.263
+    },
+    {
+      "sequence": 59,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 8.9171,
+      "rtt_ms": 29.043
+    },
+    {
+      "sequence": 60,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 8.9461,
+      "rtt_ms": 34.188
+    },
+    {
+      "sequence": 61,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 9.3937,
+      "rtt_ms": 29.093
+    },
+    {
+      "sequence": 62,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 9.4228,
+      "rtt_ms": 35.385
+    },
+    {
+      "sequence": 63,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 9.6297,
+      "rtt_ms": 29.367
+    },
+    {
+      "sequence": 64,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 9.6591,
+      "rtt_ms": 35.582
+    },
+    {
+      "sequence": 65,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 9.9364,
+      "rtt_ms": 28.755
+    },
+    {
+      "sequence": 66,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 9.9651,
+      "rtt_ms": 34.792
+    },
+    {
+      "sequence": 67,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 10.2931,
+      "rtt_ms": 28.689
+    },
+    {
+      "sequence": 68,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 10.3218,
+      "rtt_ms": 35.379
+    },
+    {
+      "sequence": 69,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 10.5353,
+      "rtt_ms": 28.947
+    },
+    {
+      "sequence": 70,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 10.5643,
+      "rtt_ms": 35.161
+    },
+    {
+      "sequence": 71,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 10.8632,
+      "rtt_ms": 29.149
+    },
+    {
+      "sequence": 72,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 10.8924,
+      "rtt_ms": 35.006
+    },
+    {
+      "sequence": 73,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 11.0785,
+      "rtt_ms": 28.992
+    },
+    {
+      "sequence": 74,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 11.1075,
+      "rtt_ms": 35.076
+    },
+    {
+      "sequence": 75,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 11.3647,
+      "rtt_ms": 28.658
+    },
+    {
+      "sequence": 76,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 11.3934,
+      "rtt_ms": 34.666
+    },
+    {
+      "sequence": 77,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 11.8703,
+      "rtt_ms": 29.261
+    },
+    {
+      "sequence": 78,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 11.8996,
+      "rtt_ms": 34.147
+    },
+    {
+      "sequence": 79,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 12.0897,
+      "rtt_ms": 28.797
+    },
+    {
+      "sequence": 80,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 12.1185,
+      "rtt_ms": 35.348
+    },
+    {
+      "sequence": 81,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 12.3794,
+      "rtt_ms": 29.274
+    },
+    {
+      "sequence": 82,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 12.4087,
+      "rtt_ms": 34.474
+    },
+    {
+      "sequence": 83,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 12.6574,
+      "rtt_ms": 30.13
+    },
+    {
+      "sequence": 84,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 12.6876,
+      "rtt_ms": 35.5
+    },
+    {
+      "sequence": 85,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 12.882,
+      "rtt_ms": 28.418
+    },
+    {
+      "sequence": 86,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 12.9104,
+      "rtt_ms": 35.063
+    },
+    {
+      "sequence": 87,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 13.2222,
+      "rtt_ms": 29.303
+    },
+    {
+      "sequence": 88,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 13.2515,
+      "rtt_ms": 34.442
+    },
+    {
+      "sequence": 89,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 13.5089,
+      "rtt_ms": 28.427
+    },
+    {
+      "sequence": 90,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 13.5373,
+      "rtt_ms": 35.393
+    },
+    {
+      "sequence": 91,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 13.7241,
+      "rtt_ms": 29.589
+    },
+    {
+      "sequence": 92,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 13.7537,
+      "rtt_ms": 35.315
+    },
+    {
+      "sequence": 93,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 14.224,
+      "rtt_ms": 28.952
+    },
+    {
+      "sequence": 94,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 14.253,
+      "rtt_ms": 34.706
+    },
+    {
+      "sequence": 95,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 14.4474,
+      "rtt_ms": 29.564
+    },
+    {
+      "sequence": 96,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 14.477,
+      "rtt_ms": 33.844
+    },
+    {
+      "sequence": 97,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 14.7945,
+      "rtt_ms": 29.458
+    },
+    {
+      "sequence": 98,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 14.824,
+      "rtt_ms": 33.962
+    },
+    {
+      "sequence": 99,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 15.0632,
+      "rtt_ms": 50.644
+    },
+    {
+      "sequence": 100,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 15.1139,
+      "rtt_ms": 34.396
+    },
+    {
+      "sequence": 101,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 15.7094,
+      "rtt_ms": 33.711
+    },
+    {
+      "sequence": 102,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 15.7432,
+      "rtt_ms": 35.144
+    },
+    {
+      "sequence": 103,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 15.9289,
+      "rtt_ms": 29.21
+    },
+    {
+      "sequence": 104,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 15.9581,
+      "rtt_ms": 33.822
+    },
+    {
+      "sequence": 105,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 16.1905,
+      "rtt_ms": 29.599
+    },
+    {
+      "sequence": 106,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 16.2201,
+      "rtt_ms": 35.675
+    },
+    {
+      "sequence": 107,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 16.4109,
+      "rtt_ms": 28.927
+    },
+    {
+      "sequence": 108,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 16.4399,
+      "rtt_ms": 35.273
+    },
+    {
+      "sequence": 109,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 16.757,
+      "rtt_ms": 29.164
+    },
+    {
+      "sequence": 110,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 16.7862,
+      "rtt_ms": 35.739
+    },
+    {
+      "sequence": 111,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 17.0753,
+      "rtt_ms": 46.079
+    },
+    {
+      "sequence": 112,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 17.1214,
+      "rtt_ms": 34.127
+    },
+    {
+      "sequence": 113,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 17.4325,
+      "rtt_ms": 28.355
+    },
+    {
+      "sequence": 114,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 17.4609,
+      "rtt_ms": 34.602
+    },
+    {
+      "sequence": 115,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 18.0356,
+      "rtt_ms": 28.952
+    },
+    {
+      "sequence": 116,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 18.0645,
+      "rtt_ms": 51.6
+    },
+    {
+      "sequence": 117,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 18.4052,
+      "rtt_ms": 28.879
+    },
+    {
+      "sequence": 118,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 18.4341,
+      "rtt_ms": 35.13
+    },
+    {
+      "sequence": 119,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 18.6962,
+      "rtt_ms": 29.471
+    },
+    {
+      "sequence": 120,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 18.7257,
+      "rtt_ms": 34.673
+    },
+    {
+      "sequence": 121,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 18.9248,
+      "rtt_ms": 28.569
+    },
+    {
+      "sequence": 122,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 18.9533,
+      "rtt_ms": 34.772
+    },
+    {
+      "sequence": 123,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 19.1689,
+      "rtt_ms": 28.642
+    },
+    {
+      "sequence": 124,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 19.1976,
+      "rtt_ms": 34.742
+    },
+    {
+      "sequence": 125,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 19.4619,
+      "rtt_ms": 28.879
+    },
+    {
+      "sequence": 126,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 19.4908,
+      "rtt_ms": 33.763
+    },
+    {
+      "sequence": 127,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 19.7022,
+      "rtt_ms": 29.057
+    },
+    {
+      "sequence": 128,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 19.7313,
+      "rtt_ms": 34.72
+    },
+    {
+      "sequence": 129,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 19.9654,
+      "rtt_ms": 28.877
+    },
+    {
+      "sequence": 130,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 19.9943,
+      "rtt_ms": 35.568
+    },
+    {
+      "sequence": 131,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 20.5672,
+      "rtt_ms": 28.339
+    },
+    {
+      "sequence": 132,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 20.5955,
+      "rtt_ms": 35.206
+    },
+    {
+      "sequence": 133,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 20.9151,
+      "rtt_ms": 28.798
+    },
+    {
+      "sequence": 134,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 20.944,
+      "rtt_ms": 33.648
+    },
+    {
+      "sequence": 135,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 21.2611,
+      "rtt_ms": 28.96
+    },
+    {
+      "sequence": 136,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 21.2901,
+      "rtt_ms": 34.977
+    },
+    {
+      "sequence": 137,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 21.5608,
+      "rtt_ms": 29.22
+    },
+    {
+      "sequence": 138,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 21.59,
+      "rtt_ms": 34.586
+    },
+    {
+      "sequence": 139,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 21.9057,
+      "rtt_ms": 29.248
+    },
+    {
+      "sequence": 140,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 21.935,
+      "rtt_ms": 35.61
+    },
+    {
+      "sequence": 141,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 22.2049,
+      "rtt_ms": 29.386
+    },
+    {
+      "sequence": 142,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 22.2343,
+      "rtt_ms": 34.653
+    },
+    {
+      "sequence": 143,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 22.526,
+      "rtt_ms": 28.791
+    },
+    {
+      "sequence": 144,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 22.5548,
+      "rtt_ms": 35.106
+    },
+    {
+      "sequence": 145,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 23.1051,
+      "rtt_ms": 38.344
+    },
+    {
+      "sequence": 146,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 23.1434,
+      "rtt_ms": 34.36
+    },
+    {
+      "sequence": 147,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 23.3457,
+      "rtt_ms": 29.659
+    },
+    {
+      "sequence": 148,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 23.3754,
+      "rtt_ms": 34.759
+    },
+    {
+      "sequence": 149,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 23.635,
+      "rtt_ms": 29.639
+    },
+    {
+      "sequence": 150,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 23.6646,
+      "rtt_ms": 34.572
+    },
+    {
+      "sequence": 151,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 23.9088,
+      "rtt_ms": 29.585
+    },
+    {
+      "sequence": 152,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 23.9384,
+      "rtt_ms": 35.544
+    },
+    {
+      "sequence": 153,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 24.2228,
+      "rtt_ms": 29.745
+    },
+    {
+      "sequence": 154,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 24.2526,
+      "rtt_ms": 34.779
+    },
+    {
+      "sequence": 155,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 24.5787,
+      "rtt_ms": 28.421
+    },
+    {
+      "sequence": 156,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 24.6072,
+      "rtt_ms": 35.008
+    },
+    {
+      "sequence": 157,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 24.8421,
+      "rtt_ms": 29.503
+    },
+    {
+      "sequence": 158,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 24.8716,
+      "rtt_ms": 35.208
+    },
+    {
+      "sequence": 159,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 25.0655,
+      "rtt_ms": 29.262
+    },
+    {
+      "sequence": 160,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 25.0948,
+      "rtt_ms": 51.457
+    },
+    {
+      "sequence": 161,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 25.6289,
+      "rtt_ms": 28.469
+    },
+    {
+      "sequence": 162,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 25.6574,
+      "rtt_ms": 34.705
+    },
+    {
+      "sequence": 163,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 25.8819,
+      "rtt_ms": 28.398
+    },
+    {
+      "sequence": 164,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 25.9103,
+      "rtt_ms": 34.824
+    },
+    {
+      "sequence": 165,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 26.1672,
+      "rtt_ms": 28.274
+    },
+    {
+      "sequence": 166,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 26.1955,
+      "rtt_ms": 34.759
+    },
+    {
+      "sequence": 167,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 26.4074,
+      "rtt_ms": 29.326
+    },
+    {
+      "sequence": 168,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 26.4367,
+      "rtt_ms": 35.723
+    },
+    {
+      "sequence": 169,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 26.7017,
+      "rtt_ms": 28.911
+    },
+    {
+      "sequence": 170,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 26.7306,
+      "rtt_ms": 34.5
+    },
+    {
+      "sequence": 171,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 26.9563,
+      "rtt_ms": 29.64
+    },
+    {
+      "sequence": 172,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 26.986,
+      "rtt_ms": 35.152
+    },
+    {
+      "sequence": 173,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 27.2301,
+      "rtt_ms": 28.695
+    },
+    {
+      "sequence": 174,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 27.2588,
+      "rtt_ms": 35.264
+    },
+    {
+      "sequence": 175,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 27.519,
+      "rtt_ms": 28.676
+    },
+    {
+      "sequence": 176,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 27.5477,
+      "rtt_ms": 35.984
+    },
+    {
+      "sequence": 177,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 28.0482,
+      "rtt_ms": 28.541
+    },
+    {
+      "sequence": 178,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 28.0768,
+      "rtt_ms": 34.951
+    },
+    {
+      "sequence": 179,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 28.3997,
+      "rtt_ms": 29.022
+    },
+    {
+      "sequence": 180,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 28.4287,
+      "rtt_ms": 35.898
+    },
+    {
+      "sequence": 181,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 28.7304,
+      "rtt_ms": 28.943
+    },
+    {
+      "sequence": 182,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 28.7594,
+      "rtt_ms": 34.92
+    },
+    {
+      "sequence": 183,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 28.9708,
+      "rtt_ms": 29.128
+    },
+    {
+      "sequence": 184,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 28.9999,
+      "rtt_ms": 35.543
+    },
+    {
+      "sequence": 185,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 29.2765,
+      "rtt_ms": 28.808
+    },
+    {
+      "sequence": 186,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 29.3053,
+      "rtt_ms": 35.049
+    },
+    {
+      "sequence": 187,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 29.5871,
+      "rtt_ms": 29.257
+    },
+    {
+      "sequence": 188,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 29.6164,
+      "rtt_ms": 34.771
+    },
+    {
+      "sequence": 189,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 29.9302,
+      "rtt_ms": 29.073
+    },
+    {
+      "sequence": 190,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 29.9593,
+      "rtt_ms": 34.826
+    },
+    {
+      "sequence": 191,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 30.4694,
+      "rtt_ms": 28.741
+    },
+    {
+      "sequence": 192,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 30.4981,
+      "rtt_ms": 35.421
+    },
+    {
+      "sequence": 193,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 30.7734,
+      "rtt_ms": 29.219
+    },
+    {
+      "sequence": 194,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 30.8027,
+      "rtt_ms": 35.126
+    },
+    {
+      "sequence": 195,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 31.0525,
+      "rtt_ms": 29.338
+    },
+    {
+      "sequence": 196,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 31.0819,
+      "rtt_ms": 35.244
+    },
+    {
+      "sequence": 197,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 31.3838,
+      "rtt_ms": 28.426
+    },
+    {
+      "sequence": 198,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 31.4123,
+      "rtt_ms": 34.356
+    },
+    {
+      "sequence": 199,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 31.6933,
+      "rtt_ms": 29.575
+    },
+    {
+      "sequence": 200,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 31.7229,
+      "rtt_ms": 33.462
+    },
+    {
+      "sequence": 201,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 32.2059,
+      "rtt_ms": 33.999
+    },
+    {
+      "sequence": 202,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 32.2399,
+      "rtt_ms": 34.764
+    },
+    {
+      "sequence": 203,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 32.4742,
+      "rtt_ms": 28.464
+    },
+    {
+      "sequence": 204,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 32.5026,
+      "rtt_ms": 35.356
+    },
+    {
+      "sequence": 205,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 32.7391,
+      "rtt_ms": 29.417
+    },
+    {
+      "sequence": 206,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 32.7686,
+      "rtt_ms": 34.616
+    },
+    {
+      "sequence": 207,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 32.9971,
+      "rtt_ms": 28.733
+    },
+    {
+      "sequence": 208,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 33.0258,
+      "rtt_ms": 35.126
+    },
+    {
+      "sequence": 209,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 33.326,
+      "rtt_ms": 28.96
+    },
+    {
+      "sequence": 210,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 33.3549,
+      "rtt_ms": 34.863
+    },
+    {
+      "sequence": 211,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 33.641,
+      "rtt_ms": 30.039
+    },
+    {
+      "sequence": 212,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 33.6711,
+      "rtt_ms": 35.162
+    },
+    {
+      "sequence": 213,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 33.8752,
+      "rtt_ms": 28.843
+    },
+    {
+      "sequence": 214,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 33.9041,
+      "rtt_ms": 34.498
+    },
+    {
+      "sequence": 215,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 34.4017,
+      "rtt_ms": 29.532
+    },
+    {
+      "sequence": 216,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 34.4312,
+      "rtt_ms": 34.643
+    },
+    {
+      "sequence": 217,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 34.7051,
+      "rtt_ms": 28.761
+    },
+    {
+      "sequence": 218,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 34.7339,
+      "rtt_ms": 34.315
+    },
+    {
+      "sequence": 219,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 35.018,
+      "rtt_ms": 28.919
+    },
+    {
+      "sequence": 220,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 35.0469,
+      "rtt_ms": 35.367
+    },
+    {
+      "sequence": 221,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 35.3316,
+      "rtt_ms": 29.254
+    },
+    {
+      "sequence": 222,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 35.3608,
+      "rtt_ms": 34.144
+    },
+    {
+      "sequence": 223,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 35.5883,
+      "rtt_ms": 28.612
+    },
+    {
+      "sequence": 224,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 35.6169,
+      "rtt_ms": 35.655
+    },
+    {
+      "sequence": 225,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 35.8875,
+      "rtt_ms": 28.898
+    },
+    {
+      "sequence": 226,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 35.9164,
+      "rtt_ms": 34.255
+    },
+    {
+      "sequence": 227,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 36.104,
+      "rtt_ms": 29.513
+    },
+    {
+      "sequence": 228,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 36.1336,
+      "rtt_ms": 51.668
+    },
+    {
+      "sequence": 229,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 36.6991,
+      "rtt_ms": 29.478
+    },
+    {
+      "sequence": 230,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 36.7286,
+      "rtt_ms": 35.08
+    },
+    {
+      "sequence": 231,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 36.9456,
+      "rtt_ms": 29.06
+    },
+    {
+      "sequence": 232,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 36.9747,
+      "rtt_ms": 34.147
+    },
+    {
+      "sequence": 233,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 37.1891,
+      "rtt_ms": 29.564
+    },
+    {
+      "sequence": 234,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 37.2187,
+      "rtt_ms": 35.529
+    },
+    {
+      "sequence": 235,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 37.4803,
+      "rtt_ms": 29.536
+    },
+    {
+      "sequence": 236,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 37.5098,
+      "rtt_ms": 35.282
+    },
+    {
+      "sequence": 237,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 37.8186,
+      "rtt_ms": 29.104
+    },
+    {
+      "sequence": 238,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 37.8477,
+      "rtt_ms": 34.133
+    },
+    {
+      "sequence": 239,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 38.0781,
+      "rtt_ms": 28.775
+    },
+    {
+      "sequence": 240,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 38.1069,
+      "rtt_ms": 35.489
+    },
+    {
+      "sequence": 241,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 38.3817,
+      "rtt_ms": 28.984
+    },
+    {
+      "sequence": 242,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 38.4107,
+      "rtt_ms": 34.225
+    },
+    {
+      "sequence": 243,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 38.6246,
+      "rtt_ms": 29.316
+    },
+    {
+      "sequence": 244,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 38.6539,
+      "rtt_ms": 35.316
+    },
+    {
+      "sequence": 245,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 39.1055,
+      "rtt_ms": 29.492
+    },
+    {
+      "sequence": 246,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 39.135,
+      "rtt_ms": 34.492
+    },
+    {
+      "sequence": 247,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 39.3787,
+      "rtt_ms": 29.082
+    },
+    {
+      "sequence": 248,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 39.4078,
+      "rtt_ms": 34.771
+    },
+    {
+      "sequence": 249,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 39.6654,
+      "rtt_ms": 30.805
+    },
+    {
+      "sequence": 250,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 39.6962,
+      "rtt_ms": 34.777
+    },
+    {
+      "sequence": 251,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 39.8986,
+      "rtt_ms": 29.448
+    },
+    {
+      "sequence": 252,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 39.928,
+      "rtt_ms": 34.609
+    },
+    {
+      "sequence": 253,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 40.1787,
+      "rtt_ms": 36.101
+    },
+    {
+      "sequence": 254,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 40.2148,
+      "rtt_ms": 35.194
+    },
+    {
+      "sequence": 255,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 40.4693,
+      "rtt_ms": 28.483
+    },
+    {
+      "sequence": 256,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 40.4977,
+      "rtt_ms": 34.796
+    },
+    {
+      "sequence": 257,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 40.7037,
+      "rtt_ms": 29.495
+    },
+    {
+      "sequence": 258,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 40.7332,
+      "rtt_ms": 35.098
+    },
+    {
+      "sequence": 259,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 40.9511,
+      "rtt_ms": 29.045
+    },
+    {
+      "sequence": 260,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 40.9801,
+      "rtt_ms": 34.668
+    },
+    {
+      "sequence": 261,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 41.5019,
+      "rtt_ms": 29.401
+    },
+    {
+      "sequence": 262,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 41.5313,
+      "rtt_ms": 34.787
+    },
+    {
+      "sequence": 263,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 41.7749,
+      "rtt_ms": 29.155
+    },
+    {
+      "sequence": 264,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 41.8041,
+      "rtt_ms": 35.752
+    },
+    {
+      "sequence": 265,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 42.1301,
+      "rtt_ms": 29.255
+    },
+    {
+      "sequence": 266,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 42.1593,
+      "rtt_ms": 52.118
+    },
+    {
+      "sequence": 267,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 42.4684,
+      "rtt_ms": 28.566
+    },
+    {
+      "sequence": 268,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 42.497,
+      "rtt_ms": 34.068
+    },
+    {
+      "sequence": 269,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 42.7789,
+      "rtt_ms": 29.684
+    },
+    {
+      "sequence": 270,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 42.8086,
+      "rtt_ms": 34.611
+    },
+    {
+      "sequence": 271,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 43.035,
+      "rtt_ms": 29.147
+    },
+    {
+      "sequence": 272,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 43.0642,
+      "rtt_ms": 35.062
+    },
+    {
+      "sequence": 273,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 43.3277,
+      "rtt_ms": 28.517
+    },
+    {
+      "sequence": 274,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 43.3562,
+      "rtt_ms": 35.738
+    },
+    {
+      "sequence": 275,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 43.9133,
+      "rtt_ms": 29.388
+    },
+    {
+      "sequence": 276,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 43.9427,
+      "rtt_ms": 34.909
+    },
+    {
+      "sequence": 277,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 44.1607,
+      "rtt_ms": 29.158
+    },
+    {
+      "sequence": 278,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 44.1899,
+      "rtt_ms": 52.154
+    },
+    {
+      "sequence": 279,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 44.5397,
+      "rtt_ms": 29.014
+    },
+    {
+      "sequence": 280,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 44.5687,
+      "rtt_ms": 34.354
+    },
+    {
+      "sequence": 281,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 44.7666,
+      "rtt_ms": 29.317
+    },
+    {
+      "sequence": 282,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 44.796,
+      "rtt_ms": 35.271
+    },
+    {
+      "sequence": 283,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 45.0579,
+      "rtt_ms": 29.015
+    },
+    {
+      "sequence": 284,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 45.087,
+      "rtt_ms": 34.998
+    },
+    {
+      "sequence": 285,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 45.2876,
+      "rtt_ms": 29.459
+    },
+    {
+      "sequence": 286,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 45.3171,
+      "rtt_ms": 35.069
+    },
+    {
+      "sequence": 287,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 45.5522,
+      "rtt_ms": 28.696
+    },
+    {
+      "sequence": 288,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 45.5809,
+      "rtt_ms": 35.05
+    },
+    {
+      "sequence": 289,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 45.8688,
+      "rtt_ms": 29.093
+    },
+    {
+      "sequence": 290,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 45.8979,
+      "rtt_ms": 35.608
+    },
+    {
+      "sequence": 291,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 46.3981,
+      "rtt_ms": 28.63
+    },
+    {
+      "sequence": 292,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 46.4267,
+      "rtt_ms": 35.63
+    },
+    {
+      "sequence": 293,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 46.6616,
+      "rtt_ms": 29.897
+    },
+    {
+      "sequence": 294,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 46.6915,
+      "rtt_ms": 35.024
+    },
+    {
+      "sequence": 295,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 46.9956,
+      "rtt_ms": 28.156
+    },
+    {
+      "sequence": 296,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 47.0238,
+      "rtt_ms": 34.826
+    },
+    {
+      "sequence": 297,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 47.3325,
+      "rtt_ms": 28.287
+    },
+    {
+      "sequence": 298,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 47.3608,
+      "rtt_ms": 35.774
+    },
+    {
+      "sequence": 299,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 47.661,
+      "rtt_ms": 29.201
+    },
+    {
+      "sequence": 300,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 47.6902,
+      "rtt_ms": 34.738
+    },
+    {
+      "sequence": 301,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 48.3198,
+      "rtt_ms": 34.514
+    },
+    {
+      "sequence": 302,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 48.3543,
+      "rtt_ms": 34.625
+    },
+    {
+      "sequence": 303,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 48.6547,
+      "rtt_ms": 28.895
+    },
+    {
+      "sequence": 304,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 48.6836,
+      "rtt_ms": 34.86
+    },
+    {
+      "sequence": 305,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 48.8706,
+      "rtt_ms": 28.779
+    },
+    {
+      "sequence": 306,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 48.8994,
+      "rtt_ms": 36.096
+    },
+    {
+      "sequence": 307,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 49.1003,
+      "rtt_ms": 29.271
+    },
+    {
+      "sequence": 308,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 49.1296,
+      "rtt_ms": 34.516
+    },
+    {
+      "sequence": 309,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 49.3417,
+      "rtt_ms": 29.005
+    },
+    {
+      "sequence": 310,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 49.3707,
+      "rtt_ms": 34.512
+    },
+    {
+      "sequence": 311,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 49.5869,
+      "rtt_ms": 28.244
+    },
+    {
+      "sequence": 312,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 49.6151,
+      "rtt_ms": 34.482
+    },
+    {
+      "sequence": 313,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 49.8522,
+      "rtt_ms": 29.034
+    },
+    {
+      "sequence": 314,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 49.8812,
+      "rtt_ms": 35.357
+    },
+    {
+      "sequence": 315,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 50.1119,
+      "rtt_ms": 28.432
+    },
+    {
+      "sequence": 316,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 50.1404,
+      "rtt_ms": 34.5
+    },
+    {
+      "sequence": 317,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 50.6627,
+      "rtt_ms": 29.388
+    },
+    {
+      "sequence": 318,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 50.6921,
+      "rtt_ms": 34.429
+    },
+    {
+      "sequence": 319,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 50.957,
+      "rtt_ms": 28.41
+    },
+    {
+      "sequence": 320,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 50.9855,
+      "rtt_ms": 35.058
+    },
+    {
+      "sequence": 321,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 51.2117,
+      "rtt_ms": 45.636
+    },
+    {
+      "sequence": 322,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 51.2574,
+      "rtt_ms": 34.729
+    },
+    {
+      "sequence": 323,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 51.4757,
+      "rtt_ms": 29.193
+    },
+    {
+      "sequence": 324,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 51.5049,
+      "rtt_ms": 35.711
+    },
+    {
+      "sequence": 325,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 51.8358,
+      "rtt_ms": 29.02
+    },
+    {
+      "sequence": 326,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 51.8649,
+      "rtt_ms": 34.859
+    },
+    {
+      "sequence": 327,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 52.1739,
+      "rtt_ms": 29.313
+    },
+    {
+      "sequence": 328,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 52.2033,
+      "rtt_ms": 51.247
+    },
+    {
+      "sequence": 329,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 52.4707,
+      "rtt_ms": 29.026
+    },
+    {
+      "sequence": 330,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 52.4998,
+      "rtt_ms": 34.812
+    },
+    {
+      "sequence": 331,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 52.9349,
+      "rtt_ms": 29.114
+    },
+    {
+      "sequence": 332,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 52.964,
+      "rtt_ms": 35.57
+    },
+    {
+      "sequence": 333,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 53.2686,
+      "rtt_ms": 28.259
+    },
+    {
+      "sequence": 334,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 53.2968,
+      "rtt_ms": 34.71
+    },
+    {
+      "sequence": 335,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 53.4873,
+      "rtt_ms": 28.542
+    },
+    {
+      "sequence": 336,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 53.5158,
+      "rtt_ms": 35.726
+    },
+    {
+      "sequence": 337,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 53.7819,
+      "rtt_ms": 29.104
+    },
+    {
+      "sequence": 338,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 53.811,
+      "rtt_ms": 35.346
+    },
+    {
+      "sequence": 339,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 54.0718,
+      "rtt_ms": 29.662
+    },
+    {
+      "sequence": 340,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 54.1015,
+      "rtt_ms": 35.08
+    },
+    {
+      "sequence": 341,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 54.3894,
+      "rtt_ms": 28.979
+    },
+    {
+      "sequence": 342,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 54.4184,
+      "rtt_ms": 35.219
+    },
+    {
+      "sequence": 343,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 54.6332,
+      "rtt_ms": 29.244
+    },
+    {
+      "sequence": 344,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 54.6625,
+      "rtt_ms": 34.067
+    },
+    {
+      "sequence": 345,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 55.1815,
+      "rtt_ms": 29.092
+    },
+    {
+      "sequence": 346,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 55.2106,
+      "rtt_ms": 51.603
+    },
+    {
+      "sequence": 347,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 55.4984,
+      "rtt_ms": 28.783
+    },
+    {
+      "sequence": 348,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 55.5272,
+      "rtt_ms": 35.242
+    },
+    {
+      "sequence": 349,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 55.8436,
+      "rtt_ms": 29.128
+    },
+    {
+      "sequence": 350,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 55.8727,
+      "rtt_ms": 35.234
+    },
+    {
+      "sequence": 351,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 56.192,
+      "rtt_ms": 28.598
+    },
+    {
+      "sequence": 352,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 56.2206,
+      "rtt_ms": 51.144
+    },
+    {
+      "sequence": 353,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 56.5454,
+      "rtt_ms": 29.444
+    },
+    {
+      "sequence": 354,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 56.5749,
+      "rtt_ms": 35.01
+    },
+    {
+      "sequence": 355,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 56.77,
+      "rtt_ms": 28.468
+    },
+    {
+      "sequence": 356,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 56.7984,
+      "rtt_ms": 34.418
+    },
+    {
+      "sequence": 357,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 57.0781,
+      "rtt_ms": 28.979
+    },
+    {
+      "sequence": 358,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 57.107,
+      "rtt_ms": 34.792
+    },
+    {
+      "sequence": 359,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 57.6636,
+      "rtt_ms": 30.081
+    },
+    {
+      "sequence": 360,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 57.6937,
+      "rtt_ms": 35.201
+    },
+    {
+      "sequence": 361,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 57.8908,
+      "rtt_ms": 28.788
+    },
+    {
+      "sequence": 362,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 57.9196,
+      "rtt_ms": 35.572
+    },
+    {
+      "sequence": 363,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 58.1535,
+      "rtt_ms": 29.461
+    },
+    {
+      "sequence": 364,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 58.183,
+      "rtt_ms": 35.277
+    },
+    {
+      "sequence": 365,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 58.4477,
+      "rtt_ms": 29.504
+    },
+    {
+      "sequence": 366,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 58.4772,
+      "rtt_ms": 35.038
+    },
+    {
+      "sequence": 367,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 58.6692,
+      "rtt_ms": 30.12
+    },
+    {
+      "sequence": 368,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 58.6993,
+      "rtt_ms": 34.699
+    },
+    {
+      "sequence": 369,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 58.9556,
+      "rtt_ms": 29.566
+    },
+    {
+      "sequence": 370,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 58.9852,
+      "rtt_ms": 34.476
+    },
+    {
+      "sequence": 371,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 59.227,
+      "rtt_ms": 42.831
+    },
+    {
+      "sequence": 372,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 59.2698,
+      "rtt_ms": 52.428
+    },
+    {
+      "sequence": 373,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 59.6084,
+      "rtt_ms": 28.903
+    },
+    {
+      "sequence": 374,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 59.6373,
+      "rtt_ms": 34.897
+    },
+    {
+      "sequence": 375,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 60.0934,
+      "rtt_ms": 28.987
+    },
+    {
+      "sequence": 376,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 60.1224,
+      "rtt_ms": 34.615
+    },
+    {
+      "sequence": 377,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 60.351,
+      "rtt_ms": 29.349
+    },
+    {
+      "sequence": 378,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 60.3804,
+      "rtt_ms": 34.468
+    },
+    {
+      "sequence": 379,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 60.6614,
+      "rtt_ms": 29.268
+    },
+    {
+      "sequence": 380,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 60.6907,
+      "rtt_ms": 35.822
+    },
+    {
+      "sequence": 381,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 60.9934,
+      "rtt_ms": 28.925
+    },
+    {
+      "sequence": 382,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 61.0224,
+      "rtt_ms": 35.18
+    },
+    {
+      "sequence": 383,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 61.278,
+      "rtt_ms": 29.223
+    },
+    {
+      "sequence": 384,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 61.3072,
+      "rtt_ms": 34.251
+    },
+    {
+      "sequence": 385,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 61.6009,
+      "rtt_ms": 28.329
+    },
+    {
+      "sequence": 386,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 61.6292,
+      "rtt_ms": 35.471
+    },
+    {
+      "sequence": 387,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 61.8207,
+      "rtt_ms": 28.746
+    },
+    {
+      "sequence": 388,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 61.8494,
+      "rtt_ms": 34.115
+    },
+    {
+      "sequence": 389,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 62.3769,
+      "rtt_ms": 29.098
+    },
+    {
+      "sequence": 390,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 62.406,
+      "rtt_ms": 33.969
+    },
+    {
+      "sequence": 391,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 62.6586,
+      "rtt_ms": 30.346
+    },
+    {
+      "sequence": 392,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 62.689,
+      "rtt_ms": 34.206
+    },
+    {
+      "sequence": 393,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 63.0081,
+      "rtt_ms": 28.367
+    },
+    {
+      "sequence": 394,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 63.0365,
+      "rtt_ms": 34.705
+    },
+    {
+      "sequence": 395,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 63.2641,
+      "rtt_ms": 37.788
+    },
+    {
+      "sequence": 396,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 63.3019,
+      "rtt_ms": 34.707
+    },
+    {
+      "sequence": 397,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 63.548,
+      "rtt_ms": 28.983
+    },
+    {
+      "sequence": 398,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 63.577,
+      "rtt_ms": 34.552
+    },
+    {
+      "sequence": 399,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 63.8173,
+      "rtt_ms": 28.347
+    },
+    {
+      "sequence": 400,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 63.8456,
+      "rtt_ms": 35.372
+    },
+    {
+      "sequence": 401,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 64.3663,
+      "rtt_ms": 33.219
+    },
+    {
+      "sequence": 402,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 64.3996,
+      "rtt_ms": 34.557
+    },
+    {
+      "sequence": 403,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 64.6033,
+      "rtt_ms": 28.756
+    },
+    {
+      "sequence": 404,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 64.6321,
+      "rtt_ms": 35.29
+    },
+    {
+      "sequence": 405,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 64.9468,
+      "rtt_ms": 29.733
+    },
+    {
+      "sequence": 406,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 64.9765,
+      "rtt_ms": 33.689
+    },
+    {
+      "sequence": 407,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 65.2891,
+      "rtt_ms": 29.002
+    },
+    {
+      "sequence": 408,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 65.3181,
+      "rtt_ms": 35.071
+    },
+    {
+      "sequence": 409,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 65.5268,
+      "rtt_ms": 29.481
+    },
+    {
+      "sequence": 410,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 65.5563,
+      "rtt_ms": 34.086
+    },
+    {
+      "sequence": 411,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 65.752,
+      "rtt_ms": 28.845
+    },
+    {
+      "sequence": 412,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 65.7808,
+      "rtt_ms": 35.443
+    },
+    {
+      "sequence": 413,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 66.0513,
+      "rtt_ms": 29.145
+    },
+    {
+      "sequence": 414,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 66.0805,
+      "rtt_ms": 34.854
+    },
+    {
+      "sequence": 415,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 66.2884,
+      "rtt_ms": 28.922
+    },
+    {
+      "sequence": 416,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 66.3173,
+      "rtt_ms": 35.427
+    },
+    {
+      "sequence": 417,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 66.8563,
+      "rtt_ms": 29.238
+    },
+    {
+      "sequence": 418,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 66.8855,
+      "rtt_ms": 35.508
+    },
+    {
+      "sequence": 419,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 67.196,
+      "rtt_ms": 29.595
+    },
+    {
+      "sequence": 420,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 67.2256,
+      "rtt_ms": 35.313
+    },
+    {
+      "sequence": 421,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 67.4781,
+      "rtt_ms": 29.564
+    },
+    {
+      "sequence": 422,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 67.5077,
+      "rtt_ms": 34.502
+    },
+    {
+      "sequence": 423,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 67.8134,
+      "rtt_ms": 29.311
+    },
+    {
+      "sequence": 424,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 67.8427,
+      "rtt_ms": 35.469
+    },
+    {
+      "sequence": 425,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 68.0962,
+      "rtt_ms": 29.063
+    },
+    {
+      "sequence": 426,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 68.1253,
+      "rtt_ms": 35.132
+    },
+    {
+      "sequence": 427,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 68.314,
+      "rtt_ms": 28.434
+    },
+    {
+      "sequence": 428,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 68.3424,
+      "rtt_ms": 35.167
+    },
+    {
+      "sequence": 429,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 68.5928,
+      "rtt_ms": 28.742
+    },
+    {
+      "sequence": 430,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 68.6216,
+      "rtt_ms": 34.996
+    },
+    {
+      "sequence": 431,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 69.1051,
+      "rtt_ms": 29.927
+    },
+    {
+      "sequence": 432,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 69.1351,
+      "rtt_ms": 33.778
+    },
+    {
+      "sequence": 433,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 69.3896,
+      "rtt_ms": 28.74
+    },
+    {
+      "sequence": 434,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 69.4184,
+      "rtt_ms": 35.248
+    },
+    {
+      "sequence": 435,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 69.7032,
+      "rtt_ms": 28.761
+    },
+    {
+      "sequence": 436,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 69.732,
+      "rtt_ms": 34.879
+    },
+    {
+      "sequence": 437,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 70.0144,
+      "rtt_ms": 29.932
+    },
+    {
+      "sequence": 438,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 70.0444,
+      "rtt_ms": 33.991
+    },
+    {
+      "sequence": 439,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 70.3785,
+      "rtt_ms": 29.114
+    },
+    {
+      "sequence": 440,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 70.4076,
+      "rtt_ms": 36.208
+    },
+    {
+      "sequence": 441,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 70.6567,
+      "rtt_ms": 30.064
+    },
+    {
+      "sequence": 442,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 70.6868,
+      "rtt_ms": 35.253
+    },
+    {
+      "sequence": 443,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 70.9285,
+      "rtt_ms": 29.648
+    },
+    {
+      "sequence": 444,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 70.9582,
+      "rtt_ms": 35.208
+    },
+    {
+      "sequence": 445,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 71.387,
+      "rtt_ms": 28.791
+    },
+    {
+      "sequence": 446,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 71.4158,
+      "rtt_ms": 35.585
+    },
+    {
+      "sequence": 447,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 71.727,
+      "rtt_ms": 28.89
+    },
+    {
+      "sequence": 448,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 71.7559,
+      "rtt_ms": 35.213
+    },
+    {
+      "sequence": 449,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 72.012,
+      "rtt_ms": 29.333
+    },
+    {
+      "sequence": 450,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 72.0414,
+      "rtt_ms": 34.148
+    },
+    {
+      "sequence": 451,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 72.304,
+      "rtt_ms": 31.419
+    },
+    {
+      "sequence": 452,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 72.3355,
+      "rtt_ms": 34.923
+    },
+    {
+      "sequence": 453,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 72.5305,
+      "rtt_ms": 28.915
+    },
+    {
+      "sequence": 454,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 72.5594,
+      "rtt_ms": 33.487
+    },
+    {
+      "sequence": 455,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 72.8821,
+      "rtt_ms": 29.128
+    },
+    {
+      "sequence": 456,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 72.9113,
+      "rtt_ms": 35.263
+    },
+    {
+      "sequence": 457,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 73.1823,
+      "rtt_ms": 29.267
+    },
+    {
+      "sequence": 458,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 73.2116,
+      "rtt_ms": 34.22
+    },
+    {
+      "sequence": 459,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 73.6804,
+      "rtt_ms": 30.452
+    },
+    {
+      "sequence": 460,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 73.7109,
+      "rtt_ms": 34.632
+    },
+    {
+      "sequence": 461,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 73.965,
+      "rtt_ms": 29.08
+    },
+    {
+      "sequence": 462,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 73.9941,
+      "rtt_ms": 36.318
+    },
+    {
+      "sequence": 463,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 74.2523,
+      "rtt_ms": 29.243
+    },
+    {
+      "sequence": 464,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 74.2815,
+      "rtt_ms": 52.615
+    },
+    {
+      "sequence": 465,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 74.5229,
+      "rtt_ms": 28.791
+    },
+    {
+      "sequence": 466,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 74.5517,
+      "rtt_ms": 35.832
+    },
+    {
+      "sequence": 467,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 74.8759,
+      "rtt_ms": 29.038
+    },
+    {
+      "sequence": 468,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 74.9049,
+      "rtt_ms": 33.973
+    },
+    {
+      "sequence": 469,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 75.1216,
+      "rtt_ms": 29.058
+    },
+    {
+      "sequence": 470,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 75.1507,
+      "rtt_ms": 35.071
+    },
+    {
+      "sequence": 471,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 75.3643,
+      "rtt_ms": 29.334
+    },
+    {
+      "sequence": 472,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 75.3936,
+      "rtt_ms": 35.713
+    },
+    {
+      "sequence": 473,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 75.6238,
+      "rtt_ms": 28.761
+    },
+    {
+      "sequence": 474,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 75.6525,
+      "rtt_ms": 35.029
+    },
+    {
+      "sequence": 475,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 76.163,
+      "rtt_ms": 28.556
+    },
+    {
+      "sequence": 476,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 76.1916,
+      "rtt_ms": 34.873
+    },
+    {
+      "sequence": 477,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 76.4991,
+      "rtt_ms": 28.65
+    },
+    {
+      "sequence": 478,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 76.5277,
+      "rtt_ms": 35.597
+    },
+    {
+      "sequence": 479,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 76.7594,
+      "rtt_ms": 28.742
+    },
+    {
+      "sequence": 480,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 76.7881,
+      "rtt_ms": 34.345
+    },
+    {
+      "sequence": 481,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 77.0594,
+      "rtt_ms": 28.737
+    },
+    {
+      "sequence": 482,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 77.0882,
+      "rtt_ms": 34.848
+    },
+    {
+      "sequence": 483,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 77.3584,
+      "rtt_ms": 28.758
+    },
+    {
+      "sequence": 484,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 77.3872,
+      "rtt_ms": 34.812
+    },
+    {
+      "sequence": 485,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 77.6423,
+      "rtt_ms": 28.628
+    },
+    {
+      "sequence": 486,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 77.6709,
+      "rtt_ms": 34.431
+    },
+    {
+      "sequence": 487,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 77.9768,
+      "rtt_ms": 29.167
+    },
+    {
+      "sequence": 488,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 78.006,
+      "rtt_ms": 35.62
+    },
+    {
+      "sequence": 489,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 78.4852,
+      "rtt_ms": 28.866
+    },
+    {
+      "sequence": 490,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 78.514,
+      "rtt_ms": 35.356
+    },
+    {
+      "sequence": 491,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 78.8336,
+      "rtt_ms": 28.403
+    },
+    {
+      "sequence": 492,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 78.862,
+      "rtt_ms": 34.813
+    },
+    {
+      "sequence": 493,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 79.1772,
+      "rtt_ms": 28.9
+    },
+    {
+      "sequence": 494,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 79.2061,
+      "rtt_ms": 35.015
+    },
+    {
+      "sequence": 495,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 79.4602,
+      "rtt_ms": 28.886
+    },
+    {
+      "sequence": 496,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 79.4891,
+      "rtt_ms": 35.635
+    },
+    {
+      "sequence": 497,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 79.7045,
+      "rtt_ms": 28.751
+    },
+    {
+      "sequence": 498,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 79.7332,
+      "rtt_ms": 34.417
+    },
+    {
+      "sequence": 499,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 79.9946,
+      "rtt_ms": 28.929
+    },
+    {
+      "sequence": 500,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 80.0235,
+      "rtt_ms": 35.267
+    },
+    {
+      "sequence": 501,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 80.602,
+      "rtt_ms": 34.96
+    },
+    {
+      "sequence": 502,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 80.637,
+      "rtt_ms": 35.16
+    },
+    {
+      "sequence": 503,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 80.8531,
+      "rtt_ms": 29.2
+    },
+    {
+      "sequence": 504,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 80.8823,
+      "rtt_ms": 34.791
+    },
+    {
+      "sequence": 505,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 81.1301,
+      "rtt_ms": 29.657
+    },
+    {
+      "sequence": 506,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 81.1598,
+      "rtt_ms": 34.871
+    },
+    {
+      "sequence": 507,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 81.4094,
+      "rtt_ms": 29.457
+    },
+    {
+      "sequence": 508,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 81.4388,
+      "rtt_ms": 34.397
+    },
+    {
+      "sequence": 509,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 81.6467,
+      "rtt_ms": 29.115
+    },
+    {
+      "sequence": 510,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 81.6759,
+      "rtt_ms": 34.677
+    },
+    {
+      "sequence": 511,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 81.9566,
+      "rtt_ms": 29.409
+    },
+    {
+      "sequence": 512,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 81.9861,
+      "rtt_ms": 34.252
+    },
+    {
+      "sequence": 513,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 82.2609,
+      "rtt_ms": 28.714
+    },
+    {
+      "sequence": 514,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 82.2897,
+      "rtt_ms": 34.685
+    },
+    {
+      "sequence": 515,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 82.5437,
+      "rtt_ms": 28.934
+    },
+    {
+      "sequence": 516,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 82.5726,
+      "rtt_ms": 34.786
+    },
+    {
+      "sequence": 517,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 83.0637,
+      "rtt_ms": 29.183
+    },
+    {
+      "sequence": 518,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 83.0929,
+      "rtt_ms": 34.959
+    },
+    {
+      "sequence": 519,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 83.3077,
+      "rtt_ms": 29.461
+    },
+    {
+      "sequence": 520,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 83.3372,
+      "rtt_ms": 51.606
+    },
+    {
+      "sequence": 521,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 83.5534,
+      "rtt_ms": 28.452
+    },
+    {
+      "sequence": 522,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 83.5819,
+      "rtt_ms": 35.478
+    },
+    {
+      "sequence": 523,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 83.9011,
+      "rtt_ms": 28.75
+    },
+    {
+      "sequence": 524,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 83.9298,
+      "rtt_ms": 34.534
+    },
+    {
+      "sequence": 525,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 84.1869,
+      "rtt_ms": 29.459
+    },
+    {
+      "sequence": 526,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 84.2164,
+      "rtt_ms": 35.72
+    },
+    {
+      "sequence": 527,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 84.533,
+      "rtt_ms": 29.399
+    },
+    {
+      "sequence": 528,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 84.5624,
+      "rtt_ms": 34.412
+    },
+    {
+      "sequence": 529,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 84.7594,
+      "rtt_ms": 29.046
+    },
+    {
+      "sequence": 530,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 84.7885,
+      "rtt_ms": 35.82
+    },
+    {
+      "sequence": 531,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 85.0443,
+      "rtt_ms": 29.147
+    },
+    {
+      "sequence": 532,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 85.0734,
+      "rtt_ms": 35.455
+    },
+    {
+      "sequence": 533,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 85.5466,
+      "rtt_ms": 29.061
+    },
+    {
+      "sequence": 534,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 85.5757,
+      "rtt_ms": 35.05
+    },
+    {
+      "sequence": 535,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 85.8433,
+      "rtt_ms": 29.308
+    },
+    {
+      "sequence": 536,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 85.8726,
+      "rtt_ms": 34.08
+    },
+    {
+      "sequence": 537,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 86.1374,
+      "rtt_ms": 29.236
+    },
+    {
+      "sequence": 538,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 86.1667,
+      "rtt_ms": 34.908
+    },
+    {
+      "sequence": 539,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 86.5017,
+      "rtt_ms": 29.177
+    },
+    {
+      "sequence": 540,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 86.5308,
+      "rtt_ms": 35.146
+    },
+    {
+      "sequence": 541,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 86.7265,
+      "rtt_ms": 29.148
+    },
+    {
+      "sequence": 542,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 86.7557,
+      "rtt_ms": 34.952
+    },
+    {
+      "sequence": 543,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 86.9825,
+      "rtt_ms": 29.257
+    },
+    {
+      "sequence": 544,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 87.0118,
+      "rtt_ms": 34.495
+    },
+    {
+      "sequence": 545,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 87.2935,
+      "rtt_ms": 29.355
+    },
+    {
+      "sequence": 546,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 87.3229,
+      "rtt_ms": 35.554
+    },
+    {
+      "sequence": 547,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 87.5302,
+      "rtt_ms": 29.712
+    },
+    {
+      "sequence": 548,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 87.56,
+      "rtt_ms": 34.468
+    },
+    {
+      "sequence": 549,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 88.1328,
+      "rtt_ms": 28.663
+    },
+    {
+      "sequence": 550,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 88.1615,
+      "rtt_ms": 35.388
+    },
+    {
+      "sequence": 551,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 88.4788,
+      "rtt_ms": 29.023
+    },
+    {
+      "sequence": 552,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 88.5078,
+      "rtt_ms": 34.89
+    },
+    {
+      "sequence": 553,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 88.8218,
+      "rtt_ms": 28.796
+    },
+    {
+      "sequence": 554,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 88.8506,
+      "rtt_ms": 36.261
+    },
+    {
+      "sequence": 555,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 89.1396,
+      "rtt_ms": 29.374
+    },
+    {
+      "sequence": 556,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 89.169,
+      "rtt_ms": 35.452
+    },
+    {
+      "sequence": 557,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 89.3773,
+      "rtt_ms": 29.392
+    },
+    {
+      "sequence": 558,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 89.4067,
+      "rtt_ms": 35.095
+    },
+    {
+      "sequence": 559,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 89.6193,
+      "rtt_ms": 28.46
+    },
+    {
+      "sequence": 560,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 89.6478,
+      "rtt_ms": 34.936
+    },
+    {
+      "sequence": 561,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 89.9131,
+      "rtt_ms": 28.636
+    },
+    {
+      "sequence": 562,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 89.9418,
+      "rtt_ms": 34.646
+    },
+    {
+      "sequence": 563,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 90.3824,
+      "rtt_ms": 29.011
+    },
+    {
+      "sequence": 564,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 90.4114,
+      "rtt_ms": 35.221
+    },
+    {
+      "sequence": 565,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 90.6233,
+      "rtt_ms": 29.074
+    },
+    {
+      "sequence": 566,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 90.6524,
+      "rtt_ms": 34.287
+    },
+    {
+      "sequence": 567,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 90.9588,
+      "rtt_ms": 29.284
+    },
+    {
+      "sequence": 568,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 90.9881,
+      "rtt_ms": 34.556
+    },
+    {
+      "sequence": 569,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 91.2201,
+      "rtt_ms": 29.32
+    },
+    {
+      "sequence": 570,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 91.2495,
+      "rtt_ms": 34.489
+    },
+    {
+      "sequence": 571,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 91.4965,
+      "rtt_ms": 28.591
+    },
+    {
+      "sequence": 572,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 91.5251,
+      "rtt_ms": 34.509
+    },
+    {
+      "sequence": 573,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 91.8192,
+      "rtt_ms": 28.907
+    },
+    {
+      "sequence": 574,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 91.8482,
+      "rtt_ms": 34.846
+    },
+    {
+      "sequence": 575,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 92.1111,
+      "rtt_ms": 29.079
+    },
+    {
+      "sequence": 576,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 92.1402,
+      "rtt_ms": 34.303
+    },
+    {
+      "sequence": 577,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 92.7023,
+      "rtt_ms": 29.016
+    },
+    {
+      "sequence": 578,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 92.7313,
+      "rtt_ms": 34.929
+    },
+    {
+      "sequence": 579,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 92.9228,
+      "rtt_ms": 28.404
+    },
+    {
+      "sequence": 580,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 92.9512,
+      "rtt_ms": 35.826
+    },
+    {
+      "sequence": 581,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 93.2136,
+      "rtt_ms": 29.022
+    },
+    {
+      "sequence": 582,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 93.2427,
+      "rtt_ms": 34.96
+    },
+    {
+      "sequence": 583,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 93.4497,
+      "rtt_ms": 28.658
+    },
+    {
+      "sequence": 584,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 93.4784,
+      "rtt_ms": 36.059
+    },
+    {
+      "sequence": 585,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 93.7587,
+      "rtt_ms": 29.178
+    },
+    {
+      "sequence": 586,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 93.7879,
+      "rtt_ms": 34.773
+    },
+    {
+      "sequence": 587,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 93.9927,
+      "rtt_ms": 28.72
+    },
+    {
+      "sequence": 588,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 94.0215,
+      "rtt_ms": 34.464
+    },
+    {
+      "sequence": 589,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 94.3348,
+      "rtt_ms": 29.19
+    },
+    {
+      "sequence": 590,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 94.364,
+      "rtt_ms": 51.906
+    },
+    {
+      "sequence": 591,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 94.6022,
+      "rtt_ms": 28.848
+    },
+    {
+      "sequence": 592,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 94.631,
+      "rtt_ms": 34.763
+    },
+    {
+      "sequence": 593,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 95.1162,
+      "rtt_ms": 28.361
+    },
+    {
+      "sequence": 594,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 95.1446,
+      "rtt_ms": 35.102
+    },
+    {
+      "sequence": 595,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 95.3945,
+      "rtt_ms": 34.659
+    },
+    {
+      "sequence": 596,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 95.4292,
+      "rtt_ms": 34.471
+    },
+    {
+      "sequence": 597,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 95.688,
+      "rtt_ms": 29.167
+    },
+    {
+      "sequence": 598,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 95.7171,
+      "rtt_ms": 34.747
+    },
+    {
+      "sequence": 599,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 95.909,
+      "rtt_ms": 29.23
+    },
+    {
+      "sequence": 600,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 95.9383,
+      "rtt_ms": 34.888
+    },
+    {
+      "sequence": 601,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 96.4895,
+      "rtt_ms": 33.795
+    },
+    {
+      "sequence": 602,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 96.5233,
+      "rtt_ms": 35.029
+    },
+    {
+      "sequence": 603,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 96.7501,
+      "rtt_ms": 29.247
+    },
+    {
+      "sequence": 604,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 96.7793,
+      "rtt_ms": 34.405
+    },
+    {
+      "sequence": 605,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 96.9974,
+      "rtt_ms": 28.586
+    },
+    {
+      "sequence": 606,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 97.026,
+      "rtt_ms": 36.153
+    },
+    {
+      "sequence": 607,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 97.316,
+      "rtt_ms": 29.557
+    },
+    {
+      "sequence": 608,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 97.3456,
+      "rtt_ms": 35.123
+    },
+    {
+      "sequence": 609,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 97.5916,
+      "rtt_ms": 28.343
+    },
+    {
+      "sequence": 610,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 97.62,
+      "rtt_ms": 35.001
+    },
+    {
+      "sequence": 611,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 97.9473,
+      "rtt_ms": 29.279
+    },
+    {
+      "sequence": 612,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 97.9766,
+      "rtt_ms": 34.324
+    },
+    {
+      "sequence": 613,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 98.2097,
+      "rtt_ms": 28.914
+    },
+    {
+      "sequence": 614,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 98.2386,
+      "rtt_ms": 34.188
+    },
+    {
+      "sequence": 615,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 98.8064,
+      "rtt_ms": 29.491
+    },
+    {
+      "sequence": 616,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 98.8359,
+      "rtt_ms": 34.054
+    },
+    {
+      "sequence": 617,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 99.1608,
+      "rtt_ms": 28.551
+    },
+    {
+      "sequence": 618,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 99.1893,
+      "rtt_ms": 34.695
+    },
+    {
+      "sequence": 619,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 99.4326,
+      "rtt_ms": 28.794
+    },
+    {
+      "sequence": 620,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 99.4614,
+      "rtt_ms": 35.05
+    },
+    {
+      "sequence": 621,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 99.7156,
+      "rtt_ms": 29.209
+    },
+    {
+      "sequence": 622,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 99.7449,
+      "rtt_ms": 34.437
+    },
+    {
+      "sequence": 623,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 100.0629,
+      "rtt_ms": 28.946
+    },
+    {
+      "sequence": 624,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 100.0919,
+      "rtt_ms": 34.833
+    },
+    {
+      "sequence": 625,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 100.3292,
+      "rtt_ms": 28.262
+    },
+    {
+      "sequence": 626,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 100.3575,
+      "rtt_ms": 34.573
+    },
+    {
+      "sequence": 627,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 100.573,
+      "rtt_ms": 28.619
+    },
+    {
+      "sequence": 628,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 100.6017,
+      "rtt_ms": 35.234
+    },
+    {
+      "sequence": 629,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 101.0981,
+      "rtt_ms": 29.158
+    },
+    {
+      "sequence": 630,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 101.1272,
+      "rtt_ms": 35.213
+    },
+    {
+      "sequence": 631,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 101.4105,
+      "rtt_ms": 39.23
+    },
+    {
+      "sequence": 632,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 101.4498,
+      "rtt_ms": 35.053
+    },
+    {
+      "sequence": 633,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 101.662,
+      "rtt_ms": 30.304
+    },
+    {
+      "sequence": 634,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 101.6924,
+      "rtt_ms": 34.355
+    },
+    {
+      "sequence": 635,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 101.9146,
+      "rtt_ms": 28.287
+    },
+    {
+      "sequence": 636,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 101.9429,
+      "rtt_ms": 35.613
+    },
+    {
+      "sequence": 637,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 102.2155,
+      "rtt_ms": 28.793
+    },
+    {
+      "sequence": 638,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 102.2443,
+      "rtt_ms": 34.761
+    },
+    {
+      "sequence": 639,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 102.4744,
+      "rtt_ms": 28.441
+    },
+    {
+      "sequence": 640,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 102.5029,
+      "rtt_ms": 35.606
+    },
+    {
+      "sequence": 641,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 102.7162,
+      "rtt_ms": 28.857
+    },
+    {
+      "sequence": 642,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 102.7451,
+      "rtt_ms": 34.329
+    },
+    {
+      "sequence": 643,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 103.0048,
+      "rtt_ms": 28.111
+    },
+    {
+      "sequence": 644,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 103.0329,
+      "rtt_ms": 35.619
+    },
+    {
+      "sequence": 645,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 103.5383,
+      "rtt_ms": 29.307
+    },
+    {
+      "sequence": 646,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 103.5676,
+      "rtt_ms": 34.255
+    },
+    {
+      "sequence": 647,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 103.7749,
+      "rtt_ms": 29.152
+    },
+    {
+      "sequence": 648,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 103.8041,
+      "rtt_ms": 34.562
+    },
+    {
+      "sequence": 649,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 104.1145,
+      "rtt_ms": 28.856
+    },
+    {
+      "sequence": 650,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 104.1434,
+      "rtt_ms": 35.106
+    },
+    {
+      "sequence": 651,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 104.3662,
+      "rtt_ms": 29.537
+    },
+    {
+      "sequence": 652,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 104.3957,
+      "rtt_ms": 34.275
+    },
+    {
+      "sequence": 653,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 104.5951,
+      "rtt_ms": 29.62
+    },
+    {
+      "sequence": 654,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 104.6247,
+      "rtt_ms": 35.605
+    },
+    {
+      "sequence": 655,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 104.8721,
+      "rtt_ms": 29.251
+    },
+    {
+      "sequence": 656,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 104.9014,
+      "rtt_ms": 35.361
+    },
+    {
+      "sequence": 657,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 105.187,
+      "rtt_ms": 28.78
+    },
+    {
+      "sequence": 658,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 105.2158,
+      "rtt_ms": 35.742
+    },
+    {
+      "sequence": 659,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 105.4316,
+      "rtt_ms": 43.867
+    },
+    {
+      "sequence": 660,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 105.4755,
+      "rtt_ms": 35.368
+    },
+    {
+      "sequence": 661,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 105.9946,
+      "rtt_ms": 28.883
+    },
+    {
+      "sequence": 662,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 106.0235,
+      "rtt_ms": 35.046
+    },
+    {
+      "sequence": 663,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 106.346,
+      "rtt_ms": 28.396
+    },
+    {
+      "sequence": 664,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 106.3744,
+      "rtt_ms": 35.461
+    },
+    {
+      "sequence": 665,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 106.6776,
+      "rtt_ms": 30.075
+    },
+    {
+      "sequence": 666,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 106.7077,
+      "rtt_ms": 35.844
+    },
+    {
+      "sequence": 667,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 106.9318,
+      "rtt_ms": 28.776
+    },
+    {
+      "sequence": 668,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 106.9606,
+      "rtt_ms": 35.169
+    },
+    {
+      "sequence": 669,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 107.2494,
+      "rtt_ms": 29.006
+    },
+    {
+      "sequence": 670,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 107.2784,
+      "rtt_ms": 34.121
+    },
+    {
+      "sequence": 671,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 107.5792,
+      "rtt_ms": 28.411
+    },
+    {
+      "sequence": 672,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 107.6077,
+      "rtt_ms": 34.924
+    },
+    {
+      "sequence": 673,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 107.9196,
+      "rtt_ms": 29.604
+    },
+    {
+      "sequence": 674,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 107.9492,
+      "rtt_ms": 33.984
+    },
+    {
+      "sequence": 675,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 108.5038,
+      "rtt_ms": 29.249
+    },
+    {
+      "sequence": 676,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 108.5331,
+      "rtt_ms": 34.504
+    },
+    {
+      "sequence": 677,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 108.7403,
+      "rtt_ms": 28.917
+    },
+    {
+      "sequence": 678,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 108.7693,
+      "rtt_ms": 34.976
+    },
+    {
+      "sequence": 679,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 109.0956,
+      "rtt_ms": 28.73
+    },
+    {
+      "sequence": 680,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 109.1244,
+      "rtt_ms": 34.766
+    },
+    {
+      "sequence": 681,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 109.4452,
+      "rtt_ms": 45.11
+    },
+    {
+      "sequence": 682,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 109.4903,
+      "rtt_ms": 34.93
+    },
+    {
+      "sequence": 683,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 109.8059,
+      "rtt_ms": 29.535
+    },
+    {
+      "sequence": 684,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 109.8354,
+      "rtt_ms": 34.841
+    },
+    {
+      "sequence": 685,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 110.0992,
+      "rtt_ms": 29.522
+    },
+    {
+      "sequence": 686,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 110.1287,
+      "rtt_ms": 35.029
+    },
+    {
+      "sequence": 687,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 110.3878,
+      "rtt_ms": 28.915
+    },
+    {
+      "sequence": 688,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 110.4167,
+      "rtt_ms": 34.491
+    },
+    {
+      "sequence": 689,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 110.9169,
+      "rtt_ms": 29.035
+    },
+    {
+      "sequence": 690,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 110.946,
+      "rtt_ms": 34.468
+    },
+    {
+      "sequence": 691,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 111.1614,
+      "rtt_ms": 28.855
+    },
+    {
+      "sequence": 692,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 111.1903,
+      "rtt_ms": 35.375
+    },
+    {
+      "sequence": 693,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 111.4547,
+      "rtt_ms": 43.394
+    },
+    {
+      "sequence": 694,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 111.4981,
+      "rtt_ms": 33.954
+    },
+    {
+      "sequence": 695,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 111.7606,
+      "rtt_ms": 29.351
+    },
+    {
+      "sequence": 696,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 111.79,
+      "rtt_ms": 34.994
+    },
+    {
+      "sequence": 697,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 112.0525,
+      "rtt_ms": 29.165
+    },
+    {
+      "sequence": 698,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 112.0817,
+      "rtt_ms": 34.905
+    },
+    {
+      "sequence": 699,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 112.4134,
+      "rtt_ms": 29.559
+    },
+    {
+      "sequence": 700,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 112.443,
+      "rtt_ms": 51.243
+    },
+    {
+      "sequence": 701,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 113.076,
+      "rtt_ms": 33.749
+    },
+    {
+      "sequence": 702,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 113.1097,
+      "rtt_ms": 35.081
+    },
+    {
+      "sequence": 703,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 113.3567,
+      "rtt_ms": 29.225
+    },
+    {
+      "sequence": 704,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 113.386,
+      "rtt_ms": 35.491
+    },
+    {
+      "sequence": 705,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 113.6455,
+      "rtt_ms": 29.107
+    },
+    {
+      "sequence": 706,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 113.6747,
+      "rtt_ms": 35.322
+    },
+    {
+      "sequence": 707,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 113.9949,
+      "rtt_ms": 29.19
+    },
+    {
+      "sequence": 708,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 114.0241,
+      "rtt_ms": 34.104
+    },
+    {
+      "sequence": 709,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 114.2889,
+      "rtt_ms": 29.278
+    },
+    {
+      "sequence": 710,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 114.3182,
+      "rtt_ms": 34.797
+    },
+    {
+      "sequence": 711,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 114.5044,
+      "rtt_ms": 28.681
+    },
+    {
+      "sequence": 712,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 114.5331,
+      "rtt_ms": 34.592
+    },
+    {
+      "sequence": 713,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 114.7878,
+      "rtt_ms": 29.685
+    },
+    {
+      "sequence": 714,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 114.8175,
+      "rtt_ms": 34.894
+    },
+    {
+      "sequence": 715,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 115.332,
+      "rtt_ms": 29.343
+    },
+    {
+      "sequence": 716,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 115.3614,
+      "rtt_ms": 34.962
+    },
+    {
+      "sequence": 717,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 115.6774,
+      "rtt_ms": 29.003
+    },
+    {
+      "sequence": 718,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 115.7065,
+      "rtt_ms": 34.815
+    },
+    {
+      "sequence": 719,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 116.021,
+      "rtt_ms": 29.129
+    },
+    {
+      "sequence": 720,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 116.0502,
+      "rtt_ms": 33.974
+    },
+    {
+      "sequence": 721,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 116.3444,
+      "rtt_ms": 28.664
+    },
+    {
+      "sequence": 722,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 116.3731,
+      "rtt_ms": 35.27
+    },
+    {
+      "sequence": 723,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 116.6824,
+      "rtt_ms": 29.521
+    },
+    {
+      "sequence": 724,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 116.712,
+      "rtt_ms": 35.235
+    },
+    {
+      "sequence": 725,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 116.9267,
+      "rtt_ms": 28.81
+    },
+    {
+      "sequence": 726,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 116.9555,
+      "rtt_ms": 34.974
+    },
+    {
+      "sequence": 727,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 117.2571,
+      "rtt_ms": 29.57
+    },
+    {
+      "sequence": 728,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 117.2867,
+      "rtt_ms": 34.758
+    },
+    {
+      "sequence": 729,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 117.7497,
+      "rtt_ms": 28.664
+    },
+    {
+      "sequence": 730,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 117.7784,
+      "rtt_ms": 35.663
+    },
+    {
+      "sequence": 731,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 118.0639,
+      "rtt_ms": 29.212
+    },
+    {
+      "sequence": 732,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 118.0931,
+      "rtt_ms": 33.43
+    },
+    {
+      "sequence": 733,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 118.3625,
+      "rtt_ms": 29.003
+    },
+    {
+      "sequence": 734,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 118.3915,
+      "rtt_ms": 35.181
+    },
+    {
+      "sequence": 735,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 118.6731,
+      "rtt_ms": 28.693
+    },
+    {
+      "sequence": 736,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 118.7018,
+      "rtt_ms": 34.45
+    },
+    {
+      "sequence": 737,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 118.9092,
+      "rtt_ms": 28.716
+    },
+    {
+      "sequence": 738,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 118.9379,
+      "rtt_ms": 35.269
+    },
+    {
+      "sequence": 739,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 119.2704,
+      "rtt_ms": 28.567
+    },
+    {
+      "sequence": 740,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 119.299,
+      "rtt_ms": 34.615
+    },
+    {
+      "sequence": 741,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 119.6032,
+      "rtt_ms": 28.576
+    },
+    {
+      "sequence": 742,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 119.6318,
+      "rtt_ms": 34.908
+    },
+    {
+      "sequence": 743,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 120.1603,
+      "rtt_ms": 28.886
+    },
+    {
+      "sequence": 744,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 120.1892,
+      "rtt_ms": 34.454
+    },
+    {
+      "sequence": 745,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 120.4219,
+      "rtt_ms": 29.436
+    },
+    {
+      "sequence": 746,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 120.4513,
+      "rtt_ms": 34.321
+    },
+    {
+      "sequence": 747,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 120.7587,
+      "rtt_ms": 28.6
+    },
+    {
+      "sequence": 748,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 120.7873,
+      "rtt_ms": 34.644
+    },
+    {
+      "sequence": 749,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 121.0294,
+      "rtt_ms": 29.032
+    },
+    {
+      "sequence": 750,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 121.0584,
+      "rtt_ms": 34.87
+    },
+    {
+      "sequence": 751,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 121.2897,
+      "rtt_ms": 28.416
+    },
+    {
+      "sequence": 752,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 121.3181,
+      "rtt_ms": 34.852
+    },
+    {
+      "sequence": 753,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 121.5574,
+      "rtt_ms": 28.887
+    },
+    {
+      "sequence": 754,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 121.5863,
+      "rtt_ms": 35.145
+    },
+    {
+      "sequence": 755,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 121.9044,
+      "rtt_ms": 28.896
+    },
+    {
+      "sequence": 756,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 121.9333,
+      "rtt_ms": 34.907
+    },
+    {
+      "sequence": 757,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 122.4916,
+      "rtt_ms": 45.116
+    },
+    {
+      "sequence": 758,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 122.5367,
+      "rtt_ms": 34.358
+    },
+    {
+      "sequence": 759,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 122.81,
+      "rtt_ms": 29.82
+    },
+    {
+      "sequence": 760,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 122.8398,
+      "rtt_ms": 34.105
+    },
+    {
+      "sequence": 761,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 123.0695,
+      "rtt_ms": 28.694
+    },
+    {
+      "sequence": 762,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 123.0982,
+      "rtt_ms": 35.029
+    },
+    {
+      "sequence": 763,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 123.3013,
+      "rtt_ms": 28.959
+    },
+    {
+      "sequence": 764,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 123.3302,
+      "rtt_ms": 34.768
+    },
+    {
+      "sequence": 765,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 123.532,
+      "rtt_ms": 28.753
+    },
+    {
+      "sequence": 766,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 123.5608,
+      "rtt_ms": 34.995
+    },
+    {
+      "sequence": 767,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 123.7627,
+      "rtt_ms": 29.11
+    },
+    {
+      "sequence": 768,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 123.7918,
+      "rtt_ms": 34.775
+    },
+    {
+      "sequence": 769,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 124.0404,
+      "rtt_ms": 29.515
+    },
+    {
+      "sequence": 770,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 124.0699,
+      "rtt_ms": 34.576
+    },
+    {
+      "sequence": 771,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 124.3821,
+      "rtt_ms": 28.456
+    },
+    {
+      "sequence": 772,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 124.4105,
+      "rtt_ms": 35.441
+    },
+    {
+      "sequence": 773,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 124.9219,
+      "rtt_ms": 29.047
+    },
+    {
+      "sequence": 774,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 124.9509,
+      "rtt_ms": 35.265
+    },
+    {
+      "sequence": 775,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 125.2531,
+      "rtt_ms": 28.52
+    },
+    {
+      "sequence": 776,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 125.2817,
+      "rtt_ms": 34.982
+    },
+    {
+      "sequence": 777,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 125.6111,
+      "rtt_ms": 28.783
+    },
+    {
+      "sequence": 778,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 125.6399,
+      "rtt_ms": 35.749
+    },
+    {
+      "sequence": 779,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 125.8997,
+      "rtt_ms": 28.969
+    },
+    {
+      "sequence": 780,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 125.9287,
+      "rtt_ms": 35.253
+    },
+    {
+      "sequence": 781,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 126.1902,
+      "rtt_ms": 28.866
+    },
+    {
+      "sequence": 782,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 126.219,
+      "rtt_ms": 35.06
+    },
+    {
+      "sequence": 783,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 126.478,
+      "rtt_ms": 28.744
+    },
+    {
+      "sequence": 784,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 126.5067,
+      "rtt_ms": 52.546
+    },
+    {
+      "sequence": 785,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 126.8338,
+      "rtt_ms": 29.539
+    },
+    {
+      "sequence": 786,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 126.8633,
+      "rtt_ms": 34.22
+    },
+    {
+      "sequence": 787,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 127.4101,
+      "rtt_ms": 29.197
+    },
+    {
+      "sequence": 788,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 127.4393,
+      "rtt_ms": 34.374
+    },
+    {
+      "sequence": 789,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 127.7638,
+      "rtt_ms": 29.151
+    },
+    {
+      "sequence": 790,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 127.793,
+      "rtt_ms": 34.304
+    },
+    {
+      "sequence": 791,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 128.0404,
+      "rtt_ms": 29.532
+    },
+    {
+      "sequence": 792,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 128.0699,
+      "rtt_ms": 34.378
+    },
+    {
+      "sequence": 793,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 128.3135,
+      "rtt_ms": 29.007
+    },
+    {
+      "sequence": 794,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 128.3425,
+      "rtt_ms": 33.814
+    },
+    {
+      "sequence": 795,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 128.5866,
+      "rtt_ms": 29.203
+    },
+    {
+      "sequence": 796,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 128.6158,
+      "rtt_ms": 34.637
+    },
+    {
+      "sequence": 797,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 128.9337,
+      "rtt_ms": 28.895
+    },
+    {
+      "sequence": 798,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 128.9626,
+      "rtt_ms": 34.739
+    },
+    {
+      "sequence": 799,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 129.2847,
+      "rtt_ms": 29.054
+    },
+    {
+      "sequence": 800,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 129.3138,
+      "rtt_ms": 34.394
+    },
+    {
+      "sequence": 801,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 129.8565,
+      "rtt_ms": 34.184
+    },
+    {
+      "sequence": 802,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 129.8907,
+      "rtt_ms": 34.211
+    },
+    {
+      "sequence": 803,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 130.2141,
+      "rtt_ms": 28.756
+    },
+    {
+      "sequence": 804,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 130.2429,
+      "rtt_ms": 35.026
+    },
+    {
+      "sequence": 805,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 130.4291,
+      "rtt_ms": 28.884
+    },
+    {
+      "sequence": 806,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 130.458,
+      "rtt_ms": 34.138
+    },
+    {
+      "sequence": 807,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 130.7407,
+      "rtt_ms": 29.44
+    },
+    {
+      "sequence": 808,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 130.7702,
+      "rtt_ms": 34.652
+    },
+    {
+      "sequence": 809,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 130.9626,
+      "rtt_ms": 29.549
+    },
+    {
+      "sequence": 810,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 130.9921,
+      "rtt_ms": 34.318
+    },
+    {
+      "sequence": 811,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 131.266,
+      "rtt_ms": 29.018
+    },
+    {
+      "sequence": 812,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 131.2951,
+      "rtt_ms": 35.202
+    },
+    {
+      "sequence": 813,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 131.6028,
+      "rtt_ms": 29.336
+    },
+    {
+      "sequence": 814,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 131.6322,
+      "rtt_ms": 34.873
+    },
+    {
+      "sequence": 815,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 132.1695,
+      "rtt_ms": 28.51
+    },
+    {
+      "sequence": 816,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 132.198,
+      "rtt_ms": 35.034
+    },
+    {
+      "sequence": 817,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 132.5046,
+      "rtt_ms": 29.484
+    },
+    {
+      "sequence": 818,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 132.5341,
+      "rtt_ms": 51.833
+    },
+    {
+      "sequence": 819,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 132.7434,
+      "rtt_ms": 28.38
+    },
+    {
+      "sequence": 820,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 132.7718,
+      "rtt_ms": 35.144
+    },
+    {
+      "sequence": 821,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 132.9811,
+      "rtt_ms": 28.765
+    },
+    {
+      "sequence": 822,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 133.0099,
+      "rtt_ms": 34.827
+    },
+    {
+      "sequence": 823,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 133.2988,
+      "rtt_ms": 29.603
+    },
+    {
+      "sequence": 824,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 133.3284,
+      "rtt_ms": 35.281
+    },
+    {
+      "sequence": 825,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 133.5711,
+      "rtt_ms": 29.34
+    },
+    {
+      "sequence": 826,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 133.6005,
+      "rtt_ms": 34.437
+    },
+    {
+      "sequence": 827,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 133.8697,
+      "rtt_ms": 28.31
+    },
+    {
+      "sequence": 828,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 133.898,
+      "rtt_ms": 34.632
+    },
+    {
+      "sequence": 829,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 134.4336,
+      "rtt_ms": 28.887
+    },
+    {
+      "sequence": 830,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 134.4625,
+      "rtt_ms": 33.81
+    },
+    {
+      "sequence": 831,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 134.7025,
+      "rtt_ms": 29.435
+    },
+    {
+      "sequence": 832,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 134.7319,
+      "rtt_ms": 34.311
+    },
+    {
+      "sequence": 833,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 134.9714,
+      "rtt_ms": 29.234
+    },
+    {
+      "sequence": 834,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 135.0007,
+      "rtt_ms": 34.499
+    },
+    {
+      "sequence": 835,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 135.3138,
+      "rtt_ms": 28.811
+    },
+    {
+      "sequence": 836,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 135.3426,
+      "rtt_ms": 34.633
+    },
+    {
+      "sequence": 837,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 135.654,
+      "rtt_ms": 28.61
+    },
+    {
+      "sequence": 838,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 135.6826,
+      "rtt_ms": 34.643
+    },
+    {
+      "sequence": 839,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 135.8951,
+      "rtt_ms": 29.533
+    },
+    {
+      "sequence": 840,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 135.9247,
+      "rtt_ms": 34.298
+    },
+    {
+      "sequence": 841,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 136.1169,
+      "rtt_ms": 29.002
+    },
+    {
+      "sequence": 842,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 136.1459,
+      "rtt_ms": 34.737
+    },
+    {
+      "sequence": 843,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 136.3664,
+      "rtt_ms": 29.363
+    },
+    {
+      "sequence": 844,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 136.3958,
+      "rtt_ms": 35.602
+    },
+    {
+      "sequence": 845,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 136.9477,
+      "rtt_ms": 29.326
+    },
+    {
+      "sequence": 846,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 136.977,
+      "rtt_ms": 34.307
+    },
+    {
+      "sequence": 847,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 137.2052,
+      "rtt_ms": 28.422
+    },
+    {
+      "sequence": 848,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 137.2336,
+      "rtt_ms": 35.059
+    },
+    {
+      "sequence": 849,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 137.4993,
+      "rtt_ms": 28.82
+    },
+    {
+      "sequence": 850,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 137.5281,
+      "rtt_ms": 34.483
+    },
+    {
+      "sequence": 851,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 137.7958,
+      "rtt_ms": 29.331
+    },
+    {
+      "sequence": 852,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 137.8252,
+      "rtt_ms": 35.471
+    },
+    {
+      "sequence": 853,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 138.1399,
+      "rtt_ms": 28.824
+    },
+    {
+      "sequence": 854,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 138.1687,
+      "rtt_ms": 35.152
+    },
+    {
+      "sequence": 855,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 138.4846,
+      "rtt_ms": 29.463
+    },
+    {
+      "sequence": 856,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 138.5141,
+      "rtt_ms": 34.14
+    },
+    {
+      "sequence": 857,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 138.7851,
+      "rtt_ms": 29.274
+    },
+    {
+      "sequence": 858,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 138.8144,
+      "rtt_ms": 34.398
+    },
+    {
+      "sequence": 859,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 139.2603,
+      "rtt_ms": 28.775
+    },
+    {
+      "sequence": 860,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 139.2891,
+      "rtt_ms": 35.041
+    },
+    {
+      "sequence": 861,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 139.5327,
+      "rtt_ms": 28.728
+    },
+    {
+      "sequence": 862,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 139.5614,
+      "rtt_ms": 51.785
+    },
+    {
+      "sequence": 863,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 139.9117,
+      "rtt_ms": 28.342
+    },
+    {
+      "sequence": 864,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 139.94,
+      "rtt_ms": 35.971
+    },
+    {
+      "sequence": 865,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 140.1415,
+      "rtt_ms": 28.543
+    },
+    {
+      "sequence": 866,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 140.17,
+      "rtt_ms": 35.344
+    },
+    {
+      "sequence": 867,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 140.4896,
+      "rtt_ms": 28.982
+    },
+    {
+      "sequence": 868,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 140.5186,
+      "rtt_ms": 34.637
+    },
+    {
+      "sequence": 869,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 140.8138,
+      "rtt_ms": 28.733
+    },
+    {
+      "sequence": 870,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 140.8426,
+      "rtt_ms": 34.545
+    },
+    {
+      "sequence": 871,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 141.1351,
+      "rtt_ms": 29.27
+    },
+    {
+      "sequence": 872,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 141.1644,
+      "rtt_ms": 34.102
+    },
+    {
+      "sequence": 873,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 141.5927,
+      "rtt_ms": 28.921
+    },
+    {
+      "sequence": 874,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 141.6216,
+      "rtt_ms": 34.591
+    },
+    {
+      "sequence": 875,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 141.8563,
+      "rtt_ms": 28.997
+    },
+    {
+      "sequence": 876,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 141.8853,
+      "rtt_ms": 35.224
+    },
+    {
+      "sequence": 877,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 142.0795,
+      "rtt_ms": 28.963
+    },
+    {
+      "sequence": 878,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 142.1085,
+      "rtt_ms": 34.441
+    },
+    {
+      "sequence": 879,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 142.4217,
+      "rtt_ms": 29.025
+    },
+    {
+      "sequence": 880,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 142.4507,
+      "rtt_ms": 34.913
+    },
+    {
+      "sequence": 881,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 142.7783,
+      "rtt_ms": 29.787
+    },
+    {
+      "sequence": 882,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 142.8081,
+      "rtt_ms": 35.073
+    },
+    {
+      "sequence": 883,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 143.1294,
+      "rtt_ms": 29.486
+    },
+    {
+      "sequence": 884,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 143.1589,
+      "rtt_ms": 34.612
+    },
+    {
+      "sequence": 885,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 143.4121,
+      "rtt_ms": 29.017
+    },
+    {
+      "sequence": 886,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 143.4412,
+      "rtt_ms": 35.452
+    },
+    {
+      "sequence": 887,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 143.9776,
+      "rtt_ms": 29.611
+    },
+    {
+      "sequence": 888,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 144.0072,
+      "rtt_ms": 35.447
+    },
+    {
+      "sequence": 889,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 144.2918,
+      "rtt_ms": 29.427
+    },
+    {
+      "sequence": 890,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 144.3213,
+      "rtt_ms": 35.088
+    },
+    {
+      "sequence": 891,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 144.5157,
+      "rtt_ms": 29.344
+    },
+    {
+      "sequence": 892,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 144.545,
+      "rtt_ms": 35.632
+    },
+    {
+      "sequence": 893,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 144.8629,
+      "rtt_ms": 28.868
+    },
+    {
+      "sequence": 894,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 144.8918,
+      "rtt_ms": 35.906
+    },
+    {
+      "sequence": 895,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 145.224,
+      "rtt_ms": 28.734
+    },
+    {
+      "sequence": 896,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 145.2528,
+      "rtt_ms": 34.738
+    },
+    {
+      "sequence": 897,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 145.5817,
+      "rtt_ms": 52.523
+    },
+    {
+      "sequence": 898,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 145.6342,
+      "rtt_ms": 34.04
+    },
+    {
+      "sequence": 899,
+      "block": "ALL_V29_RTC_ON",
+      "node": 2,
+      "host_ok": true,
+      "elapsed_s": 145.9323,
+      "rtt_ms": 28.757
+    },
+    {
+      "sequence": 900,
+      "block": "ALL_V29_RTC_ON",
+      "node": 3,
+      "host_ok": true,
+      "elapsed_s": 145.961,
+      "rtt_ms": 35.558
+    }
+  ],
+  "comparison": {
+    "host_requests": 900,
+    "host_verified": 900,
+    "observed_requests": 900,
+    "observed_responses": 900,
+    "missing_host_verified": [],
+    "additional_observed_responses": [],
+    "repeated_requests": 0,
+    "repeated_responses": 0
+  },
+  "frame_count": 2290,
+  "baseline_final": [
+    1333,
+    1333,
+    1333
+  ],
+  "final_runtime": {
+    "nodes": [
+      {
+        "node": 1,
+        "rate_ticks": 1333,
+        "rtc_quality": 1,
+        "rtc_temperature_c": 23.25,
+        "lcd_kind": 0,
+        "lcd_ready": 0,
+        "lcd_clock": 0,
+        "gpio_mode": 0,
+        "stack_watermark": 335,
+        "tinyml_status": 0,
+        "tinyml_rate": 48,
+        "peer_active": 0,
+        "late_counter": 0,
+        "memory_info_verified": true
+      },
+      {
+        "node": 2,
+        "rate_ticks": 1333,
+        "rtc_quality": 2,
+        "rtc_temperature_c": 23.25,
+        "lcd_kind": 2,
+        "lcd_ready": 1,
+        "lcd_clock": 1,
+        "gpio_mode": 0,
+        "stack_watermark": 341,
+        "tinyml_status": 0,
+        "tinyml_rate": 48,
+        "peer_active": 0,
+        "late_counter": 0,
+        "memory_info_verified": true
+      },
+      {
+        "node": 3,
+        "rate_ticks": 1333,
+        "rtc_quality": 2,
+        "rtc_temperature_c": 23.25,
+        "lcd_kind": 1,
+        "lcd_ready": 1,
+        "lcd_clock": 1,
+        "gpio_mode": 0,
+        "stack_watermark": 280,
+        "tinyml_status": 0,
+        "tinyml_rate": 48,
+        "peer_active": 0,
+        "late_counter": 0
+      }
+    ],
+    "trace": [
+      {
+        "bytes": 24,
+        "crc_ok": true,
+        "exact_match": true
+      },
+      {
+        "bytes": 40,
+        "crc_ok": true,
+        "exact_match": true
+      },
+      {
+        "bytes": 96,
+        "crc_ok": true,
+        "exact_match": true
+      }
+    ],
+    "raw_trace": {
+      "word": "NLP V29",
+      "ticks_per_bit": 1333,
+      "count": 92,
+      "crc_ok": true,
+      "exact_match": true
+    },
+    "rtc_final": [
+      1,
+      2,
+      2
+    ]
+  }
+}

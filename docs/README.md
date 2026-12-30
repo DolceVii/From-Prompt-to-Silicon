@@ -1,6 +1,6 @@
 # Ευρετήριο τεκμηρίωσης NLP-BUS
 
-Η τρέχουσα εγκατάσταση είναι αποκλειστικά **2.1.0 / app-v28** με τον διορθωμένο offline verifier. [Λήψη ZIP](../install/NLP_BUS_2.1.0.zip?raw=true) · [Αρχική σελίδα](../README.md).
+Η τρέχουσα εγκατάσταση είναι αποκλειστικά **2.1.0 / app-v29** με τον διορθωμένο offline verifier. [Λήψη ZIP](../install/NLP_BUS_2.1.0.zip?raw=true) · [Αρχική σελίδα](../README.md).
 
 ## 1. Εγκατάσταση και λειτουργία
 
@@ -9,7 +9,9 @@
 - [Συνεργασία CPU και κοινόχρηστη SRAM](PEER_GR.md), [RTC](RTC_GR.md), [καταγραφή παλμών](TRACE_GR.md), [TinyML](TINYML_GR.md).
 - [Τρέχον manifest](NLP_BUS_Release_Manifest.json) · [πλήρης βιβλιογραφία](BIBLIOGRAPHY_GR.md).
 
-## 2. Τρέχουσα τεκμηρίωση και επαληθευμένα πειράματα v28
+## 2. Τρέχουσα τεκμηρίωση v29 και ιστορικά πειράματα v28
+
+- [Διόρθωση Timer1 και πραγματικές δοκιμές v29](NLP_BUS_v29_Timer1_GR.md).
 
 - [Ενιαία τεχνική και επιστημονική αναφορά PDF](NLP_BUS_Experimental_Report_20261225.pdf) και [πηγαίο κείμενο συμπληρωματικής ανάλυσης](NLP_BUS_Research_Analysis_GR.md).
 - [Τελική 150λεπτη δοκιμή v28](NLP_BUS_v28_Final_150min_GR.md), [δεδομένα 151 δειγμάτων](NLP_BUS_v28_Final_150min_20261226.json), [διάγραμμα](NLP_BUS_v28_Final_150min_20261226.png).

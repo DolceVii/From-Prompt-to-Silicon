@@ -6,9 +6,9 @@
 #define NLP_BAUD 12000UL
 #endif
 #define DEFAULT_TICKS ((F_CPU+NLP_BAUD/2)/NLP_BAUD)
-static volatile uint16_t bit_ticks=DEFAULT_TICKS;
+static volatile uint16_t bit_ticks=DEFAULT_TICKS, half_ticks=DEFAULT_TICKS/2, other_half_ticks=DEFAULT_TICKS-DEFAULT_TICKS/2;
 #define BIT_TICKS bit_ticks
-#define HALF (BIT_TICKS/2)
+#define HALF half_ticks
 #define RING_MASK 63
 enum { IDLE, RX, TX
 #ifdef NLP_TRACE
@@ -27,7 +27,7 @@ static volatile uint8_t mode, rx_head,rx_tail,rx_ring[64],rx_byte,rx_bit;
  * This module is NOT linked into Stage0/Stage1 or other callers. */
 static const uint8_t * volatile tx_data;
 static volatile uint8_t tx_len,tx_index,tx_bit,tx_center,tx_high,tx_result,tx_shift;
-static volatile uint16_t ms,last_activity,collisions,diag_stop,diag_overflow;
+static volatile uint16_t ms,last_activity,collisions,diag_stop,diag_overflow,diag_tx_late;
 static inline uint8_t high(void) { return (PINB & _BV(PB0))!=0; }
 /* D8/PB0: μόνο ενεργό LOW ή είσοδος υψηλής αντίστασης. Ποτέ HIGH. */
 static inline __attribute__((always_inline)) void drive(uint8_t h) { if(h) DDRB &= ~_BV(DDB0); else DDRB |= _BV(DDB0); }
@@ -39,6 +39,18 @@ static inline __attribute__((always_inline)) void listen(void) {
     TIFR1=_BV(ICF1)|_BV(OCF1A);
     TIMSK1 |= _BV(ICIE1);
 }
+/* Program the next compare BEFORE advancing the TX byte state. If execution
+ * missed the deadline, release D8 and let the existing retry queue recover.
+ * No 16-bit wrap wait; distinguish deadline miss from wire collision. */
+static inline __attribute__((always_inline)) uint8_t tx_schedule(uint16_t dt){
+    uint16_t next=OCR1A+dt;
+    OCR1A=next;
+    if((int16_t)(next-TCNT1)<8){
+        ++diag_tx_late;tx_result=2;listen();return 0;
+    }
+    return 1;
+}
+uint16_t phy_tx_late(void){uint16_t t;ATOMIC_BLOCK(ATOMIC_RESTORESTATE){t=diag_tx_late;}return t;}
 ISR(TIMER0_COMPA_vect) { ++ms; }
 ISR(TIMER1_CAPT_vect) {
     uint16_t t=ICR1;
@@ -78,21 +90,23 @@ ISR(TIMER1_COMPA_vect) {
         }
     } else if(mode==TX) {
         if(tx_center) {
+            if(!tx_schedule(other_half_ticks))return;
             if(tx_high && !high()) {
                 ++collisions; tx_result=2; listen(); return;
             }
-            tx_center=0; OCR1A += BIT_TICKS-HALF;
+            tx_center=0;
         } else {
-            ++tx_bit;
-            if(tx_bit==10) {
-                tx_bit=0;
-                if(++tx_index==tx_len) { tx_result=1; listen(); return; }
-            }
-            if(tx_bit==0){tx_shift=tx_data[tx_index];tx_high=0;}
-            else if(tx_bit==9){tx_high=1;}
-            else {tx_high=tx_shift&1; tx_shift>>=1;}
-            drive(tx_high);
-            tx_center=1; OCR1A += HALF;
+            if(!tx_schedule(HALF))return;
+            uint8_t bit=tx_bit+1,h;
+            if(bit==10){
+                bit=0;
+                uint8_t index=tx_index+1;tx_index=index;
+                if(index==tx_len){tx_result=1;listen();return;}
+                tx_shift=tx_data[index];h=0;
+            }else if(bit==9)h=1;
+            else{uint8_t shift=tx_shift;h=shift&1;tx_shift=shift>>1;}
+            tx_bit=bit;tx_high=h;drive(h);
+            tx_center=1;
         }
     }
 }
@@ -137,7 +151,7 @@ uint8_t phy_set_ticks(uint16_t ticks){
     uint8_t ok=0;
     if(ticks<160||ticks>4000)return 0;
     ATOMIC_BLOCK(ATOMIC_RESTORESTATE){
-        if(mode==IDLE&&high()){bit_ticks=ticks;rx_head=rx_tail=0;ok=1;}
+        if(mode==IDLE&&high()){bit_ticks=ticks;half_ticks=ticks/2;other_half_ticks=ticks-half_ticks;rx_head=rx_tail=0;ok=1;}
     }
     return ok;
 }
@@ -152,7 +166,7 @@ uint8_t phy_recover_ticks(uint16_t ticks){
 #ifdef NLP_TRACE
    if(mode==TRACE){trace_state=4;TCCR1B=_BV(CS10);}
 #endif
-   bit_ticks=ticks;rx_head=rx_tail=0;tx_result=0;listen();ok=1;
+   bit_ticks=ticks;half_ticks=ticks/2;other_half_ticks=ticks-half_ticks;rx_head=rx_tail=0;tx_result=0;listen();ok=1;
   }
  }
  return ok;

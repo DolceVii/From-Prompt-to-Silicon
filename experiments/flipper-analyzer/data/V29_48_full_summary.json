@@ -1,0 +1,28 @@
+{
+  "run": "V29_48_full",
+  "records": 2290,
+  "crc_valid": 2290,
+  "crc_invalid": 0,
+  "observed_span_s": 148.098,
+  "verified_info_responders": 0,
+  "rates_bps": {
+    "48000": 2290
+  },
+  "opcode_counts": {
+    "0x62": 148,
+    "0x63": 148,
+    "0x23": 134,
+    "0x6B": 4,
+    "0xEB": 4,
+    "0x6F": 4,
+    "0xEF": 4,
+    "0x50": 22,
+    "0xD0": 22,
+    "0x20": 900,
+    "0xA0": 900
+  },
+  "matched_rtc_pairs": 148,
+  "unmatched_follow_records": 0,
+  "temperature_c_min": 23.0,
+  "temperature_c_max": 23.25
+}

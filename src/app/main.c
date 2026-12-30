@@ -63,6 +63,7 @@ static uint8_t diag_lease_revert; /* rare event, saturates at 255 */
 static nlp_tx_age tx_age;
 
 extern void phy_diag_read(uint16_t *stop_errors,uint16_t *overflows);
+extern uint16_t phy_tx_late(void);
 extern uint8_t phy_recover_ticks(uint16_t ticks);
 
 extern uint8_t __bss_end;
@@ -390,13 +391,14 @@ static void handle(decoder*d,uint8_t from_usb){
   p[0]=status;p[1]=quiet.active;write16(p+2,quiet.token);write16(p+4,maintenance_remaining(&quiet,now));
   uint8_t len=app_frame(b,0xec,uid,p,sizeof(b)-16);if(from_usb)uart_send(b,len);else enqueue(b,len);return;
  }
- if(op==0x6b&&local&&d->bytes[1]==12){
-  uint16_t stop_errors,overflows;uint8_t b[40],*p=b+14;
+ if(op==0x6b&&local&&(d->bytes[1]==12||(d->bytes[1]==13&&d->bytes[14]==1))){
+  uint8_t extended=d->bytes[1]==13;uint16_t stop_errors,overflows;uint8_t b[42],*p=b+14;
   phy_diag_read(&stop_errors,&overflows);
   write16(p,diag_q_forward);write16(p+2,diag_q_reply);write16(p+4,diag_q_peer);
   write16(p+6,diag_q_other);write16(p+8,diag_tx_drop);write16(p+10,diag_bus_crc);
   write16(p+12,phy_collisions());write16(p+14,stop_errors);write16(p+16,overflows);write16(p+18,diag_deferred);write16(p+20,diag_peer_cached);write16(p+22,diag_third_deferred);
-  uint8_t len=app_frame(b,0xeb,uid,p,sizeof(b)-16);if(from_usb)uart_send(b,len);else enqueue(b,len);return;
+  if(extended)write16(p+24,phy_tx_late());
+  uint8_t len=app_frame(b,0xeb,uid,p,extended?26:24);if(from_usb)uart_send(b,len);else enqueue(b,len);return;
  }
  if(op==0x6f&&local&&d->bytes[1]==12){
   uint8_t b[24],*p=b+14;write16(p,diag_queue_expired);write16(p+2,diag_blocked_start);

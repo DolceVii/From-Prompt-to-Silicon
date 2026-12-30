@@ -12,6 +12,8 @@ def tracked(root,ref):
     return [n.decode('utf-8') for n in names.split(b'\0') if n]
 def blob(root,ref,name):
     return subprocess.check_output(['git','show',f'{ref}{name}' if ref==':' else f'{ref}:{name}'],cwd=root)
+def is_install_member(n):
+    return n!='install/NLP_BUS_2.1.0.zip' and not n.startswith(('docs/media/','experiments/flipper-analyzer/media/')) and n!='docs/NLP_BUS_Experimental_Report_20261225.pdf'
 def check(root,package,ref='HEAD'):
     root=pathlib.Path(root)
     with zipfile.ZipFile(package) as z:
@@ -23,7 +25,7 @@ def check(root,package,ref='HEAD'):
         for n,h in manifest['firmware_sha256'].items():
             if sha(z.read(n))!=h:raise ValueError('Firmware hash mismatch: '+n)
         if (root/'.git').exists():
-            expected=set(tracked(root,ref))-{'install/NLP_BUS_2.1.0.zip'}
+            expected={n for n in tracked(root,ref) if is_install_member(n)} if manifest['revision']!='app-v28' else set(tracked(root,ref))-{'install/NLP_BUS_2.1.0.zip'}
             if set(names)!=expected:raise ValueError('ZIP membership differs: '+str(sorted(set(names)^expected)))
             for n in names:
                 if z.read(n)!=blob(root,ref,n):raise ValueError('ZIP Git blob mismatch: '+n)

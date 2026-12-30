@@ -30,6 +30,7 @@ python tools/updater.py --port COM8 --baud 250000 upload --uid <UID_ΣΤΟΧΟΥ
 | Opcode / reply | Περιγραφή |
 |---|---|
 | 0x6B / 0xEB | 24 bytes, 12 modular u16 μετρητές: queue forward/reply/peer/other drop, TX exhausted, CRC bad, PHY collision, RX stop error, RX ring overflow, queue deferred, peer cache deferred, third-slot deferred |
+| 0x6B / 0xEB, payload 01 (v29) | 26 bytes: οι ίδιοι 12 μετρητές και ένας επιπλέον uint16 LE late_compare |
 | 0x6C / 0xEC | bounded maintenance lease, όπως παραπάνω |
 
 Οι μετρητές είναι ενδείξεις των συγκεκριμένων software paths, όχι εξωτερική αναλογική μέτρηση τάσης ή απόδειξη της ακριβούς φυσικής αιτίας. Δεν συμπεραίνουμε ότι κάθε CRC ή stop-bit σφάλμα είναι μία ανεξάρτητη τελική απώλεια.
