@@ -1,0 +1,24 @@
+{
+  "run": "V14_48_diag",
+  "records": 492,
+  "crc_valid": 492,
+  "crc_invalid": 0,
+  "observed_span_s": 61.54,
+  "verified_info_responders": 0,
+  "rates_bps": {
+    "48000": 492
+  },
+  "opcode_counts": {
+    "0x62": 61,
+    "0x63": 61,
+    "0x20": 149,
+    "0xA0": 148,
+    "0x50": 12,
+    "0xD0": 12,
+    "0x23": 49
+  },
+  "matched_rtc_pairs": 60,
+  "unmatched_follow_records": 1,
+  "temperature_c_min": 24.0,
+  "temperature_c_max": 24.25
+}

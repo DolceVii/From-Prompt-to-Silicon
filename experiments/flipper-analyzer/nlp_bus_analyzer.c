@@ -1,5 +1,9 @@
 #include <furi.h>
 #include <furi_hal.h>
+#include <furi_hal_bus.h>
+#include <stm32wbxx_ll_tim.h>
+#include <stm32wbxx_ll_dma.h>
+#include <stm32wbxx_ll_dmamux.h>
 #include <gui/gui.h>
 #include <expansion/expansion.h>
 #include <storage/storage.h>
@@ -7,7 +11,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define RING_N 2048u
+#define RING_N 4096u
 #define MASK (RING_N-1u)
 #define LOG_N 64u
 #define MAX_FRAME 162u
@@ -25,8 +29,11 @@ typedef struct {
 typedef struct { uint32_t ms,rate; uint8_t n; uint8_t b[MAX_FRAME]; } Record;
 typedef struct {uint32_t sec, anchor, accepted, pairs, rejected; uint16_t ms, seq; int16_t temp_q; bool valid,temp_valid;} RtcData;
 typedef struct {
-    Edge ring[RING_N];
-    volatile uint32_t head,tail,edges,dropped;
+    volatile uint16_t dma_ring[RING_N];
+    uint32_t tail,edges,dropped,dma_errors,parity_errors,stall_errors;
+    uint32_t capture_poll_at;
+    uint8_t capture_level;
+    bool capture_on,capture_failed,parity_pending;
     volatile bool exit,reset,change,toggle_auto; volatile uint8_t page; bool armed,automatic,locked;
     uint32_t bytes,valid,bad,stop_error,ids;
     uint32_t bit,rate,last_rx,at,frame_time,min_edge;
@@ -48,11 +55,53 @@ static uint16_t crc16(const uint8_t* d,uint8_t n){
     uint16_t c=0xffff; while(n--){c^=(uint16_t)*d++<<8;
     for(uint8_t i=0;i<8;i++)c=(c&0x8000)?(uint16_t)((c<<1)^0x1021):(uint16_t)(c<<1);}return c;
 }
-static void edge_isr(void* ctx){
-    App* a=ctx;uint32_t t=cycles();uint8_t l=furi_hal_gpio_read(&gpio_ext_pa7);
-    uint32_t h=a->head; a->edges++;
-    if(h-a->tail>=RING_N){a->dropped++;return;}
-    a->ring[h&MASK]=(Edge){t,l}; __DMB(); a->head=h+1;
+// TIM17 CH1 on PA7 AF14: hardware timestamps for both edges.
+// DMA1 CH3 is unassigned in the official firmware resource table.
+#define CAP_DMA DMA1
+#define CAP_CH LL_DMA_CHANNEL_3
+#define CAP_SCALE 64u
+static uint32_t capture_head(void){return (RING_N-LL_DMA_GetDataLength(CAP_DMA,CAP_CH))&MASK;}
+static void capture_stop(App* a){
+    if(!a->capture_on)return;
+    LL_TIM_CC_DisableChannel(TIM17,LL_TIM_CHANNEL_CH1);
+    LL_TIM_DisableDMAReq_CC1(TIM17);
+    LL_DMA_DisableChannel(CAP_DMA,CAP_CH);
+    LL_TIM_DisableCounter(TIM17);
+    LL_DMA_ClearFlag_GI3(CAP_DMA);
+    furi_hal_gpio_init(&gpio_ext_pa7,GpioModeInput,GpioPullNo,GpioSpeedLow);
+    furi_hal_bus_disable(FuriHalBusTIM17);
+    a->capture_on=false;
+}
+static bool capture_start(App* a){
+    if(furi_hal_bus_is_enabled(FuriHalBusTIM17)||LL_DMA_IsEnabledChannel(CAP_DMA,CAP_CH))return false;
+    furi_hal_bus_enable(FuriHalBusTIM17);
+    a->capture_on=true;
+    LL_TIM_SetPrescaler(TIM17,CAP_SCALE-1u);
+    LL_TIM_SetAutoReload(TIM17,0xffff);
+    LL_TIM_GenerateEvent_UPDATE(TIM17);TIM17->SR=0;
+    LL_TIM_IC_SetActiveInput(TIM17,LL_TIM_CHANNEL_CH1,LL_TIM_ACTIVEINPUT_DIRECTTI);
+    LL_TIM_IC_SetPolarity(TIM17,LL_TIM_CHANNEL_CH1,LL_TIM_IC_POLARITY_BOTHEDGE);
+    LL_TIM_IC_SetFilter(TIM17,LL_TIM_CHANNEL_CH1,LL_TIM_IC_FILTER_FDIV1);
+    LL_DMA_ClearFlag_GI3(CAP_DMA);
+    LL_DMA_SetPeriphRequest(CAP_DMA,CAP_CH,LL_DMAMUX_REQ_TIM17_CH1);
+    LL_DMA_ConfigTransfer(CAP_DMA,CAP_CH,LL_DMA_DIRECTION_PERIPH_TO_MEMORY|LL_DMA_MODE_CIRCULAR|
+        LL_DMA_PERIPH_NOINCREMENT|LL_DMA_MEMORY_INCREMENT|LL_DMA_PDATAALIGN_HALFWORD|
+        LL_DMA_MDATAALIGN_HALFWORD|LL_DMA_PRIORITY_VERYHIGH);
+    LL_DMA_ConfigAddresses(CAP_DMA,CAP_CH,(uint32_t)&TIM17->CCR1,(uint32_t)a->dma_ring,LL_DMA_DIRECTION_PERIPH_TO_MEMORY);
+    LL_DMA_SetDataLength(CAP_DMA,CAP_CH,RING_N);
+    furi_hal_gpio_init_ex(&gpio_ext_pa7,GpioModeAltFunctionOpenDrain,GpioPullNo,GpioSpeedLow,GpioAltFn14TIM17);
+    LL_TIM_EnableCounter(TIM17);
+    // Verify timer clock against the system DWT before enabling the input capture.
+    uint32_t dt=cycles();uint16_t ct=(uint16_t)TIM17->CNT;
+    furi_delay_ms(2);
+    uint32_t elapsed=cycles()-dt;uint32_t timer_elapsed=(uint16_t)((uint16_t)TIM17->CNT-ct)*CAP_SCALE;
+    if(timer_elapsed<elapsed*9u/10u||timer_elapsed>elapsed*11u/10u){capture_stop(a);return false;}
+    a->tail=0; a->capture_level=a->level=furi_hal_gpio_read(&gpio_ext_pa7);
+    a->capture_poll_at=cycles();a->parity_pending=false;
+    LL_DMA_EnableChannel(CAP_DMA,CAP_CH);
+    LL_TIM_EnableDMAReq_CC1(TIM17);
+    LL_TIM_CC_EnableChannel(TIM17,LL_TIM_CHANNEL_CH1);
+    return true;
 }
 static uint16_t read16(const uint8_t* p){return (uint16_t)p[0]|((uint16_t)p[1]<<8);}
 static uint32_t read32(const uint8_t* p){return (uint32_t)p[0]|((uint32_t)p[1]<<8)|((uint32_t)p[2]<<16)|((uint32_t)p[3]<<24);}
@@ -124,7 +173,7 @@ static void draw_rtc(Canvas* c,App* a){
         canvas_draw_str_aligned(c,64,54,AlignCenter,AlignBottom,b);
     }else{
         canvas_set_font(c,FontPrimary);canvas_draw_str_aligned(c,64,33,AlignCenter,AlignBottom,"--:--:--");
-        canvas_set_font(c,FontSecondary);canvas_draw_str_aligned(c,64,44,AlignCenter,AlignBottom,a->armed?"Waiting for RTC":"Press OK to start");
+        canvas_set_font(c,FontSecondary);canvas_draw_str_aligned(c,64,44,AlignCenter,AlignBottom,a->capture_failed?"Capture unavailable":(a->armed?"Waiting for RTC":"Press OK to start"));
         canvas_draw_str_aligned(c,64,54,AlignCenter,AlignBottom,"RTC TEMP: --.-- C");
     }
     canvas_draw_line(c,0,56,127,56);canvas_set_font(c,FontSecondary);
@@ -203,7 +252,7 @@ static void draw_wave(Canvas* c,App* a){
     canvas_draw_line(c,0,13,127,13);
     canvas_set_font(c,FontSecondary);
     if(!w.n){
-        canvas_draw_str_aligned(c,64,33,AlignCenter,AlignBottom,a->armed?"Waiting for edges":"Press OK to start");
+        canvas_draw_str_aligned(c,64,33,AlignCenter,AlignBottom,a->capture_failed?"Capture unavailable":(a->armed?"Waiting for edges":"Press OK to start"));
         canvas_draw_str(c,2,63,"DOWN: RTC   RX ONLY");return;
     }
     const int x0=12,x1=126,yh=24,yl=43;
@@ -237,6 +286,41 @@ static void consume(App* a,Edge e){
     }
     a->level=e.level;
 }
+// Drain a snapshot of the DMA producer. Timestamp each edge using the sampled
+// free-running timer and the common 64 MHz DWT timebase (1 us capture resolution). Never advance the
+// decoder beyond the producer snapshot.
+static void capture_poll(App* a){
+    uint32_t before=cycles();uint32_t head=capture_head();uint16_t ctr;uint32_t now,start;
+    do{start=cycles();ctr=(uint16_t)TIM17->CNT;now=cycles();}while(now-start>256u);
+    uint32_t elapsed=now-a->capture_poll_at;a->capture_poll_at=now;
+    bool te=LL_DMA_IsActiveFlag_TE3(CAP_DMA);
+    bool over=(TIM17->SR&TIM_SR_CC1OF)!=0;
+    if(te||over||elapsed>3700000u){
+        if(te||over)a->dma_errors++;
+        if(elapsed>3700000u)a->stall_errors++;
+        a->dropped++;a->tail=head;a->active=a->used=0;
+        a->capture_level=a->level=furi_hal_gpio_read(&gpio_ext_pa7);a->parity_pending=false;
+        wave_invalidate(a);TIM17->SR=~TIM_SR_CC1OF;LL_DMA_ClearFlag_GI3(CAP_DMA);
+        if(te){capture_stop(a);a->capture_failed=true;a->armed=false;}
+        return;
+    }
+    while(a->tail!=head){
+        __DMB();uint16_t stamp=a->dma_ring[a->tail];a->tail=(a->tail+1u)&MASK;
+        uint32_t age=(uint16_t)(ctr-stamp)*CAP_SCALE;
+        a->capture_level^=1u;a->edges++;
+        consume(a,(Edge){now-age,a->capture_level});
+    }
+    // A stable producer with inconsistent physical level means a lost edge.
+    bool pin=furi_hal_gpio_read(&gpio_ext_pa7);
+    if(capture_head()==head&&pin!=a->capture_level){
+        if(a->parity_pending){
+            a->parity_errors++;a->dropped++;a->capture_level=a->level=pin;
+            a->active=a->used=0;wave_invalidate(a);a->parity_pending=false;
+        }else a->parity_pending=true;
+        return;
+    }else a->parity_pending=false;
+    advance(a,before-64u);wave_finish(a,before-64u);
+}
 static void draw(Canvas* c,void* ctx){
     App* a=ctx;char b[64];
     if(a->page==0){draw_rtc(c,a);return;}
@@ -247,7 +331,7 @@ static void draw(Canvas* c,void* ctx){
     snprintf(b,sizeof(b),"CRC OK:%lu  ERR:%lu",(unsigned long)a->valid,(unsigned long)a->bad);canvas_draw_str(c,2,34,b);
     snprintf(b,sizeof(b),"Bytes:%lu  OP:%02X",(unsigned long)a->bytes,a->lastop);canvas_draw_str(c,2,44,b);
     snprintf(b,sizeof(b),"Drop:%lu  Log:%lu",(unsigned long)a->dropped,(unsigned long)a->logged);canvas_draw_str(c,2,54,b);
-    canvas_draw_str(c,2,63,a->armed ? "L/R rate UP auto DOWN pulse" : "OK start (passive)   BACK");
+    canvas_draw_str(c,2,63,a->capture_failed?"Capture unavailable":(a->armed ? "L/R rate UP auto DOWN pulse" : "OK start (passive)   BACK"));
 }
 static void input(InputEvent* e,void* ctx){
     App* a=ctx;if(e->type!=InputTypeShort)return;
@@ -260,14 +344,14 @@ static void input(InputEvent* e,void* ctx){
     }
 }
 static void reset_decoder(App* a){
-    furi_hal_gpio_disable_int_callback(&gpio_ext_pa7);
-    a->head=a->tail=a->edges=a->dropped=0;
+    // Retain already-accumulated edge parity; only reset decoding state.
+    if(a->capture_on)capture_poll(a);
+    a->edges=a->dropped=a->dma_errors=a->parity_errors=a->stall_errors=0;
     wave_invalidate(a);
     a->bytes=a->valid=a->bad=a->stop_error=a->ids=0;a->scan_at=a->last_good=furi_get_tick();a->scan_edges=0;
     a->lastop=a->active=a->used=0;a->pending=false;
     a->bit=ticks[a->selected];a->rate=rates[a->selected];
-    a->level=furi_hal_gpio_read(&gpio_ext_pa7);
-    furi_hal_gpio_enable_int_callback(&gpio_ext_pa7);
+    a->level=a->capture_level;
 }
 static void stage(const char* msg){
     Storage* st=furi_record_open(RECORD_STORAGE);
@@ -306,6 +390,7 @@ static void save(App* a){
         n=snprintf(b,sizeof(b),"stop_error=%lu dropped=%lu ids=%lu logged=%lu log_drop=%lu log_error=%lu\n",(unsigned long)a->stop_error,(unsigned long)a->dropped,(unsigned long)a->ids,(unsigned long)a->logged,(unsigned long)a->log_drop,(unsigned long)a->log_error);storage_file_write(f,b,n);
         RtcData r=rtc_snapshot(a);n=snprintf(b,sizeof(b),"rtc_pairs=%lu rtc_rejected=%lu rtc_sec2000=%lu rtc_ms=%u rtc_temp_q4=%d rtc_temp_valid=%u rtc_age_ms=%lu\n",(unsigned long)r.pairs,(unsigned long)r.rejected,(unsigned long)r.sec,r.ms,r.temp_q,r.temp_valid,(unsigned long)(furi_get_tick()-r.accepted));storage_file_write(f,b,n);
         n=snprintf(b,sizeof(b),"wave_count=%lu wave_overflow=%lu wave_bad=%lu wave_edges=%u wave_span_ticks=%lu page=%u\n",(unsigned long)a->wave_count,(unsigned long)a->wave_overflow,(unsigned long)a->wave_bad,a->wave_view.n,(unsigned long)a->wave_view.span,a->page);storage_file_write(f,b,n);
+        n=snprintf(b,sizeof(b),"capture=TIM17_DMA dma_errors=%lu parity_errors=%lu stall_errors=%lu\n",(unsigned long)a->dma_errors,(unsigned long)a->parity_errors,(unsigned long)a->stall_errors);storage_file_write(f,b,n);
         n=snprintf(b,sizeof(b),"log=%s\n",a->log_path);storage_file_write(f,b,n);storage_file_close(f);
     }
     storage_file_free(f);furi_record_close(RECORD_STORAGE);
@@ -313,7 +398,7 @@ static void save(App* a){
 int32_t nlp_bus_analyzer_app(void* arg){
     UNUSED(arg); App* a=calloc(1,sizeof(App)); if(!a)return -1;
     a->selected=3;a->automatic=true;a->rate=rates[3];a->bit=ticks[3];a->rtc_lock=furi_mutex_alloc(FuriMutexTypeNormal);
-    stage("v1.4 entry");
+    stage("v1.5 hardware capture entry");
     Expansion* expansion=furi_record_open(RECORD_EXPANSION);
     expansion_disable(expansion);
     stage("expansion disabled");
@@ -332,16 +417,15 @@ int32_t nlp_bus_analyzer_app(void* arg){
     a->writer=furi_thread_alloc_ex("NLPLog",4096,logger,a);
     furi_thread_set_priority(a->writer,FuriThreadPriorityLow);
     furi_thread_start(a->writer);
-    uint32_t last=0,seen_drop=0;
+    uint32_t last=0;
     while(!a->exit){
         if(!a->armed){
             if(a->reset){
-                a->reset=false;stage("arming");
-                furi_hal_gpio_init(&gpio_ext_pa7,GpioModeInterruptRiseFall,GpioPullNo,GpioSpeedVeryHigh);
-                stage("interrupt mode");
-                a->level=furi_hal_gpio_read(&gpio_ext_pa7);
-                furi_hal_gpio_add_int_callback(&gpio_ext_pa7,edge_isr,a);
-                a->armed=true;a->scan_at=a->last_good=furi_get_tick();
+                a->reset=false;stage("arming hardware capture");
+                a->capture_failed=!capture_start(a);
+                a->armed=!a->capture_failed;
+                a->scan_at=a->last_good=furi_get_tick();
+                stage(a->armed?"TIM17 DMA capture active":"capture unavailable");
             }
             if(!a->armed){
                 a->rate=rates[a->selected];a->bit=ticks[a->selected];
@@ -349,27 +433,20 @@ int32_t nlp_bus_analyzer_app(void* arg){
             }
         }
         if(a->toggle_auto){a->toggle_auto=false;a->automatic=true;a->locked=false;a->change=true;}
-        if(a->change||a->reset){a->change=a->reset=false;a->locked=false;reset_decoder(a);seen_drop=0;}
-        if(a->dropped!=seen_drop){
-            furi_hal_gpio_disable_int_callback(&gpio_ext_pa7);a->tail=a->head;seen_drop=a->dropped;
-            a->active=a->used=0;a->wave_bad++;wave_invalidate(a);a->level=furi_hal_gpio_read(&gpio_ext_pa7);
-            furi_hal_gpio_enable_int_callback(&gpio_ext_pa7);
-        }
-        uint32_t now=cycles();uint32_t head=a->head;
-        while(a->tail!=head){__DMB();Edge e=a->ring[a->tail&MASK];a->tail++;consume(a,e);}
-        if(a->tail==a->head){advance(a,now);wave_finish(a,now);}
+        if(a->change||a->reset){a->change=a->reset=false;a->locked=false;reset_decoder(a);}
+        if(a->capture_on)capture_poll(a);
         uint32_t ms=furi_get_tick();
         if(a->automatic){
             if(a->valid>=2)a->locked=true;
             if((!a->locked && ms-a->scan_at>=2500u && ms-a->last_good>=2500u && a->edges>10 && a->valid<2) || (a->locked && ms-a->last_good>=5000u && a->edges-a->scan_edges>100u)){
                 a->locked=false;
-                a->selected=(a->selected+1)%4;reset_decoder(a);seen_drop=0;
+                a->selected=(a->selected+1)%4;reset_decoder(a);
             }
         }
         if(ms-last>=200){last=ms;view_port_update(vp);}
         furi_delay_ms(1);
     }
-    if(a->armed){furi_hal_gpio_disable_int_callback(&gpio_ext_pa7);furi_hal_gpio_remove_int_callback(&gpio_ext_pa7);}
+    capture_stop(a);
     furi_hal_gpio_init(&gpio_ext_pa7,GpioModeAnalog,GpioPullNo,GpioSpeedLow);
     furi_hal_power_insomnia_exit(); expansion_enable(expansion);furi_record_close(RECORD_EXPANSION);
     Record end={0};furi_message_queue_put(a->log_queue,&end,FuriWaitForever);furi_thread_join(a->writer);furi_thread_free(a->writer);furi_message_queue_free(a->log_queue);save(a);gui_remove_view_port(g,vp);view_port_free(vp);furi_record_close(RECORD_GUI);furi_mutex_free(a->rtc_lock);free(a);return 0;
