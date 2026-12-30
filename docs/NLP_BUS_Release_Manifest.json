@@ -77,10 +77,10 @@
   "offline_verifier_counter_fix": "unsigned 16-bit peer and LCD counters; unchanged uint32 uptime; synthetic wrap, reverse and range regression tests",
   "unified_report": {
     "path": "docs/NLP_BUS_Experimental_Report_20261225.pdf",
-    "pages": 47,
-    "sha256": "5a096b281e525c685b3adc0c48b80f025ae2c2d60b79b2667dd820eb2028b555",
+    "pages": 46,
+    "sha256": "552f556e817be9341150a8ccd2964ff2f620ae9645a2ef304718f62f5503a9ca",
     "historical_pages": 45,
-    "supplement": "app-v29 Timer1, pp. 46–47"
+    "supplement": "app-v29 Timer1, p. 45, before bibliography p. 46"
   },
   "e21_recovery": {
     "path": "docs/NLP_BUS_E21_Recovery_20261226.json",
