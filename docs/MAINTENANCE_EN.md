@@ -39,7 +39,7 @@ Counters indicate specific software paths, not external analogue voltage measure
 
 ## Verification
 
-An initial OTA failure during active traffic (page 58) was recovered without ISP. With automatic coordination, 207/207 pages were verified for Node2 (38.36 s), Node3 (38.39 s) and direct USB Node1 (6.19 s), together with service restoration and expiry checking. Node2's physical USB was inaccessible. The initial 150-minute 2.1.0 test included 23,308 requests and 17,033 completed inter-node tasks, with 0 final failures. See the [report](NLP_BUS_Experimental_Report_20261225.pdf) for limitations and full results.
+An initial OTA failure during active traffic (page 58) was recovered without ISP. With automatic coordination, 207/207 pages were verified for Node2 (38.36 s), Node3 (38.39 s) and direct USB Node1 (6.19 s), together with service restoration and expiry checking. Node2's physical USB was inaccessible. The initial 150-minute 2.1.0 test included 23,308 requests and 17,033 completed inter-node tasks, with 0 final failures. See the [report](NLP_BUS_Research_Analysis_EN.pdf) for limitations and full results.
 
 ## FINISH/RUN confirmation correction (host)
 The `finish_then_run` routine distinguishes FINISH ACK, RUN ACK and immediate read-only INFO from the active application. When the FINISH ACK is absent, it does not change the user's choice to remain in the bootloader. RUN can be confirmed only if requested. If both decisive ACKs are absent, it does not declare VERIFIED merely because an application was observed. These scenarios were tested using host mocks, not artificially induced ACK losses during real Flash operations. Immutable Stage 0 and Stage 1 remain unchanged.

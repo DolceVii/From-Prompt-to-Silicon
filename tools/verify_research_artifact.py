@@ -55,10 +55,18 @@ def verify_v29_timer1():
 
 def verify():
     manifest = json.loads((ROOT / "docs/NLP_BUS_Release_Manifest.json").read_text())
-    for item in (manifest["unified_report"], manifest["windows_package"], manifest["v29_overnight"]):
+    report = manifest["unified_report"]
+    for item in (report, report["english_edition"], manifest["windows_package"], manifest["v29_overnight"]):
         digest = hashlib.sha256((ROOT / item["path"]).read_bytes()).hexdigest()
         if digest != item["sha256"]:
             raise ValueError("SHA-256 mismatch: " + item["path"])
+    original_pdf = subprocess.check_output(
+        ["git", "show", f'{report["source_commit"]}:{report["path"]}'],
+        cwd=ROOT,
+    )
+    if hashlib.sha256(original_pdf).hexdigest() != report["original_sha256"]:
+        raise ValueError("Original report SHA-256 mismatch")
+    print("Both current PDF editions and the pinned original report verified.")
     for script in CHECKS:
         subprocess.run([sys.executable, str(ROOT / "tools" / script)], cwd=ROOT, check=True)
     verify_v29_timer1()

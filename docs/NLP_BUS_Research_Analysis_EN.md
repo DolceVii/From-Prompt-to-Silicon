@@ -376,7 +376,7 @@ Data and code availability. Programs, tests and public records are available in 
 
 ## 12. Mapping evidence to results
 
-Figures and actual recordings are integrated in the [unified technical and scientific report](NLP_BUS_Experimental_Report_20261225.pdf). The original numbering of this source text is retained for traceability. Data: NLP_BUS_Research_Results_20261226.json, NLP_BUS_Waveforms_Recovery_20261226.json.
+Figures and actual recordings are integrated in the [unified technical and scientific report](NLP_BUS_Research_Analysis_EN.pdf). The original numbering of this source text is retained for traceability. Data: NLP_BUS_Research_Results_20261226.json, NLP_BUS_Waveforms_Recovery_20261226.json.
 
 The following public files support repeated analysis: docs/NLP_BUS_Experimental_Data_20261225.json (summary, initial and integrated firmware), docs/NLP_BUS_RTC_Recovery_20261225.json (recovery sampling), and docs/NLP_BUS_Waveforms_Recovery_20261226.json (real ticks, payloads, response times and diagnostic counters). E1-E5 and compilation results are mapped in docs/NLP_BUS_Research_Results_20261226.json. The tools/verify_research_data.py verifier is read-only and requires no hardware. The technical report includes detailed tables, raw measurements without private UIDs and additional figures. GitHub retains the published technical material and detailed checks of the evidence.
 

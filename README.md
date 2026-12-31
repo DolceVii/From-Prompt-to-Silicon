@@ -25,7 +25,7 @@ These results are for the tested three-node installation. They are not universal
 
 - [Reproducibility guide](REPRODUCIBILITY.md): exact versions, offline tests, hardware prerequisites and experiment boundaries.
 - [Experimental data and evidence](docs/EVIDENCE_INDEX.md): machine-readable results, archived measurement summaries and analysis code.
-- [Research analysis (PDF, English)](docs/NLP_BUS_Research_Analysis_EN.pdf) | [Original Greek technical report (PDF)](docs/NLP_BUS_Experimental_Report_20261225.pdf). Technical evidence, not a submitted or accepted journal article.
+- [Technical and scientific report (PDF, English)](docs/NLP_BUS_Research_Analysis_EN.pdf) | [Ελληνικά (PDF)](docs/NLP_BUS_Experimental_Report_20261225.pdf). Both use the same 47-page layout, experimental figures and tables. Neither is the journal submission.
 - [Installation and hardware instructions](docs/README_EN.md): wiring, build, operation, protocol and maintenance.
 - [Windows installation archive, 2.1.0 / app-v29](install/NLP_BUS_2.1.0.zip?raw=true): frozen deployment package; for running the firmware. Use the full Git clone, not the ZIP, for the historical scientific checks.
 
