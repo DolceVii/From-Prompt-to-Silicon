@@ -29,6 +29,7 @@ These commits are public, immutable Git object references. Cite the authors, dat
 | v29 Timer1 firmware and measurements | [v29 fix commit](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/235fd50473f180e9753359befa0ce9ef208e3e1e) |
 | v29 Windows deployment snapshot | [release commit](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/151e173a160d3beedd594c6c742bd2616f8c1e05) |
 | v29 overnight dataset | [dataset commit](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/200f911856d7c441c1a33c18fad291cc444756fb) |
-| 47-page technical PDF | [report commit](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/191a8cf56ab0e418daa8148bddf23715320763e2) |
+| Original 47-page Greek technical PDF | [historical report commit](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/191a8cf56ab0e418daa8148bddf23715320763e2) |
+| Current matched 47-page technical reports | [Greek](NLP_BUS_Experimental_Report_20261225.pdf), [English](NLP_BUS_Research_Analysis_EN.pdf) |
 
 For a reproducible repository snapshot, record the exact Git commit of the evaluation. See [REPRODUCIBILITY.md](../REPRODUCIBILITY.md) for the execution procedure. The data deposit and a persistent DOI for submission remain to be prepared; a Git commit is a version identifier, not a dataset DOI.
