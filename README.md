@@ -1,71 +1,49 @@
-# From Prompt to Silicon | NLP-BUS 2.1.0
+# NLP-BUS | From Prompt to Silicon
 
-**AI talks to hardware — Neural Language Protocol Bus**
+**Georgios Kourtidis**
 
-**Δημιουργός: Georgios Kourtidis (Γεώργιος Κουρτίδης)**
+NLP-BUS (Neural Language Protocol Bus) is an experimental communication and cooperative computing architecture for resource-constrained microcontrollers. The prototype connects three 16 MHz ATmega328P/PB devices, each with 2 KiB SRAM, over a shared 3.3 V open-drain data line. Nodes can discover services and initiate transactions without continuous host supervision.
 
-Το NLP-BUS είναι ένα πρωτόκολλο επικοινωνίας και μια αρχιτεκτονική συνεργασίας μικροελεγκτών χαμηλού κόστους. Οι κόμβοι συνδέονται με μία κοινή γραμμή δεδομένων 3,3 V και μπορούν να συνεργάζονται χωρίς συνεχή καθοδήγηση από υπολογιστή. Ένας πράκτορας τεχνητής νοημοσύνης μπορεί να αναγνωρίζει τις διαθέσιμες λειτουργίες των κόμβων και να τις χρησιμοποιεί.
+The research studies the integration of bounded communication queues, autonomous peer services, versioned shared memory, local link reliability estimation, digital diagnostics, coordinated firmware updates and network time synchronization on the same small devices. It does not claim that the individual mechanisms are novel or that this implementation outperforms other protocols under equivalent workloads.
 
-Το έργο αναπτύχθηκε με συνεργασία του δημιουργού και εργαλείων AI (ChatGPT/Codex) για την υλοποίηση, τις δοκιμές και την τεκμηρίωση. Οι πειραματικές μετρήσεις προέρχονται από το πραγματικό πρωτότυπο.
+## Experimental evidence
 
-## Τρέχουσα έκδοση 2.1.0 / v29
+| Experiment | Measured result |
+|---|---|
+| v28 endurance, 150 min | 23,652 successful host requests, 16,962 completed peer jobs, 280 recovered initial failures, no recorded final host losses |
+| E21/E21b, v28 | 80 transactions; recovery of deliberately hidden host acknowledgements without duplicate writes in the tested cases |
+| E14, v28 | 768 matched workload requests, no final losses; no demonstrated TinyML policy superiority |
+| v29 Timer1 correction | 900/900 verified host responses; 2,290 valid frames independently observed by Flipper Zero |
+| v29 endurance, 8 h 8 min | 78,384 successful USB/D8 communications; one recovered initial D8 failure, no recorded final losses |
 
-**[Λήψη πακέτου εγκατάστασης Windows (ZIP)](install/NLP_BUS_2.1.0.zip?raw=true)** · [Οδηγός εγκατάστασης](docs/TUTORIAL_GR.md)
+These results are for the tested three-node installation. They are not universal reliability, latency or scalability guarantees. The [evidence index](docs/EVIDENCE_INDEX.md) maps each experiment to its data, implementation, offline verification and limitations.
 
-### Τι προσφέρει
+## Reproduce the research
 
-- Επικοινωνία μέσω μίας κοινής γραμμής D8 στα 3,3 V. Κάθε κόμβος μπορεί να αρχίσει μετάδοση (multi-master), με ανίχνευση συγκρούσεων, έλεγχο CRC και αυτόματες επαναλήψεις σε περίπτωση σφάλματος.
-- Αυτόματη αναγνώριση των κόμβων με μοναδικό αναγνωριστικό (UID) και των διαθέσιμων λειτουργιών τους.
-- Αυτόνομη διαχείριση GPIO, αισθητήρων και οθονών LCD, καθώς και κατανομή υπολογιστικών εργασιών μεταξύ ATmega328P/PB (16 MHz, 2 KiB SRAM ανά κόμβο).
-- Κατανεμημένη κοινόχρηστη μνήμη SRAM 128 B σε τέσσερις περιοχές των 32 B. Οι κόμβοι ανταλλάσσουν δεδομένα από τη δική τους μνήμη. Ο έλεγχος έκδοσης και η λειτουργία CAS (σύγκριση πριν από την εγγραφή) αποτρέπουν αντικρουόμενες εγγραφές.
-- Εκτέλεση μοντέλου TinyML στους μικροελεγκτές για εκτίμηση της αξιοπιστίας του διαύλου.
-- Κοινή ώρα από προαιρετικό RTC DS3231 και αυτόματη αποκατάσταση του διαύλου I²C όταν μπλοκάρει.
-- Καταγραφή των ψηφιακών παλμών στη γραμμή D8 και αποκωδικοποίηση των πακέτων για διάγνωση προβλημάτων επικοινωνίας.
-- Αναβάθμιση με έλεγχο γνησιότητας του Stage 1 και του firmware εφαρμογής μέσω USB ή NLP-BUS, με διατήρηση του προστατευμένου Stage 0.
-- Κανονική λειτουργία στα 48 kbit/s μέσω D8 και 500 kbaud μέσω USB, με ρυθμούς ανάκτησης 12 kbit/s και 250 kbaud αντίστοιχα.
+- [Reproducibility guide](REPRODUCIBILITY.md): exact versions, offline tests, hardware prerequisites and experiment boundaries.
+- [Experimental data and evidence](docs/EVIDENCE_INDEX.md): machine-readable results, archived measurement summaries and analysis code.
+- [Technical report (PDF, Greek)](docs/NLP_BUS_Experimental_Report_20261225.pdf): 47-page technical reference, not a submitted or accepted journal article.
+- [Installation and hardware instructions (Greek)](docs/README.md): wiring, build, operation, protocol and maintenance.
+- [Windows installation archive, 2.1.0 / app-v29](install/NLP_BUS_2.1.0.zip?raw=true): frozen deployment package; later research data and revised documentation are provided separately in the repository.
 
-Η v29 διορθώνει τον χρονισμό Timer1 και επαληθεύτηκε σε τρεις πραγματικούς κόμβους: 900/900 αποκρίσεις στα 48 kbit/s χωρίς καταγεγραμμένα σφάλματα CRC, stop-bit ή εκπρόθεσμη σύγκριση. [Νέα τεκμηρίωση](docs/NLP_BUS_v29_Timer1_GR.md). Η ιστορική δοκιμή v28 διάρκειας 150 λεπτών, τα πειράματα SRAM και TinyML, οι πραγματικές καταγραφές παλμών και οι 88 έλεγχοι λογισμικού τεκμηριώνονται στην τεχνική αναφορά. Το TinyML λειτουργεί, αλλά δεν αποδείχθηκε ότι υπερτερεί ενός απλού κανόνα. Ο ψηφιακός καταγραφέας δεν αντικαθιστά αναλογικό παλμογράφο. Τα αποτελέσματα αφορούν τη συγκεκριμένη πειραματική διάταξη.
+## Repository layout
 
-**Νυχτερινή δοκιμή v29 (31/12/2026):** 78.384 επιτυχείς επικοινωνίες σε 8 ώρες και 8 λεπτά, μία αρχική αστοχία D8 που ανακτήθηκε αυτόματα και μηδέν τελικές απώλειες. Οι τρεις κόμβοι παρέμειναν παρόντες σε όλα τα 978 στιγμιότυπα, στα 48 kbit/s D8 και 500 kbaud USB. [Αναφορά και δεδομένα](docs/NLP_BUS_v29_Overnight_GR.md).
+| Directory | Contents |
+|---|---|
+| `src/` | Application, physical layer, bootloader and protocol implementation |
+| `firmware/` | Six validated or compiled firmware profiles, with hashes and coverage in the release manifest |
+| `tools/`, `tests/` | Host utilities, analysis, data verifiers and offline tests |
+| `ml/` | Measured training data, fixed-point regression model and historical challenger |
+| `docs/` | Technical documentation, research data, figures and experiment index |
+| `experiments/flipper-analyzer/` | Passive independent digital observation, captures and historical analyzer versions |
+| `install/` | Frozen Windows deployment archive |
 
-## Γρήγορη εκκίνηση
+![Experimental prototype with synchronized LCDs and oscilloscope](docs/media/nlp-bus-oscilloscope-20261228.jpg)
 
-1. Κατέβασε και αποσυμπίεσε το τρέχον ZIP σε έναν φάκελο.
-2. Διάβασε τον [οδηγό εγκατάστασης](docs/TUTORIAL_GR.md) και τον [οδηγό συνδεσμολογίας](docs/HARDWARE_GR.md). Εκτέλεσε SETUP_WINDOWS.cmd.
-3. Για νέο μικροελεγκτή χωρίς εγκατεστημένο bootloader, ακολούθησε τις οδηγίες αρχικής εγκατάστασης Stage 0. Για ήδη προετοιμασμένο κόμβο δεν απαιτείται επανεγκατάσταση Stage 0.
-4. Εκτέλεσε RUN_ADAPTIVE.cmd και επίλεξε τη θύρα USB. Για OTA και αντιμετώπιση αστοχιών ακολούθησε τον [οδηγό συντήρησης](docs/MAINTENANCE_GR.md).
+[Additional prototype photographs and video](docs/media/) and the [separate Flipper Analyzer repository](https://github.com/DolceVii/NLP-BUS-Flipper-Analyzer).
 
-Το πακέτο Windows διαθέτει τα έξι τρέχοντα αρχεία HEX, πηγαίο κώδικα, εργαλεία, ελέγχους και αριθμητικά δεδομένα, χωρίς ιδιωτικά κλειδιά, UID ή αντίγραφα EEPROM. Το PDF, οι φωτογραφίες και τα βίντεο παραμένουν στο [πλήρες αποθετήριο GitHub](https://github.com/DolceVii/From-Prompt-to-Silicon).
+## Citation and license
 
-## Τεκμηρίωση
+Cite Georgios Kourtidis, *From Prompt to Silicon (NLP-BUS)*, software version 2.1.0 / app-v29; [citation metadata](CITATION.cff). Cite the specific dataset or immutable commit used, as listed in the [evidence index](docs/EVIDENCE_INDEX.md). No journal acceptance or DOI is claimed.
 
-- [Οδηγοί, αρχιτεκτονική, αναπαραγωγιμότητα και ιστορικά τεκμήρια](docs/README.md)
-- [Ενιαία τεχνική και επιστημονική αναφορά (PDF)](docs/NLP_BUS_Experimental_Report_20261225.pdf) · [Έλεγχος πρωτοτυπίας και συγκρίσεις](docs/PROTOCOL_COMPARISON_GR.md)
-- [Στοιχεία τρέχουσας έκδοσης](docs/NLP_BUS_Release_Manifest.json) · [Περιορισμοί και πίνακας σφαλμάτων](docs/FAULT_MATRIX_GR.md)
-- [Ιστορικό αλλαγών](CHANGELOG.md) · [Βιβλιογραφία](docs/BIBLIOGRAPHY_GR.md)
-
-Η [αρχιτεκτονική συμβολή και η πειραματική σύγκριση ανάκτησης CAS](docs/ARCHITECTURE_EVIDENCE_GR.md) συνδέουν τους σχεδιαστικούς κανόνες με τις μετρήσεις, τα όρια SRAM και τα E21/E21b. Το TinyML αφορά τοπική πρόβλεψη ρυθμού διαύλου, όχι κατανεμημένη εκπαίδευση.
-
-Το PDF είναι τεχνική τεκμηρίωση, όχι υποβληθέν ή αποδεκτό άρθρο. Τα παλαιότερα πειράματα διατηρούνται ως επιστημονικά τεκμήρια, όχι ως εναλλακτικές εκδόσεις εγκατάστασης.
-
-## Φυσικό πρωτότυπο
-
-![Συγχρονισμένη ένδειξη ώρας και θερμοκρασίας στις δύο LCD του NLP-BUS](docs/media/rtc-dual-lcd-live-20261226.jpg)
-
-[Λήψη βίντεο επίδειξης της πραγματικής διάταξης και των ζωντανών διαγνωστικών LCD (30 s)](https://raw.githubusercontent.com/DolceVii/From-Prompt-to-Silicon/main/docs/media/nlp-bus-live-diagnostics-20261226.mp4).
-
-![NLP-BUS σε λειτουργία με παλμογράφο, ζωντανά στατιστικά και RTC](docs/media/nlp-bus-oscilloscope-20261228.jpg)
-
-[Φωτογραφίες του έργου](docs/media/).
-
-## Flipper Zero — φορητός αναλυτής NLP-BUS
-
-[Πείραμα, πηγαίος κώδικας, εφαρμογή και ανωνυμοποιημένες μετρήσεις](experiments/flipper-analyzer/README.md): 16.059/16.059 έγκυρα καταγεγραμμένα πακέτα, 3.877 ζεύγη RTC από πραγματική λήψη στα 12 kbit/s. Η V1.5 χρησιμοποιεί hardware input capture TIM17/DMA, εμφανίζει πραγματικούς ψηφιακούς παλμούς D8, ώρα και θερμοκρασία του δικτύου. Στα 48 kbit/s, 297/297 επιβεβαιωμένες αποκρίσεις αντιστοιχίστηκαν ακριβώς με τον υπολογιστή σε δοκιμή 120 s (3/300 εντολές χωρίς επιβεβαίωση και 7 stop-bit errors, πριν από τη διόρθωση v29). Μετά τη διόρθωση των κόμβων: 900/900 αποκρίσεις και 2290/2290 έγκυρα πλαίσια. [Ανάλυση](docs/NLP_BUS_v29_Timer1_GR.md).
-
-[Πραγματικές φωτογραφίες των τριών οθονών Flipper στα 48 kbit/s](experiments/flipper-analyzer/README.md#πραγματικές-φωτογραφίες-της-διάταξης-v29-30122026).
-
-## Αναφορά δημιουργού και άδεια
-
-Georgios Kourtidis — From Prompt to Silicon / NLP-BUS — https://github.com/DolceVii/From-Prompt-to-Silicon
-
-MIT, Copyright © 2026 Georgios Kourtidis. Βλ. [LICENSE](LICENSE), [NOTICE](NOTICE.md) και [CITATION.cff](CITATION.cff).
+The code is provided under the [MIT license](LICENSE). See [NOTICE](NOTICE.md) for attribution and third-party components. Research data and media are provided as supporting evidence; the code license does not automatically specify separate reuse terms for all data or media.
