@@ -52,7 +52,7 @@ The same optional observer supports memory for raw digital edges (0x60) **or** a
 - Python helper `tools/nlp_packet_trace.py`: `packet_request`, `packet_status`, `read_packet`. An exclusive serial session is required (no second controller).
 - Verification on physical Node3: 12/12 full frames of 16,64,144,162 B, with byte and CRC checking, and 3/3 legacy raw-edge captures. Under controlled load, 19/20 actual edge captures were complete (4/4 quiet, 8/8 normal, 7/8 under 128 B load). One capture filled the buffer.
 - Complete data only for known broadcasts without UID. Unknown or addressed private frames may contain identifiers and are not published verbatim.
-- See `build/stability/journal_packet_trace_validation_20261226.py` in the experimental data package for reproduction, and the [report](NLP_BUS_Research_Analysis_EN.pdf) for actual waveforms.
+- The packet-trace validation tool in the experimental data package supports reproduction. Actual waveforms are included in the [technical report](NLP_BUS_Research_Analysis_EN.pdf).
 
 ## Supplementary measurements and limitations 26/12/2026
 

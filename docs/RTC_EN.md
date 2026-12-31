@@ -30,7 +30,7 @@ Temperature is transmitted as signed int16 in units of 0.25 °C (`temperature_q4
 
 ## User commands
 
-Start the controller on the gateway's USB port. Automatic discovery does not require a UID. The `inventory` command shows actual UIDs and services of your network. The examples use placeholders, not actual identities from the experimental installation.
+The controller starts on the gateway's USB port. Automatic discovery does not require a UID. The `inventory` command shows actual UIDs and services of the active network. The examples use placeholders, not actual identities from the experimental installation.
 
 ```powershell
 python tools/adaptive_link.py --port COM8 --start-bus 48000
@@ -41,7 +41,7 @@ python tools/nlpctl.py --uid <UID> rtc-buffer
 python tools/nlpctl.py --uid <UID> rtc-stack
 ```
 
-Only if initialisation is needed (for example, OSF=1 after complete power loss), connect USB to the physical RTC node itself. This is an explicit command and is not executed by the AI agent without authorisation. The firmware verifies readback before clearing OSF. Do not automatically repeat a write when the ACK is uncertain. First check the actual state using `rtc-status`.
+Only if initialisation is needed (for example, OSF=1 after complete power loss), a USB connection to the physical RTC node is required. This is an explicit command and is not executed by the AI agent without authorisation. The firmware verifies readback before clearing OSF. An uncertain ACK requires a status check using `rtc-status` before any write is repeated.
 
 ```powershell
 python tools/nlpctl.py --uid <UID_ΤΟΠΙΚΟΥ_GATEWAY_RTC> rtc-init --confirm-rtc-set

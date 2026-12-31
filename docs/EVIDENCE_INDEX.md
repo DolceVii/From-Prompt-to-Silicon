@@ -20,7 +20,7 @@ The following index links measured results to the public supporting artifacts. H
 
 ## Immutable provenance and citation
 
-These commits are public, immutable Git object references. Cite the authors, dataset title, revision/year and corresponding URL. The deployment ZIP is pinned rather than silently rebuilt after documentation-only changes.
+These commits are public, immutable Git object references. A dataset reference includes its author, title, revision or year and corresponding URL. The release manifest identifies the pinned deployment version and editorial changes.
 
 | Artifact | Immutable reference |
 |---|---|
@@ -32,4 +32,4 @@ These commits are public, immutable Git object references. Cite the authors, dat
 | Original 47-page Greek technical PDF | [historical report commit](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/191a8cf56ab0e418daa8148bddf23715320763e2) |
 | Current matched 47-page technical reports | [Greek](NLP_BUS_Experimental_Report_20261225.pdf), [English](NLP_BUS_Research_Analysis_EN.pdf) |
 
-For a reproducible repository snapshot, record the exact Git commit of the evaluation. See [REPRODUCIBILITY.md](../REPRODUCIBILITY.md) for the execution procedure.
+Reproducibility is tied to the exact Git commit of the evaluation. The [reproducibility guide](../REPRODUCIBILITY.md) documents the verification procedure.

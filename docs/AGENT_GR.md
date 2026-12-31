@@ -29,7 +29,7 @@ python tools/nlp_agent.py schema
 
 ## Κλήση με αυτόματη επιλογή συσκευής
 
-Παράδειγμα: ένας AI agent θέλει να μετρήσει πιθανότητα επιτυχίας στα 56 kbit/s ή να γράψει στην I²C LCD, χωρίς να ξέρει εκ των προτέρων ποιος Node έχει ποια οθόνη. Δώσε το JSON ως ένα argument (στο PowerShell χρησιμοποίησε μονά εξωτερικά εισαγωγικά):
+Παράδειγμα: ένας AI agent θέλει να μετρήσει πιθανότητα επιτυχίας στα 56 kbit/s ή να γράψει στην I²C LCD, χωρίς να ξέρει εκ των προτέρων ποιος Node έχει ποια οθόνη. Το JSON περνά ως ένα argument (στο PowerShell περικλείεται σε μονά εξωτερικά εισαγωγικά):
 
 ```powershell
 python tools/nlp_agent.py call --json '{"uid":"UID_NODE2","resource":"ml.link","action":"predict","rate_kbit":56}'

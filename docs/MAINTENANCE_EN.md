@@ -13,7 +13,7 @@ python tools/updater.py --port COM8 --baud 250000 discover
 python tools/updater.py --port COM8 --baud 250000 upload --uid <UID_ΣΤΟΧΟΥ> --key-file <ΙΔΙΩΤΙΚΟ_ΚΛΕΙΔΙ> --component app --version <ΝΕΑ_ΕΚΔΟΣΗ> --hex firmware/app_atmega328pb.hex --run
 ```
 
-For 328P, choose the corresponding HEX. Versions are monotonically non-decreasing for each component. Do not disclose the private key. ISP is unnecessary when Stage 0 is already installed. Perform one update at a time, without a second serial-port client.
+The corresponding HEX is used for 328P. Versions are monotonically non-decreasing for each component. The private key must remain confidential. ISP is unnecessary when Stage 0 is already installed. Updates are performed one at a time, without a second serial-port client.
 
 Automatic maintenance discovers visible applications and checks known nodes. The `--expected-node <UID>` option can be repeated to give an explicit list of known devices. A non-responsive or unknown node cannot automatically be treated as inactive. An absent known node or unsupported opcode prevents normal coordinated programming. `--legacy-quiet` is an explicit option for initial provisioning or recovery of an older firmware or local bootloader only, when traffic has already been reduced.
 

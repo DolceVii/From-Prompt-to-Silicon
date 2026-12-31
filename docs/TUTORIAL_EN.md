@@ -2,7 +2,7 @@
 
 English | [Ελληνικά](TUTORIAL_GR.md)
 
-This guide covers the current experimental software, not earlier firmware. Run all commands from the extracted project directory. If this series of Stage 0 is already installed, **do not use ISP again**. Proceed to Step 4.
+This guide covers the current experimental software, not earlier firmware. Run all commands from the extracted project directory. When this Stage 0 series is already installed, ISP is not required again. The procedure continues at Step 4.
 
 ## 1. Materials and wiring
 
@@ -19,7 +19,7 @@ The verified experiment used Node1/Node3 ATmega328PB and Node2 ATmega328P, opera
        GND Node1 -------- GND Node2 ----- GND Node3
 ```
 
-Do not alter the wiring while powered. Use one defined power supply for each board, avoiding unintended parallel supply through ISP/USB.
+Wiring changes require power to be disconnected. Each board uses one defined power supply to avoid unintended parallel supply through ISP/USB.
 
 ## 2. Host tools
 
@@ -64,7 +64,7 @@ For Node2 (328P) and Node3 (328PB), change `--node` accordingly and confirm the 
 
 **Fuses:** the hardware test used low=FF, high=D8, extended=FD. The programmer does not alter fuses that are already configured this way. A compatible 16 MHz board with high fuse DA or another value in the D8 to DF range requires a 4 KiB boot section and BOOTRST. Use `--configure-boot-fuses` in both `backup` and `install` only after confirming compatibility. This option modifies only the three boot bits in the high fuse. This fuse-change path has been logically verified, not tested on a second physical board. The tool stops when it encounters an unrecognised configuration. No clock fuse changes or use of `-F`.
 
-If the backup fails, do not erase its files. Do not blindly repeat the installation. Check the ISP cable, power supply and correct chip.
+If backup fails, its files are retained. The ISP cable, power supply and chip type are checked before another installation attempt.
 
 ## 4. Discovery and update over USB
 
@@ -131,7 +131,7 @@ Stage 0 was installed once on the three nodes. Writing Stage 1 and the applicati
 
 ## 12. Protection and licence
 
-Keep `private/` local or in a controlled encrypted backup. The `LICENSE` is MIT. Application images are public, but each installation generates its own key. Do not disclose the production Stage 0 or Flash/EEPROM dumps.
+The `private/` directory is retained locally or in a controlled encrypted backup. The `LICENSE` is MIT. Application images are public, but each installation generates its own key. Do not disclose the production Stage 0 or Flash/EEPROM dumps.
 
 ## Optional experimental pulse capture
 

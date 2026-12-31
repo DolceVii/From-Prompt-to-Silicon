@@ -7,7 +7,7 @@ This repository supports evaluation of three physical ATmega nodes. Offline chec
 
 ## Obtain the source and verify published evidence
 
-Use a full Git clone (do not use a shallow clone, because historical firmware and the frozen deployment archive are verified against their original Git revisions).
+Verification requires a full Git clone because historical firmware and the deployment archive are checked against their original revisions.
 
 ```sh
 git clone https://github.com/DolceVii/From-Prompt-to-Silicon.git
@@ -17,7 +17,7 @@ git rev-parse HEAD
 python -m venv .venv
 ```
 
-Activate the environment with `source .venv/bin/activate` (Linux/macOS) or `.venv\Scripts\Activate.ps1` (Windows PowerShell), then install the tested serial dependency:
+The environment is activated with `source .venv/bin/activate` (Linux/macOS) or `.venv\Scripts\Activate.ps1` (Windows PowerShell), followed by installation of the tested serial dependency:
 
 ```sh
 python -m pip install -r requirements.txt
@@ -36,18 +36,18 @@ for t in test_maintenance_lease test_shared_mem test_packet_trace test_twi_bus_c
 done
 ```
 
-These use fake AVR registers or portable functions; they are not cycle-accurate simulation. Windows users with Visual Studio Build Tools and the documented AVR-GCC toolchain can use `VERIFY_OFFLINE.ps1` for native and AVR build checks in a full Git checkout. Do not equate host tests with new physical measurements.
+These use fake AVR registers or portable functions; they are not cycle-accurate simulation. Windows users with Visual Studio Build Tools and the documented AVR-GCC toolchain can use `VERIFY_OFFLINE.ps1` for native and AVR build checks in a full Git checkout. Host tests do not constitute new physical measurements.
 
 ## Physical setup and acquisition
 
 - Three 16 MHz devices: Node1 ATmega328PB, Node2 ATmega328P, Node3 ATmega328PB trace profile; each has 2 KiB SRAM.
-- D8 is open drain on a common 3.3 V data line with shared ground. Follow the [hardware guide](docs/HARDWARE_EN.md) and [tutorial](docs/TUTORIAL_EN.md), including voltage and wiring precautions.
+- D8 is open drain on a common 3.3 V data line with shared ground. Voltage and wiring precautions are documented in the [hardware guide](docs/HARDWARE_EN.md) and [tutorial](docs/TUTORIAL_EN.md).
 - Node1 has an external DS3231 RTC (I²C); Node2 has an I²C LCD, Node3 a parallel LCD. The Flipper analyzer is an optional passive observer.
 - The demonstrated steady operating rates are 48 kbit/s on D8 and 500 kbaud over USB. Recovery rates are 12 kbit/s and 250 kbaud. The trace 328P firmware was compiled, not verified on the physical three-node installation.
 
-Use the documented Windows setup and adaptive controller; provisioning a new MCU requires deliberate initial bootloader installation and private local credentials. Never run provisioning, a second controller or live workload probes against hardware unintentionally. The public release excludes the private root HEX, keys and EEPROM. Initial provisioning and historical hardware probes are not all reproducible from the public artifact alone.
+The documented Windows setup uses the adaptive controller. Provisioning a new MCU requires initial bootloader installation and private local credentials. Provisioning and active tests require deliberate operator action, with only one serial controller active. The public release excludes the private root HEX, keys and EEPROM. Initial provisioning and historical hardware probes are not all reproducible from the public artifact alone.
 
-The [evidence index](docs/EVIDENCE_INDEX.md) lists the available live experiment utilities, frozen datasets and analysis. Read the protocol, maintenance and hardware instructions before executing any live probe. For the deployment ZIP, see the pinned source revision and file hashes in the [release manifest](docs/NLP_BUS_Release_Manifest.json). The package preserves the v29 firmware and data, with five documentation and report-generation text edits recorded in the manifest. Do not run its archived offline scientific verifier from the extracted ZIP: it lacks the historical Git objects and later verifier corrections. Use the full Git clone for all the checks above.
+The [evidence index](docs/EVIDENCE_INDEX.md) lists the available live experiment utilities, frozen datasets and analysis. Live probes require the protocol, maintenance and hardware prerequisites. The [release manifest](docs/NLP_BUS_Release_Manifest.json) identifies the pinned deployment version, firmware and data hashes, and editorial changes. Historical verification requires a full Git clone because the deployment archive lacks historical Git objects.
 
 ## Availability and limitations
 

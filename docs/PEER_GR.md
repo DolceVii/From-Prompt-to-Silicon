@@ -50,7 +50,7 @@ python tools/nlpctl.py --uid UID_NODE3 peer-stop
 - READ επιστρέφει bytes και έκδοση. CAS γράφει μόνο εφόσον συμφωνούν epoch, όρια και αναμενόμενη έκδοση, και αυξάνει την έκδοση κατά ένα.
 - COPY-IN εκτελεί απευθείας peer READ και τοπικό CAS 32 B μέσα στον requester, χωρίς να περνά το payload από τον host. Στην απώλεια ACK, ο client ελέγχει το ticket πριν επαναλάβει.
 
-Με ενεργό controller, χρησιμοποίησε πραγματικά UID και τις τιμές που επιστρέφονται από τα READ/OPEN, όχι τις ενδεικτικές παρακάτω:
+Με ενεργό controller χρησιμοποιούνται τα πραγματικά UID και οι τιμές που επιστρέφονται από τα READ/OPEN. Οι παρακάτω τιμές είναι ενδεικτικές:
 
 ```powershell
 python tools/nlpctl.py --uid <UID_A> sm-info
