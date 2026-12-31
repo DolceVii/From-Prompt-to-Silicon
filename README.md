@@ -24,7 +24,7 @@ These results are for the tested three-node installation. They are not universal
 - [Experimental data and evidence](docs/EVIDENCE_INDEX.md): machine-readable results, archived measurement summaries and analysis code.
 - [Technical report (PDF, Greek)](docs/NLP_BUS_Experimental_Report_20261225.pdf): 47-page technical reference, not a submitted or accepted journal article.
 - [Installation and hardware instructions (Greek)](docs/README.md): wiring, build, operation, protocol and maintenance.
-- [Windows installation archive, 2.1.0 / app-v29](install/NLP_BUS_2.1.0.zip?raw=true): frozen deployment package; later research data and revised documentation are provided separately in the repository.
+- [Windows installation archive, 2.1.0 / app-v29](install/NLP_BUS_2.1.0.zip?raw=true): frozen deployment package; for running the firmware. Use the full Git clone, not the ZIP, for the historical scientific checks.
 
 ## Repository layout
 
