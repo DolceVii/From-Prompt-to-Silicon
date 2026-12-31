@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Αν χρησιμοποιήσετε αυτό το λογισμικό, παρακαλώ αναφέρετε τον δημιουργό και το αρχικό έργο."
+message: "If you use this software, cite the author and the exact Git revision. Cite supporting datasets separately using the evidence index."
 type: software
 title: "From Prompt to Silicon (NLP-BUS)"
 authors:
