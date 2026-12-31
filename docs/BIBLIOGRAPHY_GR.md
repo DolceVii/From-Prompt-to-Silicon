@@ -26,7 +26,7 @@
 18. [Python](https://docs.python.org/3/) και C. Liechti, [pySerial](https://github.com/pyserial/pyserial), επικοινωνία και εργαλεία host.
 19. Microchip, [MPLAB X Simulator](https://developerhelp.microchip.com/xwiki/bin/view/software-tools/ides/x/debugging/simulator/), εξομοίωση AVR.
 
-Οι άδειες των βιβλιοθηκών και των εργαλείων διατηρούνται. Βλέπε [NOTICE.md](NOTICE.md).
+Οι άδειες των βιβλιοθηκών και των εργαλείων διατηρούνται. Βλέπε [NOTICE.md](../NOTICE.md).
 
 ### Συναφείς εργασίες (αναφορές σύγκρισης, όχι εξαρτήσεις)
 
@@ -38,7 +38,7 @@
 25. [TDMiL: Tiny Distributed Machine Learning for Microcontroller-Based Interconnected Devices](https://ieeexplore.ieee.org/document/10745482/), και [Decentralized Distributed Sequential Neural Networks Inference on Low-Power Microcontrollers](https://www.mdpi.com/1424-8220/25/15/4595).
 26. [Grace: Low-cost time-synchronized GPIO tracing for IoT testbeds](https://research.chalmers.se/en/publication/535417), αναφορά σχετικά με την καταγραφή σημάτων.
 
-Περισσότερα: [Έρευνα bootloader και πρωτοκόλλων](docs/BOOTLOADER_RESEARCH_GR.md).
+Περισσότερα: [Έρευνα bootloader και πρωτοκόλλων](BOOTLOADER_RESEARCH_GR.md).
 
 27. Microchip, [Timer1 Input Capture Interrupt](https://onlinedocs.microchip.com/oxy/GUID-93DE33AC-A8E1-4DD9-BDA3-C76C7CB80969-en-US-2/GUID-02F9F4F0-0467-4D39-8374-F896EB1E6C87.html), [ATmega328PB Using the Input Capture Unit](https://onlinedocs.microchip.com/oxy/GUID-0EC909F9-8FB7-46B2-BF4B-05290662B5C3-en-US-12.1.1/GUID-A55E12E2-5F05-4C0F-A588-BF0347326DEE.html).
 28. [sigrok-pico](https://github.com/pico-coder/sigrok-pico), συναφές έργο λογικής καταγραφής.
