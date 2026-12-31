@@ -29,6 +29,7 @@
 | v29 Timer1 firmware και μετρήσεις | [v29](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/235fd50473f180e9753359befa0ce9ef208e3e1e) |
 | Πακέτο εγκατάστασης Windows v29 | [έκδοση εγκατάστασης](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/151e173a160d3beedd594c6c742bd2616f8c1e05) |
 | Νυχτερινοί έλεγχοι v29 | [δεδομένα](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/200f911856d7c441c1a33c18fad291cc444756fb) |
-| Τεχνική αναφορά 47 σελίδων | [αναφορά](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/191a8cf56ab0e418daa8148bddf23715320763e2) |
+| Αρχική ελληνική τεχνική αναφορά 47 σελίδων | [ιστορική αναφορά](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/191a8cf56ab0e418daa8148bddf23715320763e2) |
+| Τρέχουσες αντίστοιχες τεχνικές αναφορές 47 σελίδων | [Ελληνικά](NLP_BUS_Experimental_Report_20261225.pdf), [Αγγλικά](NLP_BUS_Research_Analysis_EN.pdf) |
 
 Κατέγραψε την ακριβή έκδοση Git κάθε αναπαραγωγής. Ο [οδηγός αναπαραγωγής](../REPRODUCIBILITY_GR.md) περιλαμβάνει τις διαδικασίες επαλήθευσης. Η κατάθεση του τελικού συνόλου δεδομένων και η εκχώρηση DOI για τη δημοσίευση εκκρεμούν. Το αναγνωριστικό Git δεν είναι DOI.

@@ -78,18 +78,18 @@
   "unified_report": {
     "path": "docs/NLP_BUS_Experimental_Report_20261225.pdf",
     "pages": 47,
-    "sha256": "d893728dbe5c3dd6761732e2283df9862463027fa916a3ea021af02730348e12",
+    "sha256": "737c6d091ca307e4ef57418ab2242d473bfdab713208b5b074b3728966d108cd",
     "historical_pages": 45,
     "supplement": "app-v29 Timer1 and overnight evidence, pp. 45-46 before bibliography p. 47",
     "source_commit": "191a8cf56ab0e418daa8148bddf23715320763e2",
     "original_sha256": "d6237e2e57361a63596742a37184c5b57c0193952c03c12732f953b31199d5ad",
     "language": "el",
-    "editorial_revision": "2026-12-31, matched bilingual technical report. Original file and hash remain in the pinned source commit.",
+    "editorial_revision": "2026-12-31, matched bilingual technical report after independent technical review. Scientific clarifications and clipped text-layer corrections only. Original file and hash remain in the pinned source commit.",
     "english_edition": {
       "path": "docs/NLP_BUS_Research_Analysis_EN.pdf",
       "pages": 47,
       "language": "en",
-      "sha256": "e3132c1e96afc3903b739f447c9a639df6a1e210d987ca2b7360a81e338ab864"
+      "sha256": "bf37f70ffcbe44204b70caaff49f1a40465761ba5042799ad2c548a620cdc4c4"
     }
   },
   "e21_recovery": {
