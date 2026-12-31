@@ -77,10 +77,11 @@
   "offline_verifier_counter_fix": "unsigned 16-bit peer and LCD counters; unchanged uint32 uptime; synthetic wrap, reverse and range regression tests",
   "unified_report": {
     "path": "docs/NLP_BUS_Experimental_Report_20261225.pdf",
-    "pages": 46,
-    "sha256": "552f556e817be9341150a8ccd2964ff2f620ae9645a2ef304718f62f5503a9ca",
+    "pages": 47,
+    "sha256": "d6237e2e57361a63596742a37184c5b57c0193952c03c12732f953b31199d5ad",
     "historical_pages": 45,
-    "supplement": "app-v29 Timer1, p. 45, before bibliography p. 46"
+    "supplement": "app-v29 Timer1 and overnight evidence, pp. 45-46 before bibliography p. 47",
+    "source_commit": "191a8cf56ab0e418daa8148bddf23715320763e2"
   },
   "e21_recovery": {
     "path": "docs/NLP_BUS_E21_Recovery_20261226.json",
@@ -115,11 +116,27 @@
   },
   "windows_package": {
     "path": "install/NLP_BUS_2.1.0.zip",
-    "contents": "runtime, source, tests, numeric evidence and documentation; report PDF and photo/video media available in full repository",
+    "contents": "Frozen v29 deployment snapshot (not a current full-repository export); later research and documentation are available separately.",
     "excludes": [
       "docs/NLP_BUS_Experimental_Report_20261225.pdf",
       "docs/media/",
       "experiments/flipper-analyzer/media/"
-    ]
+    ],
+    "source_commit": "151e173a160d3beedd594c6c742bd2616f8c1e05",
+    "sha256": "e3cefbd64dfab05ceba5f260fd767bde72d7197d4b9d06af2300f80c7b68b528",
+    "files": 255
+  },
+  "v29_overnight": {
+    "path": "docs/NLP_BUS_v29_Overnight_20261231.csv",
+    "sha256": "276306c37bef78fb49625a3c4d4e8b1447316deb447bbca0435580ea79659bed",
+    "source_commit": "200f911856d7c441c1a33c18fad291cc444756fb",
+    "duration_s": 29311.133,
+    "snapshots": 978,
+    "success_usb": 26128,
+    "success_d8": 52256,
+    "success_total": 78384,
+    "initial_d8_failures": 1,
+    "recovered_d8": 1,
+    "final_losses": 0
   }
 }

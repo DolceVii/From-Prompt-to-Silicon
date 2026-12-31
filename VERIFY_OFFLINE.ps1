@@ -19,6 +19,9 @@ foreach($t in $tests){
 }
 & .\build_boot.ps1 -Trace -OutputDir $OutputDir
 Check-Exit 'AVR build'
+$expectedHex=@('app_atmega328p.hex','app_atmega328pb.hex','app_trace_atmega328p.hex','app_trace_atmega328pb.hex','stage1_atmega328p.hex','stage1_atmega328pb.hex')
+$producedHex=@(Get-ChildItem -LiteralPath $out -Filter '*.hex' | Select-Object -ExpandProperty Name)
+if(Compare-Object ($expectedHex | Sort-Object) ($producedHex | Sort-Object)){throw 'AVR output must contain exactly the six expected HEX profiles'}
 foreach($hex in Get-ChildItem -LiteralPath $out -Filter '*.hex'){
     $current=Join-Path 'firmware' $hex.Name
     if(!(Test-Path $current) -or (Get-FileHash $current).Hash -ne (Get-FileHash $hex.FullName).Hash){throw "HEX mismatch $($hex.Name)"}
@@ -35,5 +38,9 @@ python tools\verify_e14_data.py
 Check-Exit 'E14 evidence'
 python tools\verify_final_v28_data.py
 Check-Exit 'Final v28 evidence'
-if(!$SkipReleaseVerification){python tools\verify_release.py; Check-Exit 'Release ZIP'}
+python tools\verify_e21_data.py
+Check-Exit 'E21 and E21b evidence'
+python tools\verify_overnight_v29.py
+Check-Exit 'Overnight v29 evidence'
+if(!$SkipReleaseVerification){python tools\verify_release.py; Check-Exit 'Pinned release ZIP'}
 Write-Output 'Offline validation complete: Python, native C, AVR builds, evidence. Physical hardware and AVR simulator tests are separate, not claimed by this runner.'
