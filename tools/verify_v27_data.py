@@ -1,7 +1,7 @@
 
 """Offline verification of actual E09 traces and compiler budget arithmetic."""
 from pathlib import Path
-import json,binascii,hashlib,itertools
+import json,binascii,hashlib,itertools,subprocess
 from verify_research_data import decode_edges
 D=Path(__file__).resolve().parents[1]/'docs'
 d=json.loads((D/'NLP_BUS_E09_Validation_20261226.json').read_text(encoding='utf-8'))
@@ -26,7 +26,17 @@ for rev in (26,27):
    f=decode_edges(list(itertools.accumulate(z['deltas_ticks'])),z['ticks_per_bit']);expected=bytes([0xd5,158,0x20])+bytes(11)+bytes([0x55])*146
    assert len(f)-1==z['verified_prefix_bytes'] and f[:-1]==expected[:len(f)-1]
  # Cap captures explicitly retain prefix only, no full CRC claim.
-assert d['compiler_stack_audit']['27']['hex_sha256']==hashlib.sha256((D.parent/'firmware/app_trace_atmega328pb.hex').read_bytes()).hexdigest()
+# v29 legitimately replaced the v27 application HEX. Verify the exact
+# historical Git object when the current binary differs.
+expected=d['compiler_stack_audit']['27']['hex_sha256']
+firmware_path='firmware/app_trace_atmega328pb.hex'
+firmware=(D.parent/firmware_path).read_bytes()
+if hashlib.sha256(firmware).hexdigest()!=expected:
+ try:
+  firmware=subprocess.check_output(['git','show','1a711284fe56b06b89653f3c29f314be32d6fabe:'+firmware_path],cwd=D.parent,stderr=subprocess.PIPE)
+ except (OSError,subprocess.CalledProcessError) as exc:
+  raise RuntimeError('Historical v27 HEX requires full Git history; see REPRODUCIBILITY.md') from exc
+assert hashlib.sha256(firmware).hexdigest()==expected
 assert all(x['uptime_discontinuity'] for x in d['planned_ota_restart_observation']) and d['postcheck']['independent_complete']
 assert d['short_stability']['screened_pass'] and d['short_stability']['host_final_losses_delta']==0
 print('E09: matching HEX, stack budget, 621 OTA pages and exact physical trace data verified')
