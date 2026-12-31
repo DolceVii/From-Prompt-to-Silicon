@@ -14,8 +14,13 @@ def blob(root,ref,name):
     return subprocess.check_output(['git','show',f'{ref}{name}' if ref==':' else f'{ref}:{name}'],cwd=root)
 def is_install_member(n):
     return n!='install/NLP_BUS_2.1.0.zip' and not n.startswith(('docs/media/','experiments/flipper-analyzer/media/')) and n!='docs/NLP_BUS_Experimental_Report_20261225.pdf'
-def check(root,package,ref='HEAD'):
+def check(root,package,ref=None):
     root=pathlib.Path(root)
+    if ref is None:
+        # A deployment ZIP is frozen at its release commit, not at every
+        # subsequent documentation or research-data commit.
+        metadata=json.loads((root/'docs/NLP_BUS_Release_Manifest.json').read_text(encoding='utf-8'))
+        ref=metadata.get('windows_package',{}).get('source_commit','HEAD')
     with zipfile.ZipFile(package) as z:
         names=z.namelist()
         if len(set(names))!=len(names) or any(pathlib.PurePosixPath(n).is_absolute() or '..' in pathlib.PurePosixPath(n).parts for n in names):raise ValueError('Unsafe ZIP members')
@@ -34,5 +39,5 @@ def check(root,package,ref='HEAD'):
                 if not (root/n).is_file() or z.read(n)!=(root/n).read_bytes():raise ValueError('ZIP source file mismatch: '+n)
     return {'verified':True,'files':len(names),'firmware':len(manifest['firmware_sha256']),'revision':manifest['revision']}
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=pathlib.Path,default=ROOT);p.add_argument('--zip',type=pathlib.Path,default=ROOT/'install/NLP_BUS_2.1.0.zip');p.add_argument('--ref',default='HEAD');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=pathlib.Path,default=ROOT);p.add_argument('--zip',type=pathlib.Path,default=ROOT/'install/NLP_BUS_2.1.0.zip');p.add_argument('--ref',default=None,help='Override pinned deployment source revision');a=p.parse_args()
     print(json.dumps(check(a.root,a.zip,a.ref),indent=2))
