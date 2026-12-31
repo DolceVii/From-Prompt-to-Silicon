@@ -598,7 +598,7 @@ The additional evaluation confirms the correctness of active transfers and owner
 
 ## Declarations and data availability
 
-AI-use declaration. ChatGPT/Codex was used to assist with implementation, analysis, checks and writing. This text is technical documentation of the open-source project, not a scientific paper submitted or accepted for publication.
+AI-use declaration. ChatGPT/Codex was used to assist with implementation, analysis, checks and writing. This text is technical documentation of the open-source project.
 
 Open-source code, releases and anonymized experimental data: https://github.com/DolceVii/From-Prompt-to-Silicon (MIT license for the code, as stated in this historical report). The v28 data, actual tick captures and offline verifiers are available in the repository. Private UIDs and keys are not published.
 

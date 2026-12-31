@@ -78,18 +78,18 @@
   "unified_report": {
     "path": "docs/NLP_BUS_Experimental_Report_20261225.pdf",
     "pages": 47,
-    "sha256": "737c6d091ca307e4ef57418ab2242d473bfdab713208b5b074b3728966d108cd",
+    "sha256": "68341afb74412252e8520fb71d6d512756f147c20c6290f38c950f1d64682dd5",
     "historical_pages": 45,
     "supplement": "app-v29 Timer1 and overnight evidence, pp. 45-46 before bibliography p. 47",
     "source_commit": "191a8cf56ab0e418daa8148bddf23715320763e2",
     "original_sha256": "d6237e2e57361a63596742a37184c5b57c0193952c03c12732f953b31199d5ad",
     "language": "el",
-    "editorial_revision": "2026-12-31, matched bilingual technical report after independent technical review. Scientific clarifications and clipped text-layer corrections only. Original file and hash remain in the pinned source commit.",
+    "editorial_revision": "2026-12-31, matched bilingual technical report after independent technical review and editorial cleanup. Original file and hash remain in the pinned source commit.",
     "english_edition": {
       "path": "docs/NLP_BUS_Research_Analysis_EN.pdf",
       "pages": 47,
       "language": "en",
-      "sha256": "bf37f70ffcbe44204b70caaff49f1a40465761ba5042799ad2c548a620cdc4c4"
+      "sha256": "2c5377654ad93b3b51f3c31f95e3d994b192aedab1e2f9991a0e846a2181462d"
     }
   },
   "e21_recovery": {
@@ -125,15 +125,38 @@
   },
   "windows_package": {
     "path": "install/NLP_BUS_2.1.0.zip",
-    "contents": "Frozen v29 deployment snapshot (not a current full-repository export); later research and documentation are available separately.",
+    "contents": "V29 deployment snapshot with five documentation and report-generation text edits; executable files, firmware, experimental data, and all other members are identical to the pinned release.",
     "excludes": [
       "docs/NLP_BUS_Experimental_Report_20261225.pdf",
       "docs/media/",
       "experiments/flipper-analyzer/media/"
     ],
     "source_commit": "151e173a160d3beedd594c6c742bd2616f8c1e05",
-    "sha256": "e3cefbd64dfab05ceba5f260fd767bde72d7197d4b9d06af2300f80c7b68b528",
-    "files": 255
+    "sha256": "bb8b8b79b256084276821398aa2b83c287300fa59ce6ed58e4ce723dafc0601f",
+    "files": 255,
+    "original_sha256": "e3cefbd64dfab05ceba5f260fd767bde72d7197d4b9d06af2300f80c7b68b528",
+    "editorial_overrides": {
+      "README.md": {
+        "original_sha256": "6d0955cd79ad7055e4b7e4c4729db4f75d0f8d5769a0bd819f55b659bd1c1dea",
+        "sha256": "27833e8f08abfc3d431df6c8232e9aa3a4183d6a4d45f2bbe093e9a19afcfa24"
+      },
+      "docs/NLP_BUS_Research_Analysis_GR.md": {
+        "original_sha256": "22ff466ad74a82f16eb6dbdb6b20a6ccfe1e9c8d45d1aca5972403b7b7c6e912",
+        "sha256": "5a9e0863d1f7c2d4f8aee60b1299b72454a198215d366366f68eaa0ec283e448"
+      },
+      "docs/README.md": {
+        "original_sha256": "b57a5c712e3a5b91b89690ed034e57cee18249ac335aa7d666b71b8bd176d3b1",
+        "sha256": "d1073f1aa78ff6398c2ff71c90b8a19f08a5ed071e674d1db9ff8b32dd3af885"
+      },
+      "tools/render_research_analysis.py": {
+        "original_sha256": "a209650f9353dce0a6663da8db2d242f3c6a4546d2ba12f6e1bebb97f6762f84",
+        "sha256": "00c25aa0208b900fc46302f101d76f8de232bf58f061c7522ea11c64aa3c83e7"
+      },
+      "tools/render_unified_report.py": {
+        "original_sha256": "bbce688ceeb76a05550e918fe1efa4908d797cdcf6da26f179568c90c874c18f",
+        "sha256": "a94c5521b4863067782470d411aadcea85be2f730068dfa3fd7a1ecd2aedcd0e"
+      }
+    }
   },
   "v29_overnight": {
     "path": "docs/NLP_BUS_v29_Overnight_20261231.csv",

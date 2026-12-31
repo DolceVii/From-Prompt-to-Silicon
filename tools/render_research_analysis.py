@@ -292,7 +292,7 @@ if not args.qa:
 from PIL import Image,ImageOps
 ims=[]
 for k,p in enumerate(pdf):
- pix=p.get_pixmap(matrix=fitz.Matrix(1.0,1.0),alpha=False);im=Image.frombytes('RGB',(pix.width,pix.height),pix.samples);im.save(B/f'manuscript_revised_p{k+1}.png');ims.append(im)
+ pix=p.get_pixmap(matrix=fitz.Matrix(1.0,1.0),alpha=False);im=Image.frombytes('RGB',(pix.width,pix.height),pix.samples);im.save(B/f'report_revised_p{k+1}.png');ims.append(im)
 ww,hh=ims[0].size;z=Image.new('RGB',(ww*3,hh*((len(ims)+2)//3)),'#ddd')
 for k,im in enumerate(ims):z.paste(im,((k%3)*ww,(k//3)*hh))
-z.save(B/'manuscript_revised_contact.png');(B/'manuscript_revised_layout.json').write_text(json.dumps(log));print('QA text and pagination passed')
+z.save(B/'report_revised_contact.png');(B/'report_revised_layout.json').write_text(json.dumps(log));print('QA text and pagination passed')

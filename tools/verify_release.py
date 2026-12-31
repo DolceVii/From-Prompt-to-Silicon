@@ -38,8 +38,16 @@ def check(root,package,ref=None):
         if (root/'.git').exists():
             expected={n for n in tracked(root,ref) if is_install_member(n)} if manifest['revision']!='app-v28' else set(tracked(root,ref))-{'install/NLP_BUS_2.1.0.zip'}
             if set(names)!=expected:raise ValueError('ZIP membership differs: '+str(sorted(set(names)^expected)))
+            overrides=package_metadata.get('editorial_overrides',{})
+            if not set(overrides)<=set(names):raise ValueError('Unknown editorial override')
             for n in names:
-                if z.read(n)!=blob(root,ref,n):raise ValueError('ZIP Git blob mismatch: '+n)
+                original=blob(root,ref,n)
+                current=z.read(n)
+                if n in overrides:
+                    expected_override=overrides[n]
+                    if not n.endswith(('.md','.py')) or sha(original)!=expected_override['original_sha256'] or sha(current)!=expected_override['sha256']:
+                        raise ValueError('Editorial override mismatch: '+n)
+                elif current!=original:raise ValueError('ZIP Git blob mismatch: '+n)
         else:
             for n in names:
                 if not (root/n).is_file() or z.read(n)!=(root/n).read_bytes():raise ValueError('ZIP source file mismatch: '+n)

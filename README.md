@@ -21,13 +21,13 @@ The research studies the integration of bounded communication queues, autonomous
 
 These results are for the tested three-node installation. They are not universal reliability, latency or scalability guarantees. The [evidence index](docs/EVIDENCE_INDEX.md) maps each experiment to its data, implementation, offline verification and limitations.
 
-## Reproduce the research
+## Documentation and downloads
 
 - [Reproducibility guide](REPRODUCIBILITY.md): exact versions, offline tests, hardware prerequisites and experiment boundaries.
 - [Experimental data and evidence](docs/EVIDENCE_INDEX.md): machine-readable results, archived measurement summaries and analysis code.
-- [Technical and scientific report (PDF, English)](docs/NLP_BUS_Research_Analysis_EN.pdf) | [Ελληνικά (PDF)](docs/NLP_BUS_Experimental_Report_20261225.pdf). Both use the same 47-page layout, experimental figures and tables. Neither is the journal submission.
+- [Technical and scientific report (PDF, English)](docs/NLP_BUS_Research_Analysis_EN.pdf) | [Ελληνικά (PDF)](docs/NLP_BUS_Experimental_Report_20261225.pdf).
 - [Installation and hardware instructions](docs/README_EN.md): wiring, build, operation, protocol and maintenance.
-- [Windows installation archive, 2.1.0 / app-v29](install/NLP_BUS_2.1.0.zip?raw=true): frozen deployment package; for running the firmware. Use the full Git clone, not the ZIP, for the historical scientific checks.
+- [Windows installation archive, 2.1.0 / app-v29](install/NLP_BUS_2.1.0.zip?raw=true).
 
 ## Repository layout
 
@@ -39,7 +39,7 @@ These results are for the tested three-node installation. They are not universal
 | `ml/` | Measured training data, fixed-point regression model and historical challenger |
 | `docs/` | Technical documentation, research data, figures and experiment index |
 | `experiments/flipper-analyzer/` | Passive independent digital observation, captures and historical analyzer versions |
-| `install/` | Frozen Windows deployment archive |
+| `install/` | Windows deployment package |
 
 ![Experimental prototype with synchronized LCDs and oscilloscope](docs/media/nlp-bus-oscilloscope-20261228.jpg)
 
@@ -47,6 +47,6 @@ These results are for the tested three-node installation. They are not universal
 
 ## Citation and license
 
-Cite Georgios Kourtidis, *From Prompt to Silicon (NLP-BUS)*, software version 2.1.0 / app-v29; [citation metadata](CITATION.cff). Cite the specific dataset or immutable commit used, as listed in the [evidence index](docs/EVIDENCE_INDEX.md). No journal acceptance or DOI is claimed.
+**Project reference:** Georgios Kourtidis, *From Prompt to Silicon (NLP-BUS)*, version 2.1.0 / app-v29. [Citation metadata](CITATION.cff).
 
 The code is provided under the [MIT license](LICENSE). See [NOTICE](NOTICE_EN.md) for attribution and third-party components. Research data and media are provided as supporting evidence; the code license does not automatically specify separate reuse terms for all data or media.

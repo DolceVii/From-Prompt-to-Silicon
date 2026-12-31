@@ -182,7 +182,7 @@ refs=[
 ('PJON 13.1. Επίσημη έκδοση και SoftwareBitBang, δεσμευμένη αναθεώρηση 2db76ac.','https://github.com/gioblu/PJON/blob/2db76ac20be37072920ee2c533292465e07f60cf/src/strategies/SoftwareBitBang/README.md'),
 ('Firmata Arduino 2.5.9. Επίσημος πηγαίος κώδικας και πρωτόκολλο.','https://github.com/firmata/arduino','https://github.com/firmata/protocol'),
 ('NIST/SEMATECH. Randomized block designs.','https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm'),
-('Elsevier. Generative AI policies for journals.','https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals'),
+('G. Kourtidis. NLP-BUS, οδηγός αναπαραγωγής.','https://github.com/DolceVii/From-Prompt-to-Silicon/blob/main/REPRODUCIBILITY_GR.md'),
 ('P. Costa et al. TeenyLIME: Transiently Shared Tuple Space Middleware for Wireless Sensor Networks, 2006.','https://www.microsoft.com/en-us/research/publication/teenylime-transiently-shared-tuple-space-middleware-wireless-sensor-networks/'),
 ('P. Costa et al. Programming Wireless Sensor Networks with the TeenyLIME Middleware, 2007.','https://www.microsoft.com/en-us/research/publication/programming-wireless-sensor-networks-teenylime-middleware/'),
 ('PJON 13.1 (2db76ac). SoftwareBitBang reference source.','https://github.com/gioblu/PJON/blob/2db76ac20be37072920ee2c533292465e07f60cf/src/strategies/SoftwareBitBang/SoftwareBitBang.h'),

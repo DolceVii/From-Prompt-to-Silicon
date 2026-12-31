@@ -32,4 +32,4 @@ These commits are public, immutable Git object references. Cite the authors, dat
 | Original 47-page Greek technical PDF | [historical report commit](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/191a8cf56ab0e418daa8148bddf23715320763e2) |
 | Current matched 47-page technical reports | [Greek](NLP_BUS_Experimental_Report_20261225.pdf), [English](NLP_BUS_Research_Analysis_EN.pdf) |
 
-For a reproducible repository snapshot, record the exact Git commit of the evaluation. See [REPRODUCIBILITY.md](../REPRODUCIBILITY.md) for the execution procedure. The data deposit and a persistent DOI for submission remain to be prepared; a Git commit is a version identifier, not a dataset DOI.
+For a reproducible repository snapshot, record the exact Git commit of the evaluation. See [REPRODUCIBILITY.md](../REPRODUCIBILITY.md) for the execution procedure.
