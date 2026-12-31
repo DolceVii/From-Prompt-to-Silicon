@@ -35,7 +35,7 @@ The command automatically selects the only remote node responding to the TRACE p
 
 In the final test of the same command, automatic observer discovery and 3/3 diagnostic frames at 48 kbit/s were verified, and inter-node tasks and the controller were restored.
 
-The actual tests and waveforms are described in the [scientific report](NLP_BUS_Experimental_Report_20261225.pdf).
+The actual tests and waveforms are described in the [scientific report](NLP_BUS_Research_Analysis_EN.pdf).
 
 MIT, Copyright © 2026 Georgios Kourtidis.
 
@@ -52,11 +52,11 @@ The same optional observer supports memory for raw digital edges (0x60) **or** a
 - Python helper `tools/nlp_packet_trace.py`: `packet_request`, `packet_status`, `read_packet`. An exclusive serial session is required (no second controller).
 - Verification on physical Node3: 12/12 full frames of 16,64,144,162 B, with byte and CRC checking, and 3/3 legacy raw-edge captures. Under controlled load, 19/20 actual edge captures were complete (4/4 quiet, 8/8 normal, 7/8 under 128 B load). One capture filled the buffer.
 - Complete data only for known broadcasts without UID. Unknown or addressed private frames may contain identifiers and are not published verbatim.
-- See `build/stability/journal_packet_trace_validation_20261226.py` in the experimental data package for reproduction, and the [report](NLP_BUS_Experimental_Report_20261225.pdf) for actual waveforms.
+- See `build/stability/journal_packet_trace_validation_20261226.py` in the experimental data package for reproduction, and the [report](NLP_BUS_Research_Analysis_EN.pdf) for actual waveforms.
 
 ## Supplementary measurements and limitations 26/12/2026
 
-At 48 kbit/s, nine different broadcasts and 47/47 complete decoded echo responses were verified. At 52 kbit/s, transaction 23 (48 B) produced two host timeouts and zero recorded response bytes. After stopping and returning to 48 kbit/s, the same payload returned a complete 64 B frame with CRC OK in 34.839 ms. Capture failure and host failure are distinguished. The 2+8+8 SCL pulses are actual bus-release counters, not captured I²C intervals. See the [technical report](NLP_BUS_Experimental_Report_20261225.pdf) and [JSON data](NLP_BUS_Waveforms_Recovery_20261226.json).
+At 48 kbit/s, nine different broadcasts and 47/47 complete decoded echo responses were verified. At 52 kbit/s, transaction 23 (48 B) produced two host timeouts and zero recorded response bytes. After stopping and returning to 48 kbit/s, the same payload returned a complete 64 B frame with CRC OK in 34.839 ms. Capture failure and host failure are distinguished. The 2+8+8 SCL pulses are actual bus-release counters, not captured I²C intervals. See the [technical report](NLP_BUS_Research_Analysis_EN.pdf) and [JSON data](NLP_BUS_Waveforms_Recovery_20261226.json).
 
 ## Capture after v26 recovery
 Three valid broadcasts were observed (LEASE, QUEUE, REJOIN), with 90, 94, 94 edges and independently verified decoding and CRC. The [actual data](NLP_BUS_E07_E08_Validation_20261226.json) and [chart](NLP_BUS_v26_Waveforms_20261226.png) concern the state after network restoration, not the electrical fault itself.

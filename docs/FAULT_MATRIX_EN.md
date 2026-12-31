@@ -25,4 +25,4 @@ Revisions are reported separately. Success in a controlled mechanism does not am
 | SRAM epoch after reset (native C) | A new epoch rejects stale CAS. A repeated OPEN with an old nonce permits stale CAS. | Not a physical reset, no persistent anti-replay guarantee. |
 | Extended operation | Historical runs of 150 minutes and 150.5 minutes in earlier applications. The latest short v28 tests have their own durations and metrics. | The earlier soak tests are not attributed to v28. |
 
-Primary data and measured limits are available in the [technical report](NLP_BUS_Experimental_Report_20261225.pdf). The matrix does not list planned tests as completed.
+Primary data and measured limits are available in the [technical report](NLP_BUS_Research_Analysis_EN.pdf). The matrix does not list planned tests as completed.

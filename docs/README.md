@@ -19,7 +19,7 @@
 - [Διόρθωση Timer1 και πραγματικές δοκιμές v29](NLP_BUS_v29_Timer1_GR.md).
 - [Νυχτερινή δοκιμή v29](NLP_BUS_v29_Overnight_GR.md), [978 στιγμιότυπα CSV](NLP_BUS_v29_Overnight_20261231.csv) και [έλεγχος](../tools/verify_overnight_v29.py).
 
-- [Ενιαία τεχνική αναφορά (PDF, ελληνικά)](NLP_BUS_Experimental_Report_20261225.pdf), [επιστημονική ανάλυση (PDF, αγγλικά)](NLP_BUS_Research_Analysis_EN.pdf) και [πηγαίο ελληνικό κείμενο](NLP_BUS_Research_Analysis_GR.md). Η αγγλική έκδοση περιλαμβάνει την πλήρη μετάφραση της δημόσιας ανάλυσης, τα δύο συμπληρώματα v29 και τα διαθέσιμα πρωτότυπα σχήματα. Δεν είναι κατά σελίδα αντίγραφο του ελληνικού PDF.
+- [Ενιαία τεχνική και επιστημονική αναφορά (PDF, ελληνικά)](NLP_BUS_Experimental_Report_20261225.pdf) και [αγγλική έκδοση (PDF)](NLP_BUS_Research_Analysis_EN.pdf). Και οι δύο ακολουθούν την αρχική διάταξη 47 σελίδων, με τις ενότητες v29 για το Timer1 και τη νυχτερινή δοκιμή πριν από τη βιβλιογραφία. Διατίθενται χωριστά και οι [σημειώσεις ανάλυσης στα ελληνικά](NLP_BUS_Research_Analysis_GR.md).
 - [Τελική 150λεπτη δοκιμή v28](NLP_BUS_v28_Final_150min_GR.md), [δεδομένα 151 δειγμάτων](NLP_BUS_v28_Final_150min_20261226.json), [διάγραμμα](NLP_BUS_v28_Final_150min_20261226.png).
 - [E19/E20 — ανάλυση](NLP_BUS_Review_Validation_GR.md), [δεδομένα](NLP_BUS_Review_Validation_20261226.json), [μετρήσεις](NLP_BUS_Review_Experiments_20261226.png) και [παλμοί](NLP_BUS_Review_Waveforms_20261226.png).
 - [Σύγκριση πρωτοκόλλων](PROTOCOL_COMPARISON_GR.md), [μήτρα σφαλμάτων](FAULT_MATRIX_GR.md), [σταθερότητα](STABILITY_GR.md).

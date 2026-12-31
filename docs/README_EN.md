@@ -18,7 +18,7 @@ The current deployment is **2.1.0 / app-v29**. The ZIP is frozen at the deployme
 
 - [Timer1 correction and hardware validation](NLP_BUS_v29_Timer1_EN.md).
 - [v29 overnight study](NLP_BUS_v29_Overnight_EN.md), [978 snapshots CSV](NLP_BUS_v29_Overnight_20261231.csv) and [verifier](../tools/verify_overnight_v29.py).
-- [English research analysis (PDF)](NLP_BUS_Research_Analysis_EN.pdf), [editable English text](NLP_BUS_Research_Analysis_EN.md) and [original Greek technical report (PDF)](NLP_BUS_Experimental_Report_20261225.pdf). The English companion includes the complete translated public research analysis, both v29 addenda and available original figure artwork. It is not a page-for-page replica.
+- [English technical and scientific report (PDF)](NLP_BUS_Research_Analysis_EN.pdf) and [Greek edition (PDF)](NLP_BUS_Experimental_Report_20261225.pdf). Both follow the original 47-page layout, including the v29 Timer1 and overnight sections before the bibliography. The [English analysis notes](NLP_BUS_Research_Analysis_EN.md) are available separately.
 - [Final 150-minute v28 study](NLP_BUS_v28_Final_150min_EN.md), [151 samples](NLP_BUS_v28_Final_150min_20261226.json), [figure](NLP_BUS_v28_Final_150min_20261226.png).
 - [E19/E20 analysis](NLP_BUS_Review_Validation_EN.md), [data](NLP_BUS_Review_Validation_20261226.json), [measurements](NLP_BUS_Review_Experiments_20261226.png) and [waveforms](NLP_BUS_Review_Waveforms_20261226.png).
 - [Protocol comparison](PROTOCOL_COMPARISON_EN.md), [fault matrix](FAULT_MATRIX_EN.md), [stability](STABILITY_EN.md).

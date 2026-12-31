@@ -66,7 +66,7 @@ On Node3, an authenticated Stage 1 update to version 3 was interrupted after the
 
 ### Digital capture of NLP-BUS edges
 
-The special experimental Node3 mode captures D8 edge intervals through Timer1/ICP1 in a 104 × 16-bit buffer, with nominal quantisation of 62.5 ns per tick. Peer tasks were temporarily paused during the controlled test. Four actual frames (NLP BUS, HELLO, AI NODE, NLP WORD) were captured at 12 kbit/s and three (NLP BUS, HELLO, AI NODE) at 48 kbit/s. All were decoded from recorded edges with exact matches and valid CRC-16. The experimental PB application occupies 9,636 B Flash and 1,383 B static SRAM, with a 510 B stack-gap snapshot. Capture is temporarily passive, not continuous parallel PHY operation or an analogue oscilloscope. See the [technical report](NLP_BUS_Experimental_Report_20261225.pdf).
+The special experimental Node3 mode captures D8 edge intervals through Timer1/ICP1 in a 104 × 16-bit buffer, with nominal quantisation of 62.5 ns per tick. Peer tasks were temporarily paused during the controlled test. Four actual frames (NLP BUS, HELLO, AI NODE, NLP WORD) were captured at 12 kbit/s and three (NLP BUS, HELLO, AI NODE) at 48 kbit/s. All were decoded from recorded edges with exact matches and valid CRC-16. The experimental PB application occupies 9,636 B Flash and 1,383 B static SRAM, with a 510 B stack-gap snapshot. Capture is temporarily passive, not continuous parallel PHY operation or an analogue oscilloscope. See the [technical report](NLP_BUS_Research_Analysis_EN.pdf).
 
 ### Recheck after the pulse and Stage 1 tests
 
@@ -96,7 +96,7 @@ The final 150.5-minute test completed 23,544 successful host communications, 16,
 
 ## Verification of published research data
 
-`python tools/verify_research_data.py`: offline verification of figures, actual edges, CRC, SHA-256 and recovery, without changing hardware. `python -m unittest discover -s tests -q` (50/50 successful Python checks). The [results index](NLP_BUS_Research_Results_20261226.json) records distinct firmware generations and experiments. See the [unified technical and scientific report](NLP_BUS_Experimental_Report_20261225.pdf).
+`python tools/verify_research_data.py`: offline verification of figures, actual edges, CRC, SHA-256 and recovery, without changing hardware. `python -m unittest discover -s tests -q` (50/50 successful Python checks). The [results index](NLP_BUS_Research_Results_20261226.json) records distinct firmware generations and experiments. See the [unified technical and scientific report](NLP_BUS_Research_Analysis_EN.pdf).
 
 ## Controller revision v25: acceptance criteria
 The fields session_id, generation and total_received/total_lost/total_raw_losses/total_recovered remain cumulative in the same process, even after renegotiation. The stability_probe rejects incomplete or decreasing counters, session restart, final losses beyond the declared limit and uptime inconsistency. It uses measured watermark rather than a simple instantaneous stack gap. The default final-loss criterion is zero. Explicit profile for the integrated variant: `--stack-min 200 --require-rtc` (not a static proof of stack safety).
