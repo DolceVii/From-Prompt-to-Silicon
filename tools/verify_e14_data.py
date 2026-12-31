@@ -9,7 +9,11 @@ assert d['revision']=='app-v28' and d['primary_summary']==summarize(d['primary']
 assert d['stress_summary']==summarize_stress(d['stress'])
 assert d['prior_E3_incomplete']['complete_blocks']==20 and d['prior_E3_incomplete']['status']=='error'
 assert d['first_incomplete']['status']=='failed' and d['first_incomplete']['reconnected'] and d['first_incomplete_summary']['complete_arms']==16
-assert d['model_sha256']==hashlib.sha256((D.parent/'src/app/link_model.h').read_bytes()).hexdigest()
+# The original Windows acquisition hashed CRLF bytes. Git may normalize
+# the identical text to LF. Reconstitute CRLF only; no other normalization.
+model=(D.parent/'src/app/link_model.h').read_bytes()
+model_crlf=model.replace(b'\r\n',b'\n').replace(b'\n',b'\r\n')
+assert d['model_sha256'] in {hashlib.sha256(model).hexdigest(),hashlib.sha256(model_crlf).hexdigest()}
 ch=json.loads((D.parent/'ml/host_challenger_E14_v28.json').read_text(encoding='utf-8'))
 assert ch['status']=='shadow_only_not_deployed' and ch['posterior_frozen']==d['primary']['online_posterior_frozen'] and ch['production_model_sha256']==d['model_sha256']
 assert d['short_stability']['screened_pass'] and d['short_stability']['host_final_losses_delta']==0
