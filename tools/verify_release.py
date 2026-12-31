@@ -1,5 +1,5 @@
 """Offline ZIP verification: no serial, no credentials. Compare against Git
-index/HEAD when available; in an extracted release compare its bytes.
+pinned deployment source (or an explicitly selected ref) when available.
 """
 import argparse,hashlib,json,pathlib,subprocess,zipfile
 ROOT=pathlib.Path(__file__).resolve().parents[1]
@@ -16,13 +16,19 @@ def is_install_member(n):
     return n!='install/NLP_BUS_2.1.0.zip' and not n.startswith(('docs/media/','experiments/flipper-analyzer/media/')) and n!='docs/NLP_BUS_Experimental_Report_20261225.pdf'
 def check(root,package,ref=None):
     root=pathlib.Path(root)
+    package_metadata={}
     if ref is None:
         # A deployment ZIP is frozen at its release commit, not at every
         # subsequent documentation or research-data commit.
         metadata=json.loads((root/'docs/NLP_BUS_Release_Manifest.json').read_text(encoding='utf-8'))
-        ref=metadata.get('windows_package',{}).get('source_commit','HEAD')
+        package_metadata=metadata.get('windows_package',{})
+        ref=package_metadata.get('source_commit','HEAD')
+        if 'sha256' in package_metadata and sha(pathlib.Path(package).read_bytes())!=package_metadata['sha256']:
+            raise ValueError('Frozen ZIP SHA-256 mismatch')
     with zipfile.ZipFile(package) as z:
         names=z.namelist()
+        if 'files' in package_metadata and len(names)!=package_metadata['files']:
+            raise ValueError('Frozen ZIP member count mismatch')
         if len(set(names))!=len(names) or any(pathlib.PurePosixPath(n).is_absolute() or '..' in pathlib.PurePosixPath(n).parts for n in names):raise ValueError('Unsafe ZIP members')
         forbidden=('private/','build/','review_build/','.git/')
         if any(n.startswith(forbidden) for n in names):raise ValueError('Private/work files in distribution')
