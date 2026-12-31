@@ -1,4 +1,6 @@
 # NLP-BUS — Έρευνα bootloader και πρωτοκόλλων
+
+[English](BOOTLOADER_RESEARCH_EN.md) | Ελληνικά
 24/12/2026 | Georgios Kourtidis
 
 ## 1. Απαιτήσεις και τεκμηριωμένο συμπέρασμα

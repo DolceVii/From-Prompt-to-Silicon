@@ -1,5 +1,7 @@
 # Βιβλιογραφία NLP-BUS
 
+[English](BIBLIOGRAPHY_EN.md) | Ελληνικά
+
 
 1. Microchip/Atmel, [ATmega328P Datasheet, Boot Loader Support](https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7810-Automotive-Microcontrollers-ATmega328P_Datasheet.pdf#page=229).
 2. Microchip, [ATmega328PB Datasheet](https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/40001906C.pdf), και [Unique device serial number](https://onlinedocs.microchip.com/oxy/GUID-CBDC1838-0100-4F26-A45A-134958193C3B-en-US-4/GUID-6D4BB10B-985D-4E72-B3CE-B759DD89B4FA.html).

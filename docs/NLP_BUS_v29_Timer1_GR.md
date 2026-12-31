@@ -1,5 +1,7 @@
 # NLP-BUS app-v29 — διόρθωση χρονισμού Timer1
 
+[English](NLP_BUS_v29_Timer1_EN.md) | Ελληνικά
+
 30/12/2026 · πραγματικό δίκτυο τριών ATmega328P/PB στα 16 MHz, Flipper V1.5 (παθητική παρατήρηση TIM17/DMA).
 
 ## Αιτία

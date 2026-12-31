@@ -1,4 +1,6 @@
 # NLP-BUS — Κατάσταση πρώτου ελεγχόμενου bench build
+
+[English](BOOT_BUILD_TEST_EN.md) | Ελληνικά
 24/12/2026
 
 - Stage 0 P: 4084/4096 B, PB: 4054/4096 B, static SRAM 238 B. Πραγματικές ιδιωτικές per-node μεταγλωττίσεις χωρούν, χωρίς δημόσια HEX Stage 0 με κλειδιά.

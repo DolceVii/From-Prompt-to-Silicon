@@ -1,5 +1,7 @@
 # NLP-BUS 2.1.0: αυτόματη συντήρηση OTA και διαγνωστικοί μετρητές
 
+[English](MAINTENANCE_EN.md) | Ελληνικά
+
 **Georgios Kourtidis** · https://github.com/DolceVii/From-Prompt-to-Silicon
 
 ## Κανονική αναβάθμιση

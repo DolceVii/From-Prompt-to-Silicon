@@ -1,5 +1,7 @@
 # NLP-BUS — RTC / κοινός χρόνος και θερμοκρασία
 
+[English](RTC_EN.md) | Ελληνικά
+
 **Georgios Kourtidis** · https://github.com/DolceVii/From-Prompt-to-Silicon
 
 ## Υλικό και λειτουργία
