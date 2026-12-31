@@ -1,4 +1,6 @@
 # Boot update wire contract — draft
+
+[English](BOOT_PROTOCOL_DRAFT_EN.md) | Ελληνικά
 Δεν είναι έκδοση για εγγραφή. Τα πεδία uint16/uint32 μεταφέρονται little-endian.
 Η ταυτότητα είναι 11 bytes: namespace + 10 bytes UID (PB factory ή P provisioned).
 Η manifest είναι 50 bytes: UID(11), region(1), version(4), length(2), image_tag(16), auth(16).

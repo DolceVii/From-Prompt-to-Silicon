@@ -1,5 +1,7 @@
 # Αναφορά πρώτου build
 
+[English](BUILD_TEST_EN.md) | Ελληνικά
+
 - 12 kbit/s, 16 MHz, χωρίς χρήση παλιού κώδικα.
 - Node1 PB: 2.526 bytes Flash, 191 bytes στατική SRAM.
 - Node2 P: 2.448 bytes Flash, 191 bytes στατική SRAM.

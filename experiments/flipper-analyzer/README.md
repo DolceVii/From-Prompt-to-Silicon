@@ -1,5 +1,7 @@
 # NLP-BUS Analyzer — Flipper Zero
 
+[English](README_EN.md) | Ελληνικά
+
 **Georgios Kourtidis | 30 Δεκεμβρίου 2026**
 
 ## Στόχος

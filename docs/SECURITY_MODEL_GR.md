@@ -1,5 +1,7 @@
 # NLP-BUS 2.1.0 — Όρια ασφάλειας και ταυτότητα συναλλαγών (v28)
 
+[English](SECURITY_MODEL_EN.md) | Ελληνικά
+
 Δημιουργός: Georgios Kourtidis | From Prompt to Silicon
 
 ## Μοντέλο απειλών

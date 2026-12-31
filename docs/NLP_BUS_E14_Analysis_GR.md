@@ -1,5 +1,7 @@
 # NLP-BUS 2.1.0 — E14, v28 (26/12/2026)
 
+[English](NLP_BUS_E14_Analysis_EN.md) | Ελληνικά
+
 Γεώργιος Κουρτίδης | From Prompt to Silicon
 
 ## Ε14: αντιστοιχισμένη πραγματική σύγκριση TinyML και κανόνα

@@ -1,5 +1,8 @@
 # Reproducibility
 
+English | [Ελληνικά](REPRODUCIBILITY_GR.md)
+
+
 This repository supports evaluation of three physical ATmega nodes. Offline checks recompute published statistics and validate the software; they do not remotely reproduce electrical experiments. The main research and installation versions are distinguished below.
 
 ## Obtain the source and verify published evidence
@@ -38,7 +41,7 @@ These use fake AVR registers or portable functions; they are not cycle-accurate 
 ## Physical setup and acquisition
 
 - Three 16 MHz devices: Node1 ATmega328PB, Node2 ATmega328P, Node3 ATmega328PB trace profile; each has 2 KiB SRAM.
-- D8 is open drain on a common 3.3 V data line with shared ground. Follow the [hardware guide](docs/HARDWARE_GR.md) and [tutorial](docs/TUTORIAL_GR.md), including voltage and wiring precautions.
+- D8 is open drain on a common 3.3 V data line with shared ground. Follow the [hardware guide](docs/HARDWARE_EN.md) and [tutorial](docs/TUTORIAL_EN.md), including voltage and wiring precautions.
 - Node1 has an external DS3231 RTC (I²C); Node2 has an I²C LCD, Node3 a parallel LCD. The Flipper analyzer is an optional passive observer.
 - The demonstrated steady operating rates are 48 kbit/s on D8 and 500 kbaud over USB. Recovery rates are 12 kbit/s and 250 kbaud. The trace 328P firmware was compiled, not verified on the physical three-node installation.
 
@@ -50,6 +53,6 @@ The [evidence index](docs/EVIDENCE_INDEX.md) lists the available live experiment
 
 The public GitHub repository contains source code, six firmware HEX profiles, anonymized measurements, analysis and test scripts. Full raw addressed packet bytes can contain private identifiers or credentials; only non-identifying measurement tables and selected verified broadcast waveforms are public. The archived Flipper CSVs contain the CRC results derived before anonymization, so independent CRC recomputation from those CSVs is not claimed. Physical traces and test summaries are not substitutes for raw data where raw files are unavailable.
 
-The 47-page technical PDF is separate from the journal manuscript. The report's historical versions and later appended pages are available via the Git history; the earlier rendering scripts do not reproduce the later integrated pages automatically. The complete manuscript is not part of this public artifact.
+The original 47-page technical PDF and the 31-page English research companion are separate from the journal manuscript. The English companion contains the translated public analysis and v29 addenda, with available original artwork. It is not a page-for-page translation of the Greek PDF. The report's historical versions and later appended pages are available via the Git history; the earlier rendering scripts do not reproduce the later integrated pages automatically. The complete manuscript is not part of this public artifact.
 
 Proposed data-availability statement for the journal submission: The code, anonymized research data and offline verification scripts are available in the public repository at https://github.com/DolceVii/From-Prompt-to-Silicon. The experiment index identifies the recorded datasets and immutable source revisions. Raw addressed captures and provisioning secrets are not publicly distributed because they contain device identifiers or authentication material. Some hardware-run details are available as experimental summaries only, as identified in the index. A permanent dataset DOI has not been assigned; the submission record must provide the deposited dataset reference.

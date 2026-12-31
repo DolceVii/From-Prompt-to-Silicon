@@ -1,5 +1,8 @@
 # NLP-BUS | From Prompt to Silicon
 
+English | [Ελληνικά](README_GR.md)
+
+
 **Georgios Kourtidis**
 
 NLP-BUS (Neural Language Protocol Bus) is an experimental communication and cooperative computing architecture for resource-constrained microcontrollers. The prototype connects three 16 MHz ATmega328P/PB devices, each with 2 KiB SRAM, over a shared 3.3 V open-drain data line. Nodes can discover services and initiate transactions without continuous host supervision.
@@ -22,8 +25,8 @@ These results are for the tested three-node installation. They are not universal
 
 - [Reproducibility guide](REPRODUCIBILITY.md): exact versions, offline tests, hardware prerequisites and experiment boundaries.
 - [Experimental data and evidence](docs/EVIDENCE_INDEX.md): machine-readable results, archived measurement summaries and analysis code.
-- [Technical report (PDF, Greek)](docs/NLP_BUS_Experimental_Report_20261225.pdf): 47-page technical reference, not a submitted or accepted journal article.
-- [Installation and hardware instructions (Greek)](docs/README.md): wiring, build, operation, protocol and maintenance.
+- [Research analysis (PDF, English)](docs/NLP_BUS_Research_Analysis_EN.pdf) | [Original Greek technical report (PDF)](docs/NLP_BUS_Experimental_Report_20261225.pdf). Technical evidence, not a submitted or accepted journal article.
+- [Installation and hardware instructions](docs/README_EN.md): wiring, build, operation, protocol and maintenance.
 - [Windows installation archive, 2.1.0 / app-v29](install/NLP_BUS_2.1.0.zip?raw=true): frozen deployment package; for running the firmware. Use the full Git clone, not the ZIP, for the historical scientific checks.
 
 ## Repository layout
@@ -46,4 +49,4 @@ These results are for the tested three-node installation. They are not universal
 
 Cite Georgios Kourtidis, *From Prompt to Silicon (NLP-BUS)*, software version 2.1.0 / app-v29; [citation metadata](CITATION.cff). Cite the specific dataset or immutable commit used, as listed in the [evidence index](docs/EVIDENCE_INDEX.md). No journal acceptance or DOI is claimed.
 
-The code is provided under the [MIT license](LICENSE). See [NOTICE](NOTICE.md) for attribution and third-party components. Research data and media are provided as supporting evidence; the code license does not automatically specify separate reuse terms for all data or media.
+The code is provided under the [MIT license](LICENSE). See [NOTICE](NOTICE_EN.md) for attribution and third-party components. Research data and media are provided as supporting evidence; the code license does not automatically specify separate reuse terms for all data or media.
