@@ -40,7 +40,7 @@ python tools\verify_final_v28_data.py
 Check-Exit 'Final v28 evidence'
 python tools\verify_e21_data.py
 Check-Exit 'E21 and E21b evidence'
-python tools\verify_overnight_v29.py
-Check-Exit 'Overnight v29 evidence'
+python tools\verify_long_duration_v29.py
+Check-Exit 'Long-duration v29 test evidence'
 if(!$SkipReleaseVerification){python tools\verify_release.py; Check-Exit 'Pinned release ZIP'}
 Write-Output 'Offline validation complete: Python, native C, AVR builds, evidence. Physical hardware and AVR simulator tests are separate, not claimed by this runner.'

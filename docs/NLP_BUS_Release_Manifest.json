@@ -78,9 +78,9 @@
   "unified_report": {
     "path": "docs/NLP_BUS_Experimental_Report_20261225.pdf",
     "pages": 47,
-    "sha256": "01ccf3e16e2729b83e8c901c02332de43bb78112d71420efb30c3ecf2f8f71e1",
+    "sha256": "479a7aa7d1d8c24a4fbded046b354ef21a30ae1d47e7d5c8df04ce681040d334",
     "historical_pages": 45,
-    "supplement": "app-v29 Timer1 and overnight evidence, pp. 45-46 before bibliography p. 47",
+    "supplement": "app-v29 Timer1 and long-duration test evidence, pp. 45-46 before bibliography p. 47",
     "source_commit": "191a8cf56ab0e418daa8148bddf23715320763e2",
     "original_sha256": "d6237e2e57361a63596742a37184c5b57c0193952c03c12732f953b31199d5ad",
     "language": "el",
@@ -89,7 +89,7 @@
       "path": "docs/NLP_BUS_Research_Analysis_EN.pdf",
       "pages": 47,
       "language": "en",
-      "sha256": "c1f01a42888fb8855e38359fa913469d5013af56f7f82ed432693072cf96925e"
+      "sha256": "b52075decf0b0f829cb3dacb825ee1abb9e982cb9122a665d9e5552ab11d89e5"
     }
   },
   "e21_recovery": {
@@ -186,8 +186,8 @@
       }
     }
   },
-  "v29_overnight": {
-    "path": "docs/NLP_BUS_v29_Overnight_20261231.csv",
+  "v29_long_duration": {
+    "path": "docs/NLP_BUS_v29_LongDuration_20261231.csv",
     "sha256": "276306c37bef78fb49625a3c4d4e8b1447316deb447bbca0435580ea79659bed",
     "source_commit": "200f911856d7c441c1a33c18fad291cc444756fb",
     "duration_s": 29311.133,

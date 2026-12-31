@@ -16,7 +16,7 @@
 | Ψηφιακή καταγραφή και ανάλυση πακέτων | [Δεδομένα](NLP_BUS_Waveforms_Recovery_20261226.json), [καταγραφέας](TRACE_GR.md), [πείραμα Flipper](../experiments/flipper-analyzer/README.md), [μετρήσεις Flipper](../experiments/flipper-analyzer/data/) | Ψηφιακοί χρόνοι και επιλεγμένα broadcast CRC επαληθεύονται ανεξάρτητα. Οι ανωνυμοποιημένες συνόψεις διευθυνόμενων πλαισίων δεν διατηρούν τα πλήρη bytes. |
 | v28, δοκιμή 150 λεπτών | [151 στιγμιότυπα, έλεγχοι και σύνοψη](NLP_BUS_v28_Final_150min_20261226.json), [ιστορικό manifest](NLP_BUS_v28_Release_Manifest_20261226.json), [έλεγχος](../tools/verify_final_v28_data.py), [αναφορά](NLP_BUS_v28_Final_150min_GR.md) | 23.652 επιτυχείς επικοινωνίες host, 16.962 επιτυχείς εργασίες peer, 280 ανακτήσεις, 124 έλεγχοι μνήμης, ελάχιστη άθικτη περιοχή στοίβας 286 B. Καμία καταγεγραμμένη τελική απώλεια ή ανιχνευμένη επανεκκίνηση. |
 | Διόρθωση χρονισμού v29 | [Σύγκριση host](../experiments/flipper-analyzer/data/V29_48_host_comparison.json), [2.290 ανωνυμοποιημένα πλαίσια](../experiments/flipper-analyzer/data/V29_48_full_frames.csv), [φόρτος USB μετά τη διόρθωση](../experiments/flipper-analyzer/data/V29_gateway_USB_host_stress.json), [παλμός πριν τη διόρθωση](../experiments/flipper-analyzer/media/nlp-bus-v28-timer1-wrap.png), [ανάλυση](NLP_BUS_v29_Timer1_GR.md) | 900 επαληθευμένες αποκρίσεις και 2.290 πλαίσια με έγκυρο CRC. Οι μετρητές φόρτου UART/RTC πριν από τη διόρθωση και η διαγνωστική κυματομορφή παρέχονται ως σύνοψη/εικόνα, όχι πλήρης ωμή καταγραφή. |
-| v29, νυχτερινή δοκιμή οκτώ ωρών | [978 στιγμιότυπα controller](NLP_BUS_v29_Overnight_20261231.csv), [σύνοψη](NLP_BUS_v29_Overnight_GR.md), [έλεγχος](../tools/verify_overnight_v29.py) | 78.384 επιτυχείς επικοινωνίες εντός του διαστήματος, μία ανάκτηση D8, καμία τελική απώλεια και τρεις κόμβοι σε κάθε στιγμιότυπο. Οι μετρήσεις LCD, οι απόλυτες ώρες και οι αθροιστικοί μετρητές παρέχονται ως σύνοψη. Το τελευταίο P95 αφορά κυλιόμενο παράθυρο. |
+| v29, δοκιμή μεγάλης διάρκειας (περίπου 8 ώρες) | [978 στιγμιότυπα controller](NLP_BUS_v29_LongDuration_20261231.csv), [σύνοψη](NLP_BUS_v29_LongDuration_GR.md), [έλεγχος](../tools/verify_long_duration_v29.py) | 78.384 επιτυχείς επικοινωνίες εντός του διαστήματος, μία ανάκτηση D8, καμία τελική απώλεια και τρεις κόμβοι σε κάθε στιγμιότυπο. Οι μετρήσεις LCD, οι απόλυτες ώρες και οι αθροιστικοί μετρητές παρέχονται ως σύνοψη. Το τελευταίο P95 αφορά κυλιόμενο παράθυρο. |
 
 ## Αμετάβλητες εκδόσεις και βιβλιογραφική αναφορά
 
@@ -28,7 +28,7 @@
 | v28 αρχιτεκτονική και CAS E21/E21b | [v28](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/8f66e9ee758883a52b3fbd914d6fcf3d582c3033) |
 | v29 Timer1 firmware και μετρήσεις | [v29](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/235fd50473f180e9753359befa0ce9ef208e3e1e) |
 | Πακέτο εγκατάστασης Windows v29 | [έκδοση εγκατάστασης](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/151e173a160d3beedd594c6c742bd2616f8c1e05) |
-| Νυχτερινοί έλεγχοι v29 | [δεδομένα](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/200f911856d7c441c1a33c18fad291cc444756fb) |
+| Δεδομένα δοκιμής μεγάλης διάρκειας v29 | [δεδομένα](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/200f911856d7c441c1a33c18fad291cc444756fb) |
 | Αρχική ελληνική τεχνική αναφορά 47 σελίδων | [ιστορική αναφορά](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/191a8cf56ab0e418daa8148bddf23715320763e2) |
 | Τρέχουσες αντίστοιχες τεχνικές αναφορές 47 σελίδων | [Ελληνικά](NLP_BUS_Experimental_Report_20261225.pdf), [Αγγλικά](NLP_BUS_Research_Analysis_EN.pdf) |
 

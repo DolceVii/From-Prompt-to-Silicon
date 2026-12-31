@@ -1,4 +1,4 @@
-"""Recompute the anonymized overnight v29 controller series, without hardware."""
+"""Recompute the anonymized long-duration v29 controller series, without hardware."""
 import csv
 import hashlib
 import json
@@ -6,14 +6,14 @@ from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "docs/NLP_BUS_v29_Overnight_20261231.csv"
+DATA = ROOT / "docs/NLP_BUS_v29_LongDuration_20261231.csv"
 SHA256 = "276306c37bef78fb49625a3c4d4e8b1447316deb447bbca0435580ea79659bed"
 
 
 def verify(path=DATA):
     path = Path(path)
     if hashlib.sha256(path.read_bytes()).hexdigest() != SHA256:
-        raise ValueError("Overnight dataset SHA-256 mismatch")
+        raise ValueError("Long-duration test dataset SHA-256 mismatch")
     with path.open(newline="", encoding="utf-8") as file:
         rows = list(csv.DictReader(file))
     assert len(rows) == 978

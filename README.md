@@ -17,7 +17,7 @@ The research studies the integration of bounded communication queues, autonomous
 | E21/E21b, v28 | 80 transactions; recovery of deliberately hidden host acknowledgements without duplicate writes in the tested cases |
 | E14, v28 | 768 matched workload requests, no final losses; no demonstrated TinyML policy superiority |
 | v29 Timer1 correction | 900/900 verified host responses; 2,290 valid frames independently observed by Flipper Zero |
-| v29 endurance, 8 h 8 min | 78,384 successful USB/D8 communications; one recovered initial D8 failure, no recorded final losses |
+| v29 long-duration test (approximately 8 hours) | 78,384 successful USB/D8 communications; one recovered initial D8 failure, no recorded final losses |
 
 These results are for the tested three-node installation. They are not universal reliability, latency or scalability guarantees. The [evidence index](docs/EVIDENCE_INDEX.md) maps each experiment to its data, implementation, offline verification and limitations.
 

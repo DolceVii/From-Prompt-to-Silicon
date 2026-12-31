@@ -16,7 +16,7 @@ CHECKS = (
     "verify_e14_data.py",
     "verify_e21_data.py",
     "verify_final_v28_data.py",
-    "verify_overnight_v29.py",
+    "verify_long_duration_v29.py",
     "verify_release.py",
 )
 
@@ -56,7 +56,7 @@ def verify_v29_timer1():
 def verify():
     manifest = json.loads((ROOT / "docs/NLP_BUS_Release_Manifest.json").read_text())
     report = manifest["unified_report"]
-    for item in (report, report["english_edition"], manifest["windows_package"], manifest["v29_overnight"]):
+    for item in (report, report["english_edition"], manifest["windows_package"], manifest["v29_long_duration"]):
         digest = hashlib.sha256((ROOT / item["path"]).read_bytes()).hexdigest()
         if digest != item["sha256"]:
             raise ValueError("SHA-256 mismatch: " + item["path"])
