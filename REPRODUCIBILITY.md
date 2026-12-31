@@ -44,7 +44,7 @@ These use fake AVR registers or portable functions; they are not cycle-accurate 
 
 Use the documented Windows setup and adaptive controller; provisioning a new MCU requires deliberate initial bootloader installation and private local credentials. Never run provisioning, a second controller or live workload probes against hardware unintentionally. The public release excludes the private root HEX, keys and EEPROM. Initial provisioning and historical hardware probes are not all reproducible from the public artifact alone.
 
-The [evidence index](docs/EVIDENCE_INDEX.md) lists the available live experiment utilities, frozen datasets and analysis. Read the protocol, maintenance and hardware instructions before executing any live probe. For the frozen deployment ZIP, see the source revision and hashes in the [release manifest](docs/NLP_BUS_Release_Manifest.json). The ZIP retains the deployment snapshot and does not change whenever a paper dataset or document is added.
+The [evidence index](docs/EVIDENCE_INDEX.md) lists the available live experiment utilities, frozen datasets and analysis. Read the protocol, maintenance and hardware instructions before executing any live probe. For the frozen deployment ZIP, see the source revision and hashes in the [release manifest](docs/NLP_BUS_Release_Manifest.json). The ZIP retains the deployment snapshot and does not change whenever a paper dataset or document is added. Do not run its archived offline scientific verifier from the extracted ZIP: it lacks the historical Git objects and later verifier corrections. Use the full Git clone for all the checks above.
 
 ## Availability and limitations
 
