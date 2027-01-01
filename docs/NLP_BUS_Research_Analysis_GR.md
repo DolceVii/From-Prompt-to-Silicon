@@ -193,7 +193,7 @@ if (observed['status']==OK and observed['ticket']==target
 
 | NLP-BUS με shared SRAM (Node2) | 21.888 | 1.501 |
 
-Η τεκμηρίωση PJON SoftwareBitBang στη σταθερή έκδοση 13.1 [17] αναφέρει 1,97-3,34 kB/s μεταξύ modes, ενώ το Jacdac [4] χρησιμοποιεί ονομαστικά 1 Mbaud και παράδειγμα STM32G030 περίπου 14 kB εφαρμογής/3 kB runtime RAM. Το NLP-BUS μετρά 48 kbit/s raw D8, έως 1.236,643 B/s ωφέλιμο request goodput. Τα πρώτα δύο μεγέθη δεν είναι ισότιμο goodput και δεν υπολογίζεται αριθμητική κατάταξη. Το Grace έχει ξεχωριστή υποδομή παρατήρησης, ενώ το NLP-BUS καταγράφει μέσω ενός υπάρχοντος MCU· η τιμή 62,5 ns αφορά κβάντο timer, όχι ακρίβεια συγχρονισμού μεταξύ κόμβων.
+Η τεκμηρίωση PJON SoftwareBitBang στη σταθερή έκδοση 13.1 [17] αναφέρει 1,97-3,34 kB/s μεταξύ modes, ενώ το Jacdac [4] χρησιμοποιεί ονομαστικά 1 Mbaud και παράδειγμα STM32G030 περίπου 14 kB εφαρμογής/3 kB runtime RAM. Το NLP-BUS μετρά 48 kbit/s raw D8, μέγιστη συγκεντρωτική ρυθμαπόδοση ωφέλιμων δεδομένων ανά συνθήκη 1.236,643 B/s. Τα πρώτα δύο μεγέθη δεν είναι ισότιμο goodput και δεν υπολογίζεται αριθμητική κατάταξη. Το Grace έχει ξεχωριστή υποδομή παρατήρησης, ενώ το NLP-BUS καταγράφει μέσω ενός υπάρχοντος MCU· η τιμή 62,5 ns αφορά κβάντο timer, όχι ακρίβεια συγχρονισμού μεταξύ κόμβων.
 
 Οι stock εφαρμογές PJON/Firmata μεταγλωττίστηκαν για Uno 16 MHz, δεν εγκαταστάθηκαν στο NLP-BUS. Τα επιπλέον χαρακτηριστικά του NLP-BUS αυξάνουν το footprint. Δεν επιτρέπεται συμπέρασμα ότι το NLP-BUS είναι μικρότερο, ταχύτερο ή ενεργειακά αποδοτικότερο από αυτά τα συστήματα.
 
@@ -240,7 +240,7 @@ if (observed['status']==OK and observed['ticket']==target
 
 Σε 14 τριάδες holdover η διάμεσος ήταν 78,5 ms και το μέγιστο 88 ms. Όταν η ποιότητα έπαψε να είναι έγκυρη οι LCD έδειξαν placeholder· μετά την επιστροφή επανήλθαν ώρα και θερμοκρασία. Η μέτρηση επιβεβαιώνει τη χρησιμότητα της κοινής χρονικής αναφοράς και την ελεγχόμενη αναγνώριση απώλειάς της. Δεν αποδεικνύει βελτίωση bitrate ή ακρίβεια UTC όπως εξωτερικό όργανο. Τα πλήρη σημεία και καταστάσεις περιλαμβάνονται στο δημόσιο JSON.
 
-E2: μερική εκτέλεση 1.300/1.300 host, μία τελική peer αστοχία και υποβάθμιση q4. Στην ανεξάρτητη διαγνωστική επανάληψη E2R καταγράφηκαν 2.400/2.400 host και 538/538 peer, μέγιστο παρατηρημένο goodput 1.236,643 B/s, όχι θεωρητικός bitrate. Εμφανίστηκαν 234/240 remote q2 με παρατηρημένα χρονικά παράθυρα επανακλείδωσης.
+E2: μερική εκτέλεση 1.300/1.300 host, μία τελική peer αστοχία και υποβάθμιση q4. Στην ανεξάρτητη διαγνωστική επανάληψη E2R καταγράφηκαν 2.400/2.400 host και 538/538 peer, μέγιστη συγκεντρωτική ρυθμαπόδοση ωφέλιμων δεδομένων ανά συνθήκη 1.236,643 B/s (συνολικά χρήσιμα bytes προς συνολική διάρκεια των τεσσάρων κύκλων), όχι ονομαστικός ρυθμός. Εμφανίστηκαν 234/240 remote q2 με παρατηρημένα χρονικά παράθυρα επανακλείδωσης.
 
 Πίνακας 3α. E2R, 24 ολοκληρωμένα blocks (4 ανά συνθήκη).
 
@@ -513,7 +513,7 @@ E4: οκτώ ισορροπημένα ζεύγη AB/BA, 48 B, 0,30 s, δύο σ�
 
 Η εφαρμογή v28 εγκαταστάθηκε μέσω USB/NLP-BUS στους τρεις ATmega, 621/621 σελίδες OTA, χωρίς μεταβολή Stage 0/1. Το trace HEX Node3 παρέμεινε byte προς byte ίδιο. Τα τέσσερα SRAM blocks διατηρήθηκαν κατά την αναβάθμιση με νέα epochs. Στα πειράματα χρησιμοποιήθηκαν προσωρινά δεδομένα και στο τέλος αποκαταστάθηκαν ακριβώς τα 4/4 blocks στο ίδιο epoch, με κανονική αύξηση εκδόσεων.
 
-**Ταυτότητα και όρια ασφάλειας (E11).** Το extended SM_REQ επισυνάπτει 32-bit operation ID και η απάντηση το επιστρέφει μαζί με replay flag. Ο host ελέγχει action, owner/UID, ticket, operation ID, μήκος και έγκυρο CRC. Το SM_JOB_CTL επιστρέφει επιπλέον query nonce. Η peer read απάντηση ελέγχεται έναντι του operation ID και του αρχικού scope. Η τελευταία επιτυχής CAS διατηρεί ακριβή ταυτότητα, block/offset/length και επαληθεύει τα τρέχοντα bytes/την έκδοση πριν επιστρέψει replay ACK. Ίδια ταυτότητα με τροποποιημένο αίτημα απορρίπτεται. Κάθε επόμενη επιτυχής εγγραφή εκτοπίζει την cache. Αν το ACK χαθεί και η cache εκτοπιστεί, το read-back αποδεικνύει μόνο κατάσταση, όχι writer. Επιπλέον κόστος 22 B στατικής SRAM (1.540 B στους memory owners). Η ρίζα OTA διατηρεί Chaskey-12 για manifest/page/image· CRC/UID/transaction IDs των runtime εντολών δεν είναι κρυπτογραφική αυθεντικοποίηση. Η έμπιστη φυσική γραμμή παραμένει υπόθεση. Ο ελεγχόμενος issuer host διατηρεί ιδιωτικό ledger UID/region/version και hash padded image+length πριν υπογραφή, απαγορεύοντας διαφορετικά bytes ίδιας έκδοσης μέσω του CLI. Δεν είναι αμετάβλητο απέναντι σε κάτοχο κλειδιού/PC.
+**Ταυτότητα και όρια ασφάλειας (E11).** Το extended SM_REQ επισυνάπτει 32-bit operation ID και η απάντηση το επιστρέφει μαζί με replay flag. Ο host ελέγχει action, owner/UID, ticket, operation ID, μήκος και έγκυρο CRC. Το SM_JOB_CTL επιστρέφει και το προαιρετικό query nonce, όταν περιλαμβάνεται στο εκτεταμένο αίτημα. Η peer read απάντηση ελέγχεται έναντι του operation ID και του αρχικού scope. Η τελευταία επιτυχής CAS διατηρεί ακριβή ταυτότητα, block/offset/length και επαληθεύει τα τρέχοντα bytes/την έκδοση πριν επιστρέψει replay ACK. Ίδια ταυτότητα με τροποποιημένο αίτημα απορρίπτεται. Κάθε επόμενη επιτυχής εγγραφή εκτοπίζει την cache. Αν το ACK χαθεί και η cache εκτοπιστεί, το read-back αποδεικνύει μόνο κατάσταση, όχι writer. Επιπλέον κόστος 22 B στατικής SRAM (1.540 B στους memory owners). Η ρίζα OTA διατηρεί Chaskey-12 για manifest/page/image· CRC/UID/transaction IDs των runtime εντολών δεν είναι κρυπτογραφική αυθεντικοποίηση. Η έμπιστη φυσική γραμμή παραμένει υπόθεση. Ο ελεγχόμενος issuer host διατηρεί ιδιωτικό ledger UID/region/version και hash padded image+length πριν υπογραφή, απαγορεύοντας διαφορετικά bytes ίδιας έκδοσης μέσω του CLI. Δεν είναι αμετάβλητο απέναντι σε κάτοχο κλειδιού/PC.
 
 **Πραγματικές αρνητικές δοκιμές συναλλαγών.** Στους δύο memory owners αποκρύφθηκε εσκεμμένα από τον host μία πραγματική CRC-valid απάντηση CAS ανά κόμβο. Η επανάληψη με ίδια ταυτότητα έδωσε replay ACK και μία μόνο αύξηση version. Ίδιο ID με διαφορετικό payload, παρωχημένη έκδοση και εσφαλμένο epoch απορρίφθηκαν. Σε εκτόπιση cache με διαφορετική επιτυχή εγγραφή, η ανάκτηση έδωσε OUTCOME_UNKNOWN (επαληθευμένη κατάσταση, όχι writer). Η επανάληψη peer copy επέστρεψε ίδιο ticket/version και μεταλλαγμένο σώμα ίδιο ID απορρίφθηκε. Πρόκειται για ελεγχόμενη έγχυση απώλειας παρατήρησης στον host, όχι βλάβη της γραμμής. Ούτε ταυτότητα συναλλαγής ούτε CRC αποδεικνύουν αντοχή σε ενεργό κακόβουλο κόμβο.
 
@@ -683,11 +683,11 @@ E4: οκτώ ισορροπημένα ζεύγη AB/BA, 48 B, 0,30 s, δύο σ�
 
 [8] N. Mouha et al. Chaskey: An Efficient MAC Algorithm for 32-bit Microcontrollers, 2014. https://eprint.iacr.org/2014/386
 
-[9] ISO/IEC 29192-6. Lightweight cryptography: Message authentication codes, Chaskey-12.
+[9] ISO/IEC 29192-6:2019. Lightweight cryptography: Message authentication codes, Chaskey-12.
 
 [10] NXP. UM10204 I²C-bus specification. https://www.nxp.com/docs/en/user-guide/UM10204.pdf ; Analog Devices. DS3231 datasheet. https://www.analog.com/media/en/technical-documentation/data-sheets/ds3231.pdf
 
-[11] Chalmers University of Technology. Grace, distributed digital signal tracing. https://research.chalmers.se/en/publication/535417 ; συμπληρωματική εγγραφή https://research.chalmers.se/en/publication/532562
+[11] L. Harms, C. Richter, O. Landsiedel. Grace: Low-cost time-synchronized GPIO tracing for IoT testbeds. Computer Networks 228 (2023), 109746. https://doi.org/10.1016/j.comnet.2023.109746. Προγενέστερη εργασία DCOSS 2022, σ. 9-16, https://doi.org/10.1109/DCOSS54816.2022.00013.
 
 [12] P. Costa et al. TeenyLIME: Transiently Shared Tuple Space Middleware for Wireless Sensor Networks, 2006. https://www.microsoft.com/en-us/research/publication/teenylime-transiently-shared-tuple-space-middleware-wireless-sensor-networks/
 

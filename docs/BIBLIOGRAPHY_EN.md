@@ -39,7 +39,7 @@ Library and tool licenses are retained. See [NOTICE](../NOTICE_EN.md).
 23. W3C, [Web of Things Thing Description 1.1](https://www.w3.org/TR/wot-thing-description/), device descriptions.
 24. H. Ren, D. Anicic, T. A. Runkler, [TinyOL: TinyML with Online-Learning on Microcontrollers](https://arxiv.org/abs/2103.08295), 2021.
 25. [TDMiL: Tiny Distributed Machine Learning for Microcontroller-Based Interconnected Devices](https://ieeexplore.ieee.org/document/10745482/), and [Decentralized Distributed Sequential Neural Networks Inference on Low-Power Microcontrollers](https://www.mdpi.com/1424-8220/25/15/4595).
-26. [Grace: Low-cost time-synchronized GPIO tracing for IoT testbeds](https://research.chalmers.se/en/publication/535417), reference for signal tracing.
+26. L. Harms, C. Richter, O. Landsiedel. [Grace: Low-cost time-synchronized GPIO tracing for IoT testbeds](https://doi.org/10.1016/j.comnet.2023.109746), Computer Networks 228 (2023), 109746. [DCOSS 2022, 9-16](https://doi.org/10.1109/DCOSS54816.2022.00013).
 
 See also [bootloader and protocol research](BOOTLOADER_RESEARCH_EN.md).
 

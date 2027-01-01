@@ -175,7 +175,7 @@ Table 2a. Measured build sizes, not an equivalent workload.
 | NLP-BUS before shared SRAM (P) | 19,108 | 1,386 |
 | NLP-BUS with shared SRAM (Node2) | 21,888 | 1,501 |
 
-The documentation of PJON SoftwareBitBang in the stable release 13.1 [17] reports 1.97-3.34 kB/s across modes, while Jacdac [4] uses a nominal 1 Mbaud and provides an STM32G030 example with approximately 14 kB of application code/3 kB runtime RAM. NLP-BUS measures 48 kbit/s raw D8 and up to 1,236.643 B/s useful request goodput. The first two figures are not equivalent measures of goodput, and no numerical ranking is calculated. Grace employs a separate observation infrastructure, whereas NLP-BUS captures through an existing MCU. The 62.5 ns value refers to the timer quantum, not synchronization accuracy between nodes.
+The documentation of PJON SoftwareBitBang in the stable release 13.1 [17] reports 1.97-3.34 kB/s across modes, while Jacdac [4] uses a nominal 1 Mbaud and provides an STM32G030 example with approximately 14 kB of application code/3 kB runtime RAM. NLP-BUS measures 48 kbit/s raw D8 and a highest pooled useful throughput per condition of 1,236.643 B/s. The first two figures are not equivalent measures of goodput, and no numerical ranking is calculated. Grace employs a separate observation infrastructure, whereas NLP-BUS captures through an existing MCU. The 62.5 ns value refers to the timer quantum, not synchronization accuracy between nodes.
 
 The stock PJON/Firmata applications were compiled for Uno at 16 MHz, but were not installed on NLP-BUS. The additional NLP-BUS features increase its footprint. No conclusion that NLP-BUS is smaller, faster or more energy-efficient than these systems can be drawn.
 
@@ -216,7 +216,7 @@ Table 3c. Controlled source silencing, by phase.
 
 For 14 holdover triplets the median was 78.5 ms and maximum 88 ms. When quality was no longer valid, the LCDs showed a placeholder. After restoration, time and temperature reappeared. The measurement confirms the usefulness of the common time reference and the controlled detection of its loss. It does not demonstrate improved bitrate or UTC accuracy as measured by an external instrument. All points and states are included in the public JSON.
 
-E2: partial run of 1,300/1,300 host requests, one final peer failure and downgrade to q4. In the independent diagnostic repeat E2R, 2,400/2,400 host requests and 538/538 peer jobs were recorded, with maximum observed goodput of 1,236.643 B/s, rather than theoretical bitrate. There were 234/240 remote q2 observations with observed relocking time windows.
+E2: partial run of 1,300/1,300 host requests, one final peer failure and downgrade to q4. In the independent diagnostic repeat E2R, 2,400/2,400 host requests and 538/538 peer jobs were recorded, with a highest pooled useful throughput per condition of 1,236.643 B/s (total useful bytes divided by the summed duration of the four blocks), rather than nominal bitrate. There were 234/240 remote q2 observations with observed relocking time windows.
 
 Table 3a. E2R, 24 completed blocks (4 per condition).
 
@@ -451,7 +451,7 @@ Short v27 validation: 99.5 s, 6/6 valid samples, 255 host requests, 191 peer job
 
 The v28 application was installed via USB/NLP-BUS on the three ATmega nodes, with 621/621 OTA pages and no change to Stage 0/1. The Node3 trace HEX remained byte-for-byte identical. The four SRAM blocks were retained during upgrade under new epochs. Temporary data was used in the experiments, and all 4/4 blocks were restored exactly afterward within the same epoch, allowing normal version increments.
 
-**Identity and security boundaries (E11).** Extended SM_REQ appends a 32-bit operation ID, which is returned with the replay flag. The host checks action, owner/UID, ticket, operation ID, length and valid CRC. SM_JOB_CTL also returns a query nonce. The peer read response is checked against the operation ID and original scope. The last successful CAS retains exact identity, block/offset/length and verifies the current bytes/version before returning a replay ACK. Reuse of the same identity with a changed request is rejected. Each subsequent successful write evicts the cache. If an ACK is lost and the cache is evicted, read-back proves the state only, not the writer. Additional static SRAM cost is 22 B (1,540 B on memory owners). The OTA root retains Chaskey-12 for manifest/page/image. CRC, UID and transaction IDs in runtime commands are not cryptographic authentication. A trusted physical line remains an assumption. The controlled issuer host maintains a private ledger of UID/region/version and padded image hash+length before signing, preventing different bytes for the same version through the CLI. This is not immutable against someone with the signing key or control of the PC.
+**Identity and security boundaries (E11).** Extended SM_REQ appends a 32-bit operation ID, which is returned with the replay flag. The host checks action, owner/UID, ticket, operation ID, length and valid CRC. SM_JOB_CTL also echoes the optional query nonce when included in the extended request. The peer read response is checked against the operation ID and original scope. The last successful CAS retains exact identity, block/offset/length and verifies the current bytes/version before returning a replay ACK. Reuse of the same identity with a changed request is rejected. Each subsequent successful write evicts the cache. If an ACK is lost and the cache is evicted, read-back proves the state only, not the writer. Additional static SRAM cost is 22 B (1,540 B on memory owners). The OTA root retains Chaskey-12 for manifest/page/image. CRC, UID and transaction IDs in runtime commands are not cryptographic authentication. A trusted physical line remains an assumption. The controlled issuer host maintains a private ledger of UID/region/version and padded image hash+length before signing, preventing different bytes for the same version through the CLI. This is not immutable against someone with the signing key or control of the PC.
 
 **Physical negative transaction tests.** On each of the two memory owners, one actual CRC-valid CAS reply was deliberately hidden from the host. A retry with the same identity returned a replay ACK and the version increased only once. The same ID with a different payload, a stale version and a wrong epoch were rejected. After cache eviction by another successful write, recovery returned OUTCOME_UNKNOWN (verified state, not writer). Repeating the peer copy returned the same ticket/version, and a modified body with the same ID was rejected. This is controlled injection of observation loss at the host, not a physical line fault. Neither transaction identity nor CRC proves resistance to an active malicious node.
 
@@ -620,11 +620,11 @@ Open-source code, releases and anonymized experimental data: https://github.com/
 
 [8] N. Mouha et al. Chaskey: An Efficient MAC Algorithm for 32-bit Microcontrollers, 2014. https://eprint.iacr.org/2014/386
 
-[9] ISO/IEC 29192-6. Lightweight cryptography: Message authentication codes, Chaskey-12.
+[9] ISO/IEC 29192-6:2019. Lightweight cryptography: Message authentication codes, Chaskey-12.
 
 [10] NXP. UM10204 I²C-bus specification. https://www.nxp.com/docs/en/user-guide/UM10204.pdf and Analog Devices. DS3231 datasheet. https://www.analog.com/media/en/technical-documentation/data-sheets/ds3231.pdf
 
-[11] Chalmers University of Technology. Grace, distributed digital signal tracing. https://research.chalmers.se/en/publication/535417 and additional record https://research.chalmers.se/en/publication/532562
+[11] L. Harms, C. Richter, O. Landsiedel. Grace: Low-cost time-synchronized GPIO tracing for IoT testbeds. Computer Networks 228 (2023), 109746. https://doi.org/10.1016/j.comnet.2023.109746. Earlier conference paper: DCOSS 2022, pp. 9-16, https://doi.org/10.1109/DCOSS54816.2022.00013.
 
 [12] P. Costa et al. TeenyLIME: Transiently Shared Tuple Space Middleware for Wireless Sensor Networks, 2006. https://www.microsoft.com/en-us/research/publication/teenylime-transiently-shared-tuple-space-middleware-wireless-sensor-networks/
 
