@@ -77,20 +77,25 @@
   "offline_verifier_counter_fix": "unsigned 16-bit peer and LCD counters; unchanged uint32 uptime; synthetic wrap, reverse and range regression tests",
   "unified_report": {
     "path": "docs/NLP_BUS_Experimental_Report_20261225.pdf",
-    "pages": 47,
-    "sha256": "dd00151705f7ae9b514e5eed0bdc69ba08469ee4602f57c97492f688ef0de64f",
-    "historical_pages": 45,
-    "supplement": "app-v29 Timer1 and long-duration test evidence, pp. 45-46 before bibliography p. 47",
+    "pages": 56,
+    "sha256": "b99498e2633ae7f4b44e7097c275d28089b4d062cbc7a34cecb8956e1add435d",
+    "historical_pages": 44,
+    "supplement": "Current v29 architecture and validation pp. 1-10, historical evidence index p. 11, historical evidence pp. 12-55, bibliography p. 56",
     "source_commit": "191a8cf56ab0e418daa8148bddf23715320763e2",
     "original_sha256": "d6237e2e57361a63596742a37184c5b57c0193952c03c12732f953b31199d5ad",
     "language": "el",
-    "editorial_revision": "2027-01-01. Current matched Greek and English technical reports.",
+    "editorial_revision": "2027-01-01. Matched Greek and English technical reports centered on the current app-v29 architecture; historical evidence retained separately.",
     "english_edition": {
       "path": "docs/NLP_BUS_Research_Analysis_EN.pdf",
-      "pages": 47,
+      "pages": 56,
       "language": "en",
-      "sha256": "4a47f8d57875e4a3566bf31ee8324304a5b26352c15b321495007a8cb18d7226"
-    }
+      "sha256": "9867a548a58fd814888ed08a7e826266b9f788e1be76225c8a313df3dea8afc7",
+      "reflow_source_sha256": "4a47f8d57875e4a3566bf31ee8324304a5b26352c15b321495007a8cb18d7226"
+    },
+    "reflow_source_commit": "328d5854f182144c1531717f53af26d3702e2240",
+    "renderer": "tools/render_v29_focused_report.py",
+    "renderer_content": "tools/render_v29_report_content.py",
+    "reflow_source_sha256": "dd00151705f7ae9b514e5eed0bdc69ba08469ee4602f57c97492f688ef0de64f"
   },
   "e21_recovery": {
     "path": "docs/NLP_BUS_E21_Recovery_20261226.json",
@@ -125,28 +130,28 @@
   },
   "windows_package": {
     "path": "install/NLP_BUS_2.1.0.zip",
-    "contents": "V29 deployment snapshot with current Greek documentation. Firmware and experimental data match the pinned release.",
+    "contents": "V29 deployment snapshot with current Greek-language architecture and operational documentation. Firmware and experimental data match the pinned release.",
     "excludes": [
       "docs/NLP_BUS_Experimental_Report_20261225.pdf",
       "docs/media/",
       "experiments/flipper-analyzer/media/"
     ],
     "source_commit": "151e173a160d3beedd594c6c742bd2616f8c1e05",
-    "sha256": "3118893b66d4d65cab0d1900496670d6a1af2e20cafb6de2ec5ec6fbe58f2516",
+    "sha256": "8b1645a054208cf66b4765235b240a17a9a998d71b1f5833263cc2ef1bdd2cea",
     "files": 255,
     "original_sha256": "e3cefbd64dfab05ceba5f260fd767bde72d7197d4b9d06af2300f80c7b68b528",
     "editorial_overrides": {
       "README.md": {
         "original_sha256": "6d0955cd79ad7055e4b7e4c4729db4f75d0f8d5769a0bd819f55b659bd1c1dea",
-        "sha256": "27833e8f08abfc3d431df6c8232e9aa3a4183d6a4d45f2bbe093e9a19afcfa24"
+        "sha256": "23395672c3173ea8a8a72c4664ac2a9853b7c3be5e3614fa28faf7f715bcbbc6"
       },
       "docs/NLP_BUS_Research_Analysis_GR.md": {
         "original_sha256": "22ff466ad74a82f16eb6dbdb6b20a6ccfe1e9c8d45d1aca5972403b7b7c6e912",
-        "sha256": "67f00296f45f14aa7da908d8a96c0fca39c8c3a2ba739cd29b63375ba934febd"
+        "sha256": "b039e01600d56e8190da27d143eaafd64a7cc2ef72d449f5e9efa2c4bf36ea7d"
       },
       "docs/README.md": {
         "original_sha256": "b57a5c712e3a5b91b89690ed034e57cee18249ac335aa7d666b71b8bd176d3b1",
-        "sha256": "d1073f1aa78ff6398c2ff71c90b8a19f08a5ed071e674d1db9ff8b32dd3af885"
+        "sha256": "daa5411c2f5df10412f968af10cf41bbcb3155ec1121ddb50c776317632b01a0"
       },
       "tools/render_research_analysis.py": {
         "original_sha256": "a209650f9353dce0a6663da8db2d242f3c6a4546d2ba12f6e1bebb97f6762f84",
@@ -166,11 +171,11 @@
       },
       "docs/MAINTENANCE_GR.md": {
         "original_sha256": "09f17c4e6cb0da8ca2884e578e22888b942ca5bc6ebffc523915dad02d40b89e",
-        "sha256": "8fa41254264268724fde3d482634f6e565aa5e979eb872d21f3a56532894533f"
+        "sha256": "d191f015c522f4ce26e88beffa8909ee3aa6a171f961bf4b6aeb33c4ac3d438f"
       },
       "docs/PEER_GR.md": {
         "original_sha256": "035509b5552a7a7879a4fb3862c939e3391361d5f33a3f293206b39caf6e75a5",
-        "sha256": "6ef4344cd5d01552cf23ebd9c980e097ef369aec9867493dc5b4f729aab1ac42"
+        "sha256": "0d622aa651d7fe616987e456b7c20c1a1aa11b98a3223d608f194b557b2eba01"
       },
       "docs/RTC_GR.md": {
         "original_sha256": "733a51ba6e7cb623f4a85e0f80223ae408f9f063f5ad75fca5182b60e5d8f6f5",
@@ -178,7 +183,7 @@
       },
       "docs/TRACE_GR.md": {
         "original_sha256": "ed7e98d6810670e2179a478b13cf6e014947400cf3d5f89c9580f4c189a4ec75",
-        "sha256": "f77823114fb9308497471ee6a6e8147bc1334b7a4f4e102e5cf310526af1dd11"
+        "sha256": "47e682ec2005f37abc67c84a3166ce93eac57fde44bbd53db9c85350d3f06ddb"
       },
       "docs/TUTORIAL_GR.md": {
         "original_sha256": "ca353fe946f56ca4e8d6f4a76dfe33cffe3dae6f231dde1c1ffa833daae0778a",
@@ -194,7 +199,19 @@
       },
       "docs/SECURITY_MODEL_GR.md": {
         "original_sha256": "7a2b9ea4be2d5bf1a45f67a8c5859ac38d077e5425e1c22c595e33c1c5cb4ae3",
-        "sha256": "59a1b379cd8fcfc95c742dc76e087bbc58cb68bbca270ace94ad107b619f4b94"
+        "sha256": "f1712db9b0d6bdc83134e7c74d03336991c41b38823775b2fc6378af17d2bed1"
+      },
+      "docs/TINYML_GR.md": {
+        "original_sha256": "7bd476b39653fe5f7884c2a04e2697a007759aca71e1d9e2faa834a22730131c",
+        "sha256": "513b69c859a192ba0ed09dc33bd068087b65a7675a3de5b6de04aa38238fab43"
+      },
+      "docs/BOOT_PROTOCOL_DRAFT_GR.md": {
+        "original_sha256": "c7a0f13d7f408e87897f5affabb4ec238f1d335915a4fd2c72961f2505b09ffa",
+        "sha256": "285f3983063a0f08723f39e9201c4b4a224bb3465ec47aeab4eb274c95ea7161"
+      },
+      "docs/STABILITY_GR.md": {
+        "original_sha256": "b8f4b59446e05dc1d5ea784ca319c3c8b83b6b09788ba3b1fe19eb8e03d82b06",
+        "sha256": "85835e69f42551b0c04fd554c25c879ca1981d30ea49ecbb6376e48ab2386394"
       }
     }
   },

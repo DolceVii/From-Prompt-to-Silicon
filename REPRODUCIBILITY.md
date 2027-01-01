@@ -3,7 +3,7 @@
 English | [Ελληνικά](REPRODUCIBILITY_GR.md)
 
 
-This repository supports evaluation of three physical ATmega nodes. Offline checks recompute published statistics and validate the software; they do not remotely reproduce electrical experiments. The main research and installation versions are distinguished below.
+This repository supports evaluation of three physical ATmega nodes. Offline checks recompute published statistics and validate the software; they do not remotely reproduce electrical experiments. The current implementation is 2.1.0 / app-v29. Its physical validation is distinguished below from earlier mechanism-level experiments.
 
 ## Obtain the source and verify published evidence
 
@@ -38,6 +38,10 @@ done
 
 These use fake AVR registers or portable functions; they are not cycle-accurate simulation. Windows users with Visual Studio Build Tools and the documented AVR-GCC toolchain can use `VERIFY_OFFLINE.ps1` for native and AVR build checks in a full Git checkout. Host tests do not constitute new physical measurements.
 
+## Evidence for app-v29
+
+The [48 kbit/s validation](docs/NLP_BUS_v29_Timer1_EN.md) and [extended-duration test](docs/NLP_BUS_v29_LongDuration_EN.md) are the principal physical evidence for the current firmware. The first verified 900/900 responses; the second recorded 78,384 successful incremental USB/D8 logical communications, one recovered initial D8 failure and no final losses. The [evidence index](docs/EVIDENCE_INDEX.md) retains the earlier measurements with their original firmware versions. Source-level testing and historical datasets do not substitute for repeating every experiment on v29.
+
 ## Physical setup and acquisition
 
 - Three 16 MHz devices: Node1 ATmega328PB, Node2 ATmega328P, Node3 ATmega328PB trace profile; each has 2 KiB SRAM.
@@ -53,6 +57,10 @@ The [evidence index](docs/EVIDENCE_INDEX.md) lists the available live experiment
 
 The public GitHub repository contains source code, six firmware HEX profiles, anonymized measurements, analysis and test scripts. Full raw addressed packet bytes can contain private identifiers or credentials; only non-identifying measurement tables and selected verified broadcast waveforms are public. The archived Flipper CSVs contain the CRC results derived before anonymization, so independent CRC recomputation from those CSVs is not claimed. Physical traces and test summaries are not substitutes for raw data where raw files are unavailable.
 
-The technical and scientific report is available in matched [English](docs/NLP_BUS_Research_Analysis_EN.pdf) and [Greek](docs/NLP_BUS_Experimental_Report_20261225.pdf) editions, each with 47 pages. Both retain the original layout, experiments, tables and figures. Charts with available source measurements are rendered in the language of each edition. The Timer1 capture retains its actual waveform, with only the annotations adjusted. The [original PDF](https://github.com/DolceVii/From-Prompt-to-Silicon/blob/191a8cf56ab0e418daa8148bddf23715320763e2/docs/NLP_BUS_Experimental_Report_20261225.pdf) remains in Git history. Earlier rendering scripts do not automatically reproduce the later integrated pages.
+The current technical report is available in matched [English](docs/NLP_BUS_Research_Analysis_EN.pdf) and [Greek](docs/NLP_BUS_Experimental_Report_20261225.pdf) editions. Their measurements distinguish the current application from the earlier experiments. Charts are based on the recorded measurements; the Timer1 capture retains its actual waveform. The [original 47-page Greek report](https://github.com/DolceVii/From-Prompt-to-Silicon/blob/191a8cf56ab0e418daa8148bddf23715320763e2/docs/NLP_BUS_Experimental_Report_20261225.pdf) remains in Git history. The current 56-page matched editions can be rebuilt from a full Git checkout with the [v29 report renderer](tools/render_v29_focused_report.py), using Python, PyMuPDF 1.26.6, ReportLab 4.4.10 and Liberation Serif/Mono. The historical source PDFs are read from the pinned commit 328d5854f182144c1531717f53af26d3702e2240.
+
+```sh
+python tools/render_v29_focused_report.py --repo . --out build/v29_report
+```
 
 Data availability: The code, anonymized research data and offline verification scripts are available in the public repository at https://github.com/DolceVii/From-Prompt-to-Silicon. The experiment index identifies the recorded datasets and immutable source revisions. Raw addressed captures and provisioning secrets are not publicly distributed because they contain device identifiers or authentication material. Some hardware-run details are available as experimental summaries only, as identified in the index.

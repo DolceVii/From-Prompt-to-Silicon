@@ -1,20 +1,29 @@
-# Boot update wire contract — draft
+# Bootloader και πρωτόκολλο επικοινωνίας NLP-BUS
 
 [English](BOOT_PROTOCOL_DRAFT_EN.md) | Ελληνικά
-Δεν είναι έκδοση για εγγραφή. Τα πεδία uint16/uint32 μεταφέρονται little-endian.
+
+Το παρόν αρχείο αποτελεί αναφορά πρωτοκόλλου για την τρέχουσα εγκατάσταση 2.1.0 / app-v29 και όχι ιδιωτικό πακέτο προετοιμασίας μικροελεγκτή. Ο προστατευμένος Stage 0 και ο αναβαθμίσιμος Stage 1 παρέμειναν αμετάβλητοι κατά τη μετάβαση στην app-v29. Ο Stage 0 ελέγχει τη γνησιότητα του manifest, κάθε σελίδας και της πλήρους εικόνας, ενώ επαληθεύει τον Stage 1 και την εφαρμογή πριν από την εκκίνηση. Ο Stage 1 είναι μικρό στάδιο μετάβασης, όχι πλήρης ανεξάρτητος διαχειριστής αναβαθμίσεων. Βλέπε [root.c](../src/boot/root.c), [update.c](../src/boot/update.c) και [stage1.c](../src/boot/stage1.c).
+
+## Πρωτόκολλο αναβάθμισης
+
+Τα πεδία uint16/uint32 μεταφέρονται little-endian.
 Η ταυτότητα είναι 11 bytes: namespace + 10 bytes UID (PB factory ή P provisioned).
-Η manifest είναι 50 bytes: UID(11), region(1), version(4), length(2), image_tag(16), auth(16).
+Το manifest είναι 50 bytes: UID(11), region(1), version(4), length(2), image_tag(16), auth(16).
 Region APP=1, STAGE1=2. Boot0 δεν εκτίθεται σε εγγραφές από το πρωτόκολλο.
 Chaskey-12 (ISO/IEC 29192-6), πλήρης tag 16 B. Διαχωρισμός domain:
 - image_tag = MAC(key, D0 || header[18] || πλήρης περιοχή image με FF padding μέχρι τη metadata σελίδα).
 - auth = MAC(key, B0 || header[18] || image_tag).
 - page_tag = MAC(key, B1 || auth || index_le16 || page[128]).
-Κάθε version εκδίδεται μία φορά ανά UID/region. Επανεκτέλεση ίδιου version για ανάκτηση επιτρέπεται.
-Πρώτα η αυθεντικοποίηση manifest, μετά εγγραφή persistent version floor και metadata PENDING με πραγματική επαλήθευση εγγραφής. Οι εγγραφές ανά σελίδα επιτρέπονται μόνο σε έγκυρο ενεργό session και μέσα στην επιλεγμένη περιοχή. FINISH ελέγχει ολόκληρη την περιοχή με Chaskey-12 και θέτει metadata VALID τελευταίο. Boot validity: metadata VALID, manifest, version floor και MAC της πλήρους περιοχής.
-Οι anti-rollback counters, επικοινωνία UART/D8, ελεγχόμενο boot entry και gateway θα ολοκληρωθούν στην AVR ενσωμάτωση. Δεν υπάρχει ακόμη επιβεβαιωμένος bootable Stage 0.
+Η πολιτική έκδοσης αποτρέπει την κατά λάθος υπογραφή διαφορετικής εικόνας με ίδιο UID/region/version. Ο root επιτρέπει ίδια έκδοση για ανάκτηση και απορρίπτει τις χαμηλότερες εκδόσεις. Τα όρια περιγράφονται στο [μοντέλο ασφάλειας](SECURITY_MODEL_GR.md).
+Μετά τον έλεγχο γνησιότητας του manifest, το αποθηκευμένο όριο έκδοσης αυξάνεται εφόσον η νέα έκδοση είναι υψηλότερη και γράφονται τα metadata PENDING με επαλήθευση περιεχομένου. Οι εγγραφές ανά σελίδα επιτρέπονται μόνο σε έγκυρο ενεργό session και μέσα στην επιλεγμένη περιοχή. FINISH ελέγχει ολόκληρη την περιοχή με Chaskey-12 και θέτει metadata VALID τελευταίο. Για εκκίνηση απαιτούνται VALID metadata, έγκυρο manifest, έκδοση ίση με το αποθηκευμένο όριο και έγκυρο MAC της πλήρους περιοχής.
+Σελίδα Flash που έχει ήδη ίδια περιεχόμενα δεν εγγράφεται ξανά. Ο Stage 0 επαληθεύει τις εικόνες και υποστηρίζει τη μεταφορά σε ρυθμό ανάκτησης. Η τρέχουσα πραγματική επαλήθευση αναβάθμισε τις τρεις εφαρμογές χωρίς αλλαγή Stage 0/1 και χωρίς ISP.
 
-Έκδοση δοκιμής transport: D5 | body_length (12..158) | op | UID(11) | payload | CRC16-CCITT-FALSE little-endian πάνω σε length και body. INFO=1, BEGIN=2, PAGE=3, FINISH=4, RUN=5. Reply op|0x80 + UID + status + page_index_le16 (FFFF για μη PAGE). Stage 0: 12 kbit/s bus recovery και 250 kbit/s USB-UART αρχικά. High-speed profiles υπό εργαστηριακή δοκιμή. Η είσοδος boot από app είναι αίτημα reset, όχι εξουσιοδότηση εγγραφής. Μόνο ο root ελέγχει την αυθεντικοποίηση. Gateway από app χωρίς μετακίνηση USB.
+## Μεταφορά
 
-## Επέκταση εφαρμογής 2.1.0 (ο Stage 0/1 δεν μεταβάλλεται)
+Πλαίσιο: D5 | body_length (12..158) | op | UID(11) | payload | CRC16-CCITT-FALSE little-endian πάνω σε length και body. INFO=1, BEGIN=2, PAGE=3, FINISH=4, RUN=5. Reply op|0x80 + UID + status + page_index_le16 (FFFF για μη PAGE). Ο Stage 0 λειτουργεί στα 12 kbit/s στη D8 και στα 250 kbaud στο USB-UART. Η κανονική εφαρμογή παρέχει τους υψηλότερους, επαληθευμένους ρυθμούς. Η πραγματική δοκιμή v29 έγινε στα 48 kbit/s στη D8 και 500 kbaud στο USB. Η είσοδος boot από app είναι αίτημα reset, όχι εξουσιοδότηση εγγραφής. Μόνο ο root ελέγχει την αυθεντικοποίηση. Η πύλη παρέχει πρόσβαση όσο εκτελεί την εφαρμογή, χωρίς μετακίνηση του USB.
 
-Τα opcodes 0x61–0x6A για RTC/χρονοσήμανση περιγράφονται στον [οδηγό RTC](RTC_GR.md). Τα 0x6B/0xEB (24 bytes διαγνωστικοί μετρητές) και 0x6C/0xEC (maintenance lease) περιγράφονται στον [οδηγό συντήρησης](MAINTENANCE_GR.md). Τα application leases δεν υποκαθιστούν υπογραφή/έλεγχο έκδοσης και δεν αλλάζουν τον φυσικό ρυθμό D8. Ο Stage 0 συνεχίζει στα 250 kbaud USB / 12 kbit/s D8.
+## Τρέχουσες υπηρεσίες εφαρμογής (οι Stage 0/1 δεν μεταβάλλονται)
+
+Τα opcodes 0x61–0x6A για RTC/χρονοσήμανση περιγράφονται στον [οδηγό RTC](RTC_GR.md). Τα 0x6B/0xEB (24 B διαγνωστικών μετρητών ή 26 B με payload 01 στην app-v29, με πρόσθετο μετρητή late_compare) και 0x6C/0xEC (maintenance lease) περιγράφονται στον [οδηγό συντήρησης](MAINTENANCE_GR.md). Τα application leases δεν υποκαθιστούν υπογραφή/έλεγχο έκδοσης και δεν αλλάζουν τον φυσικό ρυθμό D8. Ο Stage 0 συνεχίζει στα 250 kbaud USB / 12 kbit/s D8.
+
+Το ιστορικό προσχέδιο διατηρείται στο [ιστορικό Git](https://github.com/DolceVii/From-Prompt-to-Silicon/blob/328d5854f182144c1531717f53af26d3702e2240/docs/BOOT_PROTOCOL_DRAFT_GR.md). Η τρέχουσα εγκατάσταση και τα πειραματικά όρια περιγράφονται στον [οδηγό](TUTORIAL_GR.md) και στο [ευρετήριο τεκμηρίων](EVIDENCE_INDEX_GR.md).

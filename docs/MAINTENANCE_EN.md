@@ -4,6 +4,8 @@ English | [Ελληνικά](MAINTENANCE_GR.md)
 
 **Georgios Kourtidis** | https://github.com/DolceVii/From-Prompt-to-Silicon
 
+The current deployment uses app-v29 and the same protected Stage 0 and unchanged Stage 1. During the v29 hardware validation, the three applications were updated through OTA without ISP or a bootloader change. The historical page counts below belong to their original experiments.
+
 ## Normal update
 
 With compatible 2.1.0 applications, from the project directory:
@@ -37,7 +39,7 @@ One active slot and a 162-byte pending buffer. The application PHY borrows the a
 
 Counters indicate specific software paths, not external analogue voltage measurements or proof of the precise physical cause. Not every CRC or stop-bit error constitutes a separate final loss.
 
-## Verification
+## Earlier verification
 
 An initial OTA failure during active traffic (page 58) was recovered without ISP. With automatic coordination, 207/207 pages were verified for Node2 (38.36 s), Node3 (38.39 s) and direct USB Node1 (6.19 s), together with service restoration and expiry checking. Node2's physical USB was inaccessible. The initial 150-minute 2.1.0 test included 23,308 requests and 17,033 completed inter-node tasks, with 0 final failures. See the [report](NLP_BUS_Research_Analysis_EN.pdf) for limitations and full results.
 

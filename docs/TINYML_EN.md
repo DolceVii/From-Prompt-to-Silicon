@@ -1,10 +1,8 @@
-# TinyML on NLP-BUS: first trained model
+# TinyML on NLP-BUS app-v29
 
 English | [Ελληνικά](TINYML_GR.md)
 
-### Verified comparison of TinyML and the rule in E14 (26/12/2026)
-
-Same v28 firmware and trained model. 32/32 matched blocks, 768 real requests. First-attempt failures: TinyML 3/384, rule 0/384, final losses 0. Identical decision in 16/16 comparisons. General superiority of TinyML is not established. The host trains a separate shadow challenger only on the initial pairs, with a frozen held-out evaluation and without deployment. Stress at 48 kbit/s: 8/8 complete pairs, 384 requests, 0 final losses. This is not merged with the main test. Recheck: 255 host, 189 peer, 0 final losses, minimum watermark 286 B. [E14 analysis](NLP_BUS_E14_Analysis_EN.md) | [Data](NLP_BUS_E14_Validation_20261226.json) | [Protocol comparison](PROTOCOL_COMPARISON_EN.md) | [Fault matrix](FAULT_MATRIX_EN.md).
+The current app-v29 uses the fixed-point model described below. Training and validation data remain the original physical measurements; the separate E14 and E20 experiments were performed on v28.
 
 ## What it does
 
@@ -63,7 +61,12 @@ The model has just one input and is not trained online. TinyML does not replace 
 
 Author: Georgios Kourtidis, From Prompt to Silicon / NLP-BUS, https://github.com/DolceVii/From-Prompt-to-Silicon.
 
-## Chronological evaluation in 2.1.0
+## Historical evaluation in 2.1.0
+
+### Historical verified comparison of TinyML and the rule in E14 (26/12/2026)
+
+Same v28 firmware and trained model. 32/32 matched blocks, 768 real requests. First-attempt failures: TinyML 3/384, rule 0/384, final losses 0. Identical decision in 16/16 comparisons. General superiority of TinyML is not established. The host trains a separate shadow challenger only on the initial pairs, with a frozen held-out evaluation and without deployment. Stress at 48 kbit/s: 8/8 complete pairs, 384 requests, 0 final losses. This is not merged with the main test. Recheck: 255 host, 189 peer, 0 final losses, minimum watermark 286 B. [E14 analysis](NLP_BUS_E14_Analysis_EN.md) | [Data](NLP_BUS_E14_Validation_20261226.json) | [Protocol comparison](PROTOCOL_COMPARISON_EN.md) | [Fault matrix](FAULT_MATRIX_EN.md).
+
 
 The existing MCU model remains the verified model. Online host training was evaluated using 9,323 initial requests and 13,985 predictions before each update. Log loss: time-ordered logistic regression 0.05496, simple Beta 0.05090, target-only logistic regression 0.05531. The new model is not used for control without demonstrated superiority in controlled physical tests. The reduction of losses in 2.1.0 is not attributed to online training. The change was in the communication infrastructure.
 

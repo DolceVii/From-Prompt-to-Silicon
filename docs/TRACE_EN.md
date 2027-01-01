@@ -4,7 +4,7 @@ English | [Ελληνικά](TRACE_GR.md)
 
 Author: Georgios Kourtidis, https://github.com/DolceVii/From-Prompt-to-Silicon
 
-The normal 2.0.0 application does not reserve additional memory for recording. The special optional application with `NLP_TRACE` enables limited passive capture using the existing Timer1/ICP1 (the observer's D8). A physical test was performed on the ATmega328PB at Node3, with Node1 as gateway. No hardware was added. The ATmega328P HEX was compiled, but the corresponding capture was not tested on a physical 328P.
+In the current app-v29, the two normal application profiles supply shared SRAM, while the optional `NLP_TRACE` profile reserves a bounded area for digital observation. Node3 runs this profile on ATmega328PB. A 208 B region is used for one capture at a time: raw edge intervals or a complete decoded frame. Node3 uses the existing Timer1/ICP1 (D8). The documented physical trace tests used the PB; the ATmega328P trace HEX was compiled, but not tested on a physical 328P. The [v29 validation](NLP_BUS_v29_Timer1_EN.md) distinguishes the on-node recorder and the independent Flipper observation. Earlier recordings retain their original firmware revisions.
 
 ## Compilation and installation
 

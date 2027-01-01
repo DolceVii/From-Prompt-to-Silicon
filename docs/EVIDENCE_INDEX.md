@@ -5,6 +5,19 @@ English | [Ελληνικά](EVIDENCE_INDEX_GR.md)
 
 The following index links measured results to the public supporting artifacts. Historical tests retain their original firmware revisions. The current repository contains the app-v29 implementation; this does not retroactively change the historical measurements.
 
+## Measurements on the current deployment, app-v29
+
+These two datasets directly concern the current application. The pre-fix comparison contained in the timing study is separately identified as v28.
+
+| Evidence | Public data and analysis | Interpretation and boundaries |
+|---|---|---|
+| v29 timing correction | [Host comparison](../experiments/flipper-analyzer/data/V29_48_host_comparison.json), [2,290 anonymized frame rows](../experiments/flipper-analyzer/data/V29_48_full_frames.csv), [post-fix USB stress](../experiments/flipper-analyzer/data/V29_gateway_USB_host_stress.json), [pre-fix pulse image](../experiments/flipper-analyzer/media/nlp-bus-v28-timer1-wrap.png), [analysis](NLP_BUS_v29_Timer1_EN.md) | 900 verified responses, 2,290 recorded CRC-valid frames. Pre-fix UART/RTC stress counts and diagnostic waveform are available as summary/image, not a full public raw capture. |
+| v29 long-duration test (approximately 8 hours) | [978 controller snapshots](NLP_BUS_v29_LongDuration_20261231.csv), [measurement summary](NLP_BUS_v29_LongDuration_EN.md), [verifier](../tools/verify_long_duration_v29.py) | 78,384 incremental successful communications, one recovered D8 failure, zero terminal losses, all three nodes at each sampled instant. LCD counts, absolute timestamps and cumulative start/end counts are summary-only; the last P95 values are rolling-window values, not pooled across the run. |
+
+## Earlier mechanism-level experiments
+
+The following datasets retain their original revisions and measurement boundaries. Model training and selected verification runs support the implementation, but they are not new physical measurements of app-v29.
+
 | Evidence | Public data and analysis | Interpretation and boundaries |
 |---|---|---|
 | Communication rate and recovery, v25 and earlier | [E1–E5 results](NLP_BUS_Research_Results_20261226.json), [10,900 request rows](NLP_BUS_Research_Trials_20261226.csv), [trial manifest](NLP_BUS_Research_Trial_Manifest_20261226.json), [verifier](../tools/verify_research_data.py), [analysis](NLP_BUS_Research_Analysis_EN.md) | Qualification and rate recovery in the specific setup; failed and unfinished tests are retained. |
@@ -15,8 +28,6 @@ The following index links measured results to the public supporting artifacts. H
 | RTC synchronization and recovery | [RTC recovery data](NLP_BUS_RTC_Recovery_20261225.json), [waveforms and recovery](NLP_BUS_Waveforms_Recovery_20261226.json), [RTC guide](RTC_EN.md), [native tests](../tests/RTC_RECOVERY_TESTS_EN.md) | Software frame-completion timestamp is not a UTC precision edge measurement. SCL release pulse counts are not analog waveforms. |
 | Digital trace and packet analysis | [trace data](NLP_BUS_Waveforms_Recovery_20261226.json), [trace guide](TRACE_EN.md), [Flipper experiment](../experiments/flipper-analyzer/README_EN.md), [Flipper data](../experiments/flipper-analyzer/data/) | Raw digital timing and selected broadcast CRCs are independently decodable; anonymized addressed frame summaries do not preserve full raw bytes. Digital input capture is not analog signal analysis. |
 | v28 150-minute system validation | [151 sampled observations, checks and summary](NLP_BUS_v28_Final_150min_20261226.json), [historical manifest](NLP_BUS_v28_Release_Manifest_20261226.json), [verifier](../tools/verify_final_v28_data.py), [report section](NLP_BUS_v28_Final_150min_EN.md) | 23,652 successful USB/D8 logical communications (7,884 USB and 15,768 D8); 16,962 successful peer jobs; 280 recovered initial failures; 124 memory checks; minimum reported stack watermark 286 B. No recorded terminal loss or detected reset in this run. |
-| v29 timing correction | [Host comparison](../experiments/flipper-analyzer/data/V29_48_host_comparison.json), [2,290 anonymized frame rows](../experiments/flipper-analyzer/data/V29_48_full_frames.csv), [post-fix USB stress](../experiments/flipper-analyzer/data/V29_gateway_USB_host_stress.json), [pre-fix pulse image](../experiments/flipper-analyzer/media/nlp-bus-v28-timer1-wrap.png), [analysis](NLP_BUS_v29_Timer1_EN.md) | 900 verified responses, 2,290 recorded CRC-valid frames. Pre-fix UART/RTC stress counts and diagnostic waveform are available as summary/image, not a full public raw capture. |
-| v29 long-duration test (approximately 8 hours) | [978 controller snapshots](NLP_BUS_v29_LongDuration_20261231.csv), [measurement summary](NLP_BUS_v29_LongDuration_EN.md), [verifier](../tools/verify_long_duration_v29.py) | 78,384 incremental successful communications, one recovered D8 failure, zero terminal losses, all three nodes at each sampled instant. LCD counts, absolute timestamps and cumulative start/end counts are summary-only; the last P95 values are rolling-window values, not pooled across the run. |
 
 ## Immutable provenance and citation
 
@@ -30,6 +41,6 @@ These commits are public, immutable Git object references. A dataset reference i
 | v29 Windows deployment snapshot | [release commit](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/151e173a160d3beedd594c6c742bd2616f8c1e05) |
 | v29 long-duration test dataset | [dataset commit](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/200f911856d7c441c1a33c18fad291cc444756fb) |
 | Original 47-page Greek technical PDF | [historical report commit](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/191a8cf56ab0e418daa8148bddf23715320763e2) |
-| Current matched 47-page technical reports | [Greek](NLP_BUS_Experimental_Report_20261225.pdf), [English](NLP_BUS_Research_Analysis_EN.pdf) |
+| Current matched technical reports | [Greek](NLP_BUS_Experimental_Report_20261225.pdf), [English](NLP_BUS_Research_Analysis_EN.pdf) |
 
 Reproducibility is tied to the exact Git commit of the evaluation. The [reproducibility guide](../REPRODUCIBILITY.md) documents the verification procedure.

@@ -1,6 +1,14 @@
-# NLP-BUS 2.0: experimental stability results
+# NLP-BUS 2.1.0: stability evidence for app-v29
 
 English | [Ελληνικά](STABILITY_GR.md)
+
+## Current physical validation
+
+With all three applications running v29, the 146.969 s test verified 900/900 responses at 48 kbit/s and 500 kbaud, with 2,290 stored CRC-valid Flipper frames and zero recorded CRC, stop-bit or late-compare errors. The separate extended-duration test ran for 29,311.133 s (approximately 8 hours), with 978 snapshots, 78,384 successful incremental USB/D8 logical communications, one recovered initial D8 failure, zero final losses, and all three nodes present at every snapshot. The latter is not continuous electrical capture or independent verification of every service. See [timing validation](NLP_BUS_v29_Timer1_EN.md) and [extended-duration evidence](NLP_BUS_v29_LongDuration_EN.md).
+
+## Historical stability evidence
+
+The following experiments retain their original application revisions, workloads and measurements. They are not repetitions of these tests on app-v29.
 
 ### Final physical verification of v28 (26/12/2026)
 

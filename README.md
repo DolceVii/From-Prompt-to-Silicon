@@ -5,21 +5,27 @@ English | [Ελληνικά](README_GR.md)
 
 **Georgios Kourtidis**
 
-NLP-BUS (Neural Language Protocol Bus) is an experimental communication and cooperative computing architecture for resource-constrained microcontrollers. The prototype connects three 16 MHz ATmega328P/PB devices, each with 2 KiB SRAM, over a shared 3.3 V open-drain data line. Nodes can discover services and initiate transactions without continuous host supervision.
+NLP-BUS (Neural Language Protocol Bus) is an experimental communication and cooperative computing architecture for resource-constrained microcontrollers. The current version is **2.1.0 / app-v29**, running on three 16 MHz ATmega328P/PB devices with 2 KiB SRAM per node. A shared, open-drain 3.3 V data line (D8) allows the nodes to discover services and initiate transactions without continuous host supervision.
 
-The research studies the integration of bounded communication queues, autonomous peer services, versioned shared memory, local link reliability estimation, digital diagnostics, coordinated firmware updates and network time synchronization on the same small devices. It does not claim that the individual mechanisms are novel or that this implementation outperforms other protocols under equivalent workloads.
+## Current architecture
 
-## Experimental evidence
+- **Communication and discovery:** asynchronous 8N1 byte transmission carries protocol frames up to 162 B, with an 11 B node identifier and CRC-16. The application uses bounded transmission queues, collision detection, retries and recovery to the safe rate. The demonstrated operating rates are 48 kbit/s on D8 and 500 kbaud over USB.
+- **Autonomous cooperation:** a node can assign a defined TinyML prediction job to another node. The worker produces the result locally and returns it over D8, without the computer carrying the task result. This is a bounded service architecture, not arbitrary remote code execution.
+- **Distributed shared SRAM:** Node1 and Node2 each hold two 32 B regions, 128 B in total. Version-checked conditional writes (CAS), direct peer copying and bounded transaction identity protect against stale writes and support recovery of lost acknowledgements. The memory is volatile. Node3 reserves a separate area for digital recording rather than offering shared SRAM.
+- **Local prediction and time:** a fixed-point logistic regression model estimates delivery probability for a selected rate. The host qualifies rates using actual exchanges. The DS3231 RTC on Node1 supplies a shared software time reference; the remaining nodes can use it for their LCDs.
+- **Diagnostics and recovery:** digital edge and decoded-frame recording, CRC and timing counters, bounded retries and I²C recovery. A Flipper Zero may be connected as an independent passive observer. Digital capture does not replace analogue signal measurements.
+- **Firmware updates and host software:** the protected Stage 0 validates authenticated application and Stage 1 images; Stage 1 starts the verified application. OTA maintenance is coordinated by the host. The adaptive controller, typed command-line interface and external agent adapter expose the supported services, including D4 GPIO output/blinking and 16×2 LCD operation. Firmware authentication is separate from application traffic, which is not encrypted or cryptographically authenticated.
+
+The contribution is the combination of these mechanisms within the resource limits of the tested microcontrollers. It does not claim individual mechanism novelty, universal reliability, or superiority over other protocols.
+
+## Physical validation of app-v29
 
 | Experiment | Measured result |
 |---|---|
-| v28 endurance, 150 min | 23,652 successful USB/D8 logical communications (7,884 USB and 15,768 D8), 16,962 completed peer jobs, 280 recovered initial failures, no recorded final host losses |
-| E21/E21b, v28 | 80 transactions (64 with the first successful acknowledgement deliberately hidden from the host, 16 controls without concealment). All 32 acknowledgements in the identity-preserving recovery arms were recovered, and none of the 80 transactions produced a duplicate write. |
-| E14, v28 | 768 matched workload requests, no final losses; no demonstrated TinyML policy superiority |
-| v29 Timer1 correction | 900/900 verified host responses; 2,290 valid frames independently observed by Flipper Zero |
-| v29 long-duration test (approximately 8 hours) | 78,384 successful USB/D8 communications; one recovered initial D8 failure, no recorded final losses |
+| 48 kbit/s D8, 500 kbaud USB, all three applications running v29 (146.969 s) | 900/900 verified requests and responses, 2,290 stored CRC-valid frames observed by Flipper Zero, no recorded CRC, stop-bit or late-compare errors |
+| Extended-duration test (approximately 8 hours, 978 snapshots) | 78,384 successful USB/D8 logical communications (26,128 USB and 52,256 D8), one initial D8 failure recovered, no recorded final losses, three nodes present in every snapshot |
 
-These results are for the tested three-node installation. They are not universal reliability, latency or scalability guarantees. The [evidence index](docs/EVIDENCE_INDEX.md) maps each experiment to its data, implementation, offline verification and limitations.
+These results apply only to the tested three-node installation and its workloads. The extended-duration run does not independently validate every service throughout the entire period, and its counters are not continuous electrical measurements. Prior matched CAS, TinyML, RTC, OTA and endurance experiments remain in the [evidence index](docs/EVIDENCE_INDEX.md) under their actual firmware revisions. They are not presented as new v29 measurements.
 
 ## Documentation and downloads
 

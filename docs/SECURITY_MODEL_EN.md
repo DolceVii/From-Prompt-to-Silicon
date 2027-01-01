@@ -1,8 +1,10 @@
-# NLP-BUS 2.1.0: security limits and transaction identity (v28)
+# NLP-BUS 2.1.0: security limits and transaction identity (app-v29)
 
 English | [Ελληνικά](SECURITY_MODEL_GR.md)
 
 Author: Georgios Kourtidis | From Prompt to Silicon
+
+The current implementation retains the transaction identity and security mechanisms previously evaluated in v28. The v29 application timing correction did not change Stage 0/1. Earlier measurements are evidence of their own versions, not a new hostile-injection evaluation of v29.
 
 ## Threat model
 
