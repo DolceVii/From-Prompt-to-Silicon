@@ -78,7 +78,7 @@
   "unified_report": {
     "path": "docs/NLP_BUS_Experimental_Report_20261225.pdf",
     "pages": 56,
-    "sha256": "302811c1494c9fe1906af549f24497abc0b8b29aad0a712d3501b437a5c14047",
+    "sha256": "b4443dc6678c52acec4d6abce726756aa7722be065ae767424a760cb8189ab38",
     "historical_pages": 44,
     "supplement": "Current v29 architecture and validation pp. 1-10, historical evidence index p. 11, historical evidence pp. 12-55, bibliography p. 56",
     "source_commit": "191a8cf56ab0e418daa8148bddf23715320763e2",
@@ -89,7 +89,7 @@
       "path": "docs/NLP_BUS_Research_Analysis_EN.pdf",
       "pages": 56,
       "language": "en",
-      "sha256": "9e942bc86fb9a55abe09f54d72c4a85db6f7abea3eb0dfa91316e66a48f0d4fc",
+      "sha256": "4fc19c55467d15b1cb6d3f328280cd8653534dcdfb44ad41d9017bf60bd864a9",
       "reflow_source_sha256": "4a47f8d57875e4a3566bf31ee8324304a5b26352c15b321495007a8cb18d7226"
     },
     "reflow_source_commit": "328d5854f182144c1531717f53af26d3702e2240",
@@ -137,13 +137,13 @@
       "experiments/flipper-analyzer/media/"
     ],
     "source_commit": "151e173a160d3beedd594c6c742bd2616f8c1e05",
-    "sha256": "a364f7df88364eb31a0a01b7984bbee2ac89061728984197c3349097079ebe84",
+    "sha256": "44c26b9ff31cac6d07e818465cfc5524277afcdf28ed5585c3ac0eab48a1273f",
     "files": 255,
     "original_sha256": "e3cefbd64dfab05ceba5f260fd767bde72d7197d4b9d06af2300f80c7b68b528",
     "editorial_overrides": {
       "README.md": {
         "original_sha256": "6d0955cd79ad7055e4b7e4c4729db4f75d0f8d5769a0bd819f55b659bd1c1dea",
-        "sha256": "7895d457ab8102357b4d014af0c8a749b0843024a8ae71b8164877deb836a7bc"
+        "sha256": "b74f8a11f48ca81294eeaaf81ca5eef149e9a4a61562740f42b51f0b7f1a1967"
       },
       "docs/NLP_BUS_Research_Analysis_GR.md": {
         "original_sha256": "22ff466ad74a82f16eb6dbdb6b20a6ccfe1e9c8d45d1aca5972403b7b7c6e912",
@@ -151,7 +151,7 @@
       },
       "docs/README.md": {
         "original_sha256": "b57a5c712e3a5b91b89690ed034e57cee18249ac335aa7d666b71b8bd176d3b1",
-        "sha256": "9c8f81512162f553f5393f27b96316b3f0fe07b6dee5239f3a095e7ef85cc63f"
+        "sha256": "61756cbf1e3cc130e505da92cf4d74e7f459eb4e864dd47a1d478bbfae1887aa"
       },
       "tools/render_research_analysis.py": {
         "original_sha256": "a209650f9353dce0a6663da8db2d242f3c6a4546d2ba12f6e1bebb97f6762f84",
@@ -163,7 +163,7 @@
       },
       "NOTICE.md": {
         "original_sha256": "758ffe66edcfeb2b4aa9dad91158911d8d5b910bce6c4105df1dcaf8b7a7bbad",
-        "sha256": "e103cd403ac5cafe0060c954acc4605bb8868fc7baa6471910d4a80f5c76bbd9"
+        "sha256": "513a9f780d2a9355aebc38ac871dbebc80a2708b8cd1ab6bd81df2df8b725bba"
       },
       "docs/AGENT_GR.md": {
         "original_sha256": "70d0b74592352f4d69b769c75b2359a494083bc5081b9dc795f94da1c882b076",
@@ -271,7 +271,7 @@
       },
       "experiments/flipper-analyzer/README.md": {
         "original_sha256": "8ae3baff0b1e63b219b72fc920ba9ef02eb1b719dd32e96d89b07430fd337808",
-        "sha256": "3c4c7bc5ef53d43294ab50a7b5cf9749ceb18f2db926257cb7e07c623383c239"
+        "sha256": "a15a04dc823a74ce4762db24ac8df5b4d6e4a614f708165a7880bd63c238f347"
       },
       "tests/RTC_RECOVERY_TESTS.md": {
         "original_sha256": "c6b97889bbb979d2c1c3dac92390958b7985b7322a07da66bb1085193a1481d4",

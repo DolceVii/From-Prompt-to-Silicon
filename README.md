@@ -55,4 +55,4 @@ These results apply only to the tested three-node installation and its workloads
 
 **Project reference:** Georgios Kourtidis, *From Prompt to Silicon (NLP-BUS)*, version 2.1.0 / app-v29. [Citation metadata](CITATION.cff).
 
-The original software and associated documentation are distributed under the [MIT license](LICENSE). The [license and attribution notice](NOTICE_EN.md) explains the separate terms for data, media and third-party material. The [bibliography](docs/BIBLIOGRAPHY_EN.md) and [evidence index](docs/EVIDENCE_INDEX.md) connect scientific claims to their sources.
+The original software and associated documentation are distributed under the [MIT license](LICENSE). The author’s original public research data, plots, photographs and media are available under [CC BY 4.0](licenses/CC-BY-4.0.txt). The [license and attribution notice](NOTICE_EN.md) explains the separate terms for data, media and third-party material. The [bibliography](docs/BIBLIOGRAPHY_EN.md) and [evidence index](docs/EVIDENCE_INDEX.md) connect scientific claims to their sources.

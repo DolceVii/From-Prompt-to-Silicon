@@ -111,3 +111,5 @@ Earlier versions are retained in [versions/v1.2](versions/v1.2/), [versions/v1.3
 ## License and references
 
 The original Analyzer source is released under the [MIT license](../../LICENSE). Device SDK and third-party terms are listed in the [license and attribution notice](../../NOTICE_EN.md). The [Flipper FAP documentation](https://developer.flipper.net/flipperzero/doxygen/apps_on_sd_card.html) and [STM32WB reference manual RM0434](https://www.st.com/resource/en/reference_manual/rm0434-stm32wb-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf) describe the application interface and hardware peripherals. For citation, see [CITATION.cff](../../CITATION.cff) and the [bibliography](../../docs/BIBLIOGRAPHY_EN.md).
+
+The author’s original public evidence is available under [CC BY 4.0](../../licenses/CC-BY-4.0.txt). Third-party rights remain unchanged. Attribution: Georgios Kourtidis, From Prompt to Silicon / NLP-BUS.

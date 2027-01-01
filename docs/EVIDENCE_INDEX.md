@@ -44,3 +44,5 @@ These commits are public, immutable Git object references. A dataset reference i
 | Current matched technical reports | [Greek](NLP_BUS_Experimental_Report_20261225.pdf), [English](NLP_BUS_Research_Analysis_EN.pdf) |
 
 Reproducibility is tied to the exact Git commit of the evaluation. The [reproducibility guide](../REPRODUCIBILITY.md) documents the verification procedure.
+
+The author’s original public evidence is available under [CC BY 4.0](../licenses/CC-BY-4.0.txt). Third-party rights remain unchanged. Attribution: Georgios Kourtidis, From Prompt to Silicon / NLP-BUS.

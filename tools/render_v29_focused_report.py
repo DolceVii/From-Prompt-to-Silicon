@@ -395,6 +395,7 @@ def assemble(lang):
         (T(lang,'Project bibliography and sources','Βιβλιογραφία και πηγές του έργου'),ROUTE+'/blob/main/docs/BIBLIOGRAPHY_'+('EN' if lang=='en' else 'GR')+'.md'),
         (T(lang,'License and attribution notice','Άδειες και προέλευση'),ROUTE+'/blob/main/'+('NOTICE_EN.md' if lang=='en' else 'NOTICE.md')),
         ('MIT license / Copyright 2026 Georgios Kourtidis',ROUTE+'/blob/main/LICENSE'),
+        (T(lang,'Original data and figures: CC BY 4.0','Πρωτότυπα δεδομένα και σχήματα: CC BY 4.0'),'https://creativecommons.org/licenses/by/4.0/'),
     ]
     b=io.BytesIO()
     credits=canvas.Canvas(b,pagesize=(W,H),invariant=True)
@@ -424,7 +425,7 @@ def assemble(lang):
         # All original URL destinations in retained pages remain accessible.
         olduri=[l.get('uri') for l in a.get_links() if l.get('uri')]
         newuri=[l.get('uri') for l in b.get_links() if l.get('uri')]
-        assert sorted(olduri)==sorted(newuri) if outi!=55 else (all(newuri.count(u)>=olduri.count(u) for u in set(olduri)) and len(newuri)==len(olduri)+5),(lang,srci,'links changed',olduri,newuri)
+        assert sorted(olduri)==sorted(newuri) if outi!=55 else (all(newuri.count(u)>=olduri.count(u) for u in set(olduri)) and len(newuri)==len(olduri)+6),(lang,srci,'links changed',olduri,newuri)
     QA[lang]={'source_sha256':sha(SOURCE[lang].read_bytes()),'output_sha256':sha(OUTPUT[lang].read_bytes()),'pages':len(final),'main_pages':10,'historical_pages':44,'appendix_index_pages':1,'bibliography_pages':1,'original_raster_images':sum(len(p.get_image_info()) for p in src),'preserved_rasters':sum(len(final[o].get_image_info()) for o in source_map),'original_external_links':sum(len(p.get_links()) for p in src),'new_external_links':sum(len(p.get_links()) for p in final),'new_page_content_bottom_y':ends,'source_to_output_map':{str(k+1):v+1 for k,v in source_map.items()}}
     print(lang,OUTPUT[lang].name,sha(OUTPUT[lang].read_bytes()),ends)
     final.close();src.close()

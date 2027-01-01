@@ -41,3 +41,5 @@ Earlier real measurements and unsuccessful runs retain their original labels. Th
 The technical reports document the current architecture and the supporting experimental measurements from their respective revisions. The current 56-page bilingual v29 report is reproduced with the [v29 report renderer](../tools/render_v29_focused_report.py) from a full Git checkout. See the [reproducibility guide](../REPRODUCIBILITY.md) for requirements. The original 47-page Greek edition remains pinned at commit 191a8cf56ab0e418daa8148bddf23715320763e2. The current report hashes are in the [release manifest](NLP_BUS_Release_Manifest.json).
 
 [License and attribution](../NOTICE_EN.md) | [Citation metadata](../CITATION.cff).
+
+The author’s original public evidence is available under [CC BY 4.0](../licenses/CC-BY-4.0.txt). Third-party rights remain unchanged. Attribution: Georgios Kourtidis, From Prompt to Silicon / NLP-BUS.

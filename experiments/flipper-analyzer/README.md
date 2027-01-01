@@ -110,3 +110,5 @@
 ## Άδεια και πηγές
 
 Ο πρωτότυπος κώδικας του Analyzer διατίθεται με [άδεια MIT](../../LICENSE). Οι όροι του SDK και του υλικού τρίτων αναφέρονται στην [αναφορά αδειών και προέλευσης](../../NOTICE.md). Η [τεκμηρίωση FAP του Flipper](https://developer.flipper.net/flipperzero/doxygen/apps_on_sd_card.html) και το [εγχειρίδιο STM32WB RM0434](https://www.st.com/resource/en/reference_manual/rm0434-stm32wb-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf) περιγράφουν τη διασύνδεση και τα περιφερειακά. Για παραπομπές υπάρχουν τα [στοιχεία CITATION.cff](../../CITATION.cff) και η [βιβλιογραφία](../../docs/BIBLIOGRAPHY_GR.md).
+
+Τα πρωτότυπα δημόσια τεκμήρια του δημιουργού διατίθενται με [CC BY 4.0](../../licenses/CC-BY-4.0.txt). Τα δικαιώματα τρίτων παραμένουν αμετάβλητα. Αναφορά: Georgios Kourtidis, From Prompt to Silicon / NLP-BUS.
