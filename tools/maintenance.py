@@ -157,8 +157,8 @@ def run_coordinated_upload(link,uid,manifest,image,key,run,expected=(),progress=
         if run:
             time.sleep(2);m.reacquire_after_run(uid)
         elif local:
-            # Local gateway stays in boot by user request. Remaining leases
-            # cannot be explicitly released through it; bounded TTL expires.
+            # The local gateway is in boot mode and cannot forward lease releases.
+            # Remaining leases expire at their configured TTL.
             m.held.clear()
     if run:restore_target(link,uid,target_state)
     return {'route':'local USB' if local else 'remote NLP-BUS','runtime_restored':bool(run and target_state is not None),'target_previously_boot':found.get(uid.hex())=='boot',**outcome}

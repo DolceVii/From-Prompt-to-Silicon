@@ -47,10 +47,10 @@ def quality_ok(result,allow_raw=False):
     return result['ok']==result['sent'] and (allow_raw or result['raw_losses']<=max(2,result['sent']//5))
 
 def link_action(rolling,raw_rolling,ui,bi):
-    # Recovered BUS first-attempt losses alone are not evidence that a slower
-    # rate is better: controlled measurements under peer load showed the reverse.
-    # Preserve the measured raw-loss counter, but only failed delivery triggers
-    # a BUS rate change. USB policy is unchanged.
+    # Count recovered first-attempt losses without changing the D8 rate.
+    # A terminal D8 failure contributes to the fallback threshold.
+    # USB fallback also considers first-attempt losses.
+    # Keep both raw and terminal counters.
     final={k:sum(rolling[k])>=2 for k in ('usb','bus')}
     raw={k:len(raw_rolling[k])>=20 and sum(raw_rolling[k])>=3 and sum(raw_rolling[k])*10>=len(raw_rolling[k]) for k in ('usb','bus')}
     if (final['usb'] or raw['usb']) and ui+1<len(USB_RATES):return 'usb'

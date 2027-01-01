@@ -34,7 +34,7 @@ overlay(d[0],[(39,283,292,401),(303,528,556,619),(39,657,557,770)],first)
 def hist23(c):
  paragraph(c,'ΠΑΡΑΡΤΗΜΑ Θ. Ιστορική δοκιμή v23/v24',45,330.6,244,head)
 overlay(d[22],[(45,328,290,344)],hist23)
-# Page 27 comparison headings retain relative scope as historical; results untouched.
+# Preserve the scope of the historical comparison headings.
 def hist27(c):
  paragraph(c,'Πριν / μετά την ενσωμάτωση v23/v24',45,411,348,head)
  paragraph(c,'23.308/23.544 αιτήματα, 17.033/16.974 peer, μηδέν τελικές απώλειες σε 150 min.',45,424,348,cap,limit=440)

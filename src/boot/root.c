@@ -90,7 +90,7 @@ static void reply(uint8_t p,uint8_t op,uint8_t status,uint16_t index){
 }
 static void go_app(void){
  UCSR0B=0;TCCR0B=0;TCCR1B=0;PORTB&=~_BV(PB5);DDRB&=~_BV(DDB5);
- /* Ο επόμενος stage διαθέτει δικό του reset/startup. */
+ /* The next stage initializes itself at its reset entry. */
  asm volatile("jmp 0x6800");
 }
 int main(void){

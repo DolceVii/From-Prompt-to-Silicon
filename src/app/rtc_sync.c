@@ -1,4 +1,4 @@
-/* Experimental RTC synchronization. Local monotonic milliseconds never adjusted.
+/* Synchronize RTC time without changing the local monotonic tick.
  * TWI clock/calendar 0x68, 50k; cooperative bounded transactions; 1ms resolution.
  * SYNC/FOLLOW-UP timestamps are main-loop frame processing/completion, NOT edge capture.
  */

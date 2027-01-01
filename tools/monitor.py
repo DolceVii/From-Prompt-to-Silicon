@@ -1,4 +1,4 @@
-"""Παθητική καταγραφή PHY test. Δεν στέλνει εντολές στον δίαυλο."""
+"""Passively record PHY test output without sending bus commands."""
 import argparse
 import re
 import time

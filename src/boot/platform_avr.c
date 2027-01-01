@@ -3,7 +3,7 @@
 #include <avr/eeprom.h>
 #include <avr/pgmspace.h>
 #include "update.h"
-/* EEPROM: δύο εγγραφές ανά region, marker τελευταίος. */
+/* EEPROM: two records per region, commit marker written last. */
 #define FLOOR_BASE 32
 #define REC_SIZE 9
 static uint16_t rec_addr(uint8_t region,uint8_t slot){return FLOOR_BASE+(uint16_t)((region-1)*2+slot)*REC_SIZE;}

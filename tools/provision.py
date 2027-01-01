@@ -64,7 +64,7 @@ def target_boot_fuse(data, allow_change=False):
 def preflight(node,port,d,allow_change=False):
     backup=d/'recovery'
     backup.mkdir(exist_ok=True)
-    # Νέα διαδρομή ανά πραγματική ανάγνωση, όχι overwrite.
+    # Save each readback to a new path.
     if (backup/'before1_flash.bin').exists():raise RuntimeError('backup already exists; preserve it and verify node identity manually')
     a=read_snapshot(node,port,backup,'before1')
     b=read_snapshot(node,port,backup,'before2')
@@ -136,7 +136,7 @@ def install(node,port,d,allow_change=False):
     target_hfuse=target_boot_fuse(before,allow_change)
     image=f'root_{MCUS[node][0]}.hex'
     if not (d/image).exists() or not (d/'eeprom_initial.bin').exists():raise RuntimeError('root not prepared')
-    # Μόνο η ρητή install εντολή φτάνει εδώ. Επαναληπτική επιβεβαίωση flash/EEPROM πριν lock.
+    # Only the install command reaches this step; verify Flash and EEPROM before locking.
     # First erase and install Flash, then program EEPROM in a separate ISP session.
     command(node,port,d,['-e','-U',f'flash:w:{image}:i'])
     direct_eeprom(node,port,(d/'eeprom_initial.bin').read_bytes())
@@ -148,7 +148,7 @@ def install(node,port,d,allow_change=False):
         raise RuntimeError('fuses changed; stop')
     if r['flash']!=expected_root(d/image):raise RuntimeError('Flash readback not identical')
     if r['eeprom']!=(d/'eeprom_initial.bin').read_bytes():raise RuntimeError('EEPROM verification failed')
-    # Stage0 προστατεύεται από SPM και LPM εφαρμογής· ISP παραμένει για έσχατη ανάκτηση.
+    # Protect Stage 0 from application SPM and LPM; ISP remains available for recovery.
     command(node,port,d,['-U','lock:w:0xcf:m'])
     command(node,port,backup,['-U','lock:r:final_lock.bin:r'])
     if (backup/'final_lock.bin').read_bytes()[0]&0x3f!=0x0f:raise RuntimeError('lock not verified')

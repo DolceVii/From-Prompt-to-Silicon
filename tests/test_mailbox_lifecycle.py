@@ -48,8 +48,8 @@ class TestMailboxLifecycle(unittest.TestCase):
   mailbox_io.write_json(self.build/'adaptive_state.json',{'status':'active','session_id':self.session})
  def test_actual_cli_process(self):
   self.state()
-  # Copy only the exact candidate CLI and its actual dependency into this
-  # temporary install so ROOT naturally resolves like a normal installation.
+  # Copy the CLI and its dependency into a temporary installation.
+  # This checks paths resolved from the installed script.
   d=self.base/'tools';d.mkdir()
   for name in ['nlpctl.py','mailbox_io.py']:(d/name).write_bytes((ROOT/'tools'/name).read_bytes())
   p=subprocess.Popen([sys.executable,str(d/'nlpctl.py'),'--uid',UID,'on'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
@@ -98,6 +98,10 @@ class TestMailboxLifecycle(unittest.TestCase):
    self.assertFalse(self.calls);self.assertIn('different',self.response(file.stem)['error'])
   finally:
    if p.poll() is None:p.kill();p.wait()
+ def test_invalid_blink_interval(self):
+  with patch.object(nlpctl,'ROOT',self.base),patch.object(sys,'argv',['nlpctl.py','--uid',UID,'blink','--interval-ms','19']):
+   with self.assertRaisesRegex(ValueError,r'^Interval must be 20-10000 ms$'):nlpctl.main()
+  self.assertFalse(list(self.req.glob('*.json')))
  def test_cli_timeout_cancel(self):
   self.state();clock=iter([10,10,23])
   with patch.object(nlpctl,'ROOT',self.base),patch.object(sys,'argv',['nlpctl.py','--uid',UID,'on']),patch.object(nlpctl.time,'monotonic',side_effect=lambda:next(clock)):

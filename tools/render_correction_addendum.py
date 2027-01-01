@@ -46,7 +46,7 @@ if data.get('short_stability'):
 for t in left:y1=para(t,x1,y1,CW)
 for t in right:y2=para(t,x2,y2,CW)
 y=min(y1,y2)-8
-# Same original v25 plot as the scientific synthesis, not drawn from guessed bytes.
+# Load the recorded v25 waveform plot.
 img=ImageReader(str(D/'NLP_BUS_v25_Waveforms_20261226.png'));iw,ih=img.getSize();width=W-2*M;height=width*ih/iw
 assert y-height-30>48,(y,height)
 c.drawImage(img,M,y-height,width=width,height=height,mask='auto');y-=height+5

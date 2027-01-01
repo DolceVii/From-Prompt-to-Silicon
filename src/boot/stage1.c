@@ -1,4 +1,4 @@
-/* Πρώτο αναβαθμίσιμο Stage 1: ο Stage 0 ελέγχει αυθεντικότητα και των δύο images. */
+/* Updateable Stage 1. Stage 0 authenticates both images. */
 #include <avr/io.h>
 #include <avr/interrupt.h>
 #include <avr/wdt.h>

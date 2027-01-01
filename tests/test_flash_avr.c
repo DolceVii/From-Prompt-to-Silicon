@@ -13,7 +13,7 @@ int main(void){
  for(uint8_t i=0;i<128;i++)CHECK(nlp_flash_read(0x6800+i)==page[i],4);
  memset(page,0xff,128);CHECK(nlp_flash_write(0x6800,page),5);
  for(uint8_t i=0;i<128;i++)CHECK(nlp_flash_read(0x6800+i)==0xff,6);
- /* Προσομοιωμένη αρχική εγγραφή EEPROM floors. */
+ /* Simulate initial EEPROM version-floor records. */
  uint8_t rec[9]={0,0,0,0,255,255,255,255,0xa5};
  eeprom_update_block(rec,(void*)32,9);
  eeprom_update_block(rec,(void*)41,9);

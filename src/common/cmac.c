@@ -1,4 +1,4 @@
-/* AES-128 CMAC, NIST SP 800-38B. Αυτοτελής υλοποίηση. */
+/* Standalone AES-128 CMAC implementation, NIST SP 800-38B. */
 #include "cmac.h"
 #include <string.h>
 #ifdef __AVR__

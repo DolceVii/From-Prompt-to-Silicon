@@ -91,7 +91,7 @@ def cols(c,n,lang,start):
     return max(block(c,a['left'],L,start),block(c,a['right'],X2,start))
 
 def tbl(c,lang,y,caption,rows,widths,compact=False):
-    # all text wraps using the same body font. Header style and ruled table like old template.
+    # Wrap table text in the body font and retain the ruled header.
     y=pdraw(c,caption,L,y,R-L,'small')+5
     cells=[[Paragraph(escape(str(s)),STYLES['cellB' if i==0 else 'cell']) for s in row] for i,row in enumerate(rows)]
     tab=Table(cells,colWidths=[(R-L)*v for v in widths])
@@ -387,7 +387,7 @@ def assemble(lang):
         b=io.BytesIO();p=out[idx]
         overlay(b,p,lang,idx+1,history=old+1 if old<44 else None,main=idx+1 if idx in (7,8) else None)
         od=fitz.open(stream=b.getvalue(),filetype='pdf');p.show_pdf_page(p.rect,od,0,overlay=True);od.close()
-    # Additional sources for the independent observer and the project's rights notice.
+    # Add observer and project-rights references.
     p=out[55]
     pairs=[
         (T(lang,'Flipper Devices: FAP application format','Flipper Devices: μορφή εφαρμογής FAP'),'https://developer.flipper.net/flipperzero/doxygen/apps_on_sd_card.html'),

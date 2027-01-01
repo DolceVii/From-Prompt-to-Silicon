@@ -262,7 +262,7 @@ def polish_document(doc):
   style=ParagraphStyle('Polish',fontName='Times',fontSize=size,leading=leading,alignment=TA_JUSTIFY if len(line_list)>1 else TA_LEFT)
   pp=Paragraph(wording,style);_,ht=pp.wrap(width,1000);avail=y1-y0+max(2.4,leading-size)+1
   if ht>avail:
-   # Use the old font size where possible; very small leading correction only, not a font/format redesign.
+   # Keep the existing font size where possible and adjust line spacing to fit.
    style.leading*=avail/ht; pp=Paragraph(wording,style);_,ht=pp.wrap(width,1000)
   assert ht<=avail+.1 and style.leading>=size*1.02,(page_no,anchor,size,style.leading,ht,avail)
   work.setdefault(page_no,[]).append((fitz.Rect(x0-.15,y0-.15,x1+.15,y1+.15),pp,x0,H-y0+1-ht))

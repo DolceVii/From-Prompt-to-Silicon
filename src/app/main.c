@@ -1,4 +1,4 @@
-/* Ελάχιστη εφαρμογή/USB gateway πρώτης έκδοσης. Μόνο μεταφορά και UID discovery. */
+/* Node application: USB gateway, discovery, peer jobs, services and bus routing. */
 #include <avr/io.h>
 #include <avr/pgmspace.h>
 #include <avr/boot.h>
@@ -95,7 +95,7 @@ static uint16_t timer1_read_atomic(void){uint16_t t;ATOMIC_BLOCK(ATOMIC_RESTORES
 static uint16_t read16(const uint8_t*p){return (uint16_t)p[0]|((uint16_t)p[1]<<8);}
 static void write16(uint8_t*p,uint16_t x){p[0]=(uint8_t)x;p[1]=x>>8;}
 
-/* D4 / PD4: first explicitly supported output, independent timer task. */
+/* D4/PD4 output uses the monotonic timer tick. */
 static uint8_t led_mode,led_value;
 static uint16_t led_interval,led_next,led_edges;
 static void led_write(uint8_t v){
@@ -529,8 +529,8 @@ static void handle(decoder*d,uint8_t from_usb){
  }
  if(op>=BEGIN&&op<=RUN)last_ota=phy_ms();
  if(local&&op==BEGIN&&d->bytes[1]==12+sizeof(nlp_manifest)){
-  /* Boot-only entry request. Η αυθεντικοποίηση και η εγγραφή γίνονται στον immutable root.
-     Δεν επιβεβαιώνεται η λήψη πριν απαντήσει ο Stage 0. */
+  /* Enter Stage 0 for an authenticated update. Only the root writes firmware.
+     Wait for the Stage 0 response before acknowledging the request. */
   cli();wdt_enable(WDTO_15MS);for(;;){}
  }
  if(from_usb&&!local)enqueue(d->bytes,d->need);

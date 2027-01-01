@@ -29,7 +29,7 @@ static const uint8_t * volatile tx_data;
 static volatile uint8_t tx_len,tx_index,tx_bit,tx_center,tx_high,tx_result,tx_shift;
 static volatile uint16_t ms,last_activity,collisions,diag_stop,diag_overflow,diag_tx_late;
 static inline uint8_t high(void) { return (PINB & _BV(PB0))!=0; }
-/* D8/PB0: μόνο ενεργό LOW ή είσοδος υψηλής αντίστασης. Ποτέ HIGH. */
+/* D8/PB0 is driven LOW or released as a high-impedance input. Never drive HIGH. */
 static inline __attribute__((always_inline)) void drive(uint8_t h) { if(h) DDRB &= ~_BV(DDB0); else DDRB |= _BV(DDB0); }
 static inline __attribute__((always_inline)) void listen(void) {
     last_activity=ms;
@@ -112,10 +112,10 @@ ISR(TIMER1_COMPA_vect) {
 }
 void phy_init(void) {
     DDRB &= ~_BV(DDB0); PORTB &= ~_BV(PORTB0);
-    /* Timer1: 16 MHz, input capture στην κατερχόμενη ακμή D8. */
+    /* Timer1: 16 MHz, capture the falling edge on D8. */
     TCCR1A=0; TCCR1B=_BV(CS10); TCNT1=0;
     TIFR1=_BV(ICF1)|_BV(OCF1A); TIMSK1=_BV(ICIE1);
-    /* Timer0: 1 ms, ανεξάρτητο από το PHY. */
+    /* Timer0: 1 ms tick independent of the PHY. */
     TCCR0A=_BV(WGM01); TCCR0B=_BV(CS01)|_BV(CS00);
     OCR0A=(F_CPU/64UL/1000UL)-1; TIMSK0=_BV(OCIE0A);
 }

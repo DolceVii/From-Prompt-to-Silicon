@@ -1,4 +1,4 @@
-# LEGACY: fixed 8-byte PHY demonstration only. Current NLP-BUS 2.1.0 uses build_boot.ps1 -Trace.
+# Build the fixed 8-byte PHY demonstration. Use build_boot.ps1 -Trace for NLP-BUS 2.1.0.
 param([int]$Baud=12000,[int]$UartBaud=57600,[string]$OutputDir="build")
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot

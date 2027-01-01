@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Main edition: paired current implementation, not a renarration of experiments.
+# Bilingual report content for the current implementation.
 # Each pair of strings has the same scope and numerical values.
 P={}
 P[1]={

@@ -32,8 +32,8 @@ uint8_t nlp_begin(nlp_update*u,const nlp_manifest*m,const uint8_t*uid,const uint
  uint32_t floor,v=nlp_u32(m->version);
  if(!nlp_floor_get(m->region,&floor)||v<floor)return NLP_VERSION;
  if(v==floor){
-  /* Ίδια έκδοση επιτρέπεται για ανάκτηση/επανάληψη του ίδιου signed image.
-     Η εκδότρια αρχή δεν υπογράφει διαφορετικές εικόνες με ίδιο version. */
+  /* Allow the same version to recover or retry the same authenticated image.
+     The issuer must not authenticate different images with the same version. */
  }else if(!nlp_floor_set(m->region,v))return NLP_FLASH;
  if(!meta_write(m,NLP_PENDING))return NLP_FLASH;
  memcpy(&u->m,m,sizeof(*m));u->active=1;return NLP_OK;
@@ -46,7 +46,7 @@ uint8_t nlp_page(nlp_update*u,uint16_t i,const uint8_t*data,const uint8_t*tag,co
  nlp_mac c;start_mac(&c,key,0xb1);nlp_mac_add(&c,u->m.auth,16);nlp_mac_add(&c,idx,2);
  nlp_mac_add(&c,data,NLP_PAGE);nlp_mac_final(&c,actual);if(!nlp_tag_equal(actual,tag))return NLP_AUTH;
  uint16_t addr=start+i*NLP_PAGE;
- /* Σελίδα που ταυτίζεται δεν ξαναγράφεται. */
+ /* Skip writing a page that already matches. */
  uint8_t same=1;for(uint8_t j=0;j<NLP_PAGE;j++)if(nlp_flash_read(addr+j)!=data[j]){same=0;break;}
  return (same||nlp_flash_write(addr,data))?NLP_OK:NLP_FLASH;
 }

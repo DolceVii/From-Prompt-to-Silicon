@@ -46,7 +46,7 @@ static void learn(uint8_t id,uint16_t now) {
 static uint8_t queue(uint8_t type,uint8_t dst,uint8_t s) {
     if(queued) return 0;
     nlp_make(&pending,type,NODE_ID,dst,s); queued=1; retries=0;
-    /* Κάθε κόμβος επιλέγει ανεξάρτητο τυχαίο χρόνο πρόσβασης. */
+    /* Each node chooses its own random access delay. */
     earliest=phy_ms(); idle_guard=3+(random8()%8); return 1;
 }
 static void handle(const nlp_frame *f,uint16_t now) {

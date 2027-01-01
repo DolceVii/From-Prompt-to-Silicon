@@ -1,4 +1,4 @@
-"""Δημοσιευμένα πραγματικά δεδομένα: offline έλεγχος, χωρίς COM."""
+"""Check published measurement data offline without serial access."""
 import sys
 import unittest
 import json,shutil,tempfile

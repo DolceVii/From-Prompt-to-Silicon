@@ -1,4 +1,4 @@
-# Build και έλεγχος περιοχών. Δεν προγραμματίζει φυσικά chip.
+# Build and check memory regions without programming a device.
 param([ValidateSet("atmega328p","atmega328pb","all")][string]$Mcu="all",
       [int]$BusBaud=12000,[int]$UartBaud=250000,[string]$PrivateKeyHeader="",
       [string]$OutputDir="build\candidate",[switch]$Trace)

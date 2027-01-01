@@ -39,7 +39,9 @@ def check(root,package,ref=None):
             expected={n for n in tracked(root,ref) if is_install_member(n)} if manifest['revision']!='app-v28' else set(tracked(root,ref))-{'install/NLP_BUS_2.1.0.zip'}
             if set(names)!=expected:raise ValueError('ZIP membership differs: '+str(sorted(set(names)^expected)))
             overrides=package_metadata.get('editorial_overrides',{})
-            if not set(overrides)<=set(names):raise ValueError('Unknown editorial override')
+            comments=package_metadata.get('comment_overrides',{})
+            if set(overrides)&set(comments):raise ValueError('Overlapping source overrides')
+            if not (set(overrides)|set(comments))<=set(names):raise ValueError('Unknown source override')
             for n in names:
                 original=blob(root,ref,n)
                 current=z.read(n)
@@ -47,6 +49,10 @@ def check(root,package,ref=None):
                     expected_override=overrides[n]
                     if not n.endswith(('.md','.py')) or sha(original)!=expected_override['original_sha256'] or sha(current)!=expected_override['sha256']:
                         raise ValueError('Editorial override mismatch: '+n)
+                elif n in comments:
+                    expected_override=comments[n]
+                    if not n.endswith(('.c','.h','.S','.ps1','.py')) or sha(original)!=expected_override['original_sha256'] or sha(current)!=expected_override['sha256']:
+                        raise ValueError('Source comment override mismatch: '+n)
                 elif current!=original:raise ValueError('ZIP Git blob mismatch: '+n)
         else:
             for n in names:

@@ -12,7 +12,7 @@
 #define NLP_ROOT      0x7000u
 #define NLP_VALID     0xa5
 #define NLP_PENDING   0x5a
-/* Όλα τα πολυ-byte πεδία στο wire είναι little endian. */
+/* All multibyte wire fields use little-endian order. */
 typedef struct __attribute__((packed)){
  uint8_t uid[NLP_UID_LEN],region;
  uint8_t version[4],length[2],image_tag[16],auth[16];
@@ -28,7 +28,7 @@ uint8_t nlp_begin(nlp_update*u,const nlp_manifest*m,const uint8_t*uid,const uint
 uint8_t nlp_page(nlp_update*u,uint16_t index,const uint8_t *data,const uint8_t*tag,const uint8_t*key);
 uint8_t nlp_finish(nlp_update*u,const uint8_t*key);
 uint8_t nlp_boot_valid(uint8_t region,const uint8_t*uid,const uint8_t*key);
-/* Backend: επιβεβαιώνει εγγραφή και όρια, floor records ανθεκτικά σε διακοπή. */
+/* Backend verifies writes and bounds, with interruption-tolerant version floors. */
 uint8_t nlp_flash_read(uint16_t addr);
 uint8_t nlp_flash_write(uint16_t addr,const uint8_t*page);
 uint8_t nlp_floor_get(uint8_t region,uint32_t*version);

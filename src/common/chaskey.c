@@ -1,5 +1,5 @@
-/* Chaskey-12 (ISO/IEC 29192-6), για αυθεντικοποίηση firmware.
-   128-bit tag. Δεν είναι wire-compatible με AES-CMAC. */
+/* Chaskey-12 (ISO/IEC 29192-6) authenticates firmware.
+   128-bit tag; not wire-compatible with AES-CMAC. */
 #include "mac.h"
 #include <string.h>
 #define R(x,n) ((uint32_t)((x)<<(n))|((x)>>(32-(n))))

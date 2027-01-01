@@ -54,7 +54,7 @@ def main():
         request={'uid':a.uid,'type':'lcd','payload':payload.hex()}
     else:
         action,arg={'status':(0,0),'on':(1,1),'off':(1,0),'blink':(2,a.interval_ms),'stop':(3,0)}[a.command]
-        if action==2 and not 20<=arg<=10000:raise ValueError('Interval must be 20β€“10000 ms')
+        if action==2 and not 20<=arg<=10000:raise ValueError('Interval must be 20-10000 ms')
         request={'uid':a.uid,'action':action,'arg':arg}
     state=ROOT/'build/adaptive_state.json';deadline=time.monotonic()+35
     while True:

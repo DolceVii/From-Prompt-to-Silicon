@@ -1,6 +1,6 @@
 #include <avr/io.h>
-/* Ο Stage 0 εκτελείται μόνο με polling και απενεργοποιημένα interrupts.
-   Μοναδικό reset vector, αρχικοποίηση SP, WDT και .bss. .data πρέπει να είναι 0. */
+/* Stage 0 polls with interrupts disabled.
+   Single reset vector; initialize SP, WDT and .bss. The .data section must be empty. */
 .section .vectors,"ax",@progbits
 .global __vectors
 __vectors:

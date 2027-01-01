@@ -137,7 +137,7 @@
       "experiments/flipper-analyzer/media/"
     ],
     "source_commit": "151e173a160d3beedd594c6c742bd2616f8c1e05",
-    "sha256": "a7a354830c8e748bdbc35fe16113b8f29387124eb9cf9ff06ae782165155a66f",
+    "sha256": "892b39d2df6d6a77558dc05ec657a72b6950b5c3f6077dd4f268225f46e91664",
     "files": 255,
     "original_sha256": "e3cefbd64dfab05ceba5f260fd767bde72d7197d4b9d06af2300f80c7b68b528",
     "editorial_overrides": {
@@ -155,11 +155,11 @@
       },
       "tools/render_research_analysis.py": {
         "original_sha256": "a209650f9353dce0a6663da8db2d242f3c6a4546d2ba12f6e1bebb97f6762f84",
-        "sha256": "00c25aa0208b900fc46302f101d76f8de232bf58f061c7522ea11c64aa3c83e7"
+        "sha256": "933c327985b643172104856e9a51dcb21caeb2524af6c6fcb5e4c07247d00254"
       },
       "tools/render_unified_report.py": {
         "original_sha256": "bbce688ceeb76a05550e918fe1efa4908d797cdcf6da26f179568c90c874c18f",
-        "sha256": "a94c5521b4863067782470d411aadcea85be2f730068dfa3fd7a1ecd2aedcd0e"
+        "sha256": "342898dbe8721d2a6559c761a78e46622aa5b306dd1387b238c9928b25eef498"
       },
       "NOTICE.md": {
         "original_sha256": "758ffe66edcfeb2b4aa9dad91158911d8d5b910bce6c4105df1dcaf8b7a7bbad",
@@ -276,8 +276,120 @@
       "tests/RTC_RECOVERY_TESTS.md": {
         "original_sha256": "c6b97889bbb979d2c1c3dac92390958b7985b7322a07da66bb1085193a1481d4",
         "sha256": "d6782828423a6b019d183f65821102bc5d87c373be5bab5d3aa7cdd5cd396558"
+      },
+      "tools/nlpctl.py": {
+        "original_sha256": "603ad434732dedecd4d2b6c63ed0a672ac178f51fddc49d583f58fd465fe899a",
+        "sha256": "9247e2bfd25d76e72cf2256f504ed37194cbe5c2994b36c85675f47a8c9f9049",
+        "scope": "invalid interval diagnostic wording only"
       }
-    }
+    },
+    "comment_overrides": {
+      "build.ps1": {
+        "original_sha256": "5606ae8c54dfbed87cd7eec8e6341a4bac1f40fec4c745edeb544d55d443860c",
+        "sha256": "fd34a21f7f176e2b2805e29c794831cb88f7dc74dc7dcb1188321c92de74b32d"
+      },
+      "build_boot.ps1": {
+        "original_sha256": "40c43e97c7daffaefb3145cb175fcf6c155d18441b52f8384e98958349f0b6aa",
+        "sha256": "fb86f562560073103d1b161666bba35ec2796746b4bc1d57bff232f7858418f1"
+      },
+      "src/app/main.c": {
+        "original_sha256": "109cc1f137add8aea25e9c73c258947b3329452d1c461abf453d3ed38163656d",
+        "sha256": "bad7348e644bb12f8338f57c90c4a52e06f1550bcea87e663b53797d2e2cd4c0"
+      },
+      "src/app/phy_app.c": {
+        "original_sha256": "2b8fb9c43dd604ff090569aa0e3d99d88c0fe784dff918fe332810164671d635",
+        "sha256": "9a8929828a19beeb1d666aaef8999329e4154ee5191174d5e1207f59a44ecfcb"
+      },
+      "src/app/rtc_sync.c": {
+        "original_sha256": "dcdeb186bb0add037f2de90e4dcbb8c844dc8a562786ef3032663be96cd982bb",
+        "sha256": "2425fcb36d6b252333791591f9331a012952f5a057cc108b7d155dc8a3a99240"
+      },
+      "src/boot/platform_avr.c": {
+        "original_sha256": "b9b3905d977ca0fb3d8c29ac0cdd701e73fc5714bdaa1b9bfeef4cd704f2708a",
+        "sha256": "20947249b746d7a9e46cf5582f016ba631f7ae581e78f63f49fe53b91db8c7d0"
+      },
+      "src/boot/root.c": {
+        "original_sha256": "6b43e14a5c292d4a1f1714a6246474b372f6c70171a635d73432c8b1c63b3ccb",
+        "sha256": "673a32f85c3187999c11718c6b18c65bce789bc67b69355ff9c4bb026a7947eb"
+      },
+      "src/boot/root_start.S": {
+        "original_sha256": "9bbe5a8de5db941d6236ef185ab14e378d8e5259899dd7d6eda34d8a2de6ad91",
+        "sha256": "e9b8c18902c2fbc971714f5e71cea57a74c272852ae472058131e841799f5c0b"
+      },
+      "src/boot/stage1.c": {
+        "original_sha256": "84738004766e3fc1a37494b26208168042dc8c3207827be911489e056238af28",
+        "sha256": "3ebac32f890a2bae24f8e9d4c8c61e1a59a52914983a30d7b47c29f4fc1b2fc9"
+      },
+      "src/boot/update.c": {
+        "original_sha256": "6880d70788c7397b6b413fe7bfc3bcf7397e5115c39b9c58715387ae9fba7d2f",
+        "sha256": "a5ebc9f596e91f21b670ce6ab241d7f450f4010df9743c05190df7916319dbb7"
+      },
+      "src/boot/update.h": {
+        "original_sha256": "cb65d7a40a2aa3f1500c8ae1df4595aada4c997e207081cf82cb8db6d56ce3b7",
+        "sha256": "cab4cc8826f34a6a5f03c73aad2c47d71b358f8c6a08fd2bbea660e64c2e4544"
+      },
+      "src/common/chaskey.c": {
+        "original_sha256": "f8a70259f9c61e41ca432d3a54a67d29b6c8d882024f62a41806d374c38cf7d5",
+        "sha256": "fd43000625debd587fc60382b391b8b5fcc088f7b660f3bbdab92929bca15915"
+      },
+      "src/common/chaskey_benchmark.c": {
+        "original_sha256": "e22532c1cbeee2a8b4c20c77d439692989351a08c1f19db90f53e19fc799ea64",
+        "sha256": "516251a49d8b1a6c29c608ef92085eed79499b671ab902d019c9f6321748f478"
+      },
+      "src/common/cmac.c": {
+        "original_sha256": "4d2175fba9e19cebc15f6fd5a8e42e9ac7949f77fc84c2de710da2d6561ffa2f",
+        "sha256": "3cee16020d0e8601e709e25e2f4f32b20ad21b574a04998ec70b84d0f4f56815"
+      },
+      "src/main.c": {
+        "original_sha256": "d268987420ebb63acd013b9fdafb1f4dd6a5a3847fc8c77f364e141fc8b73590",
+        "sha256": "88d0a4c812bc101fb43cbf3dddb242ddefd866e8dde313d6c705f3c3f0eddeca"
+      },
+      "src/phy.c": {
+        "original_sha256": "9822b9c918baabb23bc2e62a23d9fca9e938dde47187b4afba60427a0e5c5105",
+        "sha256": "b6bb16020701917e26d09b2a88c307358637e931e40090e791bfc72faac7b4d5"
+      },
+      "tests/test_flash_avr.c": {
+        "original_sha256": "7b94cafbc1b152ebca9f95d64c084e61ae0711efa4ff8fea0160f4947337ddc8",
+        "sha256": "54bf9fa8211529cd03120ef38b21888af073704fe10d9ca3343f25b8add78e43"
+      },
+      "tests/test_research_evidence.py": {
+        "original_sha256": "b9848e565e754d8b78411d7fc17284b12e96adcb078b38e92915d1e03a56889b",
+        "sha256": "fd2c4a4dede71c3377bf81003359fbfdc384c42eac79917c73cbb1cb0ed0aba5"
+      },
+      "tools/adaptive_link.py": {
+        "original_sha256": "54627ac2139e68024642a243d0bf453939dde3458669ce4095cc3c376357dccb",
+        "sha256": "59654501724c2d89af05616d9feac93f98a46f2d987795e121c19b0d4225f3d5"
+      },
+      "tools/chaskey.py": {
+        "original_sha256": "96e819d3e0147a3064f6b8fd5163a4fa1f1930f08c14257108d84b3992c525a5",
+        "sha256": "f633fc0de1986ebc566c81b5ccede3eb2791adac18a9a55d3608476d782a995f"
+      },
+      "tools/maintenance.py": {
+        "original_sha256": "fae78e7627bc758b5d80152423226d419ef3573b9ec5b698612bf8851d91e808",
+        "sha256": "b0bc506c4ad08b17ac3f4adece482951b72e25b007028d5a82a7049a71318feb"
+      },
+      "tools/monitor.py": {
+        "original_sha256": "005609dbda69398b7f0a63e1d044234173eb610d2df2d8198ef1db3dd48f0b54",
+        "sha256": "5e8a63731185d2a8e51c78ea7c3da332fff834e65bd5a95c11f46b6a46c4cdab"
+      },
+      "tools/provision.py": {
+        "original_sha256": "1038fecc6e3cce9bd5b851106489a1889e3da247df84b8744632f2adf2d9a89d",
+        "sha256": "73169af13a66443a1f41b178ad1efc78f407eff81fcff6c61a97f7efb352c54e"
+      },
+      "tools/render_correction_addendum.py": {
+        "original_sha256": "104961ca2360b6dadeec9fbd8b7db1854cbded1d6d6e37d2160b09f95281beab",
+        "sha256": "d887a97ef71f616ab6a85e51b58bae52cce9e1af89072f649ebae4d2705b180b"
+      },
+      "tools/revise_technical_provenance.py": {
+        "original_sha256": "03fa6cd484a6f51423411f11df3a32dd9f63220d45b399460a89b204f49aa717",
+        "sha256": "d581dd6d9ad3f9db5eff0062c4f7d985eb9c8998e544f4216c83d6a72ed101f3"
+      },
+      "tools/verify_research_data.py": {
+        "original_sha256": "ef7eedb38fbf70b64c3883bff3b291c5c168dd7d6e3216fb910985f8d7818f9f",
+        "sha256": "fb44ba85d754af18b925ff7e2bdf2db9ddad19a1ad9e9a29353db0a75ff9901b"
+      }
+    },
+    "source_comment_language": "English"
   },
   "v29_long_duration": {
     "path": "docs/NLP_BUS_v29_LongDuration_20261231.csv",
@@ -297,12 +409,13 @@
     "date": "2027-01-01",
     "scope": "local host mailbox lifecycle only",
     "source_sha256": {
-      "tools/adaptive_link.py": "d14e443730b60613c2e1babb8be715cd131b81779e67ee13c8054e3fa6656dd2",
-      "tools/nlpctl.py": "f583e93ad04afdb23b7477cefa0c7ef79ad0911b06c292d46997186981b600cb",
-      "tests/test_mailbox_lifecycle.py": "fc238945bd4ad0a5777926b6fad2351e5168ecb9cade377c0785e370ca909179"
+      "tools/adaptive_link.py": "6cc2e1d942166e22cdd22637a2664c812838fca4c465584e2d06749a8f5ece00",
+      "tools/nlpctl.py": "facad52eecee41d4e5ea3f5e7de90ea522fdf88762f03478e62cd666d4da4eaa",
+      "tests/test_mailbox_lifecycle.py": "e0c015dbe02e5480b2a318f396b34d4a3a65ab91f35ff08e67052c69666138de"
     },
     "measurement_deployment": "2.1.0 / app-v29",
     "firmware_unchanged": true,
-    "frozen_installer_unchanged": true
+    "frozen_installer_contains_host_maintenance": false,
+    "installer_refresh_scope": "English comments and invalid interval diagnostic text; firmware and command logic unchanged"
   }
 }

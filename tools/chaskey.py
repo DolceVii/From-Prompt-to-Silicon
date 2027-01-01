@@ -1,4 +1,4 @@
-"""Chaskey-12, 128-bit tag, ISO/IEC 29192-6. Ανεξάρτητη υλοποίηση host."""
+"""Standalone host Chaskey-12 implementation, 128-bit tag, ISO/IEC 29192-6."""
 import struct
 MASK = 0xffffffff
 def _rol(x, n):

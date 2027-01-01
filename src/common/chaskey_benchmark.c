@@ -1,5 +1,5 @@
-/* Πειραματική σύγκριση μεγέθους Chaskey-12 (ISO/IEC 29192-6).
-   Ίδιο streaming API για benchmark, όχι wire-compatible με AES-CMAC. */
+/* Chaskey-12 size benchmark (ISO/IEC 29192-6).
+   Same streaming API for comparison; not wire-compatible with AES-CMAC. */
 #include "cmac.h"
 #include <string.h>
 #define R(x,n) ((uint32_t)((x)<<(n))|((x)>>(32-(n))))

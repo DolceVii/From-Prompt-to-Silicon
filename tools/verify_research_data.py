@@ -23,7 +23,7 @@ def need(ok, message):
 
 
 def decode_edges(edges, ticks):
-    """Πραγματικές ακμές Timer1 → bytes, χωρίς ανασύνθεση ιδανικού σήματος."""
+    """Decode captured Timer1 edges directly into bytes without reconstructing an ideal signal."""
     def level(t):
         return 1 - (bisect.bisect_right(edges, t) & 1)
     out = []
