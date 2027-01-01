@@ -78,7 +78,7 @@
   "unified_report": {
     "path": "docs/NLP_BUS_Experimental_Report_20261225.pdf",
     "pages": 56,
-    "sha256": "0873f117d6eb3b50460058e4e2126e3bdbec9ec5eb94f6d6ab4f2d27e0053f1d",
+    "sha256": "6b91e07ea4993e986ae51db237ce25064f26d8eed69e7ed63bf2071363f492b2",
     "historical_pages": 44,
     "supplement": "Current v30 architecture and separate v29 measurements pp. 1-10, D8 example and historical evidence index p. 11, historical evidence pp. 12-55, bibliography p. 56",
     "source_commit": "191a8cf56ab0e418daa8148bddf23715320763e2",
@@ -89,13 +89,26 @@
       "path": "docs/NLP_BUS_Research_Analysis_EN.pdf",
       "pages": 56,
       "language": "en",
-      "sha256": "4a1839445b55fb164e5022d6434c7aa9e1e87dd6a61154188f57a4b4c6f20f37",
+      "sha256": "6a6fde7ff68ebcef8b73d01db6cbe6cc6b6aae5c692d079e4c62903081f274ec",
       "reflow_source_sha256": "4a47f8d57875e4a3566bf31ee8324304a5b26352c15b321495007a8cb18d7226"
     },
     "reflow_source_commit": "328d5854f182144c1531717f53af26d3702e2240",
     "renderer": "tools/render_v29_focused_report.py",
     "renderer_content": "tools/render_v29_report_content.py",
-    "reflow_source_sha256": "dd00151705f7ae9b514e5eed0bdc69ba08469ee4602f57c97492f688ef0de64f"
+    "reflow_source_sha256": "dd00151705f7ae9b514e5eed0bdc69ba08469ee4602f57c97492f688ef0de64f",
+    "figure_M4": {
+      "path": "docs/media/flipper-v30-pulses-20270101.png",
+      "sha256": "1f4bf2cec7a90f01e3f796a395f9376bd218d4546bcc0346f3740bfd851099d6",
+      "captured_local": "2027-01-01T20:31:26+02:00",
+      "crop_pixels": [
+        64,
+        139,
+        580,
+        301
+      ],
+      "scope": "post-transfer live operation of received Analyzer v1.7; all three nodes app-v30; not FAP transfer waveform",
+      "license": "CC BY 4.0"
+    }
   },
   "e21_recovery": {
     "path": "docs/NLP_BUS_E21_Recovery_20261226.json",

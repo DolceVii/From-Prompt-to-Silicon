@@ -10,6 +10,8 @@ import argparse, hashlib, json, zipfile, csv, re, math, sys, io, subprocess, tem
 from xml.sax.saxutils import escape
 import fitz
 from reportlab.pdfgen import canvas
+from reportlab.lib.utils import ImageReader
+from PIL import Image
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import Paragraph, Table, TableStyle
@@ -302,11 +304,14 @@ def appendix_divider(c,lang):
     c.setFont('Times',9);c.drawString(L,H-y-9,label)
     c.linkURL(ROUTE+'/blob/main/experiments/d8-flipper-fap/'+T(lang,'README.md','README_GR.md'),(L,H-y-11,L+pdfmetrics.stringWidth(label,'Times',9),H-y+1),relative=0,thickness=0)
     y+=13
-    shot=Path(__file__).resolve().parents[1]/'experiments/d8-flipper-fap/evidence/received_app_execution_qflipper.png'
-    assert sha(shot.read_bytes())=='56b09b220a1bc13636cd889f6028410296c17381f5d2a3bd82d3499b9d221841'
-    c.drawImage(str(shot),L,H-y-64,128,64,mask='auto')
-    cap=T(lang,'Fig. M4. Genuine qFlipper capture at 20:06:41 EET, after the received Analyzer v1.7 FAP was explicitly launched. The RTC, 25 °C, 48 kbit/s reception, three observed IDs and automatic page rotation are visible. This later screen is not the original transfer-completion screen.','Σχ. M4. Γνήσια καταγραφή qFlipper στις 20:06:41 EET, μετά τη ρητή εκκίνηση της ληφθείσας εφαρμογής Analyzer v1.7. Φαίνονται το RTC, οι 25 °C, η λήψη στα 48 kbit/s, τα τρία αναγνωριστικά και η αυτόματη εναλλαγή οθονών. Η μεταγενέστερη εικόνα δεν είναι η αρχική ένδειξη ολοκλήρωσης μεταφοράς.')
-    y=max(y+64,pdraw(c,cap,L+140,y,R-L-140,'small'))
+    shot=Path(__file__).resolve().parents[1]/'docs/media/flipper-v30-pulses-20270101.png'
+    assert sha(shot.read_bytes())=='1f4bf2cec7a90f01e3f796a395f9376bd218d4546bcc0346f3740bfd851099d6'
+    # Crop only the actual pulse panel. No samples or edges are reconstructed.
+    with Image.open(shot) as im:
+        wave=im.crop((64,139,580,301))
+        c.drawImage(ImageReader(wave),L,H-y-64,203.85,64)
+    cap=T(lang,'Fig. M4. Actual digital pulse display of the received Analyzer v1.7 at 20:31:26 EET, with all three nodes on app-v30. The display shows 48 kbit/s, 333 us and 12 edges. This is a later observation of the running application, not a waveform of the FAP transfer.','Σχ. M4. Πραγματική προβολή ψηφιακών παλμών του ληφθέντος Analyzer v1.7 στις 20:31:26 EET, με τους τρεις κόμβους στη v30. Φαίνονται 48 kbit/s, 333 μs και 12 ακμές. Πρόκειται για μεταγενέστερη παρατήρηση λειτουργίας, όχι για κυματομορφή της μεταφοράς FAP.')
+    y=max(y+64,pdraw(c,cap,L+215,y,R-L-215,'small'))
     footer(c,lang,11);c.showPage();return y
 
 
