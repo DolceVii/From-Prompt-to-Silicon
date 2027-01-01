@@ -86,7 +86,7 @@
   "measurement_deployment": {
     "revision": "app-v29",
     "date": "2026-12-30",
-    "scope": "Archived measurement deployment; historical firmware_sha256, baseline_commit, application_profiles, hardware_verified, compiled_only and historical experiment fields below refer to their actual measured revisions, not the current v30 installation."
+    "scope": "Archived measurement deployment; historical firmware_sha256, baseline_commit, application_profiles, hardware_verified, compiled_only and historical experiment fields below refer to their actual measured revisions, not the current v31 installation."
   },
   "baseline_commit": "6853b4dd8ccc904adc59848646d8fbb2745784d4",
   "toolchain": "AVR-GCC 7.3.0-atmel3.6.1-arduino7; build_boot.ps1 -Trace",
