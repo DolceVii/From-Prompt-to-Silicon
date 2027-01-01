@@ -18,12 +18,12 @@ The test was performed on the physical three-node ATmega328P/PB installation (16
 | Presence of all three nodes | 978/978 snapshots |
 | D8/USB rate | 48,000 bit/s / 500,000 baud |
 | Rate requalifications | 0 |
-| Successful LCD reads | 2,897/2,902 |
+| Successful LCD SRAM-buffer reads | 2,897/2,902 |
 | LCD reader program access errors | 5 |
 
 The USB/D8 counters were 286/572 at the start and 26,414/52,828 at the end. The total of 79,242 covers controller operation since startup, not just the period covered by the 978 snapshots. The first sample with an initial D8 failure was recorded at 00:53:01. The generation counter remained at 1, with no recorded counter decreases or degraded states.
 
-In the last snapshot, the 95th percentile of request-response round-trip time (P95 RTT) was 4.403, 40.001 and 42.028 ms for the three nodes respectively. These are rolling-window values from the controller, not an aggregate P95 for the entire test period. The five PermissionError exceptions occurred while the logging program was reading the LCD and do not establish an electrical failure. The second LCD and continuous Flipper pulse recording were not independently confirmed for the entire duration.
+In the last snapshot, the 95th percentile of request-response round-trip time (P95 RTT) was 4.403, 40.001 and 42.028 ms for the three nodes respectively. These are rolling-window values from the controller, not an aggregate P95 for the entire test period. All 32 characters of the LCD SRAM buffer matched the requested content in each of the 2,897 successful reads. The ready=1 flag indicates readiness. With the LCD clock disabled, q2 was a cached indication, not a new RTC measurement. Physical LCD DDRAM was not read. The five PermissionError exceptions occurred at the host and do not establish an electrical failure. The second LCD and continuous Flipper pulse recording were not independently confirmed for the entire duration.
 
 ## Data
 

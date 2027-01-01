@@ -78,18 +78,18 @@
   "unified_report": {
     "path": "docs/NLP_BUS_Experimental_Report_20261225.pdf",
     "pages": 47,
-    "sha256": "d20bfde9dd7ecb6639840dfd09cdf8cc647ddc5b63906acc0ea2da62604fdcda",
+    "sha256": "2975cb3227604a834e642d73531b150350fa7b5c56eb65b3e2cc4acc10f989a6",
     "historical_pages": 45,
     "supplement": "app-v29 Timer1 and long-duration test evidence, pp. 45-46 before bibliography p. 47",
     "source_commit": "191a8cf56ab0e418daa8148bddf23715320763e2",
     "original_sha256": "d6237e2e57361a63596742a37184c5b57c0193952c03c12732f953b31199d5ad",
     "language": "el",
-    "editorial_revision": "2027-01-01. Clarify extended SM_REQ, optional query nonce, condition-level pooled goodput and Grace/ISO bibliography in both editions. Original file and hash remain in the pinned source commit.",
+    "editorial_revision": "2027-01-01. Clarify extended SM_REQ, optional query nonce, condition-level pooled goodput and Grace/ISO bibliography in both editions. Original file and hash remain in the pinned source commit. Clarify LCD SRAM-buffer observation and cached q2 in both reports.",
     "english_edition": {
       "path": "docs/NLP_BUS_Research_Analysis_EN.pdf",
       "pages": 47,
       "language": "en",
-      "sha256": "b4234beaaefcdcd85b94d1b1105edbf647b5e5bc7f58a9717f89ef4c97baceb5"
+      "sha256": "e1522f875742e491c3227f679a690b19ebc1cbae4e1971952cce10c867a0a9a2"
     }
   },
   "e21_recovery": {
