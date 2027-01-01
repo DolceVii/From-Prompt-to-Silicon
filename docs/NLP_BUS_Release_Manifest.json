@@ -62,11 +62,17 @@
     },
     "runtime_package": {
       "path": "install/NLP_BUS_v31_Runtime.zip",
-      "sha256": "1195453804901b9483151a444fb6029fa1fd5e79fc1cc68f26574b81d3a855f4",
-      "bytes": 127329,
-      "files": 26,
+      "sha256": "c094d458dd24410400bb934ba8ac72dd03a7be673dd2d27702149c6549fc3911",
+      "bytes": 142592,
+      "files": 30,
       "builder": "tools/build_v31_runtime.py",
-      "host_revision": "2.1.0-h3"
+      "host_revision": "2.1.0-h3",
+      "license_notices": [
+        "LICENSE",
+        "NOTICE_EN.md",
+        "NOTICE.md",
+        "licenses/CC-BY-4.0.txt"
+      ]
     },
     "native_rtc_evidence": {
       "path": "docs/NLP_BUS_v31_Native_RTC_20270101.json",

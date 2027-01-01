@@ -3,9 +3,9 @@
 English | [Ελληνικά](EVIDENCE_INDEX_GR.md)
 
 
-The following index links measured results to the public supporting artifacts. Historical tests retain their original firmware revisions. The current repository contains the app-v30 implementation; this does not retroactively change the historical measurements.
+The following index links measured results to the public supporting artifacts. Historical tests retain their original firmware revisions. The current repository contains the app-v31 implementation; this does not retroactively change the historical measurements.
 
-## Current app-v30 measurement
+## Controlled D8 measurement on app-v30
 
 [Controlled D8 broadcast pulse capture](NLP_BUS_v30_D8_Pulse_Capture_20270101.json): Node3 measured 62 digital edges at 48 kbit/s using Timer1 at 16 MHz (62.5 ns per tick). The decoded anonymous broadcast V30 matched the expected frame and CRC 0x04FF. This is a separate controlled capture, not the FAP transfer or an extended-duration result.
 

@@ -11,7 +11,8 @@ OUT = ROOT / "install/NLP_BUS_v31_Runtime.zip"
 MODULES = ("adaptive_link nlpctl nlp_agent updater maintenance mailbox_io "
            "issuer_ledger chaskey speed_probe node_health queue_diagnostics "
            "rtc_time nlp_shared_mem nlp_trace nlp_packet_trace monitor rtc_monitor").split()
-FILES = ["LICENSE", "RUN_ADAPTIVE.cmd", "requirements.txt",
+FILES = ["LICENSE", "NOTICE_EN.md", "NOTICE.md", "licenses/CC-BY-4.0.txt",
+         "CITATION.cff", "RUN_ADAPTIVE.cmd", "requirements.txt",
          "firmware/app_atmega328pb_v31.hex", "firmware/app_atmega328p_v31.hex",
          "firmware/app_combined_atmega328pb_v31.hex"]
 FILES += [f"tools/{name}.py" for name in MODULES]
@@ -19,6 +20,8 @@ README = """# NLP-BUS app-v31 runtime
 Host source 2.1.0-h3. For already provisioned, compatible nodes.
 Install Python 3 and run SETUP_RUNTIME.cmd, then RUN_ADAPTIVE.cmd.
 Normal PB: Node1. Normal P: Node2. Combined PB: Node3.
+The original code is MIT-licensed. Linked AVR-LibC firmware notices are in
+NOTICE_EN.md and NOTICE.md. Research datasets are not included in this package.
 No private provisioning keys are included. Use the existing authenticated
 maintenance procedure with the correct image and a fresh authorized version.
 The full source, bootloader, build instructions and measurement evidence are at
@@ -28,6 +31,8 @@ https://github.com/DolceVii/From-Prompt-to-Silicon
 Λογισμικό υπολογιστή 2.1.0-h3, για ήδη προετοιμασμένους συμβατούς κόμβους.
 Εγκατάσταση Python 3, εκτέλεση SETUP_RUNTIME.cmd και μετά RUN_ADAPTIVE.cmd.
 Κανονικό PB: Node1. Κανονικό P: Node2. Συνδυασμένο PB: Node3.
+Ο αρχικός κώδικας διατίθεται με MIT. Οι άδειες του συνδεδεμένου AVR-LibC
+περιλαμβάνονται στα NOTICE.md και NOTICE_EN.md. Δεν περιλαμβάνονται δεδομένα μετρήσεων.
 Δεν περιλαμβάνονται ιδιωτικά κλειδιά. Η συντήρηση χρησιμοποιεί την υπάρχουσα
 διαδικασία ελέγχου γνησιότητας, τη σωστή εικόνα και νέα εγκεκριμένη έκδοση.
 """

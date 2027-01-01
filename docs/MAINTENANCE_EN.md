@@ -4,7 +4,7 @@ English | [Ελληνικά](MAINTENANCE_GR.md)
 
 **Georgios Kourtidis** | https://github.com/DolceVii/From-Prompt-to-Silicon
 
-The current deployment uses app-v30 and the same protected Stage 0 and unchanged Stage 1. During the v29 hardware validation, the three applications were updated through OTA without ISP or a bootloader change. The historical page counts below belong to their original experiments.
+The current deployment uses app-v31 and the same protected Stage 0 and unchanged Stage 1. During the v29 hardware validation, the three applications were updated through OTA without ISP or a bootloader change. The historical page counts below belong to their original experiments.
 
 ## Normal update
 

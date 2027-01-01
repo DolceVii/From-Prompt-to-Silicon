@@ -2,7 +2,7 @@
 
 English | [Ελληνικά](BOOT_PROTOCOL_DRAFT_GR.md)
 
-This is the boot protocol reference for the current app-v30 deployment, not a private provisioning package. The protected Stage 0 and upgradeable Stage 1 were unchanged during the conversion to app-v29. Stage 0 authenticates the manifest, verifies pages, verifies the entire selected image and validates both Stage 1 and the application before boot. Stage 1 is a small hand-off stage, not a full update manager. See [root.c](../src/boot/root.c), [update.c](../src/boot/update.c) and [stage1.c](../src/boot/stage1.c).
+This is the boot protocol reference for the current app-v31 deployment, not a private provisioning package. The protected Stage 0 and upgradeable Stage 1 remain unchanged from the app-v29 deployment. Stage 0 authenticates the manifest, verifies pages, verifies the entire selected image and validates both Stage 1 and the application before boot. Stage 1 is a small hand-off stage, not a full update manager. See [root.c](../src/boot/root.c), [update.c](../src/boot/update.c) and [stage1.c](../src/boot/stage1.c).
 
 ## Update contract
 

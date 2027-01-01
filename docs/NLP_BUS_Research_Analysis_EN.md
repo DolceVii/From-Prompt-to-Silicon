@@ -8,12 +8,12 @@ Supporting scientific analysis for NLP-BUS 2.1.0, with measurements identified b
 
 ## Current implementation and physical validation
 
-The current app-v30 uses the unchanged normal profiles on Node1 and Node2 and the combined shared-memory and digital trace profile on Node3. The logical shared memory is 192 B across the three nodes, with a separate 208 B trace area on Node3. Raw-edge capture and an active local copy job are mutually exclusive. Discovery, autonomous TinyML jobs, version-checked CAS, bounded acknowledgement recovery, RTC and authenticated OTA retain their existing mechanisms. Stage 0 and Stage 1 remain unchanged. The application network itself assumes trusted nodes. The physical measurements below belong to app-v29 and are not retitled as v30 results.
+The current app-v31 uses the updated normal profiles on Node1 and Node2 and the combined shared-memory and digital trace profile on Node3. The logical shared memory is 192 B across the three nodes, with a separate 208 B trace area on Node3. Raw-edge capture and an active local copy job are mutually exclusive. Discovery, autonomous TinyML jobs, version-checked CAS, bounded acknowledgement recovery, RTC and authenticated OTA retain their existing mechanisms. The host revision 2.1.0-h3 adds a typed LCD header command, with the MCU updating the RTC time locally on the second row. Stage 0 and Stage 1 remain unchanged. The application network itself assumes trusted nodes. The physical measurements below belong to app-v29 and are not retitled as v31 results.
 
 After the timing correction, the three-node test at 48 kbit/s verified 900/900 responses in 146.969 s and 2,290 stored CRC-valid frames observed by Flipper Zero. The separate extended-duration test recorded 78,384 incremental successful USB/D8 logical communications over 29,311.133 s, 978 snapshots, one initial D8 failure recovered, no recorded final losses and three nodes present in every snapshot. See [v29 timing](NLP_BUS_v29_Timer1_EN.md) and [extended-duration data](NLP_BUS_v29_LongDuration_EN.md). These observations do not constitute a new matched v29 repetition of every historical service experiment.
 
 
-A separate [D8 Flipper application transfer example](../experiments/d8-flipper-fap/README.md) documents a 15,768-byte FAP transferred over D8 with authenticated chunks and identical SHA-256 readback. The USB connection prepared the receiver and verified execution, not the FAP payload. This example used a mixed v29/v30 installation and is not an all-v30 endurance test.
+A separate [D8 Flipper application transfer example](../experiments/d8-flipper-fap/README.md) documents a 15,768-byte FAP transferred over D8 with authenticated chunks and identical SHA-256 readback. The USB connection prepared the receiver and verified execution, not the FAP payload. This example used a mixed v29/v30 installation and is not an app-v31 endurance test.
 
 ## Historical supporting analysis
 
