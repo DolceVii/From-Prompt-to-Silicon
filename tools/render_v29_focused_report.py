@@ -10,8 +10,6 @@ import argparse, hashlib, json, zipfile, csv, re, math, sys, io, subprocess, tem
 from xml.sax.saxutils import escape
 import fitz
 from reportlab.pdfgen import canvas
-from reportlab.lib.utils import ImageReader
-from PIL import Image
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import Paragraph, Table, TableStyle
@@ -304,14 +302,46 @@ def appendix_divider(c,lang):
     c.setFont('Times',9);c.drawString(L,H-y-9,label)
     c.linkURL(ROUTE+'/blob/main/experiments/d8-flipper-fap/'+T(lang,'README.md','README_GR.md'),(L,H-y-11,L+pdfmetrics.stringWidth(label,'Times',9),H-y+1),relative=0,thickness=0)
     y+=13
-    shot=Path(__file__).resolve().parents[1]/'docs/media/flipper-v30-pulses-20270101.png'
-    assert sha(shot.read_bytes())=='1f4bf2cec7a90f01e3f796a395f9376bd218d4546bcc0346f3740bfd851099d6'
-    # Crop only the actual pulse panel. No samples or edges are reconstructed.
-    with Image.open(shot) as im:
-        wave=im.crop((64,139,580,301))
-        c.drawImage(ImageReader(wave),L,H-y-64,203.85,64)
-    cap=T(lang,'Fig. M4. Actual digital pulse display of the received Analyzer v1.7 at 20:31:26 EET, with all three nodes on app-v30. The display shows 48 kbit/s, 333 us and 12 edges. This is a later observation of the running application, not a waveform of the FAP transfer.','Σχ. M4. Πραγματική προβολή ψηφιακών παλμών του ληφθέντος Analyzer v1.7 στις 20:31:26 EET, με τους τρεις κόμβους στη v30. Φαίνονται 48 kbit/s, 333 μs και 12 ακμές. Πρόκειται για μεταγενέστερη παρατήρηση λειτουργίας, όχι για κυματομορφή της μεταφοράς FAP.')
-    y=max(y+64,pdraw(c,cap,L+215,y,R-L-215,'small'))
+    # Draw the measured digital edge intervals, not a reconstruction from a screenshot.
+    capture=REPO/'docs/NLP_BUS_v30_D8_Pulse_Capture_20270101.json'
+    assert sha(capture.read_bytes())=='16831c7750481832177bf5546c59a6a5c5c29c06bf21ab1c4c6a6423fe0c8887'
+    raw=json.loads(capture.read_text()); measured=[]; tick=0
+    assert raw['edges']==len(raw['deltas_ticks'])==62 and raw['exact_match']
+    assert raw['timer_hz']==16000000 and raw['initial_level_after_trigger']==0
+    for delta in raw['deltas_ticks']:
+        tick+=delta;measured.append(tick)
+    assert measured[0]==0 and measured[-1]==62908
+    # Re-decode the timestamp sequence and verify the anonymous broadcast and CRC.
+    import bisect,binascii
+    def level(t):return 1-(bisect.bisect_right(measured,t)&1)
+    bits=raw['ticks_per_bit'];decoded=[];minimum=0
+    for i,t in enumerate(measured):
+        if i%2 or t<minimum:continue
+        if level(t+.5*bits)!=0 or level(t+9.5*bits)!=1:continue
+        decoded.append(sum(level(t+(1.5+j)*bits)<<j for j in range(8)));minimum=t+9.7*bits
+        if len(decoded)>=2 and len(decoded)==decoded[1]+4:break
+    b=bytes(decoded)
+    assert b[0]==0xd5 and b[2]==0x20 and b[3:14]==bytes(11) and b[14:-2]==b'V30'
+    assert binascii.crc_hqx(b[1:-2],0xffff)==int.from_bytes(b[-2:],'little')==raw['crc']
+    px=L+15;py=H-y-44;pw=249;ph=34
+    c.saveState();c.setStrokeColor(colors.HexColor('#d0d0d0'));c.setLineWidth(.3)
+    for yy in (py,py+ph):c.line(px,yy,px+pw,yy)
+    for ms in (0,1,2,3):
+        xx=px+pw*(ms*16000/measured[-1]);c.line(xx,py,xx,py+ph)
+        c.setFillColor(colors.black);c.setFont('Times',7);c.drawCentredString(xx,py-9,str(ms))
+    c.setFillColor(colors.black);c.setFont('Times',7);c.drawRightString(px-4,py-2,'0');c.drawRightString(px-4,py+ph-2,'1')
+    c.drawCentredString(px+pw/2,py-19,T(lang,'Time (ms)','Χρόνος (ms)'))
+    c.setStrokeColor(colors.HexColor('#175087'));c.setLineWidth(.85)
+    path=c.beginPath();path.moveTo(px,py+ph);state=1
+    for t in measured:
+        xx=px+pw*t/measured[-1];path.lineTo(xx,py+state*ph);state=1-state;path.lineTo(xx,py+state*ph)
+    c.drawPath(path);c.restoreState()
+    cap=T(lang,'Fig. M4. Real digital edges captured by Node3 (app-v30) at 20:51:49 EET, 48 kbit/s. A separate controlled broadcast V30 produced 62 edges, Timer1 tick 62.5 ns, CRC 0x04FF verified. Not FAP transfer pulses or an analogue voltage measurement.','Σχ. M4. Πραγματικές ψηφιακές ακμές από τον Node3 (app-v30) στις 20:51:49 EET, 48 kbit/s. Χωριστή ελεγχόμενη εκπομπή V30: 62 ακμές, Timer1 62,5 ns ανά tick, CRC 0x04FF επαληθευμένο. Δεν είναι παλμοί μεταφοράς FAP ούτε μέτρηση αναλογικής τάσης.')
+    y=max(y+64,pdraw(c,cap,L+276,y,R-L-276,'small'))
+    label=T(lang,'Measured edge intervals (JSON)','Μετρημένα διαστήματα ακμών (JSON)')
+    c.setFont('Times',8);c.drawString(L,H-y-9,label)
+    c.linkURL(ROUTE+'/blob/main/docs/NLP_BUS_v30_D8_Pulse_Capture_20270101.json',(L,H-y-11,L+pdfmetrics.stringWidth(label,'Times',8),H-y+1),relative=0,thickness=0)
+    y+=12
     footer(c,lang,11);c.showPage();return y
 
 
