@@ -18,7 +18,7 @@ NLP-BUS (Neural Language Protocol Bus) is an experimental communication and coop
 
 The contribution is the combination of these mechanisms within the resource limits of the tested microcontrollers. It does not claim individual mechanism novelty, universal reliability, or superiority over other protocols.
 
-The host revision 2.1.0-h1 binds each CLI mailbox request to the active controller session and a monotonic expiry. Expired requests and requests for a previous session are rejected before dispatch. Legacy local requests are accepted only while fresh (at most 30 s, not older than the session). A timeout after claim leaves an unknown outcome, so a state-changing command must not be repeated without checking state. The firmware and command handling of the pinned 2.1.0 deployment remain unchanged. Source comments are in English.
+The host revision 2.1.0-h2 binds each CLI mailbox request to the active controller session and a monotonic expiry. Expired requests and requests for a previous session are rejected before dispatch. During resource discovery, responses must also carry the requested resource index. Legacy local requests are accepted only while fresh (at most 30 s, not older than the session). A timeout after claim leaves an unknown outcome, so a state-changing command must not be repeated without checking state. The firmware and command handling of the pinned 2.1.0 deployment remain unchanged. Source comments are in English.
 
 ## Physical validation of app-v29
 

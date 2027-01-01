@@ -3,6 +3,10 @@
 English | [Ελληνικά](CHANGELOG.md)
 
 
+## 2.1.0-h2: Resource discovery (1 January 2027)
+
+- RESOURCE replies are matched against the requested index before the existing length and status checks. Firmware and the measurement deployment remain unchanged.
+
 ## 2.1.0-h1: Host command lifecycle (1 January 2027)
 
 - Session-bound mailbox requests expire before dispatch. Legacy local requests are accepted within a bounded age during the current session. A timeout distinguishes cancellation from an unknown outcome.

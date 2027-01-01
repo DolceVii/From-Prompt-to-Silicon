@@ -110,11 +110,14 @@ def peer_request(link,uid,payload):
     raise TimeoutError('No valid peer status')
 
 def describe_request(link,uid):
-    def request(op,payload=b''):
+    def request(op,payload=b'',page=None):
         for _ in range(3):
             send(link.serial,op,uid,payload)
             for kind,src,data in link.listen(time.monotonic()+.5):
-                if kind==(op|0x80) and src==uid:return data
+                if kind!=(op|0x80) or src!=uid:continue
+                # RESOURCE replies include the index; ignore delayed replies for other pages.
+                if page is not None and (len(data)<2 or data[1]!=page):continue
+                return data
         raise TimeoutError('No valid descriptor response')
     raw=request(0x50)
     if len(raw)!=18:raise ValueError('Invalid capability summary')
@@ -122,7 +125,7 @@ def describe_request(link,uid):
     if status or schema!=1 or count>16 or not ticks:raise ValueError('Unsupported capability schema')
     node={'uid':uid.hex(),'status':0,'schema':schema,'mcu':{1:'ATmega328P',2:'ATmega328PB'}.get(mcu,str(mcu)),'firmware_protocol':f'{major}.{minor}','bus_active':bool(flags&1),'usb_active':bool(flags&2),'app_flash_limit':app_flash,'sram_total':sram,'static_ram':static,'stack_gap_snapshot':stack,'bus_baud':round(16000000/ticks),'resources':[]}
     for i in range(count):
-        raw=request(0x51,bytes([i]));
+        raw=request(0x51,bytes([i]),page=i);
         if len(raw)<12:raise ValueError('Invalid resource descriptor')
         status,index,rid,kind,rf,opcode,actions,a,b,n=struct.unpack('<7BHHB',raw[:12])
         if status or index!=i or len(raw)!=12+n:raise ValueError('Invalid resource page')

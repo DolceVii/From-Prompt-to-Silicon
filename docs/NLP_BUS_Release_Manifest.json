@@ -78,7 +78,7 @@
   "unified_report": {
     "path": "docs/NLP_BUS_Experimental_Report_20261225.pdf",
     "pages": 56,
-    "sha256": "e25d1527c1845f2a4785ecc9ecd2a6ba9c275fa23d0b97696410cd337653f157",
+    "sha256": "f0820d8cceaa82b4543208fab0b3bc44a0750be5289866ca2928c0e1a2db5a8a",
     "historical_pages": 44,
     "supplement": "Current v29 architecture and validation pp. 1-10, historical evidence index p. 11, historical evidence pp. 12-55, bibliography p. 56",
     "source_commit": "191a8cf56ab0e418daa8148bddf23715320763e2",
@@ -89,7 +89,7 @@
       "path": "docs/NLP_BUS_Research_Analysis_EN.pdf",
       "pages": 56,
       "language": "en",
-      "sha256": "6dd4404945b1dd08fd2d39c34b0da9e63db86006bbbd72ecba1dc5d16d3990dc",
+      "sha256": "891a6b185acc181e5f58a9d6b659ba17e39401846c14c0113261e3e2fba7c78d",
       "reflow_source_sha256": "4a47f8d57875e4a3566bf31ee8324304a5b26352c15b321495007a8cb18d7226"
     },
     "reflow_source_commit": "328d5854f182144c1531717f53af26d3702e2240",
@@ -137,7 +137,7 @@
       "experiments/flipper-analyzer/media/"
     ],
     "source_commit": "151e173a160d3beedd594c6c742bd2616f8c1e05",
-    "sha256": "892b39d2df6d6a77558dc05ec657a72b6950b5c3f6077dd4f268225f46e91664",
+    "sha256": "28b0f02b1562cac19bb92225754b18a14bf902ee7d0200cd00e308bccc24ef6b",
     "files": 255,
     "original_sha256": "e3cefbd64dfab05ceba5f260fd767bde72d7197d4b9d06af2300f80c7b68b528",
     "editorial_overrides": {
@@ -147,7 +147,7 @@
       },
       "docs/NLP_BUS_Research_Analysis_GR.md": {
         "original_sha256": "22ff466ad74a82f16eb6dbdb6b20a6ccfe1e9c8d45d1aca5972403b7b7c6e912",
-        "sha256": "048d172214aa42ff714869d702a66aaf69cb9aa5320276aedd106c7060c836a3"
+        "sha256": "50842b2485c49d6ddcc355ddde0bb2fe772385453e839aa80df6937426af679b"
       },
       "docs/README.md": {
         "original_sha256": "b57a5c712e3a5b91b89690ed034e57cee18249ac335aa7d666b71b8bd176d3b1",
@@ -199,7 +199,7 @@
       },
       "docs/SECURITY_MODEL_GR.md": {
         "original_sha256": "7a2b9ea4be2d5bf1a45f67a8c5859ac38d077e5425e1c22c595e33c1c5cb4ae3",
-        "sha256": "5b30bd45a806ca6f86faca18f7a92c19a6569fbc3935053af6613b61ff89db5c"
+        "sha256": "7d5bcf175a871967ce7a08ed90739297a98f3daf7598dd9f899075bd3eadec67"
       },
       "docs/TINYML_GR.md": {
         "original_sha256": "7bd476b39653fe5f7884c2a04e2697a007759aca71e1d9e2faa834a22730131c",
@@ -207,7 +207,7 @@
       },
       "docs/BOOT_PROTOCOL_DRAFT_GR.md": {
         "original_sha256": "c7a0f13d7f408e87897f5affabb4ec238f1d335915a4fd2c72961f2505b09ffa",
-        "sha256": "434a8d711cd6b00519aebd508aa710177ff4aff7b977bc76aeaef87cad0e14a8"
+        "sha256": "2a0431ccebd0028a5fca4d3d86ad4720ab994ca706c3f148269573cd13a79692"
       },
       "docs/STABILITY_GR.md": {
         "original_sha256": "b8f4b59446e05dc1d5ea784ca319c3c8b83b6b09788ba3b1fe19eb8e03d82b06",
@@ -405,13 +405,14 @@
     "final_losses": 0
   },
   "host_maintenance": {
-    "revision": "2.1.0-h1",
+    "revision": "2.1.0-h2",
     "date": "2027-01-01",
-    "scope": "local host mailbox lifecycle only",
+    "scope": "local host mailbox lifecycle and resource-index matching",
     "source_sha256": {
-      "tools/adaptive_link.py": "6cc2e1d942166e22cdd22637a2664c812838fca4c465584e2d06749a8f5ece00",
+      "tools/adaptive_link.py": "f40bc06ca42670eb69a7ff53eaff9d9b80c776553682cf2f4f81f9669336fdad",
       "tools/nlpctl.py": "facad52eecee41d4e5ea3f5e7de90ea522fdf88762f03478e62cd666d4da4eaa",
-      "tests/test_mailbox_lifecycle.py": "e0c015dbe02e5480b2a318f396b34d4a3a65ab91f35ff08e67052c69666138de"
+      "tests/test_mailbox_lifecycle.py": "e0c015dbe02e5480b2a318f396b34d4a3a65ab91f35ff08e67052c69666138de",
+      "tests/test_resource_discovery.py": "7a75d873418134f441cd525daeb67d4bcdcd62b856e06416325bf6e01025281c"
     },
     "measurement_deployment": "2.1.0 / app-v29",
     "firmware_unchanged": true,

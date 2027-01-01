@@ -7,7 +7,7 @@ English | [Ελληνικά](README.md)
 
 The current deployment is **2.1.0 / app-v29**. It combines service discovery, direct peer jobs, versioned shared SRAM, RTC, local TinyML, digital diagnostics and authenticated OTA on the three-node test installation. The ZIP is frozen at the deployment revision. Later research data and verification tools are in the full Git repository. [Download ZIP](../install/NLP_BUS_2.1.0.zip?raw=true) | [Home](../README.md).
 
-Current host source includes revision [2.1.0-h1](AGENT_EN.md); the firmware and deployment evidence are unchanged.
+Current host source includes revision [2.1.0-h2](AGENT_EN.md); the firmware and deployment evidence are unchanged.
 
 ## 1. Installation and operation
 

@@ -26,3 +26,5 @@ docs/NLP_BUS_v29_LongDuration_20261231.csv -text
 tools/adaptive_link.py -text
 tools/nlpctl.py -text
 tests/test_mailbox_lifecycle.py -text
+
+tests/test_resource_discovery.py -text
