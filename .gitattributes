@@ -28,3 +28,10 @@ tools/nlpctl.py -text
 tests/test_mailbox_lifecycle.py -text
 
 tests/test_resource_discovery.py -text
+
+# Preserve current release and example evidence hashes.
+src/app/main.c -text
+build_boot.ps1 -text
+tests/test_combined_guard.c -text
+tools/verify_combined_guard.py -text
+experiments/d8-flipper-fap/** -text

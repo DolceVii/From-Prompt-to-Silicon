@@ -1,0 +1,13 @@
+{
+  "source": "wire_sender_result.json direct fields",
+  "result": {
+    "sent_frames": 600,
+    "completed_rounds": 3,
+    "payload_size": 15768,
+    "expected_sha256": "ada0d0fd346cb019642fc7dee25ef3184ddf9b23cffbdb4549fed6c97d3009f5",
+    "receiver_ack": false,
+    "qualified": true,
+    "seconds": 74.39,
+    "baseline_restored": true
+  }
+}

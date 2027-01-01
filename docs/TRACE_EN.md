@@ -4,9 +4,11 @@ English | [Ελληνικά](TRACE_GR.md)
 
 Author: Georgios Kourtidis, https://github.com/DolceVii/From-Prompt-to-Silicon
 
-In the current app-v29, the two normal application profiles supply shared SRAM, while the optional `NLP_TRACE` profile reserves a bounded area for digital observation. Node3 runs this profile on ATmega328PB. A 208 B region is used for one capture at a time: raw edge intervals or a complete decoded frame. Node3 uses the existing Timer1/ICP1 (D8). The documented physical trace tests used the PB; the ATmega328P trace HEX was compiled, but not tested on a physical 328P. The [v29 validation](NLP_BUS_v29_Timer1_EN.md) distinguishes the on-node recorder and the independent Flipper observation. Earlier recordings retain their original firmware revisions.
+The [combined app-v30 profile](COMBINED_V30_EN.md) adds two 32 B shared SRAM blocks on Node3 without replacing its 208 B trace area. The raw-edge recorder and a local memory-copy job are mutually exclusive, while decoded-frame capture continues to use the normal receive path. The historical v29 trace evidence remains separate.
 
-## Compilation and installation
+In the measured app-v29 deployment, the two normal application profiles supply shared SRAM, while the optional `NLP_TRACE` profile reserves a bounded area for digital observation. Node3 ran this profile on ATmega328PB. A 208 B region is used for one capture at a time: raw edge intervals or a complete decoded frame. Node3 uses the existing Timer1/ICP1 (D8). The documented physical trace tests used the PB; the ATmega328P trace HEX was compiled, but not tested on a physical 328P. The [v29 validation](NLP_BUS_v29_Timer1_EN.md) distinguishes the on-node recorder and the independent Flipper observation. Earlier recordings retain their original firmware revisions.
+
+## Compilation and installation of the trace-only v29 profile
 
 ```powershell
 .\build_boot.ps1 -Trace -OutputDir build

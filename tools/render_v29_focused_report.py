@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Render the bilingual 2.1.0 / app-v29 technical report.
+"""Render the bilingual 2.1.0 / app-v30 technical report with measured v29 evidence.
 Requirements: Python 3, PyMuPDF 1.26.6, ReportLab 4.4.10, Liberation Serif/Mono fonts.
 Run in a full Git checkout: python tools/render_v29_focused_report.py --repo . --out build/v29_report
 Historical inputs are read from a pinned Git commit; no private data or network access is required.
@@ -83,7 +83,7 @@ def title(c,title,y=43):
 def footer(c,lang,n,section='main'):
     c.setStrokeColor(colors.HexColor('#aaaaaa'));c.setLineWidth(.45);c.line(L,H-800,R,H-800)
     c.setFillColor(colors.black);c.setFont('Times',8.4)
-    c.drawString(L,H-812,T(lang,'NLP-BUS | Technical and scientific report | app-v29','NLP-BUS | Τεχνική και επιστημονική αναφορά | app-v29'))
+    c.drawString(L,H-812,T(lang,'NLP-BUS | Technical and scientific report | '+('app-v29 evidence' if n==10 else 'app-v30'),'NLP-BUS | Τεχνική και επιστημονική αναφορά | '+('τεκμήρια app-v29' if n==10 else 'app-v30')))
     c.drawRightString(R,H-812,str(n))
 
 def cols(c,n,lang,start):
@@ -117,11 +117,11 @@ def topology(c,lang,y):
     draw_box(c,cx-82,y,164,34,[T(lang,'Host controller / typed interface','Ελεγκτής υπολογιστή / διεπαφή'),'USB 500 kbaud'])
     centers=[L+82,cx,R-82]; w=151; by=y+65
     c.setStrokeColor(colors.HexColor('#595959'));c.setLineWidth(.8);c.line(cx,H-y-34,centers[0],H-by); 
-    for x,label,role in zip(centers,['Node1 | ATmega328PB','Node2 | ATmega328P','Node3 | ATmega328PB'],[T(lang,'RTC / SRAM owner','RTC / Ιδιοκτήτης SRAM'),T(lang,'I²C LCD / SRAM owner','I²C LCD / Ιδιοκτήτης SRAM'),T(lang,'Parallel LCD / trace','Παράλληλη LCD / Καταγραφή')]):
+    for x,label,role in zip(centers,['Node1 | ATmega328PB','Node2 | ATmega328P','Node3 | ATmega328PB'],[T(lang,'RTC / SRAM owner','RTC / Ιδιοκτήτης SRAM'),T(lang,'I²C LCD / SRAM owner','I²C LCD / Ιδιοκτήτης SRAM'),T(lang,'Parallel LCD / trace / SRAM','LCD / καταγραφή / SRAM')]):
         draw_box(c,x-w/2,by,w,34,[label,role]);c.line(x,H-by-34,x,H-by-47)
     c.setLineWidth(1.3);c.line(centers[0],H-by-47,centers[-1],H-by-47)
     c.setFont('Times',9.0);c.drawCentredString(cx,H-by-59,T(lang,'Common D8 / open-drain 3.3 V / common GND','Κοινή D8 / ανοικτή εκροή 3,3 V / κοινή GND'))
-    return pdraw(c,T(lang,'Fig. M1. Physical roles of the current experimental installation. The USB attachment is shown at Node1. Lines show connections, not measured waveforms.','Σχ. M1. Φυσικοί ρόλοι της τρέχουσας πειραματικής διάταξης. Η σύνδεση USB φαίνεται στον Node1. Οι γραμμές δηλώνουν συνδέσεις, όχι μετρημένες κυματομορφές.'),L,by+65,R-L,'small')+10
+    return pdraw(c,T(lang,'Fig. M1. Physical roles of the current v30 installation. The USB attachment is shown at Node1. Lines show connections, not measured waveforms.','Σχ. M1. Φυσικοί ρόλοι της σημερινής διάταξης v30. Η σύνδεση USB φαίνεται στον Node1. Οι γραμμές δηλώνουν συνδέσεις, όχι μετρημένες κυματομορφές.'),L,by+65,R-L,'small')+10
 
 def queue_diagram(c,lang,y):
     # The geometry is illustrative. Buffer widths represent byte capacity, not acquired signal.
@@ -141,14 +141,16 @@ def host_diagram(c,lang,y):
     return pdraw(c,T(lang,'Fig. M1b. Host control path. Replies traverse the same chain; peer tasks and direct memory copies can instead use D8 between nodes.','Σχ. M1β. Διαδρομή ελέγχου από τον υπολογιστή. Οι απαντήσεις περνούν από την ίδια διαδρομή. Εργασίες και αντιγραφές μεταξύ κόμβων μπορούν να χρησιμοποιούν απευθείας τον D8.'),L,y+49,R-L,'small')+5
 
 def memory_diagram(c,lang,y):
-    cy=y;wid=224; x1=L+8;x2=R-8-wid;c.setStrokeColor(colors.HexColor('#444444'));c.setFillColor(colors.black);c.setFont('Times-B',10)
-    for x,label in [(x1,'Node1'),(x2,'Node2')]:
+    # Current v30 logical regions; the earlier v29 evidence keeps its original two owners.
+    cy=y;wid=151; xs=[L+5,(L+R)/2-wid/2,R-5-wid]
+    c.setStrokeColor(colors.HexColor('#444444'));c.setFillColor(colors.black);c.setFont('Times-B',10)
+    for x,label in zip(xs,['Node1','Node2','Node3']):
         c.drawCentredString(x+wid/2,H-cy-9,label+' | '+T(lang,'owner','ιδιοκτήτης'))
         for k in (0,1):
             bx=x+k*wid/2;draw_box(c,bx,cy+15,wid/2,36,[T(lang,f'Block {k}',f'Περιοχή {k}'),'32 B / version'])
         c.line(x+wid/2,H-cy-51,x+wid/2,H-cy-66)
-    c.setStrokeColor(colors.HexColor('#595959'));c.setLineWidth(.8);c.line(x1+wid/2,H-cy-66,x2+wid/2,H-cy-66);c.setFont('Times',9);c.drawCentredString(W/2,H-cy-79,T(lang,'Shared D8: direct peer READ and local CAS','Κοινή D8: απευθείας peer READ και τοπική CAS'))
-    return pdraw(c,T(lang,'Fig. M1c. Four independently versioned regions owned by two MCUs. Node3 is not a memory owner. Logical sharing does not create one physical RAM.','Σχ. M1γ. Τέσσερις ανεξάρτητες περιοχές με έκδοση και δύο ιδιοκτήτες. Ο Node3 δεν κατέχει περιοχή. Η λογική κοινή χρήση δεν δημιουργεί μία φυσική RAM.'),L,cy+87,R-L,'small')+6
+    c.setStrokeColor(colors.HexColor('#595959'));c.setLineWidth(.8);c.line(xs[0]+wid/2,H-cy-66,xs[-1]+wid/2,H-cy-66);c.setFont('Times',9);c.drawCentredString(W/2,H-cy-79,T(lang,'Shared D8: direct peer READ and local CAS','Κοινή D8: απευθείας peer READ και τοπική CAS'))
+    return pdraw(c,T(lang,'Fig. M1c. Six independently versioned 32 B regions in current v30 (192 B). Node3 also has separate trace storage. The measured v29 deployment had four regions (128 B). Logical sharing is not one physical RAM.','Σχ. M1γ. Έξι περιοχές των 32 B με ανεξάρτητη έκδοση στη σημερινή v30 (192 B). Ο Node3 διαθέτει και χωριστό χώρο καταγραφής. Η μετρημένη v29 είχε τέσσερις περιοχές (128 B). Η λογική κοινή χρήση δεν δημιουργεί μία φυσική RAM.'),L,cy+87,R-L,'small')+6
 
 def update_diagram(c,lang,y):
     wid=115;gap=((R-L)-4*wid)/3
@@ -160,14 +162,14 @@ def update_diagram(c,lang,y):
 
 def report_intro(c,lang):
     c.setFillColor(colors.black);c.setFont('Times-B',21);c.drawCentredString(W/2,H-63,'NLP-BUS (Neural Language Protocol Bus)')
-    c.setFont('Times-B',15.8);c.drawCentredString(W/2,H-85,T(lang,'Architecture and operation of release 2.1.0 / app-v29','Αρχιτεκτονική και λειτουργία της έκδοσης 2.1.0 / app-v29'))
+    c.setFont('Times-B',15.8);c.drawCentredString(W/2,H-85,T(lang,'Architecture and operation of release 2.1.0 / app-v30','Αρχιτεκτονική και λειτουργία της έκδοσης 2.1.0 / app-v30'))
     c.setFont('Times',11.4);c.drawCentredString(W/2,H-104,T(lang,'Distributed services, TinyML, shared SRAM, diagnostics and bootloader','Κατανεμημένες υπηρεσίες, TinyML, κοινόχρηστη SRAM, διάγνωση και bootloader'))
     c.setFont('Times',10);c.drawCentredString(W/2,H-122,'Georgios Kourtidis')
     c.drawCentredString(W/2,H-139,T(lang,'From Prompt to Silicon | Current implementation and physical evidence | 1 January 2027','From Prompt to Silicon | Τρέχουσα υλοποίηση και πραγματικά τεκμήρια | 1 Ιανουαρίου 2027'))
     c.drawCentredString(W/2,H-156,'github.com/DolceVii/From-Prompt-to-Silicon')
     c.linkURL(ROUTE,(W/2-100,H-158,W/2+100,H-146),relative=0,thickness=0)
     y=cols(c,1,lang,169)
-    rows=T(lang,[['Current v29 evidence','Physical result'],['Application profiles installed','3 of 3 actual nodes (trace 328P compiled only)'],['48 kbit/s test (146.969 s)','900/900 verified responses, 2,290 valid stored frames'],['Long-duration observation (29,311.133 s)','78,384 successful communications, 1 recovered initial failure, 0 recorded final losses'],['Detailed evidence','Main pp. 8-10. Earlier evidence is in the separately labeled appendix.']], [['Τρέχον τεκμήριο v29','Πραγματικό αποτέλεσμα'],['Εγκατεστημένες εφαρμογές','3 από 3 φυσικοί κόμβοι (trace 328P μόνο μεταγλώττιση)'],['Δοκιμή 48 kbit/s (146,969 s)','900/900 επιβεβαιωμένες αποκρίσεις, 2.290 έγκυρα αποθηκευμένα πλαίσια'],['Δοκιμή μεγάλης διάρκειας (29.311,133 s)','78.384 επιτυχείς επικοινωνίες, 1 ανακτημένη αρχική αστοχία, 0 καταγεγραμμένες τελικές απώλειες'],['Αναλυτικά τεκμήρια','Κύριες σ. 8-10. Παλαιότερα τεκμήρια σε χωριστό παράρτημα.']])
+    rows=T(lang,[['Physical evidence and current profiles','Result and scope'],['Application profiles installed','Three nodes on v30; earlier v29 measurements retain their original scope'],['v29 test at 48 kbit/s (146.969 s)','900/900 verified responses, 2,290 valid stored frames'],['v29 long-duration observation (29,311.133 s)','78,384 successful communications, 1 recovered initial failure, 0 recorded final losses'],['D8 application transfer (1 January 2027)','15,768 B FAP verified byte for byte; separate challenge, p. 11'],['Detailed evidence','Main pp. 8-11. Earlier evidence is in the separately labeled appendix.']], [['Φυσικά τεκμήρια και σημερινά προφίλ','Αποτέλεσμα και όρια'],['Εγκατεστημένες εφαρμογές','Τρεις κόμβοι στη v30, χωριστά από τις μετρήσεις v29'],['Δοκιμή v29 48 kbit/s (146,969 s)','900/900 επιβεβαιωμένες αποκρίσεις, 2.290 έγκυρα αποθηκευμένα πλαίσια'],['Δοκιμή μεγάλης διάρκειας v29 (29.311,133 s)','78.384 επιτυχείς επικοινωνίες, 1 ανακτημένη αρχική αστοχία, 0 καταγεγραμμένες τελικές απώλειες'],['Μεταφορά εφαρμογής μέσω D8 (1/1/2027)','15.768 B FAP με ακριβή επαλήθευση, χωριστό παράδειγμα σ. 11'],['Αναλυτικά τεκμήρια','Κύριες σ. 8-11. Παλαιότερα τεκμήρια σε χωριστό παράρτημα.']])
     y=tbl(c,lang,y,T(lang,'Table M1. Summary of the deployed application and its physical tests.','Πίνακας M1. Σύνοψη ενεργής εφαρμογής και φυσικών δοκιμών της.'),rows,[.38,.62],True)
     footer(c,lang,1);c.showPage();return y
 
@@ -176,10 +178,11 @@ def p2(c,lang):
     y=topology(c,lang,y+1)
     h=T(lang,['Profile / physical role','Flash (B)','Static SRAM (B)','SRAM not static (B)'],['Εφαρμογή / φυσικός ρόλος','Flash (B)','Στατική SRAM (B)','Υπόλοιπο SRAM (B)'])
     fmt=lambda n:f'{n:,}' if lang=='en' else f'{n:,}'.replace(',','.')
-    m=MANIFEST['flash_sram_bytes']; rows=[h]
+    m=json.loads(subprocess.check_output(['git','show',PINNED+':docs/NLP_BUS_Release_Manifest.json'],cwd=REPO))['flash_sram_bytes']; rows=[h]
     for k,label in [('app_atmega328pb.hex','Node1 / 328PB'),('app_atmega328p.hex','Node2 / 328P'),('app_trace_atmega328pb.hex','Node3 / trace 328PB'),('app_trace_atmega328p.hex',T(lang,'trace 328P (compile only)','trace 328P (μόνο μεταγλώττιση)'))]:
         f,s=m[k];rows.append([label,fmt(f),fmt(s),fmt(2048-s)])
-    y=tbl(c,lang,y,T(lang,'Table M2. Actual byte sizes of the v29 builds, release manifest.','Πίνακας M2. Πραγματικά μεγέθη εφαρμογών v29 σε bytes, αρχείο έκδοσης.'),rows,[.39,.19,.21,.21],True)
+    rows.append([T(lang,'Node3 / combined v30','Node3 / συνδυασμένο v30'),fmt(25168),fmt(1778),fmt(270)])
+    y=tbl(c,lang,y,T(lang,'Table M2. Measured v29 profile sizes and current combined v30 profile. Normal v30 binaries are identical to v29.','Πίνακας M2. Μεγέθη μετρημένων προφίλ v29 και σημερινού συνδυασμένου v30. Οι κανονικές εικόνες v30 είναι ίδιες με v29.'),rows,[.39,.19,.21,.21],True)
     footer(c,lang,2);c.showPage();return y
 
 def p3(c,lang):
@@ -281,7 +284,7 @@ def measured_chart_page(c,lang):
     footer(c,lang,10);c.showPage();return y
 
 def appendix_divider(c,lang):
-    c.setFont('Times-B',17.5);c.drawCentredString(W/2,H-64,T(lang,'Appendix A. Historical technical evidence','Παράρτημα Α. Ιστορικά τεχνικά τεκμήρια'))
+    c.setFont('Times-B',17.5);c.drawCentredString(W/2,H-64,T(lang,'Practical example and historical evidence index','Πρακτικό παράδειγμα και ευρετήριο ιστορικών τεκμηρίων'))
     c.setFont('Times',11);c.drawCentredString(W/2,H-85,T(lang,'Original measurements and comparisons before the deployed v29 application','Αρχικές μετρήσεις και συγκρίσεις πριν από την ενεργή εφαρμογή v29'))
     text=T(lang,'These 44 historical pages retain the complete original evidence, experimental diagrams, captured pulses, tables, preliminary or negative results and source references. They are labeled H01 to H44, corresponding to pages 1 to 44 of the prior technical report. References to old pages within a historical section denote these H-page numbers, not the physical page number of this rebuilt report. Main pages 8 and 9 contain the two actual v29 measurement sections, formerly pages 45 and 46. The bibliography follows the appendix.','Οι 44 ιστορικές σελίδες διατηρούν πλήρη τα αρχικά τεκμήρια, τα πειραματικά διαγράμματα, τις καταγραφές παλμών, τους πίνακες, τα προκαταρκτικά ή αρνητικά αποτελέσματα και τις πηγές. Οι ενδείξεις H01 έως H44 αντιστοιχούν στις σελίδες 1 έως 44 της προηγούμενης τεχνικής αναφοράς. Οι εσωτερικές αναφορές σε παλαιές σελίδες αφορούν αυτή την αρίθμηση H, όχι τη φυσική αρίθμηση της αναδιαμορφωμένης αναφοράς. Οι κύριες σελίδες 8 και 9 περιέχουν τις δύο πραγματικές μετρήσεις v29, που βρίσκονταν στις παλαιές σελίδες 45 και 46. Η βιβλιογραφία ακολουθεί το παράρτημα.')
     y=pdraw(c,text,L,106,R-L,'body')+18
@@ -289,6 +292,21 @@ def appendix_divider(c,lang):
     y=tbl(c,lang,y,T(lang,'Appendix index: original historical numbering and experiment boundaries.','Ευρετήριο παραρτήματος: αρχική ιστορική αρίθμηση και όρια πειραμάτων.'),rows,[.22,.78],True)
     text=T(lang,'The historical PDF and evidence remain pinned in project Git history. The deployed v29 source and release manifest correspond to a checked snapshot of commit 328d585. The earlier real results are not recast as v29 measurements. Firmware images, published anonymized data and the source of the measurements have not been changed by this report.','Η ιστορική αναφορά και τα τεκμήρια παραμένουν στο ιστορικό Git του έργου. Ο κώδικας της v29 και το αναγνωριστικό έκδοσης αντιστοιχούν σε ελεγμένο στιγμιότυπο του commit 328d585. Τα προηγούμενα πραγματικά αποτελέσματα δεν παρουσιάζονται ως μετρήσεις της v29. Οι εικόνες firmware, τα δημόσια ανωνυμοποιημένα δεδομένα και η προέλευση των μετρήσεων δεν αλλάζουν από την παρούσα αναφορά.')
     y=pdraw(c,text,L,y+6,R-L,'body')
+    y=pdraw(c,T(lang,'Practical example: D8 transfer of a Flipper application (1 January 2027)','Πρακτικό παράδειγμα: μεταφορά εφαρμογής Flipper μέσω D8 (1/1/2027)'),L,y+12,R-L,'sub')+4
+    a=[('',T(lang,'On 1 January 2027, with Nodes1/2 on v29, Node3 on v30 and host H2, the host sent a known Analyzer v1.7 application image through the AVR gateway over D8 at 48 kbit/s (host USB 500 kbaud). The passive PA7 receiver accepted 198 ordered data chunks, reconstructing all 15,768 B. Three rounds of 200 protected frames (600 total) with 120 ms pacing took 74.39 s on the sender; no reverse acknowledgement was used. Redundant rounds are included in this duration.','Την 1η Ιανουαρίου 2027, με Node1/2 στη v29, Node3 στη v30 και host H2, ο υπολογιστής μετέφερε γνωστή εικόνα Analyzer v1.7 μέσω της πύλης AVR και της D8 στα 48 kbit/s (USB host 500 kbaud). Ο παθητικός δέκτης PA7 συνέθεσε 15.768 B από 198 τμήματα δεδομένων σε σειρά. Τρεις κύκλοι των 200 προστατευμένων πλαισίων (600 συνολικά), με διάστημα αποστολής 120 ms, διήρκεσαν 74,39 s στον πομπό. Δεν υπήρχε αντίστροφη επιβεβαίωση. Ο χρόνος περιλαμβάνει τους επαναληπτικούς κύκλους.'))]
+    b=[('',T(lang,'One-time local pairing and HMAC-SHA256 checked authenticity and integrity. USB readback independently matched the published FAP byte for byte and by SHA-256. With explicit local launch control, the received file ran, displaying synchronized RTC, DS3231 temperature 25 °C, three observed IDs, 128 valid CRC frames, zero CRC errors and zero drops. The receiver reported Reject=0 and Qdrop=0. USB was used for receiver bootstrap, pairing, observation, readback and launch control, not the transferred FAP payload. This is not a full firmware flash, automatic unattended installation, reverse ACK or confidentiality guarantee. Stop counters include intentional wrong-rate transition and do not establish payload corruption.','Εφάπαξ τοπική σύζευξη και HMAC-SHA256 έλεγξαν γνησιότητα και ακεραιότητα. Ανεξάρτητη επανάγνωση USB επαλήθευσε byte προς byte και με SHA-256 το δημοσιευμένο FAP. Με ρητή εντολή εκκίνησης εκτελέστηκε το ληφθέν αρχείο και εμφανίστηκαν συγχρονισμένο RTC, θερμοκρασία DS3231 25 °C, τρία αναγνωριστικά, 128 έγκυρα πλαίσια CRC, μηδέν σφάλματα CRC και απώλειες. Ο δέκτης ανέφερε Reject=0 και Qdrop=0. Το USB χρησιμοποιήθηκε για προετοιμασία δέκτη, σύζευξη, παρατήρηση, επανάγνωση και εκκίνηση, όχι για το περιεχόμενο FAP. Δεν πρόκειται για πλήρη ενημέρωση firmware, αυτόματη ανεπίβλεπτη εγκατάσταση, αντίστροφη επιβεβαίωση ή εμπιστευτικότητα. Οι μετρητές Stop περιλαμβάνουν σκόπιμη μετάβαση σε λάθος ρυθμό και δεν αποδεικνύουν αλλοίωση δεδομένων.'))]
+    y=max(pdraw(c,a[0][1],L,y,CW,'small'),pdraw(c,b[0][1],X2,y,CW,'small'))
+    y=pdraw(c,'FAP SHA-256: ada0d0fd346cb019642fc7dee25ef3184ddf9b23cffbdb4549fed6c97d3009f5',L,y+2,R-L,'small')
+    y+=2
+    label=T(lang,'Physical challenge evidence and verification','Τεκμήρια φυσικής δοκιμής και επαλήθευση')
+    c.setFont('Times',9);c.drawString(L,H-y-9,label)
+    c.linkURL(ROUTE+'/blob/main/experiments/d8-flipper-fap/'+T(lang,'README.md','README_GR.md'),(L,H-y-11,L+pdfmetrics.stringWidth(label,'Times',9),H-y+1),relative=0,thickness=0)
+    y+=13
+    shot=Path(__file__).resolve().parents[1]/'experiments/d8-flipper-fap/evidence/received_app_execution_qflipper.png'
+    assert sha(shot.read_bytes())=='56b09b220a1bc13636cd889f6028410296c17381f5d2a3bd82d3499b9d221841'
+    c.drawImage(str(shot),L,H-y-64,128,64,mask='auto')
+    cap=T(lang,'Fig. M4. Genuine qFlipper capture at 20:06:41 EET, after the received Analyzer v1.7 FAP was explicitly launched. The RTC, 25 °C, 48 kbit/s reception, three observed IDs and automatic page rotation are visible. This later screen is not the original transfer-completion screen.','Σχ. M4. Γνήσια καταγραφή qFlipper στις 20:06:41 EET, μετά τη ρητή εκκίνηση της ληφθείσας εφαρμογής Analyzer v1.7. Φαίνονται το RTC, οι 25 °C, η λήψη στα 48 kbit/s, τα τρία αναγνωριστικά και η αυτόματη εναλλαγή οθονών. Η μεταγενέστερη εικόνα δεν είναι η αρχική ένδειξη ολοκλήρωσης μεταφοράς.')
+    y=max(y+64,pdraw(c,cap,L+140,y,R-L-140,'small'))
     footer(c,lang,11);c.showPage();return y
 
 
@@ -372,7 +390,7 @@ def overlay(c,page,lang,footnum,history=None,main=None):
 
 
 def assemble(lang):
-    tmp=WORKDIR/f'core_{lang}.pdf';c=canvas.Canvas(str(tmp),pagesize=(W,H),invariant=True);c.setAuthor('Georgios Kourtidis');c.setTitle('NLP-BUS 2.1.0 / app-v29')
+    tmp=WORKDIR/f'core_{lang}.pdf';c=canvas.Canvas(str(tmp),pagesize=(W,H),invariant=True);c.setAuthor('Georgios Kourtidis');c.setTitle('NLP-BUS 2.1.0 / app-v30')
     ends=[report_intro(c,lang),p2(c,lang),p3(c,lang),p4(c,lang),p5(c,lang),p6(c,lang),p7(c,lang),measured_chart_page(c,lang),appendix_divider(c,lang)];c.save()
     assert all(y<795 for y in ends)
     src=fitz.open(SOURCE[lang]);fresh=fitz.open(tmp);out=fitz.open()
@@ -411,10 +429,10 @@ def assemble(lang):
     extra=fitz.open(stream=b.getvalue(),filetype='pdf');p.show_pdf_page(p.rect,extra,0,overlay=True);extra.close()
     toc=[[1,T(lang,'Current architecture and scope','Τρέχουσα αρχιτεκτονική και αντικείμενο'),1]]
     for n in range(2,8):toc.append([1,P[n][lang]['title'],n])
-    toc.extend([[1,T(lang,'8. Physical validation of Timer1 and decoded frames','8. Φυσική επαλήθευση Timer1 και πλαισίων'),8],[1,T(lang,'9. Long-duration test','9. Δοκιμή μεγάλης διάρκειας'),9],[1,T(lang,'10. Measured continuity','10. Μετρημένη συνέχεια'),10],[1,T(lang,'Historical appendix','Ιστορικό παράρτημα'),11]])
+    toc.extend([[1,T(lang,'8. Physical validation of Timer1 and decoded frames','8. Φυσική επαλήθευση Timer1 και πλαισίων'),8],[1,T(lang,'9. Long-duration test','9. Δοκιμή μεγάλης διάρκειας'),9],[1,T(lang,'10. Measured continuity','10. Μετρημένη συνέχεια'),10],[1,T(lang,'Practical example and historical evidence index','Πρακτικό παράδειγμα και ιστορικό ευρετήριο'),11]])
     for old in [1,7,12,17,24,29,30,31,32,39,44]:toc.append([2,f'H{old:02d}',11+old])
     toc.append([1,T(lang,'References','Βιβλιογραφία'),56]);out.set_toc(toc)
-    out.set_metadata({'title':T(lang,'NLP-BUS 2.1.0 / app-v29: Architecture and operation','NLP-BUS 2.1.0 / app-v29: Αρχιτεκτονική και λειτουργία'),'author':'Georgios Kourtidis','subject':T(lang,'Current technical report with separate historical evidence','Τρέχουσα τεχνική αναφορά με χωριστά ιστορικά τεκμήρια'),'keywords':'NLP-BUS, app-v29, AVR, TinyML, SRAM, RTC, OTA','creationDate':'D:20270101000000Z','modDate':'D:20270101000000Z'})
+    out.set_metadata({'title':T(lang,'NLP-BUS 2.1.0 / app-v30: Architecture and operation','NLP-BUS 2.1.0 / app-v30: Αρχιτεκτονική και λειτουργία'),'author':'Georgios Kourtidis','subject':T(lang,'Current technical report with separate historical evidence','Τρέχουσα τεχνική αναφορά με χωριστά ιστορικά τεκμήρια'),'keywords':'NLP-BUS, app-v30, app-v29 evidence, AVR, TinyML, SRAM, RTC, OTA','creationDate':'D:20270101000000Z','modDate':'D:20270101000000Z'})
     out.save(OUTPUT[lang],garbage=4,deflate=True,no_new_id=True);out.close();fresh.close()
     final=fitz.open(OUTPUT[lang])
     # Preserve all original raster image placements and actual decoded pixel content.

@@ -3,6 +3,12 @@
 English | [Ελληνικά](CHANGELOG.md)
 
 
+## app-v30: Combined trace and shared memory (1 January 2027)
+
+- Node1 and Node2 retain the exact normal application binaries. Node3 uses the combined ATmega328PB profile with its trace buffer and two shared SRAM blocks.
+- Raw-edge capture and new copy starts are mutually exclusive; the existing decoded trace and transaction semantics remain. Stage 0 and Stage 1 are unchanged. [Profile guide](docs/COMBINED_V30_EN.md).
+- Prior v29 firmware images and measurements remain pinned separately. No long-duration performance claim is made for v30.
+
 ## 2.1.0-h2: Resource discovery (1 January 2027)
 
 - RESOURCE replies are matched against the requested index before the existing length and status checks. Firmware and the measurement deployment remain unchanged.

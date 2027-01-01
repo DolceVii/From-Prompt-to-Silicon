@@ -3,9 +3,9 @@
 English | [Ελληνικά](REPRODUCIBILITY_GR.md)
 
 
-This repository supports evaluation of three physical ATmega nodes. Offline checks recompute published statistics and validate the software; they do not remotely reproduce electrical experiments. The current implementation is 2.1.0 / app-v29. Its physical validation is distinguished below from earlier mechanism-level experiments.
+This repository supports evaluation of three physical ATmega nodes. Offline checks recompute published statistics and validate the software; they do not remotely reproduce electrical experiments. The physical measurement deployment is 2.1.0 / app-v29. Its results are distinguished below from earlier mechanism-level experiments. The current app-v30 firmware revision is described separately in the [combined profile guide](docs/COMBINED_V30_EN.md).
 
-The physical evidence refers to the original deployment. The current source adds host-only revision 2.1.0-h2, with session-bound local requests, explicit timeout outcomes and resource-index matching. To run it, use both host scripts from the same checkout; the frozen installer is retained as the measured deployment. The additional regression tests exercise local software, not new physical measurements.
+The physical evidence refers to the original deployment. The current source includes host revision 2.1.0-h2, with session-bound local requests, explicit timeout outcomes and resource-index matching. To run it, use both host scripts from the same checkout; the frozen installer is retained as the measured deployment. The additional regression tests exercise local software, not new physical measurements.
 
 ## Obtain the source and verify published evidence
 
@@ -57,7 +57,7 @@ The [evidence index](docs/EVIDENCE_INDEX.md) lists the available live experiment
 
 ## Availability and limitations
 
-The public GitHub repository contains source code, six firmware HEX profiles, anonymized measurements, analysis and test scripts. Full raw addressed packet bytes can contain private identifiers or credentials; only non-identifying measurement tables and selected verified broadcast waveforms are public. The archived Flipper CSVs contain the CRC results derived before anonymization, so independent CRC recomputation from those CSVs is not claimed. Physical traces and test summaries are not substitutes for raw data where raw files are unavailable.
+The public GitHub repository contains source code, the six preserved v29 firmware HEX profiles and the combined v30 PB HEX, anonymized measurements, analysis and test scripts. Full raw addressed packet bytes can contain private identifiers or credentials; only non-identifying measurement tables and selected verified broadcast waveforms are public. The archived Flipper CSVs contain the CRC results derived before anonymization, so independent CRC recomputation from those CSVs is not claimed. Physical traces and test summaries are not substitutes for raw data where raw files are unavailable.
 
 The current technical report is available in matched [English](docs/NLP_BUS_Research_Analysis_EN.pdf) and [Greek](docs/NLP_BUS_Experimental_Report_20261225.pdf) editions. Their measurements distinguish the current application from the earlier experiments. Charts are based on the recorded measurements; the Timer1 capture retains its actual waveform. The [original 47-page Greek report](https://github.com/DolceVii/From-Prompt-to-Silicon/blob/191a8cf56ab0e418daa8148bddf23715320763e2/docs/NLP_BUS_Experimental_Report_20261225.pdf) remains in Git history. The current 56-page matched editions can be rebuilt from a full Git checkout with the [v29 report renderer](tools/render_v29_focused_report.py), using Python, PyMuPDF 1.26.6, ReportLab 4.4.10 and Liberation Serif/Mono. The historical source PDFs are read from the pinned commit 328d5854f182144c1531717f53af26d3702e2240.
 

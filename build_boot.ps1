@@ -1,11 +1,12 @@
 # Build and check memory regions without programming a device.
 param([ValidateSet("atmega328p","atmega328pb","all")][string]$Mcu="all",
       [int]$BusBaud=12000,[int]$UartBaud=250000,[string]$PrivateKeyHeader="",
-      [string]$OutputDir="build\candidate",[switch]$Trace)
+      [string]$OutputDir="build\candidate",[switch]$Trace,[switch]$Combined)
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
 $avr=Join-Path $env:LOCALAPPDATA 'Arduino15\packages\arduino\tools\avr-gcc\7.3.0-atmel3.6.1-arduino7\bin'
 if($env:NLP_AVR_GCC_BIN){$avr=$env:NLP_AVR_GCC_BIN}
+if($Combined -and $Mcu -eq 'atmega328p'){throw 'Combined experimental firmware is limited to ATmega328PB'}
 if($BusBaud -lt 1000 -or $BusBaud -gt 250000){throw "Invalid D8 rate"}
 if($UartBaud -lt 9600 -or $UartBaud -gt 2000000){throw "Invalid UART rate"}
 $production=![string]::IsNullOrWhiteSpace($PrivateKeyHeader)
@@ -52,5 +53,13 @@ foreach($m in $targets){
   Check-Size $out 26496 $false
   & "$avr\avr-objcopy.exe" -O ihex -R .eeprom $out (Join-Path $OutputDir "app_trace_$m.hex")
   if($LASTEXITCODE){throw "Trace app HEX failed"}
+ }
+ if($Combined -and $m -eq 'atmega328pb'){
+  $out=Join-Path $OutputDir "app_combined_atmega328pb_v30.elf"
+  & "$avr\avr-gcc.exe" @base "-DNLP_BAUD=${BusBaud}UL" "-DNLP_UART_BAUD=${UartBaud}UL" '-DNLP_TRACE' '-DNLP_COMBINED' '-Wl,--gc-sections' '-Isrc/app' '-Isrc' src/app/main.c src/app/rtc_sync.c src/app/lcd.c src/app/link_ml.c src/app/phy_app.c src/protocol.c -o $out
+  if($LASTEXITCODE){throw "Combined experimental app compilation failed"}
+  Check-Size $out 26496 $false
+  & "$avr\avr-objcopy.exe" -O ihex -R .eeprom $out (Join-Path $OutputDir "app_combined_atmega328pb_v30.hex")
+  if($LASTEXITCODE){throw "Combined experimental app HEX failed"}
  }
 }

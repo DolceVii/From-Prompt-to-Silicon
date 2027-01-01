@@ -37,9 +37,11 @@ The function allows one node to assign TinyML model execution to another. It is 
 
 Author: Georgios Kourtidis, From Prompt to Silicon / NLP-BUS, https://github.com/DolceVii/From-Prompt-to-Silicon.
 
-## Distributed shared SRAM in app-v29
+## Distributed shared SRAM
 
-The two storage nodes each provide two 32 B blocks. Each region is identified by its node UID, region number and offset within the region. A total of 128 B is distributed across the two nodes. There is no single physical memory or automatic cache coherence. Node3 remains an observer without a shared SRAM region of its own. The service appears in `describe` as `mem.shared`, with parameters 2 and 32.
+The [combined app-v30 profile](COMBINED_V30_EN.md) provides the same bounded memory service on Node3, in addition to its separate trace buffer. With three memory-capable nodes, the logical capacity is 192 B (six 32 B blocks), not a single coherent physical memory. The raw-edge capture and active local copy job cannot start over one another. The v29 experiment results below retain their original two-owner scope.
+
+The two storage nodes each provide two 32 B blocks. Each region is identified by its node UID, region number and offset within the region. A total of 128 B is distributed across the two nodes. There is no single physical memory or automatic cache coherence. In the measured v29 deployment, Node3 was an observer without a shared SRAM region of its own. The service appears in `describe` as `mem.shared`, with parameters 2 and 32.
 
 - OPEN returns the owner's epoch. Memory is volatile, and a new epoch is required after reset.
 - READ returns bytes and version. CAS writes only if the epoch, bounds and expected version agree, then increments the version by one.

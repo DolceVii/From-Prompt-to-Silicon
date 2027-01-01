@@ -1,0 +1,6 @@
+pair.bin
+frames.bin
+manifest.json
+private_session*/
+__pycache__/
+*.part

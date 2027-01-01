@@ -8,9 +8,12 @@ Supporting scientific analysis for NLP-BUS 2.1.0, with measurements identified b
 
 ## Current implementation and physical validation
 
-The current app-v29 combines service discovery, direct autonomous TinyML jobs, 128 B of distributed shared SRAM across Node1 and Node2, version-checked CAS and bounded recovery of acknowledgements, a common software RTC time reference, digital diagnostics and authenticated OTA. The protected Stage 0 validates both the application and Stage 1; host software handles discovery, rate qualification, maintenance and typed service access. Node3 provides digital observation, not shared SRAM. The runtime network is trusted and is not cryptographically authenticated.
+The current app-v30 uses the unchanged normal profiles on Node1 and Node2 and the combined shared-memory and digital trace profile on Node3. The logical shared memory is 192 B across the three nodes, with a separate 208 B trace area on Node3. Raw-edge capture and an active local copy job are mutually exclusive. Discovery, autonomous TinyML jobs, version-checked CAS, bounded acknowledgement recovery, RTC and authenticated OTA retain their existing mechanisms. Stage 0 and Stage 1 remain unchanged. The application network itself assumes trusted nodes. The physical measurements below belong to app-v29 and are not retitled as v30 results.
 
 After the timing correction, the three-node test at 48 kbit/s verified 900/900 responses in 146.969 s and 2,290 stored CRC-valid frames observed by Flipper Zero. The separate extended-duration test recorded 78,384 incremental successful USB/D8 logical communications over 29,311.133 s, 978 snapshots, one initial D8 failure recovered, no recorded final losses and three nodes present in every snapshot. See [v29 timing](NLP_BUS_v29_Timer1_EN.md) and [extended-duration data](NLP_BUS_v29_LongDuration_EN.md). These observations do not constitute a new matched v29 repetition of every historical service experiment.
+
+
+A separate [D8 Flipper application transfer example](../experiments/d8-flipper-fap/README.md) documents a 15,768-byte FAP transferred over D8 with authenticated chunks and identical SHA-256 readback. The USB connection prepared the receiver and verified execution, not the FAP payload. This example used a mixed v29/v30 installation and is not an all-v30 endurance test.
 
 ## Historical supporting analysis
 
@@ -659,3 +662,12 @@ Open-source code, releases and anonymized experimental data: https://github.com/
 ## Additional E21/E21b architectural evaluation
 
 The design properties, SRAM budget and comparisons of recovery against a single attempt and against a new transaction identity are documented in [ARCHITECTURE_EVIDENCE_GR.md](ARCHITECTURE_EVIDENCE_EN.md) and on pp. 43-44 of the unified report. Local TinyML predicts bus behavior, not an equivalent distributed DNN.
+
+
+## Practical example: D8 application transfer
+
+On 1 January 2027 the host sent a known Analyzer v1.7 application image through the AVR gateway over D8 at 48 kbit/s (host USB 500 kbaud). The passive PA7 receiver accepted 198 ordered data chunks, reconstructing all 15,768 B. Three rounds of 200 protected frames (600 total) with 120 ms pacing took 74.39 s on the sender; no reverse acknowledgement was used. Redundant rounds are included in this duration.
+
+One-time local pairing and HMAC-SHA256 checked authenticity and integrity. USB readback independently matched the published FAP byte for byte and by SHA-256. With explicit local launch control, the received file ran, displaying synchronized RTC, 25 °C, three observed IDs, 128 valid CRC frames, zero CRC errors and zero drops. The receiver reported Reject=0 and Qdrop=0. USB was used for receiver bootstrap, pairing, observation, readback and launch control, not the transferred FAP payload. This is not a full firmware flash, automatic unattended installation, reverse ACK or confidentiality guarantee. Stop counters include intentional wrong-rate transition and do not establish payload corruption.
+
+FAP SHA-256: `ada0d0fd346cb019642fc7dee25ef3184ddf9b23cffbdb4549fed6c97d3009f5`

@@ -5,9 +5,9 @@ English | [Ελληνικά](README.md)
 
 [Reproducibility guide](../REPRODUCIBILITY.md) and [Research evidence index](EVIDENCE_INDEX.md).
 
-The current deployment is **2.1.0 / app-v29**. It combines service discovery, direct peer jobs, versioned shared SRAM, RTC, local TinyML, digital diagnostics and authenticated OTA on the three-node test installation. The ZIP is frozen at the deployment revision. Later research data and verification tools are in the full Git repository. [Download ZIP](../install/NLP_BUS_2.1.0.zip?raw=true) | [Home](../README.md).
+The current firmware revision is **app-v30**. Node1 and Node2 use the unchanged normal PB/P application binaries, and Node3 uses the [combined profile](COMBINED_V30_EN.md) with shared SRAM and a separate trace area. The current host source includes [2.1.0-h2](AGENT_EN.md). The architecture combines discovery, direct peer jobs, versioned shared SRAM, RTC, local TinyML, digital diagnostics and authenticated OTA. [Home](../README.md).
 
-Current host source includes revision [2.1.0-h2](AGENT_EN.md); the firmware and deployment evidence are unchanged.
+The app-v29 firmware images, measurement evidence and [archived Windows package](../install/NLP_BUS_2.1.0.zip?raw=true) are retained for reproducibility. That archive is the measurement deployment, not the current v30 installation.
 
 ## 1. Installation and operation
 
@@ -16,7 +16,7 @@ Current host source includes revision [2.1.0-h2](AGENT_EN.md); the firmware and 
 - [CPU cooperation and shared SRAM](PEER_EN.md), [RTC](RTC_EN.md), [digital trace](TRACE_EN.md), [TinyML](TINYML_EN.md).
 - [Current manifest](NLP_BUS_Release_Manifest.json) | [Bibliography](BIBLIOGRAPHY_EN.md).
 
-## 2. Current app-v29 validation
+## 2. Published app-v29 validation
 
 - [Timer1 correction and hardware validation](NLP_BUS_v29_Timer1_EN.md).
 - [v29 long-duration test (approximately 8 hours)](NLP_BUS_v29_LongDuration_EN.md), [978 snapshots CSV](NLP_BUS_v29_LongDuration_20261231.csv) and [verifier](../tools/verify_long_duration_v29.py).
@@ -40,7 +40,7 @@ Earlier real measurements and unsuccessful runs retain their original labels. Th
 - [E11/E13](NLP_BUS_E11_E13_Validation_20261226.json), [E14](NLP_BUS_E14_Analysis_EN.md), [E14 data](NLP_BUS_E14_Validation_20261226.json), [actual tick measurements and recovery](NLP_BUS_Waveforms_Recovery_20261226.json).
 - [Prototype photographs](media/) and [live LCD diagnostics video](https://raw.githubusercontent.com/DolceVii/From-Prompt-to-Silicon/main/docs/media/nlp-bus-live-diagnostics-20261226.mp4).
 
-The technical reports document the current architecture and the supporting experimental measurements from their respective revisions. The current 56-page bilingual v29 report is reproduced with the [v29 report renderer](../tools/render_v29_focused_report.py) from a full Git checkout. See the [reproducibility guide](../REPRODUCIBILITY.md) for requirements. The original 47-page Greek edition remains pinned at commit 191a8cf56ab0e418daa8148bddf23715320763e2. The current report hashes are in the [release manifest](NLP_BUS_Release_Manifest.json).
+The technical reports document the current architecture and the supporting experimental measurements from their respective revisions. The current 56-page bilingual v30 report is reproduced with the [report renderer](../tools/render_v29_focused_report.py) from a full Git checkout. See the [reproducibility guide](../REPRODUCIBILITY.md) for requirements. The original 47-page Greek edition remains pinned at commit 191a8cf56ab0e418daa8148bddf23715320763e2. The current report hashes are in the [release manifest](NLP_BUS_Release_Manifest.json).
 
 [License and attribution](../NOTICE_EN.md) | [Citation metadata](../CITATION.cff).
 

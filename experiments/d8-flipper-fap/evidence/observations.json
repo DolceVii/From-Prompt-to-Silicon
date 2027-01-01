@@ -1,0 +1,62 @@
+{
+  "source": "operator-observed physical session; UI observations are not an exported counter log",
+  "verified_screen": {
+    "state": "VERIFIED",
+    "reject": 0,
+    "queue_drop": 0,
+    "sha256": "ada0d0fd346cb019642fc7dee25ef3184ddf9b23cffbdb4549fed6c97d3009f5"
+  },
+  "readback": {
+    "bytes": 15768,
+    "sha256": "ada0d0fd346cb019642fc7dee25ef3184ddf9b23cffbdb4549fed6c97d3009f5",
+    "byte_identical_to_original": true
+  },
+  "manual_loader_test": {
+    "result": "opened exact isolated received result path via separate USB loader command, without reuploading payload",
+    "observed": [
+      "RTC screen",
+      "three node IDs",
+      "CRC-valid counter 128",
+      "automatic page rotation"
+    ]
+  },
+  "transport": {
+    "bus_kbit_s": 48,
+    "gateway_usb_kbaud": 500,
+    "frame_gap_seconds": 0.12,
+    "receiver_ack": false,
+    "lease_renew_threshold_seconds": 2.8
+  },
+  "derived": {
+    "data_chunks": 198,
+    "frames_per_round": 200,
+    "effective_payload_bytes_per_second_over_sender_window": 211.96
+  },
+  "provenance": {
+    "physical_nodes": {
+      "gateway_node_1": "V29",
+      "remote_node_2": "V29",
+      "remote_node_3": "V30"
+    },
+    "host_commit": "48b1a03754069e74aa259ce5a783b06723cb30fa",
+    "analyzer_commit": "ef9a5342589a94077f0821c0e1e7f767c6813883",
+    "published_analyzer_blob": "2d60fe0a54c22c905c24f789eac4a81b46871269",
+    "github_file_byte_identical_to_readback": true
+  },
+  "post_transfer_screenshot": {
+    "source": "genuine qFlipper Save Screenshot after separate execution of exact received application, not original receiver VERIFIED screen",
+    "path": "evidence/received_app_execution_qflipper.png",
+    "bytes": 2291,
+    "sha256": "56b09b220a1bc13636cd889f6028410296c17381f5d2a3bd82d3499b9d221841",
+    "visible_screen_fields": [
+      "RTC 20:06:41 EET",
+      "SYNC",
+      "25.00 C",
+      "RX48K",
+      "ID3",
+      "PG:AUTO"
+    ],
+    "license": "CC BY 4.0",
+    "attribution": "Georgios Kourtidis"
+  }
+}

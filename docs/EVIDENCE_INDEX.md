@@ -3,16 +3,19 @@
 English | [Ελληνικά](EVIDENCE_INDEX_GR.md)
 
 
-The following index links measured results to the public supporting artifacts. Historical tests retain their original firmware revisions. The current repository contains the app-v29 implementation; this does not retroactively change the historical measurements.
+The following index links measured results to the public supporting artifacts. Historical tests retain their original firmware revisions. The current repository contains the app-v30 implementation; this does not retroactively change the historical measurements.
 
-## Measurements on the current deployment, app-v29
+## Measurements on the app-v29 deployment
 
-These two datasets directly concern the current application. The pre-fix comparison contained in the timing study is separately identified as v28.
+These two datasets directly concern the measured app-v29 application. The pre-fix comparison contained in the timing study is separately identified as v28.
 
 | Evidence | Public data and analysis | Interpretation and boundaries |
 |---|---|---|
 | v29 timing correction | [Host comparison](../experiments/flipper-analyzer/data/V29_48_host_comparison.json), [2,290 anonymized frame rows](../experiments/flipper-analyzer/data/V29_48_full_frames.csv), [post-fix USB stress](../experiments/flipper-analyzer/data/V29_gateway_USB_host_stress.json), [pre-fix pulse image](../experiments/flipper-analyzer/media/nlp-bus-v28-timer1-wrap.png), [analysis](NLP_BUS_v29_Timer1_EN.md) | 900 verified responses, 2,290 recorded CRC-valid frames. Pre-fix UART/RTC stress counts and diagnostic waveform are available as summary/image, not a full public raw capture. |
 | v29 long-duration test (approximately 8 hours) | [978 controller snapshots](NLP_BUS_v29_LongDuration_20261231.csv), [measurement summary](NLP_BUS_v29_LongDuration_EN.md), [verifier](../tools/verify_long_duration_v29.py) | 78,384 incremental successful communications, one recovered D8 failure, zero terminal losses, all three nodes at each sampled instant. LCD counts, absolute timestamps and cumulative start/end counts are summary-only; the last P95 values are rolling-window values, not pooled across the run. |
+
+
+A separate [D8 Flipper application transfer example](../experiments/d8-flipper-fap/README.md) documents a 15,768-byte FAP transferred over D8 with authenticated chunks and identical SHA-256 readback. The USB connection prepared the receiver and verified execution, not the FAP payload. This example used a mixed v29/v30 installation and is not an all-v30 endurance test.
 
 ## Earlier mechanism-level experiments
 

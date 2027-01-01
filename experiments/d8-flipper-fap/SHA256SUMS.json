@@ -1,0 +1,115 @@
+{
+  "scope": "D8 isolated Analyzer V1.7 physical example; selected evidence and reproducible source",
+  "receiver_sdk": "uFBT 0.2.6, SDK 1.5.1 f7/API 88.2, APPCHK passed",
+  "native_receiver_tests": "11/11 PASS, portable staged fixture rerun in 159.924 s on Windows GCC 13.1",
+  "baseline_sender_mock_tests": "7/7 PASS",
+  "published_48k_mock_tests": "2/2 PASS",
+  "files": {
+    ".gitignore": {
+      "sha256": "3aac4c1ba1c3c30c0ed159885097266c92d47e08482abd40850968bdd6c23ae6",
+      "bytes": 78
+    },
+    "README.md": {
+      "sha256": "10f492b34b388b4975c6fdb14c493dad6fb2f9d5c8258b0db252cda026f8ebcb",
+      "bytes": 8576
+    },
+    "README_GR.md": {
+      "sha256": "737f6c6116b0c54de8fc8bff910997e2dd038e3f7dc68f053b21487b851c64c1",
+      "bytes": 14728
+    },
+    "LICENSE": {
+      "sha256": "04868eb95e1ef6d179886532fa5216bddea0724970af054dbfc783fa88a9e2b3",
+      "bytes": 1131
+    },
+    "application.fam": {
+      "sha256": "a9f7a25ae650718cc02ef5e06d2b5e4bd57e4dc7137362602f118f3d854963fe",
+      "bytes": 462
+    },
+    "d8_transfer.c": {
+      "sha256": "8ca2526ba2d3a8593bbf1ca242861ce4bca23b8f9d51688e8a59e022c83dbde3",
+      "bytes": 4913
+    },
+    "d8_transfer.h": {
+      "sha256": "8bceed32ab9de4827f2d4ed5929de9ed73948149db4d8ac8d2fa0ca329de5a8f",
+      "bytes": 1300
+    },
+    "icon.png": {
+      "sha256": "bc58e3b1bb433d17fe5bb8ae097230d965c5328b1c63fc0ff22f22b3710922d9",
+      "bytes": 92
+    },
+    "nlp_bus_analyzer.c": {
+      "sha256": "28aa632d2b08be03ef88cf8681aa80ac1d35ae195c6b552fe2f7b3e712e36336",
+      "bytes": 31428
+    },
+    "page_rotation.h": {
+      "sha256": "361a2c646f7f94564f870952e2d7028f581b244b8ba4bbe6c709bc590e0b4805",
+      "bytes": 966
+    },
+    "host/prepare.py": {
+      "sha256": "04336d554c8302d6580d660423d2e53491edda12912f27062fa96ee2ff6df606",
+      "bytes": 2156
+    },
+    "host/send.py": {
+      "sha256": "366dc692869e2abb79db6619bbe8d83984e2979e0b69491de38a45072fd71f42",
+      "bytes": 5471
+    },
+    "host/send_48k_example.py": {
+      "sha256": "71f156d8bc09420ec1133928bfd28f25af854f168ef489329458940ea6142046",
+      "bytes": 4004
+    },
+    "tests/core_harness.c": {
+      "sha256": "2f90aca4c8d32887204fc82100385173d5dab68ba52b6c28c23b1076ae08448d",
+      "bytes": 2012
+    },
+    "tests/test_offline_transfer.py": {
+      "sha256": "d136da44cc0053a30bbaaba259d5481f560ce02c30c44d1c46e821285e380321",
+      "bytes": 4186
+    },
+    "tests/test_sender.py": {
+      "sha256": "9bc77154ec07894def6780a440d884773d3c143b129db765775be847f9655ffa",
+      "bytes": 2040
+    },
+    "tests/test_sender_48k.py": {
+      "sha256": "d468aededb22a76eeb0acc7c3faf62c4b40f10476eebad1b5a488930eca10eda",
+      "bytes": 1553
+    },
+    "dist/nlp_bus_d8_receiver.fap": {
+      "sha256": "bf0b059c6dedacb2d089704db75bd5f3ea0ed5d0a54ac9dcfdb4bab97154ec44",
+      "bytes": 20460
+    },
+    "evidence/nlp_bus_analyzer_v17_readback.fap": {
+      "sha256": "ada0d0fd346cb019642fc7dee25ef3184ddf9b23cffbdb4549fed6c97d3009f5",
+      "bytes": 15768
+    },
+    "evidence/receiver_selected_counters.json": {
+      "sha256": "a1a4fb669076bf9c1ff921bb2a476a8940f2eae889d80f4effaea8bb088fcda8",
+      "bytes": 659
+    },
+    "evidence/sender_result.json": {
+      "sha256": "bcc00544beff36340b5e94ac1ae4393d7db6715940e13076d24aed803398847d",
+      "bytes": 359
+    },
+    "evidence/observations.json": {
+      "sha256": "51f199f7f27145f8f2e39c734099e3bfaf0cc9f2d00cd02f2159a7ff3916eabb",
+      "bytes": 2044
+    },
+    "licenses/CC-BY-4.0.txt": {
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+      "bytes": 18657
+    },
+    "evidence/received_app_execution_qflipper.png": {
+      "sha256": "56b09b220a1bc13636cd889f6028410296c17381f5d2a3bd82d3499b9d221841",
+      "bytes": 2291
+    }
+  },
+  "published_dry_run": "prepare and 48k reproduction actual CLI dry-run PASS; serial not opened",
+  "public_fixture": "GitHub ef9a5342589a94077f0821c0e1e7f767c6813883/dist/nlp_bus_analyzer.fap byte-identical to physical readback",
+  "source_host": "48b1a03754069e74aa259ce5a783b06723cb30fa",
+  "license_scope": {
+    "code_and_fap": "MIT, LICENSE",
+    "user_authored_documentation_and_experimental_evidence_excluding_binary_fap": "CC BY 4.0, licenses/CC-BY-4.0.txt",
+    "third_party_legal_text": "unmodified GitHub blob da6ab6cc8f333d7e89a99812866df8f24374d47c"
+  },
+  "physical_configuration": "Gateway Node1 V29; remote Node2 V29; remote Node3 V30",
+  "post_transfer_screenshot": "genuine unmodified qFlipper Save Screenshot; separate execution after D8 readback; CC BY 4.0"
+}

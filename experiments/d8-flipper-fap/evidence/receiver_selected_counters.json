@@ -1,0 +1,19 @@
+{
+  "source": "receiver_stats.txt, direct selected counters; whole receiver session, not payload-only counts",
+  "counters": {
+    "rate": 48000,
+    "valid": 1112,
+    "crc_error": 0,
+    "stop_error": 10802,
+    "dropped": 0,
+    "logged": 198,
+    "log_drop": 0,
+    "log_abandon": 0,
+    "log_error": 0,
+    "dma_errors": 0,
+    "parity_errors": 0,
+    "stall_errors": 0,
+    "verified_sha256": "ada0d0fd346cb019642fc7dee25ef3184ddf9b23cffbdb4549fed6c97d3009f5"
+  },
+  "notes": "Stop rejections span intentionally wrong-rate transitions and are not counts of payload transfer errors. logged is accepted data chunks in this receiver."
+}

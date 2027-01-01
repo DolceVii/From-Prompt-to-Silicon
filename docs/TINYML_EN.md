@@ -1,8 +1,8 @@
-# TinyML on NLP-BUS app-v29
+# TinyML on NLP-BUS app-v30
 
 English | [Ελληνικά](TINYML_GR.md)
 
-The current app-v29 uses the fixed-point model described below. Training and validation data remain the original physical measurements; the separate E14 and E20 experiments were performed on v28.
+The current app-v30 retains the fixed-point model described below. Training and validation data remain the original physical measurements; the separate E14 and E20 experiments were performed on v28.
 
 ## What it does
 

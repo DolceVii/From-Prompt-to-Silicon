@@ -1,0 +1,14 @@
+App(
+    appid="nlp_bus_d8_receiver",
+    name="NLP D8 File RX",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="nlp_bus_d8_receiver_app",
+    requires=["gui","storage","notification"],
+    sources=["nlp_bus_analyzer.c","d8_transfer.c"],
+    stack_size=4096,
+    fap_category="GPIO",
+    fap_version="0.1",
+    fap_author="Georgios Kourtidis",
+    fap_icon="icon.png",
+    fap_description="Opt-in passive D8 test file receiver; no launch",
+)
