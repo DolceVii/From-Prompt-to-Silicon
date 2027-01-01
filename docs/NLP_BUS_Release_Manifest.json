@@ -137,7 +137,7 @@
       "experiments/flipper-analyzer/media/"
     ],
     "source_commit": "151e173a160d3beedd594c6c742bd2616f8c1e05",
-    "sha256": "12393b6664cc3b5064c0a1e791c1d4ae7e6949ff8e040ab63b35161ac3e15b60",
+    "sha256": "a364f7df88364eb31a0a01b7984bbee2ac89061728984197c3349097079ebe84",
     "files": 255,
     "original_sha256": "e3cefbd64dfab05ceba5f260fd767bde72d7197d4b9d06af2300f80c7b68b528",
     "editorial_overrides": {
@@ -163,7 +163,7 @@
       },
       "NOTICE.md": {
         "original_sha256": "758ffe66edcfeb2b4aa9dad91158911d8d5b910bce6c4105df1dcaf8b7a7bbad",
-        "sha256": "88a3efc17530d03d36e391f466e4f14b8d27b9ec435668d7fb9c65d613265c93"
+        "sha256": "e103cd403ac5cafe0060c954acc4605bb8868fc7baa6471910d4a80f5c76bbd9"
       },
       "docs/AGENT_GR.md": {
         "original_sha256": "70d0b74592352f4d69b769c75b2359a494083bc5081b9dc795f94da1c882b076",
