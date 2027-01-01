@@ -14,7 +14,7 @@ The research studies the integration of bounded communication queues, autonomous
 | Experiment | Measured result |
 |---|---|
 | v28 endurance, 150 min | 23,652 successful host requests, 16,962 completed peer jobs, 280 recovered initial failures, no recorded final host losses |
-| E21/E21b, v28 | 80 transactions; recovery of deliberately hidden host acknowledgements without duplicate writes in the tested cases |
+| E21/E21b, v28 | 80 transactions (64 with the first successful acknowledgement deliberately hidden from the host, 16 controls without concealment). All 32 acknowledgements in the identity-preserving recovery arms were recovered, and none of the 80 transactions produced a duplicate write. |
 | E14, v28 | 768 matched workload requests, no final losses; no demonstrated TinyML policy superiority |
 | v29 Timer1 correction | 900/900 verified host responses; 2,290 valid frames independently observed by Flipper Zero |
 | v29 long-duration test (approximately 8 hours) | 78,384 successful USB/D8 communications; one recovered initial D8 failure, no recorded final losses |
