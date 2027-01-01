@@ -104,7 +104,7 @@ The experiment used official [uFBT](https://github.com/flipperdevices/flipperzer
 2. Copy `nlp_bus_analyzer.fap` to `/ext/apps/GPIO/` on the SD card with the official file manager.
 3. Open Apps, then GPIO, then NLP-BUS Analyzer.
 
-Earlier versions are retained in [versions/v1.2](versions/v1.2/), [versions/v1.3](versions/v1.3/) and [versions/v1.4](versions/v1.4/). The current source and executable are V1.5.
+Earlier versions are retained in [versions/v1.2](versions/v1.2/), [versions/v1.3](versions/v1.3/) and [versions/v1.4](versions/v1.4/). The source and executable in this research directory are V1.5 and correspond to the recorded measurements. The newer standalone V1.6 application is available in the [separate Analyzer repository](https://github.com/DolceVii/NLP-BUS-Flipper-Analyzer).
 
 [Official Flipper Zero GPIO documentation](https://docs.flipper.net/zero/gpio-and-modules)
 

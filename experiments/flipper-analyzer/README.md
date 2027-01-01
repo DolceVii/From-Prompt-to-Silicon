@@ -103,7 +103,7 @@
 2. Αντιγραφή του `nlp_bus_analyzer.fap` στην SD, `/ext/apps/GPIO/`, μέσω της επίσημης διαχείρισης αρχείων.
 3. Από το Apps επιλέγεται GPIO και κατόπιν NLP-BUS Analyzer.
 
-Οι προηγούμενες εκδόσεις διατηρούνται στους φακέλους [versions/v1.2](versions/v1.2/), [versions/v1.3](versions/v1.3/) και [versions/v1.4](versions/v1.4/). Ο τρέχων πηγαίος κώδικας και το εκτελέσιμο είναι V1.5.
+Οι προηγούμενες εκδόσεις διατηρούνται στους φακέλους [versions/v1.2](versions/v1.2/), [versions/v1.3](versions/v1.3/) και [versions/v1.4](versions/v1.4/). Ο πηγαίος κώδικας και το εκτελέσιμο αυτού του πειραματικού φακέλου είναι V1.5 και αντιστοιχούν στις καταγεγραμμένες μετρήσεις. Η νεότερη αυτόνομη εφαρμογή V1.6 διατίθεται στο [ξεχωριστό αποθετήριο του Analyzer](https://github.com/DolceVii/NLP-BUS-Flipper-Analyzer).
 
 [Επίσημη τεκμηρίωση GPIO Flipper Zero](https://docs.flipper.net/zero/gpio-and-modules)
 
