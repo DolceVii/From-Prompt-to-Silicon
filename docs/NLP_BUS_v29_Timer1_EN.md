@@ -6,7 +6,7 @@ English | [Ελληνικά](NLP_BUS_v29_Timer1_GR.md)
 
 ## Cause
 
-At 48 kbit/s, Timer1 uses 333 ticks/bit, or 166/167 cycles per half bit. In v28, writing OCR1AL on the byte-transition path could be delayed by the UART RX interrupt: 111 + 7 cycles and 64 + 7 cycles respectively, giving a total of 189 > 166. The missed compare event could leave the pin low until the next 16-bit timer wraparound (65536/16 MHz = 4.096 ms). Actual pulses of 4.129–4.298 ms were captured instead of the nominal maximum continuous LOW duration of 187.3 μs for 8N1.
+At 48 kbit/s, Timer1 uses 333 ticks/bit, or 166/167 cycles per half bit. In v28, writing OCR1AL on the byte-transition path could be delayed by the UART RX interrupt: 111 + 7 cycles and 64 + 7 cycles respectively, giving a total of 189 > 166. The missed compare event could leave the pin low until the next 16-bit timer wraparound (65536/16 MHz = 4.096 ms). Actual pulses of 4.129-4.298 ms were captured instead of the nominal maximum continuous LOW duration of 187.3 μs for 8N1.
 
 Version v29 schedules the next compare event before bit/byte processing, stores both half-bit intervals and safely aborts the transmission if the timing margin has been missed, allowing the existing recovery mechanism to take over. Opcode 0x6B without a payload still returns 24 bytes. With payload 01, it returns 26 bytes, appending the additional uint16 LE late_compare counter. Stage 0 and Stage 1 were unchanged.
 

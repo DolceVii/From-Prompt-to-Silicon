@@ -34,8 +34,10 @@ Earlier real measurements and unsuccessful runs retain their original labels. Th
 
 - [Changelog](../CHANGELOG_EN.md), [initial build](BUILD_TEST_EN.md), [bootloader research](BOOTLOADER_RESEARCH_EN.md), [bootloader validation](BOOT_BUILD_TEST_EN.md).
 - [v25](NLP_BUS_Corrections_v25_EN.md), [v26](NLP_BUS_Corrections_v26_EN.md), [v27](NLP_BUS_Corrections_v27_EN.md), [v28](NLP_BUS_Corrections_v28_EN.md).
-- [E1–E5 measurements](NLP_BUS_Research_Results_20261226.json), [10,900-request CSV](NLP_BUS_Research_Trials_20261226.csv), [manifest](NLP_BUS_Research_Trial_Manifest_20261226.json).
+- [E1-E5 measurements](NLP_BUS_Research_Results_20261226.json), [10,900-request CSV](NLP_BUS_Research_Trials_20261226.csv), [manifest](NLP_BUS_Research_Trial_Manifest_20261226.json).
 - [E11/E13](NLP_BUS_E11_E13_Validation_20261226.json), [E14](NLP_BUS_E14_Analysis_EN.md), [E14 data](NLP_BUS_E14_Validation_20261226.json), [actual tick measurements and recovery](NLP_BUS_Waveforms_Recovery_20261226.json).
 - [Prototype photographs](media/) and [live LCD diagnostics video](https://raw.githubusercontent.com/DolceVii/From-Prompt-to-Silicon/main/docs/media/nlp-bus-live-diagnostics-20261226.mp4).
 
 The technical reports document the current architecture and the supporting experimental measurements from their respective revisions. The current 56-page bilingual v29 report is reproduced with the [v29 report renderer](../tools/render_v29_focused_report.py) from a full Git checkout. See the [reproducibility guide](../REPRODUCIBILITY.md) for requirements. The original 47-page Greek edition remains pinned at commit 191a8cf56ab0e418daa8148bddf23715320763e2. The current report hashes are in the [release manifest](NLP_BUS_Release_Manifest.json).
+
+[License and attribution](../NOTICE_EN.md) | [Citation metadata](../CITATION.cff).

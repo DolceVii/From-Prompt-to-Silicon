@@ -5,12 +5,16 @@ English | [Ελληνικά](NOTICE.md)
 
 Author and copyright holder: **Georgios Kourtidis (Γεώργιος Κουρτίδης)**.
 
-For use, presentation, reuse, redistribution or derivative work, include the author and project URL:
+The author and project URL identify the original work:
 
 **Georgios Kourtidis, From Prompt to Silicon / NLP-BUS**  
 https://github.com/DolceVii/From-Prompt-to-Silicon
 
 For publications, see CITATION.cff. The MIT license remains unchanged. The copyright notice and complete license text must be retained as specified in LICENSE. Visible attribution of the author and project URL is requested to acknowledge and cite the original work.
+
+## Scope and citation
+
+The MIT license covers the project's original software and associated documentation, subject to the original LICENSE text. Detached measurements, data files, photographs, video and screenshots document the experiments. They carry the stated authorship and source information. No additional open-data or media license is granted here. Third-party material retains its own terms. For scientific citation, use [CITATION.cff](CITATION.cff), the [evidence index](docs/EVIDENCE_INDEX.md) and the [bibliography](docs/BIBLIOGRAPHY_EN.md). Identify the exact Git revision and the experiment or filename when citing a result.
 
 ## Third-party dependencies and tools
 
@@ -94,3 +98,12 @@ All rights reserved.
 ```
 
 Other tools used for the experimental report include Matplotlib (plots), ReportLab and PyMuPDF (PDF), the Python standard library (analysis and maintenance), and Microsoft C/C++ Build Tools (C test suites). Third-party executables are not included in the package. They are used under their respective licenses. See the bibliography and project README.
+
+## Flipper observer and report production
+
+- [Flipper Zero firmware 1.5.1](https://github.com/flipperdevices/flipperzero-firmware/tree/1.5.1), [GPL-3.0 license](https://github.com/flipperdevices/flipperzero-firmware/blob/1.5.1/LICENSE), and [uFBT](https://github.com/flipperdevices/flipperzero-ufbt) (GPL-3.0) provide the external application's SDK and build environment. The original NLP-BUS Analyzer source retains its MIT notice. The FAP uses the device APIs and STM32 low-layer headers. No copy of the complete Flipper firmware or SDK is included.
+- STMicroelectronics STM32WB HAL/LL, BSD-3-Clause, [upstream source](https://github.com/STMicroelectronics/stm32wbxx-hal-driver) and [full notice](https://github.com/DolceVii/From-Prompt-to-Silicon/blob/main/licenses/STM32WB-LICENSE.txt). The license remains applicable to any compiled portions of those headers.
+- [Matplotlib license](https://matplotlib.org/stable/project/license.html), [ReportLab BSD license](https://docs.reportlab.com/developerfaqs/), and [PyMuPDF licensing terms](https://pymupdf.readthedocs.io/en/latest/about.html) (AGPL or commercial license) apply to the respective external tools, not to the original experimental measurements.
+- The reports use embedded Liberation Serif, Sans and Mono 2.1.5 fonts (SIL OFL 1.1, [full license](https://github.com/DolceVii/From-Prompt-to-Silicon/blob/main/licenses/Liberation-OFL.txt)). Historical PDF pages also contain embedded Times New Roman 7.13 (Microsoft/Monotype, editable embedding flag 8). [Microsoft's document embedding terms](https://learn.microsoft.com/en-us/typography/fonts/font-faq) apply. The fonts are not offered as stand-alone downloads.
+
+The scientific articles, standards and datasheets cited in the bibliography are references, not software components or material licensed by NLP-BUS.

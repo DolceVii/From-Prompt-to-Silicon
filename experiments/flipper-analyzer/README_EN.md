@@ -49,12 +49,12 @@ The pulse window displays 1.333 ms. The RTC page shows the network's time and te
 | V1.3 RTC screen | 26.416 s | 109/109 | 27 |
 | V1.3 long recording | 466.676 s | 1,884/1,884 | 465 |
 | V1.4 digital pulse screen | 61.335 s | 249/249 | 62 |
-| **Total of seven V1.2–V1.4 recordings** | | **16,059/16,059** | **3,877** |
+| **Total of seven V1.2-V1.4 recordings** | | **16,059/16,059** | **3,877** |
 | V1.5 TIM17/DMA compatibility check | Approximately 25 s | 109/109 | 27 |
 
 All three nodes were recognized from valid INFO replies in every recording. In the LCD/RTC/GPIO run, both LCDs displayed the test text and returned to their time/temperature display, and all three LED outputs responded. The physical RTC was reinitialized because OSF was set and the date was invalid. Quality values q1/2/2 were confirmed (RTC source and two synchronized nodes). On the bus, 12 LCD commands and 12 replies, and eight GPIO commands and eight replies, were recorded. Local USB requests to the gateway do not necessarily traverse D8.
 
-During the long V1.2 run, application counters recorded 1,746,194 edges, 348,275 bytes and 13,298 valid packets, with no CRC or stop-bit errors, receive overflows or write errors. The long V1.3 run recorded 246,926 edges, 49,281 bytes, 1,884 packets and 465 accepted RTC pairs, with no corresponding errors. Temperature in valid RTC pairs was 24.00–24.25 °C.
+During the long V1.2 run, application counters recorded 1,746,194 edges, 348,275 bytes and 13,298 valid packets, with no CRC or stop-bit errors, receive overflows or write errors. The long V1.3 run recorded 246,926 edges, 49,281 bytes, 1,884 packets and 465 accepted RTC pairs, with no corresponding errors. Temperature in valid RTC pairs was 24.00-24.25 °C.
 
 The V1.4 run (about 60 s) recorded 32,988 edges, 6,529 bytes, 249/249 independently verified CRCs, 62 RTC pairs and 138 digital waveform windows. CRC/stop-bit, receive/waveform overflow, queue-loss and SD write counters were zero. The waveform is digital, not an analog measurement of voltage or rise time. Not every transmitted edge was measured independently.
 
@@ -107,3 +107,7 @@ The experiment used official [uFBT](https://github.com/flipperdevices/flipperzer
 Earlier versions are retained in [versions/v1.2](versions/v1.2/), [versions/v1.3](versions/v1.3/) and [versions/v1.4](versions/v1.4/). The current source and executable are V1.5.
 
 [Official Flipper Zero GPIO documentation](https://docs.flipper.net/zero/gpio-and-modules)
+
+## License and references
+
+The original Analyzer source is released under the [MIT license](../../LICENSE). Device SDK and third-party terms are listed in the [license and attribution notice](../../NOTICE_EN.md). The [Flipper FAP documentation](https://developer.flipper.net/flipperzero/doxygen/apps_on_sd_card.html) and [STM32WB reference manual RM0434](https://www.st.com/resource/en/reference_manual/rm0434-stm32wb-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf) describe the application interface and hardware peripherals. For citation, see [CITATION.cff](../../CITATION.cff) and the [bibliography](../../docs/BIBLIOGRAPHY_EN.md).

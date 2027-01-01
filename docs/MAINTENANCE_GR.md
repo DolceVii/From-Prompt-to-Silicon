@@ -2,7 +2,7 @@
 
 [English](MAINTENANCE_EN.md) | Ελληνικά
 
-**Georgios Kourtidis** · https://github.com/DolceVii/From-Prompt-to-Silicon
+**Georgios Kourtidis**, https://github.com/DolceVii/From-Prompt-to-Silicon
 
 Η τρέχουσα εγκατάσταση χρησιμοποιεί την app-v29 και τον ίδιο προστατευμένο Stage 0 και τον αμετάβλητο Stage 1. Στην πραγματική επαλήθευση v29 οι τρεις εφαρμογές αναβαθμίστηκαν μέσω OTA χωρίς ISP ή αλλαγή bootloader. Οι παλαιότεροι αριθμοί σελίδων παρακάτω αφορούν τα αντίστοιχα αρχικά πειράματα.
 
@@ -48,4 +48,4 @@ python tools/updater.py --port COM8 --baud 250000 upload --uid <UID_ΣΤΟΧΟΥ
 Η ρουτίνα `finish_then_run` διαχωρίζει ACK FINISH, ACK RUN και read-only άμεσο INFO του ενεργού application. Όταν λείπει το FINISH ACK, δεν αλλάζει την επιλογή του χρήστη να παραμείνει στον bootloader. Μπορεί να επιβεβαιώσει RUN μόνο εφόσον είχε ζητηθεί. Αν λείπουν και τα δύο αποφασιστικά ACK, δεν δηλώνεται VERIFIED απλώς επειδή παρατηρήθηκε application. Τα σενάρια έχουν ελεγχθεί με mock host tests, όχι με τεχνητές απώλειες ACK σε πραγματική Flash. Ο immutable Stage 0 και Stage 1 παραμένουν αμετάβλητοι.
 
 ## Πολιτική εκδότη v28
-Ο ελεγχόμενος CLI uploader κάνει `make_manifest_checked` με ιδιωτικό issuer ledger δίπλα στο key file. Το ίδιο version επιτρέπεται μόνο με ακριβώς ίδια κανονικοποιημένα padded bytes και μήκος. Η ρίζα παραμένει αμετάβλητη· η πολιτική είναι τοπική, όχι προστατευμένο monotonic storage ή runtime MAC. [Μοντέλο απειλών](SECURITY_MODEL_GR.md).
+Ο ελεγχόμενος CLI uploader κάνει `make_manifest_checked` με ιδιωτικό issuer ledger δίπλα στο key file. Το ίδιο version επιτρέπεται μόνο με ακριβώς ίδια κανονικοποιημένα padded bytes και μήκος. Η ρίζα παραμένει αμετάβλητη, η πολιτική είναι τοπική, όχι προστατευμένο monotonic storage ή runtime MAC. [Μοντέλο απειλών](SECURITY_MODEL_GR.md).

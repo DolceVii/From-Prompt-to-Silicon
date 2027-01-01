@@ -7,7 +7,7 @@ English | [Ελληνικά](BIBLIOGRAPHY_GR.md)
 1. Microchip/Atmel, [ATmega328P Datasheet, Boot Loader Support](https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7810-Automotive-Microcontrollers-ATmega328P_Datasheet.pdf#page=229).
 2. Microchip, [ATmega328PB Datasheet](https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/40001906C.pdf), and [Unique device serial number](https://onlinedocs.microchip.com/oxy/GUID-CBDC1838-0100-4F26-A45A-134958193C3B-en-US-4/GUID-6D4BB10B-985D-4E72-B3CE-B759DD89B4FA.html).
 3. Microchip, [AVR109: Self Programming](https://ww1.microchip.com/downloads/en/Appnotes/doc1644.pdf).
-4. ISO/IEC, [29192-6:2019 Lightweight cryptography — Message authentication codes](https://www.iso.org/standard/71116.html).
+4. ISO/IEC, [29192-6:2019 Lightweight cryptography: Message authentication codes](https://www.iso.org/standard/71116.html).
 5. MCUboot, [Design documentation](https://docs.mcuboot.com/design) and [serial recovery](https://docs.mcuboot.com/serial_recovery.html), design reference, not a dependency.
 6. Microchip, [CAN fundamentals](https://developerhelp.microchip.com/xwiki/bin/view/applications/can/overview/fundamentals/) and [LIN responder overview](https://onlinedocs.microchip.com/oxy/GUID-B7666D4F-36FA-49F5-A6B9-6E459341A91F-en-US-2/index.html?contextId=LIN-RESPONDER-GETTING-STARTED), references for a shared medium and communication recovery.
 7. WCH, [CH340 USB-UART](https://www.wch.cn/products/CH340.html).
@@ -72,3 +72,10 @@ See also [bootloader and protocol research](BOOTLOADER_RESEARCH_EN.md).
 - [US5579299A](https://patents.google.com/patent/US5579299A/en)
 - [US20080256526A1](https://patents.google.com/patent/US20080256526A1/en)
 - [US5517015A](https://patents.google.com/patent/US5517015A/en)
+
+## Flipper digital observation and software provenance
+
+40. Flipper Devices, [External application format (FAP)](https://developer.flipper.net/flipperzero/doxygen/apps_on_sd_card.html), [firmware 1.5.1](https://github.com/flipperdevices/flipperzero-firmware/tree/1.5.1) and [uFBT](https://github.com/flipperdevices/flipperzero-ufbt).
+41. STMicroelectronics, [RM0434, STM32WB reference manual](https://www.st.com/resource/en/reference_manual/rm0434-stm32wb-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf), timer input capture and DMA, and [UM2442, STM32WB HAL and low-layer drivers](https://www.st.com/resource/en/user_manual/um2442-description-of-stm32wb-hal-and-lowlayer-drivers-stmicroelectronics.pdf).
+42. [NLP-BUS Analyzer](../experiments/flipper-analyzer/README_EN.md), implementation, frame observations and original experiment references.
+43. [License and attribution details](../NOTICE_EN.md), [citation metadata](../CITATION.cff) and [research evidence index](EVIDENCE_INDEX.md).

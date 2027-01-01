@@ -24,6 +24,6 @@ Frame: D5 | body_length (12..158) | op | UID(11) | payload | CRC16-CCITT-FALSE l
 
 ## Current application services (Stage 0/1 unchanged)
 
-Opcodes 0x61–0x6A for RTC/timestamping are described in the [RTC guide](RTC_EN.md). Opcodes 0x6B/0xEB (24 bytes of diagnostic counters, or 26 bytes with request payload 01 in app-v29, including late_compare) and 0x6C/0xEC (maintenance lease) are described in the [maintenance guide](MAINTENANCE_EN.md). Application leases do not replace signature/version verification and do not change the D8 physical rate. Stage 0 continues to operate at 250 kbaud USB / 12 kbit/s D8.
+Opcodes 0x61-0x6A for RTC/timestamping are described in the [RTC guide](RTC_EN.md). Opcodes 0x6B/0xEB (24 bytes of diagnostic counters, or 26 bytes with request payload 01 in app-v29, including late_compare) and 0x6C/0xEC (maintenance lease) are described in the [maintenance guide](MAINTENANCE_EN.md). Application leases do not replace signature/version verification and do not change the D8 physical rate. Stage 0 continues to operate at 250 kbaud USB / 12 kbit/s D8.
 
 The historical draft is preserved in [Git history](https://github.com/DolceVii/From-Prompt-to-Silicon/blob/328d5854f182144c1531717f53af26d3702e2240/docs/BOOT_PROTOCOL_DRAFT_EN.md). Current installation and experimental limits are described in the [tutorial](TUTORIAL_EN.md) and [evidence index](EVIDENCE_INDEX.md).

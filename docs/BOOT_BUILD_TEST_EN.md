@@ -16,7 +16,7 @@ English | [Ελληνικά](BOOT_BUILD_TEST_GR.md)
 
 ### Node1: Initial ISP installation (24/12/2026)
 
-The ATmega328PB was programmed via COM7: 4054 bytes Stage 0, full Flash readback, unchanged fuses FF/D8/FD, lock CF verified. An EEPROM addressing failure was identified in the standard STK500 page access mode of Arduino ISP. The initial EEPROM backups are not considered reliable for full recovery. The Flash backup was verified. The new EEPROM was independently verified twice across all physical addresses 0–1023 using STK500 UNIVERSAL SPI and provision.py was corrected. A physical USB test of Stage 1 and the application remains pending.
+The ATmega328PB was programmed via COM7: 4054 bytes Stage 0, full Flash readback, unchanged fuses FF/D8/FD, lock CF verified. An EEPROM addressing failure was identified in the standard STK500 page access mode of Arduino ISP. The initial EEPROM backups are not considered reliable for full recovery. The Flash backup was verified. The new EEPROM was independently verified twice across all physical addresses 0-1023 using STK500 UNIVERSAL SPI and provision.py was corrected. A physical USB test of Stage 1 and the application remains pending.
 
 ### Node1: Actual USB test
 

@@ -24,6 +24,6 @@ Chaskey-12 (ISO/IEC 29192-6), πλήρης tag 16 B. Διαχωρισμός doma
 
 ## Τρέχουσες υπηρεσίες εφαρμογής (οι Stage 0/1 δεν μεταβάλλονται)
 
-Τα opcodes 0x61–0x6A για RTC/χρονοσήμανση περιγράφονται στον [οδηγό RTC](RTC_GR.md). Τα 0x6B/0xEB (24 B διαγνωστικών μετρητών ή 26 B με payload 01 στην app-v29, με πρόσθετο μετρητή late_compare) και 0x6C/0xEC (maintenance lease) περιγράφονται στον [οδηγό συντήρησης](MAINTENANCE_GR.md). Τα application leases δεν υποκαθιστούν υπογραφή/έλεγχο έκδοσης και δεν αλλάζουν τον φυσικό ρυθμό D8. Ο Stage 0 συνεχίζει στα 250 kbaud USB / 12 kbit/s D8.
+Τα opcodes 0x61-0x6A για RTC/χρονοσήμανση περιγράφονται στον [οδηγό RTC](RTC_GR.md). Τα 0x6B/0xEB (24 B διαγνωστικών μετρητών ή 26 B με payload 01 στην app-v29, με πρόσθετο μετρητή late_compare) και 0x6C/0xEC (maintenance lease) περιγράφονται στον [οδηγό συντήρησης](MAINTENANCE_GR.md). Τα application leases δεν υποκαθιστούν υπογραφή/έλεγχο έκδοσης και δεν αλλάζουν τον φυσικό ρυθμό D8. Ο Stage 0 συνεχίζει στα 250 kbaud USB / 12 kbit/s D8.
 
 Το ιστορικό προσχέδιο διατηρείται στο [ιστορικό Git](https://github.com/DolceVii/From-Prompt-to-Silicon/blob/328d5854f182144c1531717f53af26d3702e2240/docs/BOOT_PROTOCOL_DRAFT_GR.md). Η τρέχουσα εγκατάσταση και τα πειραματικά όρια περιγράφονται στον [οδηγό](TUTORIAL_GR.md) και στο [ευρετήριο τεκμηρίων](EVIDENCE_INDEX_GR.md).

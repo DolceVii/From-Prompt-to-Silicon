@@ -78,7 +78,7 @@
   "unified_report": {
     "path": "docs/NLP_BUS_Experimental_Report_20261225.pdf",
     "pages": 56,
-    "sha256": "da628b7c07891cabdcf3b10e3ac6b7156880f0b6a123a18c0291064c35b30da1",
+    "sha256": "302811c1494c9fe1906af549f24497abc0b8b29aad0a712d3501b437a5c14047",
     "historical_pages": 44,
     "supplement": "Current v29 architecture and validation pp. 1-10, historical evidence index p. 11, historical evidence pp. 12-55, bibliography p. 56",
     "source_commit": "191a8cf56ab0e418daa8148bddf23715320763e2",
@@ -89,7 +89,7 @@
       "path": "docs/NLP_BUS_Research_Analysis_EN.pdf",
       "pages": 56,
       "language": "en",
-      "sha256": "0ed5a7d6408aefa1b2c1600a9e9f91885c5305d7fb7a584847575e39fafa8adf",
+      "sha256": "9e942bc86fb9a55abe09f54d72c4a85db6f7abea3eb0dfa91316e66a48f0d4fc",
       "reflow_source_sha256": "4a47f8d57875e4a3566bf31ee8324304a5b26352c15b321495007a8cb18d7226"
     },
     "reflow_source_commit": "328d5854f182144c1531717f53af26d3702e2240",
@@ -137,21 +137,21 @@
       "experiments/flipper-analyzer/media/"
     ],
     "source_commit": "151e173a160d3beedd594c6c742bd2616f8c1e05",
-    "sha256": "2e99ac941a1293cac9a7fa4eb2d5809c4e3cac5fc3540c69fd5d6f206bb3060f",
+    "sha256": "12393b6664cc3b5064c0a1e791c1d4ae7e6949ff8e040ab63b35161ac3e15b60",
     "files": 255,
     "original_sha256": "e3cefbd64dfab05ceba5f260fd767bde72d7197d4b9d06af2300f80c7b68b528",
     "editorial_overrides": {
       "README.md": {
         "original_sha256": "6d0955cd79ad7055e4b7e4c4729db4f75d0f8d5769a0bd819f55b659bd1c1dea",
-        "sha256": "23395672c3173ea8a8a72c4664ac2a9853b7c3be5e3614fa28faf7f715bcbbc6"
+        "sha256": "7895d457ab8102357b4d014af0c8a749b0843024a8ae71b8164877deb836a7bc"
       },
       "docs/NLP_BUS_Research_Analysis_GR.md": {
         "original_sha256": "22ff466ad74a82f16eb6dbdb6b20a6ccfe1e9c8d45d1aca5972403b7b7c6e912",
-        "sha256": "b039e01600d56e8190da27d143eaafd64a7cc2ef72d449f5e9efa2c4bf36ea7d"
+        "sha256": "048d172214aa42ff714869d702a66aaf69cb9aa5320276aedd106c7060c836a3"
       },
       "docs/README.md": {
         "original_sha256": "b57a5c712e3a5b91b89690ed034e57cee18249ac335aa7d666b71b8bd176d3b1",
-        "sha256": "daa5411c2f5df10412f968af10cf41bbcb3155ec1121ddb50c776317632b01a0"
+        "sha256": "9c8f81512162f553f5393f27b96316b3f0fe07b6dee5239f3a095e7ef85cc63f"
       },
       "tools/render_research_analysis.py": {
         "original_sha256": "a209650f9353dce0a6663da8db2d242f3c6a4546d2ba12f6e1bebb97f6762f84",
@@ -163,55 +163,119 @@
       },
       "NOTICE.md": {
         "original_sha256": "758ffe66edcfeb2b4aa9dad91158911d8d5b910bce6c4105df1dcaf8b7a7bbad",
-        "sha256": "d7ca75a42770790c29daa84a64b5aca893519fe489f1296c0b5a8a26f87c1097"
+        "sha256": "88a3efc17530d03d36e391f466e4f14b8d27b9ec435668d7fb9c65d613265c93"
       },
       "docs/AGENT_GR.md": {
         "original_sha256": "70d0b74592352f4d69b769c75b2359a494083bc5081b9dc795f94da1c882b076",
-        "sha256": "b8a0940cb0e7e4472821cad575cb4f0770d9e96291950c913bee60a9c48402a4"
+        "sha256": "a8b83399d0368859a5a5a6217a5b4cd931db67991e8999a74d7ac8d51d9e835d"
       },
       "docs/MAINTENANCE_GR.md": {
         "original_sha256": "09f17c4e6cb0da8ca2884e578e22888b942ca5bc6ebffc523915dad02d40b89e",
-        "sha256": "d191f015c522f4ce26e88beffa8909ee3aa6a171f961bf4b6aeb33c4ac3d438f"
+        "sha256": "97687547f76a215342a61539a6377c68eef9ee3f712bd7e82af03a8a37705a9e"
       },
       "docs/PEER_GR.md": {
         "original_sha256": "035509b5552a7a7879a4fb3862c939e3391361d5f33a3f293206b39caf6e75a5",
-        "sha256": "0d622aa651d7fe616987e456b7c20c1a1aa11b98a3223d608f194b557b2eba01"
+        "sha256": "412445a9ed7d839d00e3586584f73e0dc697c0382971e15a7f51971656d61a96"
       },
       "docs/RTC_GR.md": {
         "original_sha256": "733a51ba6e7cb623f4a85e0f80223ae408f9f063f5ad75fca5182b60e5d8f6f5",
-        "sha256": "2fad6971a8f781a27edcbf221b29cedfe6d26ecbce0ee5966a950b98bf7b8909"
+        "sha256": "a2c926534252a6e5f8345b2b4ced483bd544084b44b535186016a58314efed9a"
       },
       "docs/TRACE_GR.md": {
         "original_sha256": "ed7e98d6810670e2179a478b13cf6e014947400cf3d5f89c9580f4c189a4ec75",
-        "sha256": "47e682ec2005f37abc67c84a3166ce93eac57fde44bbd53db9c85350d3f06ddb"
+        "sha256": "75a53b35b14f3ca0ee1854e563186d933be66e594fdb15c1c5dd7fc74f954979"
       },
       "docs/TUTORIAL_GR.md": {
         "original_sha256": "ca353fe946f56ca4e8d6f4a76dfe33cffe3dae6f231dde1c1ffa833daae0778a",
-        "sha256": "16616adc0a1666d0e25554856be45064a6c983cc5b915ef3e90e442d4230a715"
+        "sha256": "d3aa41d444552d5cc28ef4d923fd23c119d74a383a38ea0cc2924669187c9a6c"
       },
       "docs/BIBLIOGRAPHY_GR.md": {
         "original_sha256": "c2494840a5739c5aa81741db9a3cb5a3e869c85793927920cdbeab0f2f4dab75",
-        "sha256": "20e3e2375154e4d51f44f355ad00aa11d51a78e632cc125a72258da965401227"
+        "sha256": "cce8280f318618f44ffdef7babea24f7a2e7267d4b12ef3e749bb6c70816a1db"
       },
       "docs/NLP_BUS_Corrections_v28_GR.md": {
         "original_sha256": "618e58893c45cc8b6e49d9206491a0d005443019429106a4cd8d30b337e24716",
-        "sha256": "212c7f9068a433b53fb9206f709f20ea34bbf7cf76702362ded5a950d8ff95e6"
+        "sha256": "5539b9f645f28f6e47c0664c83950674ffcc8ce37935f1d9078d64a033b71e77"
       },
       "docs/SECURITY_MODEL_GR.md": {
         "original_sha256": "7a2b9ea4be2d5bf1a45f67a8c5859ac38d077e5425e1c22c595e33c1c5cb4ae3",
-        "sha256": "f1712db9b0d6bdc83134e7c74d03336991c41b38823775b2fc6378af17d2bed1"
+        "sha256": "5b30bd45a806ca6f86faca18f7a92c19a6569fbc3935053af6613b61ff89db5c"
       },
       "docs/TINYML_GR.md": {
         "original_sha256": "7bd476b39653fe5f7884c2a04e2697a007759aca71e1d9e2faa834a22730131c",
-        "sha256": "fef396d20073f1b7a1a4546d5cdd5fe6128cb3338d53d1b5c6dfef748fc41469"
+        "sha256": "4da4a1f06f6cb0563df93642e305df96f499dca496d4470461e8965227931290"
       },
       "docs/BOOT_PROTOCOL_DRAFT_GR.md": {
         "original_sha256": "c7a0f13d7f408e87897f5affabb4ec238f1d335915a4fd2c72961f2505b09ffa",
-        "sha256": "285f3983063a0f08723f39e9201c4b4a224bb3465ec47aeab4eb274c95ea7161"
+        "sha256": "434a8d711cd6b00519aebd508aa710177ff4aff7b977bc76aeaef87cad0e14a8"
       },
       "docs/STABILITY_GR.md": {
         "original_sha256": "b8f4b59446e05dc1d5ea784ca319c3c8b83b6b09788ba3b1fe19eb8e03d82b06",
-        "sha256": "85835e69f42551b0c04fd554c25c879ca1981d30ea49ecbb6376e48ab2386394"
+        "sha256": "5827de49d83dc3b177dd44f77342d1edbb137976fb596d01e250d9858dfa6068"
+      },
+      "CHANGELOG.md": {
+        "original_sha256": "91826522378b11da426b0ac7a81e25cdac46b39de559df30c3a6842e85752630",
+        "sha256": "bdecae4b6e919843774c8b6eef24147c519a8df68c282e24d5ba48231ddbc9d7"
+      },
+      "docs/ARCHITECTURE_EVIDENCE_GR.md": {
+        "original_sha256": "174380eaa63ca45872433b566117d3f019551960c10082e18d13527f08a9c289",
+        "sha256": "f407d5f94dd776b18cd55f2367ca9456a2de0833a7bcabb897973eb67ca2068d"
+      },
+      "docs/BOOTLOADER_RESEARCH_GR.md": {
+        "original_sha256": "5d2df49996039cd78068aea15d3af8314a942674dbf51d3e4d5d4238097df962",
+        "sha256": "a2a7aed3acfbcc6973d5a777b4304bb71c56530d194534e5d2e7baeb40488bc6"
+      },
+      "docs/BOOT_BUILD_TEST_GR.md": {
+        "original_sha256": "d3333fe74a2f9ebc454d2ad3bd856c2e170be6b8216509129d7533577ae097ac",
+        "sha256": "6878330aa6feb6004cabf4b759c14b21f5cd7238e7311671b00d01b67b5c29ec"
+      },
+      "docs/FAULT_MATRIX_GR.md": {
+        "original_sha256": "d5a442ae821f220a9e17bbff71c5a2c5f135d9679d315716852c8b6861a10502",
+        "sha256": "74cd4a22cbd4f7fef00aff26352180ff9217ffded06c31f06b1eea7367c289ea"
+      },
+      "docs/HARDWARE_GR.md": {
+        "original_sha256": "7986790738ab52bac746a1f89a75efeae356c2d950533bd26f64d12f14fd9f46",
+        "sha256": "9fabad8e11f0fd46d5589bce84db6b64781e559d703bdfd959fe9a1c4bfb7eaa"
+      },
+      "docs/NLP_BUS_Corrections_v25_GR.md": {
+        "original_sha256": "ecec17ec5b7b31cfc3d3f3fa89977ee186365bfb8b720aaeb2ae643f5f64a308",
+        "sha256": "59016a46ec95d5d4a962ba5a3bde35e6396ccf45e518127877bdd5b7d6ee46d4"
+      },
+      "docs/NLP_BUS_Corrections_v26_GR.md": {
+        "original_sha256": "0097052fb5ab4d0ecdccd9e8799ae92c63e4635ca9781de93edbcb599f63bd65",
+        "sha256": "2f512d16f818430ab4bcce2e6242e1ac744681f192c83ca7fe855e86a1af2f2b"
+      },
+      "docs/NLP_BUS_Corrections_v27_GR.md": {
+        "original_sha256": "485c690ebca025f1c1f7517d030cd16c3f2b8f8fe777a8e129bddf7226160368",
+        "sha256": "822458d890db0e9c25e8114e8201af5f4b635f6fe54598ff3dbf0ad1be0d776e"
+      },
+      "docs/NLP_BUS_E14_Analysis_GR.md": {
+        "original_sha256": "711f48fcff78b18fd80a9296f86f26da649a564503848d16959e3ddacb0610ce",
+        "sha256": "3b73236c868d1cb28a95f1e8bd508847861a359802c4c80b1a0462a00ae2364a"
+      },
+      "docs/NLP_BUS_Review_Validation_GR.md": {
+        "original_sha256": "6b6cc426ac7182446d5375ac1206269df53bc5f2ae86c052873cbab2622e96e4",
+        "sha256": "4f4b2796bd277f3bc5cc4d5e493ebbd867a96f0ccc6645b974840c63e499e680"
+      },
+      "docs/NLP_BUS_v28_Final_150min_GR.md": {
+        "original_sha256": "fd6e79586ecfb071380a41a75f1fea5fb8387a71e974d9e025b472dd64a787c5",
+        "sha256": "5eda8d5d329022bbee014bc0c8a87420010daa797ce891cc590499943133abdd"
+      },
+      "docs/NLP_BUS_v29_Timer1_GR.md": {
+        "original_sha256": "4b5a9376694bacbc0ff2b1535a255805a82df66b4b2ae954c7906ef87792dfd2",
+        "sha256": "a3f0b6799ba1f27abea30d8d40348bb9f3548c00d7c61504350a6e51bc2071d7"
+      },
+      "docs/PROTOCOL_COMPARISON_GR.md": {
+        "original_sha256": "8b758632916c810f31042ad9d687ba37143aaf177b8d906e995db88b55e75909",
+        "sha256": "1dac91fee8bcb5c5ab9d477ebcf5718dcdeaf33064675bd4ad16dc9d831973f2"
+      },
+      "experiments/flipper-analyzer/README.md": {
+        "original_sha256": "8ae3baff0b1e63b219b72fc920ba9ef02eb1b719dd32e96d89b07430fd337808",
+        "sha256": "3c4c7bc5ef53d43294ab50a7b5cf9749ceb18f2db926257cb7e07c623383c239"
+      },
+      "tests/RTC_RECOVERY_TESTS.md": {
+        "original_sha256": "c6b97889bbb979d2c1c3dac92390958b7985b7322a07da66bb1085193a1481d4",
+        "sha256": "d6782828423a6b019d183f65821102bc5d87c373be5bab5d3aa7cdd5cd396558"
       }
     }
   },

@@ -277,7 +277,7 @@ def measured_chart_page(c,lang):
         a=[('Τι αποδεικνύεται','Στη μετρημένη διάταξη, οι επιτυχείς επικοινωνίες αυξάνονταν σε όλη τη δοκιμή με D8 στα 48 kbit/s και USB στα 500 kbaud. Καταγράφηκαν οι τρεις κόμβοι, γενιά σύνδεσης 1 και μηδέν τελικές απώλειες. Οι μετρητές έδειξαν μία αρχική αστοχία D8 και ανάκτησή της. Η ανεξάρτητη φυσική καταγραφή της σ. 8 εξετάζει χωριστά αποκωδικοποίηση και διόρθωση χρονισμού.')]
         b=[('Τι δεν αποδεικνύεται','Δεν προκύπτει απεριόριστη εγγύηση καθυστέρησης ή αξιοπιστίας, έλεγχος πολλών τοπολογιών ή αναλογική κυματομορφή. Οι αναγνώσεις LCD αφορούν το αντίγραφο κειμένου SRAM. Η δεύτερη LCD και το Flipper δεν παρακολουθήθηκαν ανεξάρτητα όλη τη διάρκεια. Οι προηγούμενες δοκιμές SRAM, TinyML, OTA, RTC και εισαγωγής αστοχιών παραμένουν στο παράρτημα με την αντίστοιχη έκδοση.')]
     y=max(block(c,a,L,y),block(c,b,X2,y))
-    y=pdraw(c,T(lang,'Data: docs/NLP_BUS_v29_LongDuration_20261231.csv and accompanying summary, independently checkable with tools/verify_long_duration_v29.py. The independent Flipper frame CSV contains derived anonymized records; CRC was checked before anonymization. No new experimental record was added.','Δεδομένα: docs/NLP_BUS_v29_LongDuration_20261231.csv και συνοδευτική περίληψη, ελέγξιμα μέσω tools/verify_long_duration_v29.py. Το CSV του Flipper περιέχει ανωνυμοποιημένες παράγωγες εγγραφές. Το CRC ελέγχθηκε πριν την ανωνυμοποίηση. Δεν προστέθηκε νέα πειραματική καταγραφή.'),L,y,R-L,'small')
+    y=pdraw(c,T(lang,'Data: docs/NLP_BUS_v29_LongDuration_20261231.csv and accompanying summary, independently checkable with tools/verify_long_duration_v29.py. The independent Flipper frame CSV contains derived anonymized records; CRC was checked before anonymization.','Δεδομένα: docs/NLP_BUS_v29_LongDuration_20261231.csv και συνοδευτική περίληψη, ελέγξιμα μέσω tools/verify_long_duration_v29.py. Το CSV του Flipper περιέχει ανωνυμοποιημένες παράγωγες εγγραφές. Το CRC ελέγχθηκε πριν την ανωνυμοποίηση.'),L,y,R-L,'small')
     footer(c,lang,10);c.showPage();return y
 
 def appendix_divider(c,lang):
@@ -387,6 +387,27 @@ def assemble(lang):
         b=io.BytesIO();p=out[idx]
         overlay(b,p,lang,idx+1,history=old+1 if old<44 else None,main=idx+1 if idx in (7,8) else None)
         od=fitz.open(stream=b.getvalue(),filetype='pdf');p.show_pdf_page(p.rect,od,0,overlay=True);od.close()
+    # Additional sources for the independent observer and the project's rights notice.
+    p=out[55]
+    pairs=[
+        (T(lang,'Flipper Devices: FAP application format','Flipper Devices: μορφή εφαρμογής FAP'),'https://developer.flipper.net/flipperzero/doxygen/apps_on_sd_card.html'),
+        (T(lang,'STMicroelectronics: STM32WB RM0434','STMicroelectronics: STM32WB RM0434'),'https://www.st.com/resource/en/reference_manual/rm0434-stm32wb-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf'),
+        (T(lang,'Project bibliography and sources','Βιβλιογραφία και πηγές του έργου'),ROUTE+'/blob/main/docs/BIBLIOGRAPHY_'+('EN' if lang=='en' else 'GR')+'.md'),
+        (T(lang,'License and attribution notice','Άδειες και προέλευση'),ROUTE+'/blob/main/'+('NOTICE_EN.md' if lang=='en' else 'NOTICE.md')),
+        ('MIT license / Copyright 2026 Georgios Kourtidis',ROUTE+'/blob/main/LICENSE'),
+    ]
+    b=io.BytesIO()
+    credits=canvas.Canvas(b,pagesize=(W,H),invariant=True)
+    credits.setFont('Times-B',9)
+    credits.drawString(L,H-691,T(lang,'Additional sources and rights','Πρόσθετες πηγές και άδειες'))
+    credits.setFont('Times',9)
+    for k,(label,url) in enumerate(pairs):
+        y=705+13*k
+        assert pdfmetrics.stringWidth(label,'Times',9)<CW
+        credits.drawString(L,H-y,label)
+        p.insert_link({'kind':fitz.LINK_URI,'from':fitz.Rect(L,y-10,L+pdfmetrics.stringWidth(label,'Times',9),y+3),'uri':url})
+    credits.showPage();credits.save()
+    extra=fitz.open(stream=b.getvalue(),filetype='pdf');p.show_pdf_page(p.rect,extra,0,overlay=True);extra.close()
     toc=[[1,T(lang,'Current architecture and scope','Τρέχουσα αρχιτεκτονική και αντικείμενο'),1]]
     for n in range(2,8):toc.append([1,P[n][lang]['title'],n])
     toc.extend([[1,T(lang,'8. Physical validation of Timer1 and decoded frames','8. Φυσική επαλήθευση Timer1 και πλαισίων'),8],[1,T(lang,'9. Long-duration test','9. Δοκιμή μεγάλης διάρκειας'),9],[1,T(lang,'10. Measured continuity','10. Μετρημένη συνέχεια'),10],[1,T(lang,'Historical appendix','Ιστορικό παράρτημα'),11]])
@@ -403,7 +424,7 @@ def assemble(lang):
         # All original URL destinations in retained pages remain accessible.
         olduri=[l.get('uri') for l in a.get_links() if l.get('uri')]
         newuri=[l.get('uri') for l in b.get_links() if l.get('uri')]
-        assert sorted(olduri)==sorted(newuri),(lang,srci,'links changed',olduri,newuri)
+        assert sorted(olduri)==sorted(newuri) if outi!=55 else (all(newuri.count(u)>=olduri.count(u) for u in set(olduri)) and len(newuri)==len(olduri)+5),(lang,srci,'links changed',olduri,newuri)
     QA[lang]={'source_sha256':sha(SOURCE[lang].read_bytes()),'output_sha256':sha(OUTPUT[lang].read_bytes()),'pages':len(final),'main_pages':10,'historical_pages':44,'appendix_index_pages':1,'bibliography_pages':1,'original_raster_images':sum(len(p.get_image_info()) for p in src),'preserved_rasters':sum(len(final[o].get_image_info()) for o in source_map),'original_external_links':sum(len(p.get_links()) for p in src),'new_external_links':sum(len(p.get_links()) for p in final),'new_page_content_bottom_y':ends,'source_to_output_map':{str(k+1):v+1 for k,v in source_map.items()}}
     print(lang,OUTPUT[lang].name,sha(OUTPUT[lang].read_bytes()),ends)
     final.close();src.close()

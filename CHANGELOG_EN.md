@@ -60,7 +60,7 @@ English | [Ελληνικά](CHANGELOG.md)
 
 ## 26 December 2026: Verified scientific documentation (same 2.1.0)
 
-- Full Greek two-column technical synthesis, updated technical report, published E1–E5 measurements and actual ticks with explicit boundaries and negative results.
+- Full Greek two-column technical synthesis, updated technical report, published E1-E5 measurements and actual ticks with explicit boundaries and negative results.
 - The same original RTC figure in the technical report and scientific synthesis contains 130 real events. Offline verification of 14 new complete waveforms and recovery counters, with 50/50 Python tests. The embedded application, Stage 0/1 and hardware binaries did not change.
 
 ## 2.1.0: Integrated experimental revision (26 December 2026)
