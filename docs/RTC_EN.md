@@ -20,7 +20,7 @@ The local monotonic counter has a 1 ms step and is not changed to correct the ca
 |---:|---|---|
 | 0 | invalid | No valid UTC time is available. |
 | 1 | RTC source | Valid calendar and recent observed rollover at the source. |
-| 2 | synchronized | Two consecutive consistent pairs after reacquisition, with residual ≤30 ms. One isolated missed pair is allowed if the age is <3.5 s and the next residual remains ≤30 ms. |
+| 2 | synchronized | Initial acquisition after a reset of confidence requires three consecutive accepted SYNC/FOLLOW-UP pairs: the first establishes the reference and the next two must each have an absolute residual ≤30 ms. An already locked receiver tolerates one isolated missed pair if its age is <3.5 s and the next absolute residual remains ≤30 ms. |
 | 3 | holdover | Previously confirmed convergence, age from 3.5 to <15 s, estimate using the local clock. Accuracy is not the same as state 2. |
 | 4 | reacquiring | Temporary convergence, estimated time without confirmed lock. |
 
@@ -120,7 +120,7 @@ Capability description: `rtc.time` resource ID=5, kind=5, opcode=0x65, actions b
 
 ---
 
-During OTA maintenance, the source continues reading DS3231, but autonomous synchronisation transmissions pause temporarily. Receivers use holdover and resynchronise after lease expiry or release. The calendar is not written during a routine update. [Maintenance](MAINTENANCE_EN.md).
+During OTA maintenance, the source continues reading DS3231, but autonomous synchronisation transmissions pause temporarily. Previously locked receivers enter holdover from 3.5 s until <15 s after their last accepted pair, then report invalid time if no new pair arrives. They reacquire after transmissions resume. The calendar is not written during a routine update. [Maintenance](MAINTENANCE_EN.md).
 
 ## Autonomous I²C bus release (26/12/2026)
 

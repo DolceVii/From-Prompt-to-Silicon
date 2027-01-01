@@ -83,7 +83,7 @@ The worker measures actual execution cycles and associates the result with the t
 
 ## 3.1 Time synchronization and I²C bus release
 
-The DS3231 on Node1 provides UTC. Receivers combine SYNC and FOLLOW with a sequence number and transmission-completion timestamp. Quality q1 denotes a valid source, q2 a synchronized receiver, and q4 unconfirmed relock. Loss of confidence is not concealed. The RTC driver performs active bus clear when detecting lines that are not free or a STOP failure, as described in UM10204 [10].
+The DS3231 on Node1 provides UTC. Receivers combine SYNC and FOLLOW with a sequence number and transmission-completion timestamp. Quality q1 denotes a valid source, q2 a synchronized receiver, and q4 unconfirmed relock. Initial acquisition after confidence resets requires three consecutive accepted pairs, since the first establishes the reference and the next two must each pass the absolute residual threshold of 30 ms. Loss of confidence is not concealed. The RTC driver performs active bus clear when detecting lines that are not free or a STOP failure, as described in UM10204 [10].
 
 ```c
 for(uint8_t i=0;i<9;i++){

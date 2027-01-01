@@ -78,18 +78,18 @@
   "unified_report": {
     "path": "docs/NLP_BUS_Experimental_Report_20261225.pdf",
     "pages": 47,
-    "sha256": "d0aa4b4bdf4df7b494c92bd9f9c66befaf6cb84ca4172017cac081d07f93bd89",
+    "sha256": "dd00151705f7ae9b514e5eed0bdc69ba08469ee4602f57c97492f688ef0de64f",
     "historical_pages": 45,
     "supplement": "app-v29 Timer1 and long-duration test evidence, pp. 45-46 before bibliography p. 47",
     "source_commit": "191a8cf56ab0e418daa8148bddf23715320763e2",
     "original_sha256": "d6237e2e57361a63596742a37184c5b57c0193952c03c12732f953b31199d5ad",
     "language": "el",
-    "editorial_revision": "2027-01-01. Clarify extended SM_REQ, optional query nonce, condition-level pooled goodput and Grace/ISO bibliography in both editions. Original file and hash remain in the pinned source commit. Clarify LCD SRAM-buffer observation and cached q2 in both reports. Remove clipped obsolete text from Greek pages 18 and 22; visible rendering, text and figures unchanged.",
+    "editorial_revision": "2027-01-01. Clarify extended SM_REQ, optional query nonce, condition-level pooled goodput and Grace/ISO bibliography in both editions. Original file and hash remain in the pinned source commit. Clarify LCD SRAM-buffer observation and cached q2 in both reports. Remove clipped obsolete text from Greek pages 18 and 22; visible rendering, text and figures unchanged. Clarify that fresh RTC lock requires three pairs and two consistent transitions (p. 14 in both editions).",
     "english_edition": {
       "path": "docs/NLP_BUS_Research_Analysis_EN.pdf",
       "pages": 47,
       "language": "en",
-      "sha256": "e1522f875742e491c3227f679a690b19ebc1cbae4e1971952cce10c867a0a9a2"
+      "sha256": "4a47f8d57875e4a3566bf31ee8324304a5b26352c15b321495007a8cb18d7226"
     }
   },
   "e21_recovery": {
