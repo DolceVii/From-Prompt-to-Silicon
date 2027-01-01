@@ -20,7 +20,7 @@ The following index links measured results to the public supporting artifacts. H
 
 ## Immutable provenance and citation
 
-These commits are public, immutable Git object references. A dataset reference includes its author, title, revision or year and corresponding URL. The release manifest identifies the pinned deployment version and editorial changes.
+These commits are public, immutable Git object references. A dataset reference includes its author, title, revision or year and corresponding URL. The release manifest identifies the pinned deployment version and current file checksums.
 
 | Artifact | Immutable reference |
 |---|---|

@@ -84,7 +84,7 @@
     "source_commit": "191a8cf56ab0e418daa8148bddf23715320763e2",
     "original_sha256": "d6237e2e57361a63596742a37184c5b57c0193952c03c12732f953b31199d5ad",
     "language": "el",
-    "editorial_revision": "2027-01-01. Clarify extended SM_REQ, optional query nonce, condition-level pooled goodput and Grace/ISO bibliography in both editions. Original file and hash remain in the pinned source commit. Clarify LCD SRAM-buffer observation and cached q2 in both reports. Remove clipped obsolete text from Greek pages 18 and 22; visible rendering, text and figures unchanged. Clarify that fresh RTC lock requires three pairs and two consistent transitions (p. 14 in both editions).",
+    "editorial_revision": "2027-01-01. Current matched Greek and English technical reports.",
     "english_edition": {
       "path": "docs/NLP_BUS_Research_Analysis_EN.pdf",
       "pages": 47,
@@ -125,14 +125,14 @@
   },
   "windows_package": {
     "path": "install/NLP_BUS_2.1.0.zip",
-    "contents": "V29 deployment snapshot with documented editorial wording changes. Firmware, experimental data, and all non-listed files are identical to the pinned release.",
+    "contents": "V29 deployment snapshot with current Greek documentation. Firmware and experimental data match the pinned release.",
     "excludes": [
       "docs/NLP_BUS_Experimental_Report_20261225.pdf",
       "docs/media/",
       "experiments/flipper-analyzer/media/"
     ],
     "source_commit": "151e173a160d3beedd594c6c742bd2616f8c1e05",
-    "sha256": "9826068b114b390ae4271bdffb11596eb2fefaa51d34929f9648ff0addc89b6a",
+    "sha256": "3118893b66d4d65cab0d1900496670d6a1af2e20cafb6de2ec5ec6fbe58f2516",
     "files": 255,
     "original_sha256": "e3cefbd64dfab05ceba5f260fd767bde72d7197d4b9d06af2300f80c7b68b528",
     "editorial_overrides": {
@@ -142,7 +142,7 @@
       },
       "docs/NLP_BUS_Research_Analysis_GR.md": {
         "original_sha256": "22ff466ad74a82f16eb6dbdb6b20a6ccfe1e9c8d45d1aca5972403b7b7c6e912",
-        "sha256": "5a9e0863d1f7c2d4f8aee60b1299b72454a198215d366366f68eaa0ec283e448"
+        "sha256": "67f00296f45f14aa7da908d8a96c0fca39c8c3a2ba739cd29b63375ba934febd"
       },
       "docs/README.md": {
         "original_sha256": "b57a5c712e3a5b91b89690ed034e57cee18249ac335aa7d666b71b8bd176d3b1",
@@ -174,7 +174,7 @@
       },
       "docs/RTC_GR.md": {
         "original_sha256": "733a51ba6e7cb623f4a85e0f80223ae408f9f063f5ad75fca5182b60e5d8f6f5",
-        "sha256": "2ac42cf163438bc3508bf336b5bc199314d8b8840af460208df7172a4db3a96e"
+        "sha256": "2fad6971a8f781a27edcbf221b29cedfe6d26ecbce0ee5966a950b98bf7b8909"
       },
       "docs/TRACE_GR.md": {
         "original_sha256": "ed7e98d6810670e2179a478b13cf6e014947400cf3d5f89c9580f4c189a4ec75",
@@ -183,6 +183,18 @@
       "docs/TUTORIAL_GR.md": {
         "original_sha256": "ca353fe946f56ca4e8d6f4a76dfe33cffe3dae6f231dde1c1ffa833daae0778a",
         "sha256": "16616adc0a1666d0e25554856be45064a6c983cc5b915ef3e90e442d4230a715"
+      },
+      "docs/BIBLIOGRAPHY_GR.md": {
+        "original_sha256": "c2494840a5739c5aa81741db9a3cb5a3e869c85793927920cdbeab0f2f4dab75",
+        "sha256": "20e3e2375154e4d51f44f355ad00aa11d51a78e632cc125a72258da965401227"
+      },
+      "docs/NLP_BUS_Corrections_v28_GR.md": {
+        "original_sha256": "618e58893c45cc8b6e49d9206491a0d005443019429106a4cd8d30b337e24716",
+        "sha256": "212c7f9068a433b53fb9206f709f20ea34bbf7cf76702362ded5a950d8ff95e6"
+      },
+      "docs/SECURITY_MODEL_GR.md": {
+        "original_sha256": "7a2b9ea4be2d5bf1a45f67a8c5859ac38d077e5425e1c22c595e33c1c5cb4ae3",
+        "sha256": "59a1b379cd8fcfc95c742dc76e087bbc58cb68bbca270ace94ad107b619f4b94"
       }
     }
   },

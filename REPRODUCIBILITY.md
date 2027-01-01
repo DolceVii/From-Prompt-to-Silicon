@@ -47,7 +47,7 @@ These use fake AVR registers or portable functions; they are not cycle-accurate 
 
 The documented Windows setup uses the adaptive controller. Provisioning a new MCU requires initial bootloader installation and private local credentials. Provisioning and active tests require deliberate operator action, with only one serial controller active. The public release excludes the private root HEX, keys and EEPROM. Initial provisioning and historical hardware probes are not all reproducible from the public artifact alone.
 
-The [evidence index](docs/EVIDENCE_INDEX.md) lists the available live experiment utilities, frozen datasets and analysis. Live probes require the protocol, maintenance and hardware prerequisites. The [release manifest](docs/NLP_BUS_Release_Manifest.json) identifies the pinned deployment version, firmware and data hashes, and editorial changes. Historical verification requires a full Git clone because the deployment archive lacks historical Git objects.
+The [evidence index](docs/EVIDENCE_INDEX.md) lists the available live experiment utilities, frozen datasets and analysis. Live probes require the protocol, maintenance and hardware prerequisites. The [release manifest](docs/NLP_BUS_Release_Manifest.json) identifies the pinned deployment version, firmware and data hashes, and the download checksums. Historical verification requires a full Git clone because the deployment archive lacks historical Git objects.
 
 ## Availability and limitations
 
