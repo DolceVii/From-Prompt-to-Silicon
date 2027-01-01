@@ -78,7 +78,7 @@
   "unified_report": {
     "path": "docs/NLP_BUS_Experimental_Report_20261225.pdf",
     "pages": 56,
-    "sha256": "b99498e2633ae7f4b44e7097c275d28089b4d062cbc7a34cecb8956e1add435d",
+    "sha256": "da628b7c07891cabdcf3b10e3ac6b7156880f0b6a123a18c0291064c35b30da1",
     "historical_pages": 44,
     "supplement": "Current v29 architecture and validation pp. 1-10, historical evidence index p. 11, historical evidence pp. 12-55, bibliography p. 56",
     "source_commit": "191a8cf56ab0e418daa8148bddf23715320763e2",
@@ -89,7 +89,7 @@
       "path": "docs/NLP_BUS_Research_Analysis_EN.pdf",
       "pages": 56,
       "language": "en",
-      "sha256": "9867a548a58fd814888ed08a7e826266b9f788e1be76225c8a313df3dea8afc7",
+      "sha256": "0ed5a7d6408aefa1b2c1600a9e9f91885c5305d7fb7a584847575e39fafa8adf",
       "reflow_source_sha256": "4a47f8d57875e4a3566bf31ee8324304a5b26352c15b321495007a8cb18d7226"
     },
     "reflow_source_commit": "328d5854f182144c1531717f53af26d3702e2240",
@@ -137,7 +137,7 @@
       "experiments/flipper-analyzer/media/"
     ],
     "source_commit": "151e173a160d3beedd594c6c742bd2616f8c1e05",
-    "sha256": "8b1645a054208cf66b4765235b240a17a9a998d71b1f5833263cc2ef1bdd2cea",
+    "sha256": "2e99ac941a1293cac9a7fa4eb2d5809c4e3cac5fc3540c69fd5d6f206bb3060f",
     "files": 255,
     "original_sha256": "e3cefbd64dfab05ceba5f260fd767bde72d7197d4b9d06af2300f80c7b68b528",
     "editorial_overrides": {
@@ -203,7 +203,7 @@
       },
       "docs/TINYML_GR.md": {
         "original_sha256": "7bd476b39653fe5f7884c2a04e2697a007759aca71e1d9e2faa834a22730131c",
-        "sha256": "513b69c859a192ba0ed09dc33bd068087b65a7675a3de5b6de04aa38238fab43"
+        "sha256": "fef396d20073f1b7a1a4546d5cdd5fe6128cb3338d53d1b5c6dfef748fc41469"
       },
       "docs/BOOT_PROTOCOL_DRAFT_GR.md": {
         "original_sha256": "c7a0f13d7f408e87897f5affabb4ec238f1d335915a4fd2c72961f2505b09ffa",

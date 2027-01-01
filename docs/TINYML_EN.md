@@ -41,7 +41,7 @@ Training estimates two parameters by maximum likelihood, with a small regularisa
 
 `z_Q8 = 383 - 252 × (rate_kbit - 54)`
 
-The sigmoid function uses a 65-point table in PROGMEM and integer interpolation. The prediction is returned in thousandths (0 to 1000). The new code adds no permanent static RAM to the earlier LCD/GPIO firmware. The table uses Flash. The application with TinyML occupies 6,414 B on 328P and 6,476 B on 328PB (841 B static RAM).
+The sigmoid function uses a 65-entry table (130 B) in program Flash (PROGMEM) and integer interpolation. The prediction is returned in thousandths (0 to 1000). The inference implementation has no separate permanent SRAM allocation for the table. The full current v29 normal applications occupy 23,650 B Flash on 328P and 23,704 B on 328PB, both with 1,546 B static SRAM. The trace applications occupy 21,126 B and 21,180 B Flash respectively, both with 1,637 B static SRAM. The 328P trace profile is compiled only; the other three profiles were physically verified in the tested installation. These figures are for the complete application, not the model alone. See the [release manifest](NLP_BUS_Release_Manifest.json).
 
 ## Usage
 
@@ -68,7 +68,7 @@ Author: Georgios Kourtidis, From Prompt to Silicon / NLP-BUS, https://github.com
 Same v28 firmware and trained model. 32/32 matched blocks, 768 real requests. First-attempt failures: TinyML 3/384, rule 0/384, final losses 0. Identical decision in 16/16 comparisons. General superiority of TinyML is not established. The host trains a separate shadow challenger only on the initial pairs, with a frozen held-out evaluation and without deployment. Stress at 48 kbit/s: 8/8 complete pairs, 384 requests, 0 final losses. This is not merged with the main test. Recheck: 255 host, 189 peer, 0 final losses, minimum watermark 286 B. [E14 analysis](NLP_BUS_E14_Analysis_EN.md) | [Data](NLP_BUS_E14_Validation_20261226.json) | [Protocol comparison](PROTOCOL_COMPARISON_EN.md) | [Fault matrix](FAULT_MATRIX_EN.md).
 
 
-The existing MCU model remains the verified model. Online host training was evaluated using 9,323 initial requests and 13,985 predictions before each update. Log loss: time-ordered logistic regression 0.05496, simple Beta 0.05090, target-only logistic regression 0.05531. The new model is not used for control without demonstrated superiority in controlled physical tests. The reduction of losses in 2.1.0 is not attributed to online training. The change was in the communication infrastructure.
+The existing MCU model remains the verified model. An online-learning algorithm on the host was evaluated by offline chronological replay of recorded data outside the operational control loop, using 9,323 initial requests and 13,985 predictions before each update. Log loss: time-ordered logistic regression 0.05496, simple Beta 0.05090, target-only logistic regression 0.05531. The new model is not used for control without demonstrated superiority in controlled physical tests. The reduction of losses in 2.1.0 is not attributed to online training. The change was in the communication infrastructure.
 
 ## Supplementary evaluation E20
 
