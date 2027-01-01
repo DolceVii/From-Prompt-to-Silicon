@@ -1,0 +1,1171 @@
+{
+  "capture_completed_local": "2027-01-01T21:58:09.9754256+02:00",
+  "scope": "Actual SRAM display buffer and LCD-driver update reads after one title write per node. No host time writes after title. Not optical verification or endurance.",
+  "license": "CC BY 4.0",
+  "application_version": 31,
+  "rate_bps": 48000,
+  "usb_baud": 500000,
+  "one_title_write_per_node": true,
+  "nodes": [
+    {
+      "node": 2,
+      "mode": "i2c",
+      "distinct_seconds": 12,
+      "all_consecutive": true,
+      "lcd_driver_update_delta": 16,
+      "records": [
+        {
+          "elapsed_s": 0.05,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:32 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 0.1771,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:32 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 0.304,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:32 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 0.4311,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:32 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 0.558,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:32 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 0.6852,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:32 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 0.8131,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:32 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 0.9636,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:33 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 1.0917,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:33 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 1.2183,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:33 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 1.3452,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:33 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 1.4723,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:33 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 1.5992,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:33 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 1.728,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:33 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 1.8546,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:33 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 1.9813,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:34 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 2.1196,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:34 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 2.2463,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:34 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 2.3735,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:34 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 2.5005,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:34 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 2.6275,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:34 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 2.755,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:34 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 2.8814,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:35 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 3.0085,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:35 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 3.1368,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:35 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 3.2776,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:35 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 3.4046,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:35 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 3.5317,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:35 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 3.6586,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:35 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 3.7857,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:35 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 3.9126,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:36 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 4.0648,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:36 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 4.1917,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:36 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 4.3187,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:36 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 4.4457,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:36 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 4.5728,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:36 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 4.6999,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:36 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 4.8273,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:36 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 4.9639,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:37 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 5.0919,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:37 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 5.2188,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:37 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 5.3459,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:37 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 5.473,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:37 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 5.6001,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:37 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 5.7269,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:37 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 5.8552,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:37 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 5.9821,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:38 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 6.109,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:38 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 6.2367,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:38 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 6.3632,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:38 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 6.4902,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:38 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 6.6171,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:38 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 6.7442,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:38 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 6.8713,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:38 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 6.9981,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:38 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 7.1254,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:39 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 7.2522,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:39 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 7.3793,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:39 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 7.5063,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:39 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 7.6335,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:39 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 7.7704,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:39 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 7.8973,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:39 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 8.0243,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:39 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 8.1513,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:40 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 8.2784,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:40 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 8.4055,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:40 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 8.5324,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:40 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 8.6595,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:40 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 8.8084,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:40 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 8.9355,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:40 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 9.0826,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:40 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 9.2097,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:41 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 9.3366,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:41 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 9.4637,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:41 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 9.5906,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:41 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 9.7177,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:41 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 9.8447,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:41 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 9.9716,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:41 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 10.1004,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:41 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 10.2278,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:42 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 10.3798,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:42 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 10.5068,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:42 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 10.6438,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:42 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 10.7709,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:42 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 10.8979,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:42 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 11.044,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:42 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 11.1709,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:43 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 11.298,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:43 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 11.425,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:43 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 11.552,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:43 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 11.679,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:43 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 11.806,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:43 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 11.933,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:43 01/01  ",
+          "quality": 2
+        }
+      ]
+    },
+    {
+      "node": 3,
+      "mode": "parallel",
+      "distinct_seconds": 13,
+      "all_consecutive": true,
+      "lcd_driver_update_delta": 16,
+      "records": [
+        {
+          "elapsed_s": 0.0227,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:44 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 0.1453,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:45 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 0.269,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:45 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 0.4078,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:45 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 0.5314,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:45 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 0.6643,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:45 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 0.7879,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:45 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 0.9105,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:45 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 1.0333,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:45 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 1.156,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:46 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 1.2787,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:46 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 1.4023,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:46 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 1.526,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:46 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 1.6488,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:46 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 1.7714,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:46 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 1.8942,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:46 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 2.0168,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:46 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 2.1395,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:47 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 2.2621,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:47 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 2.3848,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:47 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 2.5074,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:47 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 2.6443,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:47 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 2.7681,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:47 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 2.8907,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:47 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 3.0134,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:47 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 3.1361,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:48 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 3.2588,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:48 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 3.3825,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:48 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 3.5163,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:48 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 3.6389,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:48 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 3.7626,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:48 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 3.8863,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:48 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 4.0089,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:48 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 4.1317,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:48 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 4.2554,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:49 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 4.3794,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:49 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 4.5027,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:49 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 4.6255,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:49 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 4.7482,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:49 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 4.8799,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:49 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 5.0035,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:49 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 5.1262,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:49 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 5.249,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:50 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 5.3717,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:50 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 5.4942,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:50 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 5.6179,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:50 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 5.7409,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:50 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 5.8644,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:50 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 6.0001,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:50 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 6.1229,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:50 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 6.2456,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:51 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 6.3785,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:51 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 6.502,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:51 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 6.6256,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:51 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 6.7484,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:51 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 6.871,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:51 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 6.9938,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:51 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 7.1185,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:51 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 7.2421,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:52 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 7.3659,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:52 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 7.4884,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:52 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 7.6113,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:52 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 7.734,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:52 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 7.8565,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:52 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 7.9792,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:52 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 8.1028,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:52 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 8.2387,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:53 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 8.3613,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:53 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 8.4842,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:53 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 8.6068,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:53 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 8.7305,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:53 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 8.8542,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:53 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 8.977,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:53 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 9.0995,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:53 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 9.2524,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:54 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 9.375,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:54 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 9.4977,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:54 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 9.6366,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:54 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 9.7604,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:54 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 9.8839,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:54 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 10.0066,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:54 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 10.1295,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:54 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 10.2529,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:55 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 10.3756,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:55 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 10.4984,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:55 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 10.621,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:55 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 10.7437,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:55 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 10.8664,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:55 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 10.9892,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:55 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 11.1119,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:55 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 11.2496,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:56 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 11.3723,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:56 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 11.496,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:56 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 11.6196,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:56 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 11.7436,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:56 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 11.867,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:56 01/01  ",
+          "quality": 2
+        },
+        {
+          "elapsed_s": 11.9899,
+          "header": "NLP-BUS v31     ",
+          "time_line": "21:57:56 01/01  ",
+          "quality": 2
+        }
+      ]
+    }
+  ],
+  "passed": true,
+  "baseline_restored": true
+}

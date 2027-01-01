@@ -1,50 +1,80 @@
 {
   "project": "NLP-BUS 2.1.0",
-  "revision": "app-v30",
+  "revision": "app-v31",
   "date": "2027-01-01",
   "current_firmware_release": {
-    "revision": "app-v30",
-    "deployment_scope": "current firmware architecture; published physical measurements remain separately pinned to app-v29 and earlier revisions",
+    "revision": "app-v31",
+    "deployment_scope": "current firmware architecture; previously published evidence retains original version; no completed app-v31 endurance result is claimed",
     "application_profiles": {
       "Node1": {
-        "path": "firmware/app_atmega328pb.hex",
-        "sha256": "40c80ac18a75700e1ae2a87a9da9b43d2bb5d449f705c5603360ca03e5fdaa99",
-        "binary_unchanged_from": "app-v29"
+        "path": "firmware/app_atmega328pb_v31.hex",
+        "sha256": "6447dc43003643326b0baab73397afe0750a0d151aebbd26b2acceec84dd9cda",
+        "profile": "normal ATmega328PB",
+        "protocol": "2.6",
+        "flash_bytes": 24074,
+        "static_sram_bytes": 1546
       },
       "Node2": {
-        "path": "firmware/app_atmega328p.hex",
-        "sha256": "6e6203f41dc651178bac582e4df9e6a72a45abddf225beaee71e9d7a74665a40",
-        "binary_unchanged_from": "app-v29"
+        "path": "firmware/app_atmega328p_v31.hex",
+        "sha256": "a3668140731945bc1930c7edf9c61488cfb7ca57f0d51065cc6cf6a3fac3a46a",
+        "profile": "normal ATmega328P",
+        "protocol": "2.6",
+        "flash_bytes": 24020,
+        "static_sram_bytes": 1546
       },
       "Node3": {
-        "path": "firmware/app_combined_atmega328pb_v30.hex",
-        "sha256": "de7d848d784b45b849e347a9e1a58a11c7644d9457280611f564eb43a89b57a6",
-        "profile": "experimental combined memory and trace on ATmega328PB",
-        "protocol": "2.6"
+        "path": "firmware/app_combined_atmega328pb_v31.hex",
+        "sha256": "59c05e239f73d9262b9da431aa63dcf5403ad7e602f725971c146f9cb1435d54",
+        "profile": "combined memory and trace on ATmega328PB",
+        "protocol": "2.6",
+        "flash_bytes": 25536,
+        "static_sram_bytes": 1778
       }
     },
     "stage0_unchanged": true,
     "stage1_unchanged": true,
     "measurement_deployment": "2.1.0 / app-v29",
-    "build_command": ".\\build_boot.ps1 -Trace -Combined -OutputDir build\\combined",
+    "build_command": ".\\build_boot.ps1 -Combined -OutputDir build\\combined_v31",
     "compiler": "AVR-GCC 7.3.0-atmel3.6.1-arduino7",
     "source_sha256": {
-      "src/app/main.c": "18a162097261e4b55ea0540fa001b9e1ed96b54eaec07c5453af1aadd457d8a1",
-      "build_boot.ps1": "93f7ebe59c0ff7d86b0a63519ffcfa574305687e529868d8755964cd8ce4dd05",
+      "src/app/main.c": "37c3a63516066360d05829eca9014499d77e1106fd79047f4366c3cb2a0a75fa",
+      "src/app/lcd.c": "ff47065f217089e95b540cfeb6999352ee0869f16181e5d89485ff656590ae36",
+      "src/app/lcd.h": "4c8fdeb53d7000e65ba14b0820c7f7a26e8be217c00bbf5f034fbdba98fe7a7f",
+      "build_boot.ps1": "bc300df82534c6d6e6f591274c368dfcce2d625057c265993bd27b23c2dc847c",
       "tests/test_combined_guard.c": "03b7276c9577b26adee6547a12c8e12f2e63975c22fd6dba8b50610cefb46fb5",
-      "tools/verify_combined_guard.py": "58c3a2bde6f233e5fe8c9541584f3ebbf4b03604e06723c2e389160b8cb84b89"
+      "tools/verify_combined_guard.py": "58c3a2bde6f233e5fe8c9541584f3ebbf4b03604e06723c2e389160b8cb84b89",
+      "tests/test_lcd_rtc_header.c": "591ef5168634f24fbae52129523a3cf7a0f0a0e11ce6e58c6875cf6e9f505ad2",
+      "tests/test_lcd_rtc_header_host.py": "a4a39ddc11aa0878211cf0de39541727bb5f7a9770ad63f79125048c65336868",
+      "tools/nlpctl.py": "14680a29aaec065cab446eab54558a0900d37b7fa36a7558bf14c09a544856d1",
+      "tools/adaptive_link.py": "83f1c70ae51aaba882ef8ad6866fc9991a5be43a862d57dd3e9d17253b3c8e66"
     },
     "documentation": {
-      "en": "docs/COMBINED_V30_EN.md",
-      "gr": "docs/COMBINED_V30_GR.md"
+      "en": "docs/COMBINED_V31_EN.md",
+      "gr": "docs/COMBINED_V31_GR.md"
+    },
+    "lcd_header_mode": {
+      "action": 4,
+      "printable_ascii_bytes": 16,
+      "capability_mask": 31,
+      "status_clock_boolean": true,
+      "native_rtc_line": "HH:MM:SS dd/mm [quality marker]",
+      "invalid_line": "--:--:-- --/-- !"
     },
     "runtime_package": {
-      "path": "install/NLP_BUS_v30_Runtime.zip",
-      "sha256": "e3c81889cab2239192b998c58ba61b30d6e013dd336e90142ec3c7180be52221",
-      "bytes": 125781,
+      "path": "install/NLP_BUS_v31_Runtime.zip",
+      "sha256": "1195453804901b9483151a444fb6029fa1fd5e79fc1cc68f26574b81d3a855f4",
+      "bytes": 127329,
       "files": 26,
-      "builder": "tools/build_v30_runtime.py",
-      "host_revision": "2.1.0-h2"
+      "builder": "tools/build_v31_runtime.py",
+      "host_revision": "2.1.0-h3"
+    },
+    "native_rtc_evidence": {
+      "path": "docs/NLP_BUS_v31_Native_RTC_20270101.json",
+      "sha256": "2128d55a8c952668dece20b766e752db1412e9ea1c9f7425972819eb159478b4",
+      "scope": "Short physical SRAM and LCD-driver readback, not optical verification or endurance",
+      "i2c_distinct_consecutive_seconds": 12,
+      "parallel_distinct_consecutive_seconds": 13,
+      "license": "CC BY 4.0"
     }
   },
   "measurement_deployment": {
@@ -128,18 +158,18 @@
   "unified_report": {
     "path": "docs/NLP_BUS_Experimental_Report_20261225.pdf",
     "pages": 56,
-    "sha256": "90749eac56065830dc90a349ddb895a16776221a43ceb081980696c990e7d103",
+    "sha256": "b312a0a7f3629e5995c057c6e5b348f31a961bb9c5c1ef9c5c87cbffed082e6b",
     "historical_pages": 44,
-    "supplement": "Current v30 architecture and separate v29 measurements pp. 1-10, D8 example and historical evidence index p. 11, historical evidence pp. 12-55, bibliography p. 56",
+    "supplement": "Current v31 architecture and separately attributed historical measurements pp. 1-10, D8 example and historical evidence index p. 11, historical evidence pp. 12-55, bibliography p. 56",
     "source_commit": "191a8cf56ab0e418daa8148bddf23715320763e2",
     "original_sha256": "d6237e2e57361a63596742a37184c5b57c0193952c03c12732f953b31199d5ad",
     "language": "el",
-    "editorial_revision": "2027-01-01. Matched Greek and English technical reports centered on app-v30, retaining the original measurement revisions and a separate mixed-version D8 FAP example.",
+    "editorial_revision": "2027-01-01. Matched Greek and English technical reports centered on app-v31, retaining the actual firmware revisions of the historical measurements and mixed-version D8 FAP example.",
     "english_edition": {
       "path": "docs/NLP_BUS_Research_Analysis_EN.pdf",
       "pages": 56,
       "language": "en",
-      "sha256": "199ad3cc429addc3c30ffdaa8a522ec7449d80b04e0f0f651e51dc4e4e718932",
+      "sha256": "8ba4f87b3b4d7ac4a61f35eeda551000c2617b41bf655fc5ba16efc18f5fa98a",
       "reflow_source_sha256": "4a47f8d57875e4a3566bf31ee8324304a5b26352c15b321495007a8cb18d7226"
     },
     "reflow_source_commit": "328d5854f182144c1531717f53af26d3702e2240",
@@ -159,6 +189,14 @@
       "scope": "separate controlled anonymous V30 broadcast at 48 kbit/s after the FAP transfer; no analogue voltage measurement",
       "license": "CC BY 4.0",
       "presentation": "Monochrome vector waveform matching the existing measured-waveform template; no alteration to timing data"
+    },
+    "current_rtc_evidence": {
+      "path": "docs/NLP_BUS_v31_Native_RTC_20270101.json",
+      "sha256": "2128d55a8c952668dece20b766e752db1412e9ea1c9f7425972819eb159478b4",
+      "scope": "Short physical SRAM and LCD-driver readback, not optical verification or endurance",
+      "i2c_distinct_consecutive_seconds": 12,
+      "parallel_distinct_consecutive_seconds": 13,
+      "license": "CC BY 4.0"
     }
   },
   "e21_recovery": {
@@ -469,14 +507,15 @@
     "final_losses": 0
   },
   "host_maintenance": {
-    "revision": "2.1.0-h2",
+    "revision": "2.1.0-h3",
     "date": "2027-01-01",
-    "scope": "local host mailbox lifecycle and resource-index matching",
+    "scope": "local mailbox lifecycle, resource-index matching and typed RTC header LCD action",
     "source_sha256": {
-      "tools/adaptive_link.py": "f40bc06ca42670eb69a7ff53eaff9d9b80c776553682cf2f4f81f9669336fdad",
-      "tools/nlpctl.py": "facad52eecee41d4e5ea3f5e7de90ea522fdf88762f03478e62cd666d4da4eaa",
+      "tools/adaptive_link.py": "83f1c70ae51aaba882ef8ad6866fc9991a5be43a862d57dd3e9d17253b3c8e66",
+      "tools/nlpctl.py": "14680a29aaec065cab446eab54558a0900d37b7fa36a7558bf14c09a544856d1",
       "tests/test_mailbox_lifecycle.py": "e0c015dbe02e5480b2a318f396b34d4a3a65ab91f35ff08e67052c69666138de",
-      "tests/test_resource_discovery.py": "7a75d873418134f441cd525daeb67d4bcdcd62b856e06416325bf6e01025281c"
+      "tests/test_resource_discovery.py": "7a75d873418134f441cd525daeb67d4bcdcd62b856e06416325bf6e01025281c",
+      "tests/test_lcd_rtc_header_host.py": "a4a39ddc11aa0878211cf0de39541727bb5f7a9770ad63f79125048c65336868"
     },
     "measurement_deployment": "2.1.0 / app-v29",
     "firmware_unchanged": true,
@@ -490,5 +529,68 @@
     "payload_bytes": 15768,
     "measurement_deployment": "Node1/2 app-v29, Node3 app-v30",
     "scope": "separate example; not all-v30 endurance data"
+  },
+  "archived_v30_release": {
+    "revision": "app-v30",
+    "deployment_scope": "archived app-v30 architecture; original D8 pulse and mixed-version example retain provenance",
+    "application_profiles": {
+      "Node1": {
+        "path": "firmware/app_atmega328pb.hex",
+        "sha256": "40c80ac18a75700e1ae2a87a9da9b43d2bb5d449f705c5603360ca03e5fdaa99",
+        "binary_unchanged_from": "app-v29"
+      },
+      "Node2": {
+        "path": "firmware/app_atmega328p.hex",
+        "sha256": "6e6203f41dc651178bac582e4df9e6a72a45abddf225beaee71e9d7a74665a40",
+        "binary_unchanged_from": "app-v29"
+      },
+      "Node3": {
+        "path": "firmware/app_combined_atmega328pb_v30.hex",
+        "sha256": "de7d848d784b45b849e347a9e1a58a11c7644d9457280611f564eb43a89b57a6",
+        "profile": "experimental combined memory and trace on ATmega328PB",
+        "protocol": "2.6"
+      }
+    },
+    "stage0_unchanged": true,
+    "stage1_unchanged": true,
+    "measurement_deployment": "2.1.0 / app-v29",
+    "build_command": ".\\build_boot.ps1 -Trace -Combined -OutputDir build\\combined",
+    "compiler": "AVR-GCC 7.3.0-atmel3.6.1-arduino7",
+    "source_sha256": {
+      "src/app/main.c": "18a162097261e4b55ea0540fa001b9e1ed96b54eaec07c5453af1aadd457d8a1",
+      "build_boot.ps1": "93f7ebe59c0ff7d86b0a63519ffcfa574305687e529868d8755964cd8ce4dd05",
+      "tests/test_combined_guard.c": "03b7276c9577b26adee6547a12c8e12f2e63975c22fd6dba8b50610cefb46fb5",
+      "tools/verify_combined_guard.py": "58c3a2bde6f233e5fe8c9541584f3ebbf4b03604e06723c2e389160b8cb84b89"
+    },
+    "documentation": {
+      "en": "docs/COMBINED_V30_EN.md",
+      "gr": "docs/COMBINED_V30_GR.md"
+    },
+    "runtime_package": {
+      "path": "install/NLP_BUS_v30_Runtime.zip",
+      "sha256": "e3c81889cab2239192b998c58ba61b30d6e013dd336e90142ec3c7180be52221",
+      "bytes": 125781,
+      "files": 26,
+      "builder": "tools/build_v30_runtime.py",
+      "host_revision": "2.1.0-h2"
+    },
+    "source_commit": "99a5f23657786517f60b1e213e277d013aedb7b6"
+  },
+  "historical_firmware_scope": "The top-level firmware_sha256/application_profiles/hardware_verified/compiled_only/flash_sram_bytes fields describe the frozen app-v29 measurement deployment, not current app-v31.",
+  "archived_host_h2": {
+    "revision": "2.1.0-h2",
+    "date": "2027-01-01",
+    "scope": "local host mailbox lifecycle and resource-index matching",
+    "source_sha256": {
+      "tools/adaptive_link.py": "f40bc06ca42670eb69a7ff53eaff9d9b80c776553682cf2f4f81f9669336fdad",
+      "tools/nlpctl.py": "facad52eecee41d4e5ea3f5e7de90ea522fdf88762f03478e62cd666d4da4eaa",
+      "tests/test_mailbox_lifecycle.py": "e0c015dbe02e5480b2a318f396b34d4a3a65ab91f35ff08e67052c69666138de",
+      "tests/test_resource_discovery.py": "7a75d873418134f441cd525daeb67d4bcdcd62b856e06416325bf6e01025281c"
+    },
+    "measurement_deployment": "2.1.0 / app-v29",
+    "firmware_unchanged": true,
+    "frozen_installer_contains_host_maintenance": false,
+    "installer_refresh_scope": "English comments and invalid interval diagnostic text; firmware and command logic unchanged",
+    "source_commit": "99a5f23657786517f60b1e213e277d013aedb7b6"
   }
 }

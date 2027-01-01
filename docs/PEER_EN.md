@@ -39,7 +39,7 @@ Author: Georgios Kourtidis, From Prompt to Silicon / NLP-BUS, https://github.com
 
 ## Distributed shared SRAM
 
-The [combined app-v30 profile](COMBINED_V30_EN.md) provides the same bounded memory service on Node3, in addition to its separate trace buffer. With three memory-capable nodes, the logical capacity is 192 B (six 32 B blocks), not a single coherent physical memory. The raw-edge capture and active local copy job cannot start over one another. The v29 experiment results below retain their original two-owner scope.
+The [combined app-v31 profile](COMBINED_V31_EN.md) provides the same bounded memory service on Node3, in addition to its separate trace buffer. With three memory-capable nodes, the logical capacity is 192 B (six 32 B blocks), not a single coherent physical memory. The raw-edge capture and active local copy job cannot start over one another. The v29 experiment results below retain their original two-owner scope.
 
 The two storage nodes each provide two 32 B blocks. Each region is identified by its node UID, region number and offset within the region. A total of 128 B is distributed across the two nodes. There is no single physical memory or automatic cache coherence. In the measured v29 deployment, Node3 was an observer without a shared SRAM region of its own. The service appears in `describe` as `mem.shared`, with parameters 2 and 32.
 

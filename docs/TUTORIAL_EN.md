@@ -1,8 +1,8 @@
-# NLP-BUS app-v30 installation guide (Windows)
+# NLP-BUS app-v31 installation guide (Windows)
 
 English | [Ελληνικά](TUTORIAL_GR.md)
 
-This guide covers the current app-v30 firmware and host revision 2.1.0-h2. For already provisioned nodes, the [portable runtime](../install/NLP_BUS_v30_Runtime.zip?raw=true) includes the host tools and current application images. Initial provisioning and compilation require a full checkout; run the following commands there. When this Stage 0 series is already installed, ISP is not required again. The procedure continues at Step 4.
+This guide covers the current app-v31 firmware and host revision 2.1.0-h3. For already provisioned nodes, the [portable runtime](../install/NLP_BUS_v31_Runtime.zip?raw=true) includes the host tools and current application images. Initial provisioning and compilation require a full checkout; run the following commands there. When this Stage 0 series is already installed, ISP is not required again. The procedure continues at Step 4.
 
 ## 1. Materials and wiring
 
@@ -40,7 +40,7 @@ python -m serial.tools.list_ports -v
 Optional compilation without programming a microcontroller:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File build_boot.ps1 -Trace -Combined
+powershell -NoProfile -ExecutionPolicy Bypass -File build_boot.ps1 -Combined
 python -m unittest discover -s tests -v
 python tools/verify_combined_guard.py
 ```
@@ -79,13 +79,13 @@ Copy the actual 22-hex-character UID from the result. For Node1/328PB, for examp
 
 ```powershell
 python tools/updater.py --port COM8 --baud 250000 upload --legacy-quiet --uid UID --key-file private/node1/key.bin --component stage1 --version 1 --hex firmware/stage1_atmega328pb.hex
-python tools/updater.py --port COM8 --baud 250000 upload --legacy-quiet --uid UID --key-file private/node1/key.bin --component app --version 30 --hex firmware/app_atmega328pb.hex --run
+python tools/updater.py --port COM8 --baud 250000 upload --legacy-quiet --uid UID --key-file private/node1/key.bin --component app --version 31 --hex firmware/app_atmega328pb_v31.hex --run
 python tools/updater.py --port COM8 --baud 250000 discover
 ```
 
 The `--legacy-quiet` argument is required for initial installation from Stage 0 without an application, or for recovery of older firmware that does not support leases. Before using it on a shared bus, ensure communication is temporarily quiet. For subsequent updates of a compatible application supporting maintenance leases, do not use it. Automatic maintenance is enabled by default.
 
-Use the correct image for each node: Node1 normal PB (`app_atmega328pb.hex`), Node2 normal P (`app_atmega328p.hex`), Node3 combined PB (`app_combined_atmega328pb_v30.hex`). Node3 uses PB Stage 1; Node2 uses P Stage 1. In a fresh installation, the example version 30 applies to the application, not Stage 1. All 15 Stage 1 page commands and 207 application page commands must be accepted, and `VERIFIED` must appear. The final discovery should report `application`. For subsequent updates, use an authorized version greater than the installed version, independently for each component. Do not reuse a version for a different image.
+Use the correct image for each node: Node1 normal PB (`app_atmega328pb_v31.hex`), Node2 normal P (`app_atmega328p_v31.hex`), Node3 combined PB (`app_combined_atmega328pb_v31.hex`). Node3 uses PB Stage 1; Node2 uses P Stage 1. In a fresh installation, the example version 31 applies to the application, not Stage 1. All 15 Stage 1 page commands and 207 application page commands must be accepted, and `VERIFIED` must appear. The final discovery should report `application`. For subsequent updates, use an authorized version greater than the installed version, independently for each component. Do not reuse a version for a different image.
 
 ## 5. Updating another node through NLP-BUS
 
@@ -128,7 +128,7 @@ See the [agent guide](AGENT_EN.md) and [tool schema](AI_TOOLS.json). Inventory a
 
 ## 11. What was verified and what was not
 
-In previous hardware studies, Stage 0 was installed once on the three nodes. Writing Stage 1 and the application through USB and D8 was verified, and the combined rate tests passed 900/900 packets at 500 kbaud/48 kbit/s. Verification covered 6/9 routes through Node1 and Node3, GPIO D4, two LCDs and local TinyML execution on all three nodes. See the [detailed results](BOOT_BUILD_TEST_EN.md) and [architecture](BOOT_PROTOCOL_DRAFT_EN.md). [Experimental stability results](STABILITY_EN.md). The measurements cited here retain their original deployment versions and are not an app-v30 endurance result. Using different hardware requires new measurements rather than assuming these rates apply universally.
+In previous hardware studies, Stage 0 was installed once on the three nodes. Writing Stage 1 and the application through USB and D8 was verified, and the combined rate tests passed 900/900 packets at 500 kbaud/48 kbit/s. Verification covered 6/9 routes through Node1 and Node3, GPIO D4, two LCDs and local TinyML execution on all three nodes. See the [detailed results](BOOT_BUILD_TEST_EN.md) and [architecture](BOOT_PROTOCOL_DRAFT_EN.md). [Experimental stability results](STABILITY_EN.md). The measurements cited here retain their original deployment versions and are not an app-v31 endurance result. Using different hardware requires new measurements rather than assuming these rates apply universally.
 
 ## 12. Protection and licence
 
@@ -136,14 +136,14 @@ The `private/` directory is retained locally or in a controlled encrypted backup
 
 ## Distributed shared SRAM and digital capture
 
-All three current app-v30 nodes provide the `mem.shared` service, with two 32 B regions per node, for 192 B of logical capacity. The commands sm-info/open/read/cas/copy/job-status are described in the [PEER guide](PEER_EN.md). Node3 uses the combined PB profile, retaining a distinct 208 B trace area for decoded frames or raw edges. Raw capture and an active local copy job are mutually exclusive. See the [combined-profile guide](COMBINED_V30_EN.md) and [trace guide](TRACE_EN.md). Do not use a second serial communication program during testing or programming.
+All three current app-v31 nodes provide the `mem.shared` service, with two 32 B regions per node, for 192 B of logical capacity. The commands sm-info/open/read/cas/copy/job-status are described in the [PEER guide](PEER_EN.md). Node3 uses the combined PB profile, retaining a distinct 208 B trace area for decoded frames or raw edges. Raw capture and an active local copy job are mutually exclusive. See the [combined-profile guide](COMBINED_V31_EN.md) and [trace guide](TRACE_EN.md). Do not use a second serial communication program during testing or programming.
 
 ## Unified offline release verification
 
-The complete current firmware profiles are compiled with `build_boot.ps1 -Trace -Combined` (not with the historical PHY demo `build.ps1`). From a clean copy on the Windows PC:
+The complete current firmware profiles are compiled with `build_boot.ps1 -Combined` (not with the historical PHY demo `build.ps1`). From a clean copy on the Windows PC:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File VERIFY_OFFLINE.ps1
 ```
 
-The runner checks Python, native C, the historical AVR build and exact published HEX files, data and archive. Run `python tools/verify_combined_guard.py` for current combined-profile guards and `python tools/build_v30_runtime.py --check` for the portable runtime. It does not open COM, install tools or require keys. It requires the already documented AVR-GCC and MSVC Build Tools. AVR simulation and physical experiments are separate checks.
+The runner checks Python, native C, the current AVR build and exact current HEX files, data and archive. Run `python tools/verify_combined_guard.py` for current combined-profile guards and `python tools/build_v31_runtime.py --check` for the portable runtime. It does not open COM, install tools or require keys. It requires the already documented AVR-GCC and MSVC Build Tools. AVR simulation and physical experiments are separate checks.

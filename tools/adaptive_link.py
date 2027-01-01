@@ -197,7 +197,8 @@ def service_requests(link,allowed,session_id,session_started_wall):
                 result=ml_request(link,uid,rate)
             elif req.get('type')=='lcd':
                 payload=bytes.fromhex(req['payload']);action=payload[0] if payload else -1
-                if (action,len(payload)) not in ((0,1),(1,3),(2,33),(3,7)):raise ValueError('Invalid LCD request')
+                if (action,len(payload)) not in ((0,1),(1,3),(2,33),(3,7),(4,17)):raise ValueError('Invalid LCD request')
+                if action==4 and any(c<32 or c>126 for c in payload[1:]):raise ValueError('Invalid LCD header')
                 result=lcd_request(link,uid,payload)
             else:
                 action=int(req['action']);arg=int(req['arg'])

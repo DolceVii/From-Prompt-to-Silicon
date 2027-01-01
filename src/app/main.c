@@ -447,7 +447,7 @@ static void handle(decoder*d,uint8_t from_usb){
   uint8_t index=d->bytes[14],b[40],*p=b+14,n=0;uint16_t a=0,c=0;const char*name=0;
   p[0]=0;p[1]=index;p[2]=index+1;p[3]=index+1;p[4]=1;
   if(index==0){p[4]|=2|(led_mode?4:0);p[5]=GPIO;p[6]=0x0f;a=4;c=led_interval;name=name_gpio;n=7;}
-  else if(index==1){uint8_t ls[15];lcd_status(ls);p[4]|=(ls[1]?2:0)|(ls[4]?4:0);p[5]=LCD;p[6]=0x0f;a=ls[0];c=ls[2];name=name_lcd;n=8;}
+  else if(index==1){uint8_t ls[15];lcd_status(ls);p[4]|=(ls[1]?2:0)|(ls[4]?4:0);p[5]=LCD;p[6]=0x1f;a=ls[0];c=ls[2];name=name_lcd;n=8;}
   else if(index==2){p[4]|=2;p[5]=ML;p[6]=1;a=1;c=link_ml_recommend();name=name_ml;n=7;}
   else if(index==3){p[4]|=2|(peer_active?4:0);p[5]=PEER_CTL;p[6]=7;a=peer_period;c=peer_rate;name=name_peer;n=9;}
   else if(index==4){uint8_t q=rtc_quality();p[4]|=(q?2|4:0);p[5]=0x65;p[6]=1;a=q;c=rtc_detected();name=name_rtc;n=8;}
@@ -502,6 +502,7 @@ static void handle(decoder*d,uint8_t from_usb){
   else if(action==1&&n==15)status=lcd_configure(d->bytes[15],d->bytes[16],phy_ms());
   else if(action==2&&n==45)status=lcd_set_text(d->bytes+15);
   else if(action==3&&n==19)status=lcd_set_clock(d->bytes+15,phy_ms());
+  else if(action==4&&n==29)status=lcd_set_rtc_header(d->bytes+15);
   uint8_t b[32];b[0]=SYNC;b[1]=28;b[2]=LCD|0x80;memcpy(b+3,uid,NLP_UID_LEN);b[14]=status;lcd_status(b+15);
   uint16_t c=0xffff;for(uint8_t i=1;i<30;i++)c=crc(c,b[i]);b[30]=(uint8_t)c;b[31]=c>>8;
   if(from_usb)uart_send(b,sizeof(b));else enqueue(b,sizeof(b));return;

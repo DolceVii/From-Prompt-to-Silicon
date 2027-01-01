@@ -17,11 +17,19 @@ foreach($t in $tests){
     cmd.exe /c $command
     Check-Exit $t
 }
-& .\build_boot.ps1 -Trace -OutputDir $OutputDir
+$t="test_lcd_rtc_header"
+$command='"'+$vc+'" >nul && cl /nologo /std:c11 /W4 /WX /wd4244 /wd4267 /wd4146 /wd4310 /wd4459 /TC /Itests\lcd_mock tests\'+$t+'.c /Fo:"'+$out+'\'+$t+'.obj" /Fe:"'+$out+'\'+$t+'.exe" && "'+$out+'\'+$t+'.exe"'
+cmd.exe /c $command
+Check-Exit $t
+python tools\verify_combined_guard.py
+Check-Exit "Combined guard"
+python tools\build_v31_runtime.py --check
+Check-Exit "Current runtime package"
+& .\build_boot.ps1 -Combined -OutputDir $OutputDir
 Check-Exit 'AVR build'
-$expectedHex=@('app_atmega328p.hex','app_atmega328pb.hex','app_trace_atmega328p.hex','app_trace_atmega328pb.hex','stage1_atmega328p.hex','stage1_atmega328pb.hex')
+$expectedHex=@('app_atmega328p_v31.hex','app_atmega328pb_v31.hex','app_combined_atmega328pb_v31.hex','stage1_atmega328p.hex','stage1_atmega328pb.hex')
 $producedHex=@(Get-ChildItem -LiteralPath $out -Filter '*.hex' | Select-Object -ExpandProperty Name)
-if(Compare-Object ($expectedHex | Sort-Object) ($producedHex | Sort-Object)){throw 'AVR output must contain exactly the six expected HEX profiles'}
+if(Compare-Object ($expectedHex | Sort-Object) ($producedHex | Sort-Object)){throw 'AVR output must contain exactly the five current HEX profiles'}
 foreach($hex in Get-ChildItem -LiteralPath $out -Filter '*.hex'){
     $current=Join-Path 'firmware' $hex.Name
     if(!(Test-Path $current) -or (Get-FileHash $current).Hash -ne (Get-FileHash $hex.FullName).Hash){throw "HEX mismatch $($hex.Name)"}

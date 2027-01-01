@@ -2,7 +2,9 @@
 
 English | [Ελληνικά](COMBINED_V30_GR.md)
 
-The current app-v30 revision separates the installation now used for development from the published app-v29 measurement deployment. Node1 and Node2 use the exact same normal application binaries as before, with the new application version recorded during authenticated OTA. Node3 uses a combined experimental ATmega328PB image. Stage 0 and Stage 1 remain unchanged. No earlier experiment is relabeled as v30.
+Historical app-v30 profile. The [current app-v31 guide](COMBINED_V31_EN.md) is separate. To reproduce the original v30 build or runtime package, check out commit 99a5f23657786517f60b1e213e277d013aedb7b6. The build commands below apply to that checkout only.
+
+The app-v30 revision separated the installation now used for development from the published app-v29 measurement deployment. Node1 and Node2 use the exact same normal application binaries as before, with the new application version recorded during authenticated OTA. Node3 uses a combined experimental ATmega328PB image. Stage 0 and Stage 1 remain unchanged. No earlier experiment is relabeled as v30.
 
 | Node | Application image |
 |---|---|
@@ -36,4 +38,4 @@ A native guard regression builds the current handler fragments against mocked PH
 python tools/verify_combined_guard.py
 ```
 
-This is a software regression, not evidence of physical communication. The [release manifest](NLP_BUS_Release_Manifest.json) records the current profile mapping separately from the historical firmware hashes. The archived [v29 installer](../install/NLP_BUS_2.1.0.zip?raw=true) remains the original measurement deployment, not the current v30 installation. The combined image requires the existing authenticated update procedure and appropriate device identity. No duration or performance result from the prior app-v29 deployment is attributed to app-v30.
+This is a software regression, not evidence of physical communication. The [release manifest](NLP_BUS_Release_Manifest.json) records the current profile mapping separately from the historical firmware hashes. The archived [v29 installer](../install/NLP_BUS_2.1.0.zip?raw=true) remains the original measurement deployment, not the v30 installation. The combined image requires the existing authenticated update procedure and appropriate device identity. No duration or performance result from the prior app-v29 deployment is attributed to app-v30.
