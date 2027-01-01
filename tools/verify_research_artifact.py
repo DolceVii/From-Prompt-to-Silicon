@@ -66,7 +66,17 @@ def verify():
     )
     if hashlib.sha256(original_pdf).hexdigest() != report["original_sha256"]:
         raise ValueError("Original report SHA-256 mismatch")
-    print("Both current PDF editions and the pinned original report verified.")
+    dataset = manifest["v29_long_duration"]
+    pinned_csv = subprocess.check_output(
+        ["git", "show", f'{dataset["source_commit"]}:{dataset["path"]}'],
+        cwd=ROOT,
+    )
+    if hashlib.sha256(pinned_csv).hexdigest() != dataset["sha256"]:
+        raise ValueError("Pinned long-duration dataset SHA-256 mismatch")
+    for path, digest in manifest.get("host_maintenance", {}).get("source_sha256", {}).items():
+        if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != digest:
+            raise ValueError("Host maintenance source SHA-256 mismatch: " + path)
+    print("Both current PDF editions, the pinned original report and long-duration dataset verified.")
     for script in CHECKS:
         subprocess.run([sys.executable, str(ROOT / "tools" / script)], cwd=ROOT, check=True)
     verify_v29_timer1()

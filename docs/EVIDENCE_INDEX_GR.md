@@ -39,7 +39,7 @@
 | v28 αρχιτεκτονική και CAS E21/E21b | [v28](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/8f66e9ee758883a52b3fbd914d6fcf3d582c3033) |
 | v29 Timer1 firmware και μετρήσεις | [v29](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/235fd50473f180e9753359befa0ce9ef208e3e1e) |
 | Πακέτο εγκατάστασης Windows v29 | [έκδοση εγκατάστασης](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/151e173a160d3beedd594c6c742bd2616f8c1e05) |
-| Δεδομένα δοκιμής μεγάλης διάρκειας v29 | [δεδομένα](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/200f911856d7c441c1a33c18fad291cc444756fb) |
+| Δεδομένα δοκιμής μεγάλης διάρκειας v29 | [δεδομένα](https://github.com/DolceVii/From-Prompt-to-Silicon/blob/1406a702189a50e8c734bf2ecaadba70ec2ae67a/docs/NLP_BUS_v29_LongDuration_20261231.csv) |
 | Αρχική ελληνική τεχνική αναφορά 47 σελίδων | [ιστορική αναφορά](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/191a8cf56ab0e418daa8148bddf23715320763e2) |
 | Τρέχουσες αντίστοιχες τεχνικές αναφορές | [Ελληνικά](NLP_BUS_Experimental_Report_20261225.pdf), [Αγγλικά](NLP_BUS_Research_Analysis_EN.pdf) |
 

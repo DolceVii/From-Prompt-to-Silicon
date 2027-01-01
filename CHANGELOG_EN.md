@@ -3,6 +3,11 @@
 English | [Ελληνικά](CHANGELOG.md)
 
 
+## 2.1.0-h1: Host command lifecycle (1 January 2027)
+
+- Session-bound mailbox requests expire before dispatch. Legacy local requests are accepted within a bounded age during the current session. A timeout distinguishes cancellation from an unknown outcome.
+- Host scripts only; no firmware, bootloader, model or historical measurement changes.
+
 ## 2.1.0 / app-v29: Timer1 (30 December 2026)
 
 - Corrected Timer1 compare scheduling, with safe recovery from late compares and an optional diagnostic counter in command 0x6B.

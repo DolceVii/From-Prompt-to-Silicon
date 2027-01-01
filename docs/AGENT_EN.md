@@ -16,6 +16,12 @@ python tools/nlp_agent.py schema
 
 The inventory returns JSON suitable for AI tool calling or any other program. It contains the actual MCU type, UID, protocol/schema version, available application Flash region, total SRAM, static RAM, current stack gap, current D8 rate and resource list. The instantaneous stack gap is not a guaranteed maximum available stack size.
 
+## Local command lifecycle
+
+The host revision 2.1.0-h1 binds each CLI mailbox request to the active controller session and a monotonic expiry. Expired requests and requests for a previous session are rejected before dispatch. Legacy local requests are accepted only while fresh (at most 30 s, not older than the session). A timeout after claim leaves an unknown outcome, so a state-changing command must not be repeated without checking state. The firmware and the pinned 2.1.0 deployment archive remain unchanged.
+
+Use the matching controller and CLI from the same Git checkout. This local freshness check is not authentication.
+
 ## Active and available capabilities
 
 | Resource | Description | Actions |

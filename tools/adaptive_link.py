@@ -1,7 +1,7 @@
 """Adaptive host session: verified fast rates, health checks, and safe rollback.
 The controller holds the USB port while running; stop it before firmware updates.
 """
-import argparse,collections,json,os,pathlib,random,struct,time,serial
+import argparse,collections,json,math,os,pathlib,random,struct,time,serial
 from updater import Link,make_frame
 from mailbox_io import read_json,write_json,unlink,retry_io
 from speed_probe import BUS_RATE,USB_RATE,echo,check
@@ -129,7 +129,10 @@ def describe_request(link,uid):
         node['resources'].append({'id':rid,'kind':kind,'name':raw[12:].decode('ascii'),'available':bool(rf&1),'ready':bool(rf&2),'active':bool(rf&4),'opcode':opcode,'actions':actions,'parameter0':a,'parameter1':b})
     return node
 
-def service_requests(link,allowed):
+def service_requests(link,allowed,session_id,session_started_wall):
+    # A legacy producer may still write a bare request. Do not execute files
+    # left by a previous controller or abandoned in the queue for over 30 s.
+    # This wall-clock fallback is weaker than a session-bound expiry.
     folder=ROOT/'build'/'requests';out=ROOT/'build'/'responses'
     folder.mkdir(exist_ok=True);out.mkdir(exist_ok=True)
     for p in list(folder.glob('*.json'))[:3]:
@@ -137,7 +140,19 @@ def service_requests(link,allowed):
         try:retry_io(lambda:os.replace(p,claimed))
         except (FileNotFoundError,PermissionError):continue
         try:
-            req=read_json(claimed);uid=bytes.fromhex(req['uid'])
+            req=read_json(claimed)
+            if '_mailbox_session' in req or '_mailbox_deadline' in req:
+                expiry=req.get('_mailbox_deadline')
+                if req.get('_mailbox_session')!=session_id:
+                    raise ValueError('Mailbox request belongs to a different controller session; not executed')
+                now=time.monotonic()
+                if type(expiry) not in (int,float) or not math.isfinite(expiry) or not 0<expiry-now<=30:
+                    raise ValueError('Mailbox request expired or has an invalid deadline; not executed')
+            else:
+                modified=claimed.stat().st_mtime
+                if modified<session_started_wall or not 0<=time.time()-modified<=30:
+                    raise ValueError('Legacy mailbox request stale or predates this controller; not executed')
+            uid=bytes.fromhex(req['uid'])
             if uid not in allowed:raise ValueError('Unknown UID')
             if req.get('type')=='describe':
                 result=describe_request(link,uid)
@@ -221,6 +236,7 @@ def main():
         if prior.get('port','').upper()==args.port.upper():
             known=[bytes.fromhex(u) for u in prior.get('expected_nodes',[]) if isinstance(u,str) and len(u)==22]
     except (OSError,ValueError,TypeError):known=[]
+    session_started_wall=time.time()
     state(status='starting',port=args.port,expected_nodes=[u.hex() for u in known]);STOP.unlink(missing_ok=True)
     with serial.Serial(args.port,250000,timeout=.015,write_timeout=1) as s:
         time.sleep(2);l=Link(s);qualified=False;ml_advice=[];requalification_failures=0;recoveries=0
@@ -278,7 +294,7 @@ def main():
                 members.qualified(present,time.monotonic());generation+=1;qualified=True;requalification_failures=0;good=collections.Counter();bad=collections.Counter();raw_losses=collections.Counter();recovered=collections.Counter();rolling={'usb':collections.deque(maxlen=50),'bus':collections.deque(maxlen=50)};raw_rolling={'usb':collections.deque(maxlen=50),'bus':collections.deque(maxlen=50)}
                 while not STOP.exists() and (not args.duration or time.monotonic()-started<args.duration):
                     send(s,RENEW);time.sleep(.025)
-                    service_requests(l,[gateway]+list(members.active))
+                    service_requests(l,[gateway]+list(members.active),session_id,session_started_wall)
                     for k,u in [('usb',gateway)]+[('bus',u) for u in members.active]:
                         payload=rng.randbytes(48);probe_start=time.monotonic();ok=echo(l,u,payload,.25);first=ok;raw_rolling[k].append(not first);raw_losses[k]+=not first;total_raw[k]+=not first
                         if not first:

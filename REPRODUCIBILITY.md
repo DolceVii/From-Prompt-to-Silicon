@@ -5,6 +5,8 @@ English | [Ελληνικά](REPRODUCIBILITY_GR.md)
 
 This repository supports evaluation of three physical ATmega nodes. Offline checks recompute published statistics and validate the software; they do not remotely reproduce electrical experiments. The current implementation is 2.1.0 / app-v29. Its physical validation is distinguished below from earlier mechanism-level experiments.
 
+The physical evidence refers to the original deployment. The current source adds host-only revision 2.1.0-h1, with session-bound local requests and explicit timeout outcomes. To run it, use both host scripts from the same checkout; the frozen installer is retained as the measured deployment. The additional regression tests exercise local software, not new physical measurements.
+
 ## Obtain the source and verify published evidence
 
 Verification requires a full Git clone because historical firmware and the deployment archive are checked against their original revisions.

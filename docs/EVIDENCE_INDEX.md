@@ -39,7 +39,7 @@ These commits are public, immutable Git object references. A dataset reference i
 | v28 architecture and CAS E21/E21b | [v28 research commit](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/8f66e9ee758883a52b3fbd914d6fcf3d582c3033) |
 | v29 Timer1 firmware and measurements | [v29 fix commit](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/235fd50473f180e9753359befa0ce9ef208e3e1e) |
 | v29 Windows deployment snapshot | [release commit](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/151e173a160d3beedd594c6c742bd2616f8c1e05) |
-| v29 long-duration test dataset | [dataset commit](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/200f911856d7c441c1a33c18fad291cc444756fb) |
+| v29 long-duration test dataset | [dataset commit](https://github.com/DolceVii/From-Prompt-to-Silicon/blob/1406a702189a50e8c734bf2ecaadba70ec2ae67a/docs/NLP_BUS_v29_LongDuration_20261231.csv) |
 | Original 47-page Greek technical PDF | [historical report commit](https://github.com/DolceVii/From-Prompt-to-Silicon/tree/191a8cf56ab0e418daa8148bddf23715320763e2) |
 | Current matched technical reports | [Greek](NLP_BUS_Experimental_Report_20261225.pdf), [English](NLP_BUS_Research_Analysis_EN.pdf) |
 
