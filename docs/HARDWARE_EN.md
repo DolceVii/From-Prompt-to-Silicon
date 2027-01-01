@@ -52,14 +52,14 @@ python tools/nlpctl.py --uid UID_NODE2 lcd-clock
 python tools/nlpctl.py --uid UID_NODE3 lcd-clock
 ```
 
-The LCD accepts up to 16 ASCII characters per line. In version 2.1.0, `lcd-clock` enables display of the shared Greek local time and RTC temperature. Dashes appear when shared time or temperature is invalid. Timer0 supplies local monotonic time, not an absolute UTC reference. [RTC](RTC_EN.md).
+The LCD accepts up to 16 ASCII characters per line. In the current app-v30 profiles, `lcd-clock` enables display of the shared Greek local time and RTC temperature. Dashes appear when shared time or temperature is invalid. Timer0 supplies local monotonic time, not an absolute UTC reference. [RTC](RTC_EN.md).
 
 ## Application protocol
 
 - `0x30` GPIO: payload action, pin, interval/value as little-endian uint16. Reply `0xB0`.
-- `0x31` LCD: payload action + data (status=0, config=1, text=2, clock=3). Reply `0xB1` includes status, kind, ready, address, error, clock, update count and date/time. The newer release also includes TWI status and a retry counter.
+- `0x31` LCD: payload action + data (status=0, config=1, text=2, clock=3). Reply `0xB1` includes status, kind, ready, address, error, clock, update count and date/time. The current reply also includes TWI status and a retry counter.
 - The commands retain the UID/CRC frame format and are managed by the gateway and adaptive controller. Firmware authentication is separate from application commands. The physical bus must remain in a controlled environment.
 
-Functions verified on hardware: three LEDs ON/OFF and independent blinking, two LCDs with visually verified text, and calendar updates without continuous host commands. Version 2.1.0 also verified local TinyML execution, automatic DS3231 detection and actual time/temperature display buffers on both LCDs.
+Functions verified in previous hardware studies: three LEDs ON/OFF and independent blinking, two LCDs with visually verified text, and calendar updates without continuous host commands. Previous 2.1.0 hardware studies also verified local TinyML execution, automatic DS3231 detection and actual time/temperature display buffers on both LCDs.
 
 Author: Georgios Kourtidis, From Prompt to Silicon / NLP-BUS, https://github.com/DolceVii/From-Prompt-to-Silicon.

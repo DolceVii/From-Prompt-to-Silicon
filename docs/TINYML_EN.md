@@ -41,7 +41,7 @@ Training estimates two parameters by maximum likelihood, with a small regularisa
 
 `z_Q8 = 383 - 252 × (rate_kbit - 54)`
 
-The sigmoid function uses a 65-entry table (130 B) in program Flash (PROGMEM) and integer interpolation. The prediction is returned in thousandths (0 to 1000). The inference implementation has no separate permanent SRAM allocation for the table. The full current v29 normal applications occupy 23,650 B Flash on 328P and 23,704 B on 328PB, both with 1,546 B static SRAM. The trace applications occupy 21,126 B and 21,180 B Flash respectively, both with 1,637 B static SRAM. The 328P trace profile is compiled only; the other three profiles were physically verified in the tested installation. These figures are for the complete application, not the model alone. See the [release manifest](NLP_BUS_Release_Manifest.json).
+The sigmoid function uses a 65-entry table (130 B) in program Flash (PROGMEM) and integer interpolation. The prediction is returned in thousandths (0 to 1000). The inference implementation has no separate permanent SRAM allocation for the table. The current normal applications, whose binaries are unchanged from v29, occupy 23,650 B Flash on 328P and 23,704 B on 328PB, both with 1,546 B static SRAM. The archived trace-only applications occupy 21,126 B and 21,180 B Flash respectively, both with 1,637 B static SRAM. The current combined PB profile occupies 25,168 B Flash and 1,778 B static SRAM. The trace-only 328P profile was compiled but not tested in the physical installation. These figures are for the complete application, not the model alone. See the [release manifest](NLP_BUS_Release_Manifest.json).
 
 ## Usage
 

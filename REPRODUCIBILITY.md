@@ -3,9 +3,9 @@
 English | [Ελληνικά](REPRODUCIBILITY_GR.md)
 
 
-This repository supports evaluation of three physical ATmega nodes. Offline checks recompute published statistics and validate the software; they do not remotely reproduce electrical experiments. The physical measurement deployment is 2.1.0 / app-v29. Its results are distinguished below from earlier mechanism-level experiments. The current app-v30 firmware revision is described separately in the [combined profile guide](docs/COMBINED_V30_EN.md).
+This repository supports evaluation of three physical ATmega nodes. Offline checks recompute published statistics and validate the software; they do not remotely reproduce electrical experiments. The current firmware is app-v30, described in the [combined profile guide](docs/COMBINED_V30_EN.md). Published physical measurements retain their original deployment versions, including app-v29 and earlier studies.
 
-The physical evidence refers to the original deployment. The current source includes host revision 2.1.0-h2, with session-bound local requests, explicit timeout outcomes and resource-index matching. To run it, use both host scripts from the same checkout; the frozen installer is retained as the measured deployment. The additional regression tests exercise local software, not new physical measurements.
+The physical evidence refers to the original deployment. The current source includes host revision 2.1.0-h2, with session-bound local requests, explicit timeout outcomes and resource-index matching. To run it, use both host scripts from the same checkout; the [current runtime](install/NLP_BUS_v30_Runtime.zip?raw=true) is separate from the archived app-v29 installer. The additional regression tests exercise local software, not new physical measurements.
 
 ## Obtain the source and verify published evidence
 
@@ -38,18 +38,18 @@ for t in test_maintenance_lease test_shared_mem test_packet_trace test_twi_bus_c
 done
 ```
 
-These use fake AVR registers or portable functions; they are not cycle-accurate simulation. Windows users with Visual Studio Build Tools and the documented AVR-GCC toolchain can use `VERIFY_OFFLINE.ps1` for native and AVR build checks in a full Git checkout. Host tests do not constitute new physical measurements.
+These use fake AVR registers or portable functions; they are not cycle-accurate simulation. Windows users with Visual Studio Build Tools and the documented AVR-GCC toolchain can use `VERIFY_OFFLINE.ps1` for native and AVR build checks in a full Git checkout. Run also `python tools/verify_combined_guard.py` for the combined-profile regression, and `python tools/build_v30_runtime.py --check` to verify the current runtime package. Host tests do not constitute new physical measurements.
 
 ## Evidence for app-v29
 
-The [48 kbit/s validation](docs/NLP_BUS_v29_Timer1_EN.md) and [extended-duration test](docs/NLP_BUS_v29_LongDuration_EN.md) are the principal physical evidence for the current firmware. The first verified 900/900 responses; the second recorded 78,384 successful incremental USB/D8 logical communications, one recovered initial D8 failure and no final losses. The [evidence index](docs/EVIDENCE_INDEX.md) retains the earlier measurements with their original firmware versions. Source-level testing and historical datasets do not substitute for repeating every experiment on v29.
+The [48 kbit/s validation](docs/NLP_BUS_v29_Timer1_EN.md) and [extended-duration test](docs/NLP_BUS_v29_LongDuration_EN.md) are the principal physical evidence for the previous app-v29 installation, not an endurance result for app-v30. The first verified 900/900 responses; the second recorded 78,384 successful incremental USB/D8 logical communications, one recovered initial D8 failure and no final losses. The [evidence index](docs/EVIDENCE_INDEX.md) retains the earlier measurements with their original firmware versions. Source-level testing and historical datasets do not substitute for physical validation on app-v30.
 
 ## Physical setup and acquisition
 
-- Three 16 MHz devices: Node1 ATmega328PB, Node2 ATmega328P, Node3 ATmega328PB trace profile; each has 2 KiB SRAM.
+- Three 16 MHz devices: Node1 ATmega328PB, Node2 ATmega328P, Node3 ATmega328PB combined trace and shared-memory profile; each has 2 KiB SRAM.
 - D8 is open drain on a common 3.3 V data line with shared ground. Voltage and wiring precautions are documented in the [hardware guide](docs/HARDWARE_EN.md) and [tutorial](docs/TUTORIAL_EN.md).
 - Node1 has an external DS3231 RTC (I²C); Node2 has an I²C LCD, Node3 a parallel LCD. The Flipper analyzer is an optional passive observer.
-- The demonstrated steady operating rates are 48 kbit/s on D8 and 500 kbaud over USB. Recovery rates are 12 kbit/s and 250 kbaud. The trace 328P firmware was compiled, not verified on the physical three-node installation.
+- The operating targets, previously demonstrated on app-v29, are 48 kbit/s on D8 and 500 kbaud over USB. Recovery rates are 12 kbit/s and 250 kbaud. The trace 328P firmware was compiled, not verified on the physical three-node installation.
 
 The documented Windows setup uses the adaptive controller. Provisioning a new MCU requires initial bootloader installation and private local credentials. Provisioning and active tests require deliberate operator action, with only one serial controller active. The public release excludes the private root HEX, keys and EEPROM. Initial provisioning and historical hardware probes are not all reproducible from the public artifact alone.
 
@@ -59,7 +59,7 @@ The [evidence index](docs/EVIDENCE_INDEX.md) lists the available live experiment
 
 The public GitHub repository contains source code, the six preserved v29 firmware HEX profiles and the combined v30 PB HEX, anonymized measurements, analysis and test scripts. Full raw addressed packet bytes can contain private identifiers or credentials; only non-identifying measurement tables and selected verified broadcast waveforms are public. The archived Flipper CSVs contain the CRC results derived before anonymization, so independent CRC recomputation from those CSVs is not claimed. Physical traces and test summaries are not substitutes for raw data where raw files are unavailable.
 
-The current technical report is available in matched [English](docs/NLP_BUS_Research_Analysis_EN.pdf) and [Greek](docs/NLP_BUS_Experimental_Report_20261225.pdf) editions. Their measurements distinguish the current application from the earlier experiments. Charts are based on the recorded measurements; the Timer1 capture retains its actual waveform. The [original 47-page Greek report](https://github.com/DolceVii/From-Prompt-to-Silicon/blob/191a8cf56ab0e418daa8148bddf23715320763e2/docs/NLP_BUS_Experimental_Report_20261225.pdf) remains in Git history. The current 56-page matched editions can be rebuilt from a full Git checkout with the [v29 report renderer](tools/render_v29_focused_report.py), using Python, PyMuPDF 1.26.6, ReportLab 4.4.10 and Liberation Serif/Mono. The historical source PDFs are read from the pinned commit 328d5854f182144c1531717f53af26d3702e2240.
+The current technical report is available in matched [English](docs/NLP_BUS_Research_Analysis_EN.pdf) and [Greek](docs/NLP_BUS_Experimental_Report_20261225.pdf) editions. The reports distinguish the current app-v30 design from previously measured deployments. Charts are based on the recorded measurements; the Timer1 capture retains its actual waveform. The [original 47-page Greek report](https://github.com/DolceVii/From-Prompt-to-Silicon/blob/191a8cf56ab0e418daa8148bddf23715320763e2/docs/NLP_BUS_Experimental_Report_20261225.pdf) remains in Git history. The current 56-page matched editions can be rebuilt from a full Git checkout with the [report renderer](tools/render_v29_focused_report.py), using Python, PyMuPDF 1.26.6, ReportLab 4.4.10 and Liberation Serif/Mono. The historical source PDFs are read from the pinned commit 328d5854f182144c1531717f53af26d3702e2240.
 
 ```sh
 python tools/render_v29_focused_report.py --repo . --out build/v29_report

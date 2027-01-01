@@ -323,21 +323,28 @@ def appendix_divider(c,lang):
     b=bytes(decoded)
     assert b[0]==0xd5 and b[2]==0x20 and b[3:14]==bytes(11) and b[14:-2]==b'V30'
     assert binascii.crc_hqx(b[1:-2],0xffff)==int.from_bytes(b[-2:],'little')==raw['crc']
-    px=L+15;py=H-y-44;pw=249;ph=34
-    c.saveState();c.setStrokeColor(colors.HexColor('#d0d0d0'));c.setLineWidth(.3)
-    for yy in (py,py+ph):c.line(px,yy,px+pw,yy)
-    for ms in (0,1,2,3):
-        xx=px+pw*(ms*16000/measured[-1]);c.line(xx,py,xx,py+ph)
-        c.setFillColor(colors.black);c.setFont('Times',7);c.drawCentredString(xx,py-9,str(ms))
-    c.setFillColor(colors.black);c.setFont('Times',7);c.drawRightString(px-4,py-2,'0');c.drawRightString(px-4,py+ph-2,'1')
-    c.drawCentredString(px+pw/2,py-19,T(lang,'Time (ms)','Χρόνος (ms)'))
-    c.setStrokeColor(colors.HexColor('#175087'));c.setLineWidth(.85)
+    # Match the existing monochrome measured-waveform figures: frame,
+    # HIGH/LOW levels, dotted vertical grid, microseconds and Timer1 label.
+    px=L+31;py=H-y-45;pw=233;ph=32
+    c.saveState()
+    c.setStrokeColor(colors.HexColor('#b9b9b9'));c.setLineWidth(.3);c.setDash(1,1.5)
+    for us in (0,1000,2000,3000):
+        xx=px+pw*(us*16/measured[-1]);c.line(xx,py-5,xx,py+ph+6)
+    c.setDash();c.setStrokeColor(colors.black);c.setLineWidth(.5)
+    c.rect(px,py-5,pw,ph+11,stroke=1,fill=0)
+    c.setFillColor(colors.black);c.setFont('Times',7)
+    for us in (0,1000,2000,3000):
+        xx=px+pw*(us*16/measured[-1]);c.line(xx,py-5,xx,py-8);c.drawCentredString(xx,py-15,str(us))
+    for label,yy in (('LOW',py),('HIGH',py+ph)):
+        c.line(px-3,yy,px,yy);c.drawRightString(px-5,yy-2,label)
+    c.drawCentredString(px+pw/2,py-23,T(lang,'Time (μs) | Timer1 16 MHz','Χρόνος (μs) | Timer1 16 MHz'))
+    c.setStrokeColor(colors.black);c.setLineWidth(.65)
     path=c.beginPath();path.moveTo(px,py+ph);state=1
     for t in measured:
         xx=px+pw*t/measured[-1];path.lineTo(xx,py+state*ph);state=1-state;path.lineTo(xx,py+state*ph)
     c.drawPath(path);c.restoreState()
     cap=T(lang,'Fig. M4. Real digital edges captured by Node3 (app-v30) at 20:51:49 EET, 48 kbit/s. A separate controlled broadcast V30 produced 62 edges, Timer1 tick 62.5 ns, CRC 0x04FF verified. Not FAP transfer pulses or an analogue voltage measurement.','Σχ. M4. Πραγματικές ψηφιακές ακμές από τον Node3 (app-v30) στις 20:51:49 EET, 48 kbit/s. Χωριστή ελεγχόμενη εκπομπή V30: 62 ακμές, Timer1 62,5 ns ανά tick, CRC 0x04FF επαληθευμένο. Δεν είναι παλμοί μεταφοράς FAP ούτε μέτρηση αναλογικής τάσης.')
-    y=max(y+64,pdraw(c,cap,L+276,y,R-L-276,'small'))
+    y=max(y+69,pdraw(c,cap,L+276,y,R-L-276,'small'))
     label=T(lang,'Measured edge intervals (JSON)','Μετρημένα διαστήματα ακμών (JSON)')
     c.setFont('Times',8);c.drawString(L,H-y-9,label)
     c.linkURL(ROUTE+'/blob/main/docs/NLP_BUS_v30_D8_Pulse_Capture_20270101.json',(L,H-y-11,L+pdfmetrics.stringWidth(label,'Times',8),H-y+1),relative=0,thickness=0)

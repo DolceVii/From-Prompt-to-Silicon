@@ -7,7 +7,7 @@ English | [Ελληνικά](README.md)
 
 The current firmware revision is **app-v30**. Node1 and Node2 use the unchanged normal PB/P application binaries, and Node3 uses the [combined profile](COMBINED_V30_EN.md) with shared SRAM and a separate trace area. The current host source includes [2.1.0-h2](AGENT_EN.md). The architecture combines discovery, direct peer jobs, versioned shared SRAM, RTC, local TinyML, digital diagnostics and authenticated OTA. [Home](../README.md).
 
-The app-v29 firmware images, measurement evidence and [archived Windows package](../install/NLP_BUS_2.1.0.zip?raw=true) are retained for reproducibility. That archive is the measurement deployment, not the current v30 installation.
+The app-v29 firmware images, measurement evidence and [archived Windows package](../install/NLP_BUS_2.1.0.zip?raw=true) are retained for reproducibility. That archive is the measurement deployment, not the current [v30 Windows runtime](../install/NLP_BUS_v30_Runtime.zip?raw=true).
 
 ## 1. Installation and operation
 
@@ -20,7 +20,7 @@ The app-v29 firmware images, measurement evidence and [archived Windows package]
 
 - [Timer1 correction and hardware validation](NLP_BUS_v29_Timer1_EN.md).
 - [v29 long-duration test (approximately 8 hours)](NLP_BUS_v29_LongDuration_EN.md), [978 snapshots CSV](NLP_BUS_v29_LongDuration_20261231.csv) and [verifier](../tools/verify_long_duration_v29.py).
-- [Technical report (English PDF)](NLP_BUS_Research_Analysis_EN.pdf) and [Greek edition (PDF)](NLP_BUS_Experimental_Report_20261225.pdf). The current architecture and v29 evidence are distinguished from earlier measurements. [Supporting analysis](NLP_BUS_Research_Analysis_EN.md).
+- [Technical report (English PDF)](NLP_BUS_Research_Analysis_EN.pdf) and [Greek edition (PDF)](NLP_BUS_Experimental_Report_20261225.pdf). The current app-v30 architecture is distinguished from v29 and earlier measurements. [Supporting analysis](NLP_BUS_Research_Analysis_EN.md).
 
 The full v29 test verified 900/900 responses and 2,290 stored CRC-valid frames. The separately sampled extended-duration run recorded 78,384 successful logical communications, one recovered D8 failure and no final losses. The latter is not a continuous test of every service.
 
@@ -28,7 +28,7 @@ The full v29 test verified 900/900 responses and 2,290 stored CRC-valid frames. 
 
 ## 3. Historical evidence (not alternative deployment releases)
 
-Earlier real measurements and unsuccessful runs retain their original labels. This makes the comparisons in the technical report traceable. Older installable HEX files are not included in the current deployment. The following results belong to their original firmware revisions and are not measurements repeated on v29.
+Earlier real measurements and unsuccessful runs retain their original labels. This makes the comparisons in the technical report traceable. Older installable HEX files are not included in the current deployment. The following results belong to their original firmware revisions and are not measurements repeated on app-v30.
 
 - [Final 150-minute v28 study](NLP_BUS_v28_Final_150min_EN.md), [151 samples](NLP_BUS_v28_Final_150min_20261226.json), [figure](NLP_BUS_v28_Final_150min_20261226.png).
 - [E19/E20 analysis](NLP_BUS_Review_Validation_EN.md), [data](NLP_BUS_Review_Validation_20261226.json), [measurements](NLP_BUS_Review_Experiments_20261226.png) and [waveforms](NLP_BUS_Review_Waveforms_20261226.png).

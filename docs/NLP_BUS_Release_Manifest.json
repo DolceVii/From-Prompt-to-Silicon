@@ -1,7 +1,57 @@
 {
   "project": "NLP-BUS 2.1.0",
-  "revision": "app-v29",
-  "date": "2026-12-30",
+  "revision": "app-v30",
+  "date": "2027-01-01",
+  "current_firmware_release": {
+    "revision": "app-v30",
+    "deployment_scope": "current firmware architecture; published physical measurements remain separately pinned to app-v29 and earlier revisions",
+    "application_profiles": {
+      "Node1": {
+        "path": "firmware/app_atmega328pb.hex",
+        "sha256": "40c80ac18a75700e1ae2a87a9da9b43d2bb5d449f705c5603360ca03e5fdaa99",
+        "binary_unchanged_from": "app-v29"
+      },
+      "Node2": {
+        "path": "firmware/app_atmega328p.hex",
+        "sha256": "6e6203f41dc651178bac582e4df9e6a72a45abddf225beaee71e9d7a74665a40",
+        "binary_unchanged_from": "app-v29"
+      },
+      "Node3": {
+        "path": "firmware/app_combined_atmega328pb_v30.hex",
+        "sha256": "de7d848d784b45b849e347a9e1a58a11c7644d9457280611f564eb43a89b57a6",
+        "profile": "experimental combined memory and trace on ATmega328PB",
+        "protocol": "2.6"
+      }
+    },
+    "stage0_unchanged": true,
+    "stage1_unchanged": true,
+    "measurement_deployment": "2.1.0 / app-v29",
+    "build_command": ".\\build_boot.ps1 -Trace -Combined -OutputDir build\\combined",
+    "compiler": "AVR-GCC 7.3.0-atmel3.6.1-arduino7",
+    "source_sha256": {
+      "src/app/main.c": "18a162097261e4b55ea0540fa001b9e1ed96b54eaec07c5453af1aadd457d8a1",
+      "build_boot.ps1": "93f7ebe59c0ff7d86b0a63519ffcfa574305687e529868d8755964cd8ce4dd05",
+      "tests/test_combined_guard.c": "03b7276c9577b26adee6547a12c8e12f2e63975c22fd6dba8b50610cefb46fb5",
+      "tools/verify_combined_guard.py": "58c3a2bde6f233e5fe8c9541584f3ebbf4b03604e06723c2e389160b8cb84b89"
+    },
+    "documentation": {
+      "en": "docs/COMBINED_V30_EN.md",
+      "gr": "docs/COMBINED_V30_GR.md"
+    },
+    "runtime_package": {
+      "path": "install/NLP_BUS_v30_Runtime.zip",
+      "sha256": "e3c81889cab2239192b998c58ba61b30d6e013dd336e90142ec3c7180be52221",
+      "bytes": 125781,
+      "files": 26,
+      "builder": "tools/build_v30_runtime.py",
+      "host_revision": "2.1.0-h2"
+    }
+  },
+  "measurement_deployment": {
+    "revision": "app-v29",
+    "date": "2026-12-30",
+    "scope": "Archived measurement deployment; historical firmware_sha256, baseline_commit, application_profiles, hardware_verified, compiled_only and historical experiment fields below refer to their actual measured revisions, not the current v30 installation."
+  },
   "baseline_commit": "6853b4dd8ccc904adc59848646d8fbb2745784d4",
   "toolchain": "AVR-GCC 7.3.0-atmel3.6.1-arduino7; build_boot.ps1 -Trace",
   "firmware_sha256": {
@@ -78,7 +128,7 @@
   "unified_report": {
     "path": "docs/NLP_BUS_Experimental_Report_20261225.pdf",
     "pages": 56,
-    "sha256": "f31c19deaeb0fbb6689a3623ba9ed37506068bc9dce5600fdfacd1e93ef6d51a",
+    "sha256": "90749eac56065830dc90a349ddb895a16776221a43ceb081980696c990e7d103",
     "historical_pages": 44,
     "supplement": "Current v30 architecture and separate v29 measurements pp. 1-10, D8 example and historical evidence index p. 11, historical evidence pp. 12-55, bibliography p. 56",
     "source_commit": "191a8cf56ab0e418daa8148bddf23715320763e2",
@@ -89,7 +139,7 @@
       "path": "docs/NLP_BUS_Research_Analysis_EN.pdf",
       "pages": 56,
       "language": "en",
-      "sha256": "beb1433f999c9878b88c65597d52832f8fa90570e92644202bda18faf48f285c",
+      "sha256": "199ad3cc429addc3c30ffdaa8a522ec7449d80b04e0f0f651e51dc4e4e718932",
       "reflow_source_sha256": "4a47f8d57875e4a3566bf31ee8324304a5b26352c15b321495007a8cb18d7226"
     },
     "reflow_source_commit": "328d5854f182144c1531717f53af26d3702e2240",
@@ -107,7 +157,8 @@
       "ticks_per_bit": 333,
       "crc": 1279,
       "scope": "separate controlled anonymous V30 broadcast at 48 kbit/s after the FAP transfer; no analogue voltage measurement",
-      "license": "CC BY 4.0"
+      "license": "CC BY 4.0",
+      "presentation": "Monochrome vector waveform matching the existing measured-waveform template; no alteration to timing data"
     }
   },
   "e21_recovery": {
@@ -431,51 +482,6 @@
     "firmware_unchanged": true,
     "frozen_installer_contains_host_maintenance": false,
     "installer_refresh_scope": "English comments and invalid interval diagnostic text; firmware and command logic unchanged"
-  },
-  "current_firmware_release": {
-    "revision": "app-v30",
-    "deployment_scope": "current firmware architecture; published physical measurements remain separately pinned to app-v29 and earlier revisions",
-    "application_profiles": {
-      "Node1": {
-        "path": "firmware/app_atmega328pb.hex",
-        "sha256": "40c80ac18a75700e1ae2a87a9da9b43d2bb5d449f705c5603360ca03e5fdaa99",
-        "binary_unchanged_from": "app-v29"
-      },
-      "Node2": {
-        "path": "firmware/app_atmega328p.hex",
-        "sha256": "6e6203f41dc651178bac582e4df9e6a72a45abddf225beaee71e9d7a74665a40",
-        "binary_unchanged_from": "app-v29"
-      },
-      "Node3": {
-        "path": "firmware/app_combined_atmega328pb_v30.hex",
-        "sha256": "de7d848d784b45b849e347a9e1a58a11c7644d9457280611f564eb43a89b57a6",
-        "profile": "experimental combined memory and trace on ATmega328PB",
-        "protocol": "2.6"
-      }
-    },
-    "stage0_unchanged": true,
-    "stage1_unchanged": true,
-    "measurement_deployment": "2.1.0 / app-v29",
-    "build_command": ".\\build_boot.ps1 -Trace -Combined -OutputDir build\\combined",
-    "compiler": "AVR-GCC 7.3.0-atmel3.6.1-arduino7",
-    "source_sha256": {
-      "src/app/main.c": "18a162097261e4b55ea0540fa001b9e1ed96b54eaec07c5453af1aadd457d8a1",
-      "build_boot.ps1": "93f7ebe59c0ff7d86b0a63519ffcfa574305687e529868d8755964cd8ce4dd05",
-      "tests/test_combined_guard.c": "03b7276c9577b26adee6547a12c8e12f2e63975c22fd6dba8b50610cefb46fb5",
-      "tools/verify_combined_guard.py": "58c3a2bde6f233e5fe8c9541584f3ebbf4b03604e06723c2e389160b8cb84b89"
-    },
-    "documentation": {
-      "en": "docs/COMBINED_V30_EN.md",
-      "gr": "docs/COMBINED_V30_GR.md"
-    },
-    "runtime_package": {
-      "path": "install/NLP_BUS_v30_Runtime.zip",
-      "sha256": "e3c81889cab2239192b998c58ba61b30d6e013dd336e90142ec3c7180be52221",
-      "bytes": 125781,
-      "files": 26,
-      "builder": "tools/build_v30_runtime.py",
-      "host_revision": "2.1.0-h2"
-    }
   },
   "d8_fap_transfer_example": {
     "path": "experiments/d8-flipper-fap/README.md",
